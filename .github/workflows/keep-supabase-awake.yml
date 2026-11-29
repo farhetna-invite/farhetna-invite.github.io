@@ -1,8 +1,8 @@
 name: Keep Supabase awake
-# يكلّم قاعدة البيانات كل ٣ أيام عشان Supabase ما يوقفش المشروع المجاني
+# يكلّم قاعدة البيانات نفسها كل يوم عشان Supabase ما يوقفش المشروع المجاني
 on:
   schedule:
-    - cron: "17 9 */3 * *"
+    - cron: "17 9 * * *"
   workflow_dispatch:
 jobs:
   ping:
@@ -16,5 +16,11 @@ jobs:
           code=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$URL/storage/v1/object/list/photos" \
             -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
             -d '{"prefix":"","limit":1}')
-          echo "Supabase answered: $code"
+          echo "Storage answered: $code"
+          # a real database query (checks a made-up code, writes nothing) — this is what Supabase counts as activity
+          db=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$URL/rest/v1/rpc/check_code" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+            -d '{"p_code":"KEEPAWAKE0","p_slug":"keep-awake-ping"}')
+          echo "Database answered: $db"
+          code=$db
           if [ "$code" -ge 500 ] || [ "$code" = "000" ]; then echo "Supabase looks down or paused"; exit 1; fi
