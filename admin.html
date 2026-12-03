@@ -141,24 +141,33 @@ function drawOrders(){const all=ORDERS;const q=($("osearch").value||"").trim();c
     const a=document.createElement("a");a.className="l";a.href=SITE+x.slug;a.target="_blank";a.textContent=x.slug;
     if(x.name){const nm=document.createElement("b");nm.textContent="👰 "+x.name;meta.append(nm,document.createElement("br"));}
     meta.append("الدعوة: ",a,document.createElement("br"),"المبلغ: "+(x.price||"—")+" · موبايل: ");
-    const ph=document.createElement("a");ph.className="l";ph.href="https://wa.me/2"+(x.phone||"").replace(/\D/g,"").replace(/^2/,"");ph.target="_blank";ph.textContent=x.phone||"—";meta.append(ph);
+    const ph=document.createElement("a");ph.className="l";ph.href="https://wa.me/"+waNum(x.phone);ph.target="_blank";ph.textContent=x.phone||"—";meta.append(ph);
     meta.append(document.createElement("br"),new Date(x.created_at).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}));
     if(x.code){const cd=document.createElement("div");cd.style.cssText="margin-top:6px";cd.append("كود التعديل: ");const cb=document.createElement("b");cb.dir="ltr";cb.style.letterSpacing=".12em";cb.textContent=x.code;cd.append(cb," ");
       const sc=document.createElement("a");sc.className="l";sc.target="_blank";sc.rel="noopener";sc.textContent="ابعتيلها الكود 💬";
-      sc.href="https://wa.me/2"+(x.phone||"").replace(/\D/g,"").replace(/^2/,"")+"?text="+encodeURIComponent(`أهلاً${x.name?" "+x.name:""} 🤍 ده كود تعديل دعوتك من فرحتنا (متبعتهوش لحد):\n${x.code}\n\nللتعديل: ${SITE}studio.html#e=${x.code}\nلينك الدعوة: ${SITE}${x.slug}`);
+      sc.href="https://wa.me/"+waNum(x.phone)+"?text="+encodeURIComponent(`أهلاً${x.name?" "+x.name:""} 🤍 ده كود تعديل دعوتك من فرحتنا (متبعتهوش لحد):\n${x.code}\n\nللتعديل: ${SITE}studio.html#e=${x.code}\nلينك الدعوة: ${SITE}${x.slug}`);
       cd.append(sc);meta.append(cd);}
     const img=document.createElement("img");img.alt="صورة التحويل";img.src=x.receipt||"";
     img.onclick=()=>{const z=document.createElement("div");z.className="zoom";const i=document.createElement("img");i.src=img.src;z.appendChild(i);z.onclick=()=>z.remove();document.body.appendChild(z);};
     const acts=document.createElement("div");acts.className="acts";
     const ok=document.createElement("button");ok.className="btn ok";ok.textContent="✅ التحويل وصل";
     const no2=document.createElement("button");no2.className="btn no-btn";no2.textContent="❌ مفيش تحويل";
-    ok.onclick=()=>setOrder(x.id,"approved");no2.onclick=()=>{if(window.confirm?confirm("الدعوة هتتقفل عند الضيوف. متأكدة؟"):true)setOrder(x.id,"rejected");};
+    ok.onclick=()=>setOrder(x.id,"approved",ok);no2.onclick=()=>{if(window.confirm?confirm("الدعوة هتتقفل عند الضيوف. متأكدة؟"):true)setOrder(x.id,"rejected",no2);};
+    if(x.status!=="pending"){ok.hidden=x.status==="approved";}
     acts.append(ok,no2);
     d.append(top,meta,img,acts);box.appendChild(d);
   });
 }
 $("osearch").addEventListener("input",()=>drawOrders());
-async function setOrder(id,st){const r=await SB.rpc("admin_set_order",{p_pass:PASS,p_id:id,p_status:st});if(r.error){alert("حصلت مشكلة، جربي تاني");return;}loadOrders();}
+async function setOrder(id,st,b){const t=b?b.textContent:"";if(b){b.disabled=true;b.textContent="⏳ لحظة…";}
+  let r;try{r=await SB.rpc("admin_set_order",{p_pass:PASS,p_id:id,p_status:st});}catch(e){r={error:e};}
+  if(r.error){if(b){b.disabled=false;b.textContent=t;}alert("حصلت مشكلة ومتسجلش 😕\n"+((r.error&&(r.error.message||r.error.hint))||"")+"\nاقفلي الأدمن وافتحيه تاني وادخلي بالباسورد، وجربي.");return;}
+  try{await loadOrders();}catch(e){}
+  const o=ORDERS.find(x=>x.id===id);
+  if(o&&o.status!==st){alert("الطلب لسه متغيرش 😕 اقفلي الأدمن وافتحيه تاني وادخلي بالباسورد، وجربي تاني.");return;}
+  toast(st==="approved"?"✅ اتفعّلت الدعوة F-"+id:"❌ اترفض الطلب F-"+id);}
+function toast(m){const d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e6b34;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25)";document.body.appendChild(d);setTimeout(()=>d.remove(),3500);}
+function waNum(p){let d=(p||"").replace(/\D/g,"");const intl=/^\s*(\+|00)/.test(p||"");if(intl)return d.replace(/^00/,"");if(/^01\d{9}$/.test(d))return "2"+d;if(/^20\d{10}$/.test(d))return d;return "2"+d.replace(/^2/,"");}
 async function load(){
   const r=await SB.rpc("admin_list",{p_pass:PASS});
   if(r.error)throw r.error;
