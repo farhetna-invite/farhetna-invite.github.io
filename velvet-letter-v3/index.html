@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3d0c17">
+<meta name="robots" content="noindex">
+<title>Velvet Letter | فرحتنا</title>
+<meta property="og:title" content="دعوة · فرحتنا 💌">
+<meta property="og:description" content="Velvet Letter · فرحتنا">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/base.webp"><link rel="preload" as="image" href="img/top.webp"><link rel="preload" as="image" href="img/seal.webp">
+<style>
+/* Follows the reference recording scene by scene: sealed velvet envelope → light from under the seal → flap and seal lift →
+   yellow V → white → faint palace → small envelope with the photo, names, then plain wine cards on cream. */
+@font-face{font-family:"Cormorant";src:url("fonts/CormorantGaramond.woff") format("woff");font-display:swap}
+@font-face{font-family:"Aref";src:url("fonts/ArefRuqaa-Bold.woff") format("woff");font-weight:700;font-display:swap}
+:root{--wine:#4b1020;--wine2:#5a1627;--cream:#f5efe6;--beige:#efe5d6;--ink:#4b1020;--mute:#c9a3a8;--txt:#f3e4d8;--gold:#c9a463}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#3a0a14;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* ================= the envelope (opening) ================= */
+#scene{position:fixed;inset:0;overflow:hidden;background:#3a0a14}
+#cam{position:absolute;inset:0;transform-origin:50% 52%;transition:transform 3.6s cubic-bezier(.4,0,.2,1)}
+#env{position:absolute;left:50%;top:50%;width:941px;height:1672px;transform:translate(-50%,-50%) scale(var(--s,1));perspective:1800px;perspective-origin:50% 30%}
+#env img,#env .lay{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#inside{left:0;top:0;width:941px;height:1672px;opacity:0;
+  background:radial-gradient(ellipse 22% 16% at 50% 54%,#fffef0 0%,#fff6a8 45%,rgba(255,232,90,0) 100%),
+    radial-gradient(ellipse 72% 64% at 50% 44%,#fff07a 0%,#ffd83a 32%,#f0a21c 60%,#7a2410 100%)}
+#base{left:0;top:0;width:941px;height:1672px}
+/* at rest the embossing is wine on wine; the light turns it copper */
+#left,#right,#base{filter:hue-rotate(-38deg) saturate(.75) brightness(.62)}
+#left{left:0;top:41px;width:413px;height:1499px}
+#right{left:528px;top:59px;width:413px;height:1505px}
+#bottom{left:0;top:677px;width:941px;height:995px;filter:hue-rotate(-38deg) saturate(.75) brightness(.62)}
+#glint{left:0;top:0;width:941px;height:1672px;opacity:0;mix-blend-mode:screen}
+#under{left:330px;top:900px;width:280px;height:200px;opacity:0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,246,190,1),rgba(255,214,90,.75) 40%,rgba(255,170,40,0) 100%);filter:blur(6px)}
+#sun{left:0;top:0;width:941px;height:1672px;opacity:0;transform-origin:50% 56%;
+  background:repeating-conic-gradient(from 150deg at 50% 56%,rgba(255,236,140,0) 0deg,rgba(255,236,140,.35) 2deg,rgba(255,236,140,0) 4.5deg,rgba(255,236,140,.12) 6deg,rgba(255,236,140,0) 8deg);
+  -webkit-mask:linear-gradient(transparent 52%,#000 62%,#000 100%);mask:linear-gradient(transparent 52%,#000 62%,#000 100%)}
+#topWrap{left:0;top:0;width:941px;height:1011px;transform-origin:50% 0;transform-style:preserve-3d}
+#top{left:0;top:0;width:941px;height:922px;filter:hue-rotate(-38deg) saturate(.75) brightness(.62)}
+#seal,#emblem{left:315px;top:700px;width:320px;height:345px}
+#seal{filter:drop-shadow(0 10px 14px rgba(25,2,8,.45)) drop-shadow(0 2px 3px rgba(25,2,8,.35));transform-origin:50% 45%}
+#emblem{opacity:0;filter:drop-shadow(0 0 6px rgba(255,200,90,.9))}
+#hint{position:fixed;left:0;right:0;bottom:calc(6vh + env(safe-area-inset-bottom));text-align:center;pointer-events:none;
+  font:400 15px "IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;color:rgba(242,218,206,.85);animation:breathe 2.6s ease-in-out infinite;transition:opacity .4s}
+@keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
+#tap{position:fixed;inset:0;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 80% 70% at 50% 60%,#fffff4 0%,#fffbd0 40%,#ffe45a 80%,#ffd43a 100%)}
+#white{position:fixed;inset:0;pointer-events:none;opacity:0;background:#fffefb}
+
+/* 1 · light wakes under the seal, the embossing turns copper, camera leans in */
+.s1 #hint{opacity:0;animation:none}
+.s1 #tap{display:none}
+.s1 #cam{transform:scale(1.06)}
+.s1 #left,.s1 #right,.s1 #bottom,.s1 #top,.s1 #base{transition:filter 1.4s ease .1s;filter:hue-rotate(-14deg) saturate(1.05) brightness(1)}
+.s1 #emblem{transition:opacity 1s ease .3s;opacity:1}
+.s1 #under{transition:opacity 1.2s ease .4s;opacity:1}
+/* 2 · flap tips back carrying the seal; the yellow V opens with rays */
+.s2 #base{opacity:0}
+.s2 #inside{transition:opacity .5s ease;opacity:1}
+.s2 #topWrap{transition:transform 1.8s cubic-bezier(.5,.05,.4,1),opacity .6s ease 1.3s;transform:translateY(-8%) rotateX(-78deg);opacity:0}
+.s2 #under{transition:opacity .6s;opacity:0}
+.s2 #sun{transition:opacity 1s ease .5s;opacity:1}
+.s2 #left,.s2 #right,.s2 #bottom{transition:filter 1.6s ease;filter:hue-rotate(-6deg) saturate(1.25) brightness(1.3)}
+/* 3 · intensifies to yellow-white */
+.s3 #inside{transition:filter 1s ease;filter:brightness(1.35)}
+.s3 #flash{transition:opacity 1s cubic-bezier(.5,0,.6,1);opacity:1}
+.s4 #white{transition:opacity .6s ease;opacity:1}
+/* 5 · cream page, the palace appears faintly */
+.s5 #scene,.s5 #flash{visibility:hidden}
+.s5 #bg{visibility:visible}
+.s5 #white{transition:opacity 1.2s ease;opacity:0}
+.s5 #palace{transition:opacity 1.4s ease .2s;opacity:.32}
+
+/* ================= the invitation (inside) ================= */
+#bg{position:fixed;inset:0;overflow:hidden;background:var(--cream);visibility:hidden}
+#palace{position:absolute;left:50%;top:14%;width:min(110vw,560px);transform:translateX(-50%);opacity:0;filter:grayscale(1) sepia(.25);mix-blend-mode:multiply}
+#page{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;visibility:hidden;direction:rtl;
+  font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;color:var(--ink)}
+.s5 #page{visibility:visible}
+.col{width:min(89vw,440px);margin:0 auto}
+.h{font-family:"Aref",serif;font-weight:700;font-size:clamp(20px,5.6vw,24px);line-height:1.3;text-align:center;color:var(--ink)}
+.sub{text-align:center;font-size:12.5px;color:#8b6b6b;margin-top:6px}
+section{position:relative}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* hero */
+#hero{padding:calc(64px + env(safe-area-inset-top)) 0 18px;text-align:center;opacity:0}
+.s6 #hero{transition:opacity 1.3s ease;opacity:1}
+.lbl{font-size:13px;letter-spacing:.35em;color:#6d4a4a;margin-bottom:14px}
+#estage{position:relative;margin:0 auto;width:calc(860px*var(--u));height:calc(1170px*var(--u))}
+#estage .cv{position:absolute;left:calc(-50px*var(--u));top:0;width:941px;height:1671px;transform:translateY(-190px) scale(var(--u));transform-origin:0 190px}
+.cv img,.cv .ly{position:absolute;display:block}
+#eBack{left:60px;top:193px;width:833px;height:1148px}
+#cardClip{left:0;top:0;width:941px;height:1338px;overflow:hidden}
+#card{left:206px;top:400px;width:538px;height:700px;transform-origin:50% 100%;transform:rotate(6deg);background:#fbf8f2;border-radius:3px;
+  box-shadow:0 2px 3px rgba(60,20,20,.18),0 22px 40px -14px rgba(60,20,20,.5)}
+#card .ph{position:absolute;left:20px;right:20px;top:20px;bottom:20px;background:#e9ddd0 center/cover no-repeat}
+#ePocket{left:58px;top:645px;width:835px;height:698px;filter:drop-shadow(0 -6px 10px rgba(40,5,12,.25))}
+#eRoses{left:9px;top:326px;width:416px;height:926px;filter:drop-shadow(0 10px 14px rgba(40,5,12,.35))}
+#eSeal{left:412px;top:1043px;width:163px;height:148px;filter:drop-shadow(0 5px 6px rgba(60,20,10,.4))}
+#names{margin-top:22px}
+#names .n{font-family:"Aref",serif;font-weight:700;color:var(--ink);font-size:clamp(30px,8.6vw,36px);line-height:1.15}
+#names .amp{display:block;font-family:"Cormorant",serif;color:var(--gold);font-size:18px;line-height:1.2}
+
+/* wine cards */
+.card{position:relative;background:var(--wine);color:var(--txt);border-radius:22px;padding:30px 22px 28px;text-align:center;box-shadow:0 18px 30px -20px rgba(60,10,20,.7)}
+.card .h{color:var(--txt)}
+.rose{position:absolute;width:86px;height:200px;background:url("img2/roses.webp") center/contain no-repeat;opacity:.55;pointer-events:none}
+.rose.l{left:-34px}.rose.r{right:-34px;transform:scaleX(-1)}
+.two{display:grid;grid-template-columns:1fr 1px 1fr;gap:12px;margin:20px 0 6px}
+.two i{background:rgba(243,228,216,.2)}
+.two small{display:block;font-size:11px;color:var(--mute);margin-bottom:8px}
+.two b{display:block;font-size:13px;font-weight:600;line-height:1.75}
+.ln{font-size:11.5px;line-height:1.95;color:rgba(243,228,216,.78);margin-top:18px}
+.cpl{margin-top:30px}
+.cpl b{display:block;font-family:"Aref",serif;font-size:21px;font-weight:700}
+.cpl small{display:block;font-size:10.5px;color:var(--mute);margin:4px 0 12px}
+.cpl .a{display:block;font-family:"Cormorant",serif;color:var(--mute);font-size:15px;margin-bottom:12px}
+hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
+.at{font-size:12.5px;margin-bottom:18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:0 10px;font-size:13px}
+.date{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:22px}
+.date .d{font-family:"Cormorant",serif;font-size:40px;line-height:1;font-weight:600}
+.date .m{font-size:12px;line-height:1.9;text-align:right;color:rgba(243,228,216,.85)}
+.date .m span{display:block;font-family:"Cormorant",serif;font-size:14px}
+.tms{display:grid;grid-template-columns:1fr 1fr;margin-top:24px}
+.tms small{display:block;font-size:10.5px;color:var(--mute);margin-bottom:6px}
+.tms b{font-family:"Cormorant",serif;font-size:19px;font-weight:600}
+#snd{position:absolute;top:-12px;left:16px;z-index:3;width:30px;height:30px;border-radius:50%;border:2px solid var(--cream);background:var(--wine2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#snd[hidden]{display:none}
+#snd svg{width:14px;height:14px;fill:#e8c9a0}
+#snd.off svg{opacity:.45}
+
+#info{padding:8px 0 40px}
+/* album */
+#album{padding:0 0 40px}
+.trk{display:flex;gap:3.5%;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 12% 16px;direction:ltr;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trk::-webkit-scrollbar{display:none}
+.slide{flex:0 0 76%;scroll-snap-align:center;aspect-ratio:3/4;border-radius:18px;background:#eadbcc center/cover no-repeat;box-shadow:0 14px 24px -16px rgba(60,20,20,.55)}
+.dots{display:flex;gap:6px;justify-content:center;direction:ltr}
+.dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:#cdbdb3;cursor:pointer;transition:all .3s}
+.dots button.on{background:var(--wine);width:18px;border-radius:99px}
+/* reception card */
+#when{padding:0 0 40px}
+.cdl{font-size:12.5px;margin-bottom:12px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr;width:min(100%,270px);margin:0 auto}
+.cd div{border:1px solid rgba(243,228,216,.28);border-radius:9px;padding:6px 0 4px}
+.cd b{display:block;font-family:"Cormorant",serif;font-size:22px;font-weight:600;line-height:1.1}
+.cd small{font-size:9.5px;color:var(--mute)}
+.calw{background:var(--beige);color:var(--ink);border-radius:16px;padding:16px 12px 10px;margin-top:22px;direction:ltr}
+.calw h4{font-family:"Cormorant",serif;font-style:italic;font-weight:600;font-size:18px;direction:rtl;margin-bottom:10px}
+.cal{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.cal th{font-weight:400;font-size:10px;color:#9b8080;padding-bottom:8px;border-bottom:1.5px solid rgba(75,16,32,.55)}
+.cal tr:first-child td{padding-top:10px}
+.cal td{text-align:center;height:34px}
+.cal td span{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%}
+.cal td.wd span{background:var(--wine);color:#fff;font-weight:600}
+.addc{display:inline-block;margin-top:16px;font-size:11.5px;color:#d6b98a;text-decoration:underline;text-underline-offset:4px}
+.pill{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:16px;border:0;border-radius:99px;background:#f7efe4;color:var(--ink);font:600 15px "IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;cursor:pointer;text-decoration:none}
+/* venue */
+#venue{padding:0 0 36px;text-align:center}
+.vmap{position:relative;height:200px;margin:18px calc(50% - 50vw) 0;width:100vw;max-width:none;overflow:hidden;background:#e8e2d8}
+.vmap iframe{width:100%;height:100%;border:0}
+.vmap .fake{width:100%;height:100%;background:
+  linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%) 0 0/70px 70px,linear-gradient(0deg,transparent 48%,#fff 48% 52%,transparent 52%) 0 0/90px 90px,#e6e3dc}
+.lnk{display:inline-block;margin-top:12px;font-size:12px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+/* dress */
+#dress{padding:0 0 36px;text-align:center}
+.sw{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.sw i{width:30px;height:30px;border-radius:50%;box-shadow:0 2px 6px rgba(60,20,20,.2)}
+.dnote{font-size:12px;color:#8b6b6b;margin-top:12px;line-height:1.8}
+/* programme */
+#prog{padding:0 0 40px}
+.pl{position:relative;margin-top:20px;text-align:right}
+.pl:before{content:"";position:absolute;right:5px;top:12px;bottom:12px;width:1px;background:rgba(201,164,99,.35)}
+.pi{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding-right:24px;position:relative;font-size:13px}
+.pi:before{content:"";position:absolute;right:0;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:#e8c98f;box-shadow:0 0 0 3px rgba(232,201,143,.25)}
+.pi .t{font-family:"Cormorant",serif;font-size:15px;color:rgba(243,228,216,.85);direction:ltr}
+/* wishes */
+#wish{padding:0 0 40px}
+.wbox{background:var(--beige);border-radius:22px;padding:28px 18px 20px;box-shadow:0 18px 30px -24px rgba(60,10,20,.6)}
+.wbox form{display:grid;gap:12px;margin-top:18px}
+.wbox input,.wbox textarea{width:100%;border:1px solid #d6c5b0;background:transparent;border-radius:12px;padding:12px 14px;font:13px "IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;color:var(--ink)}
+.wbox input::placeholder,.wbox textarea::placeholder{color:#a8938a}
+.wbox textarea{min-height:96px;resize:vertical}
+.wrow{display:flex;gap:10px;align-items:center;margin-top:4px}
+.wrow .ic{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #d6c5b0;background:#f7efe4;display:flex;align-items:center;justify-content:center}
+.wrow .ic svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.wrow .go{flex:1;min-height:46px;border:0;border-radius:99px;background:var(--wine);color:#fff;font:600 14px "IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;cursor:pointer}
+.wmsg{text-align:center;font-size:12px;color:var(--ink);min-height:1em}
+.wl{display:grid;gap:10px;margin-top:14px}
+.wi{background:#fbf7f1;border-radius:14px;padding:12px 14px;box-shadow:0 0 0 1px #e4d6c4}
+.wi p{font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.wi b{display:block;margin-top:4px;font-size:11.5px;color:#8b6b6b;font-weight:500}
+.wi .mod{display:flex;gap:6px;margin-top:6px}
+.wi .mod button{border:1px solid #d6c5b0;background:#fff;border-radius:99px;padding:2px 10px;font:12px inherit;color:var(--ink);cursor:pointer}
+.wi.hid{opacity:.5}
+.wmore[hidden]{display:none}
+.wmore{display:block;margin:10px auto 0;border:0;background:none;color:var(--ink);font:12px inherit;text-decoration:underline;cursor:pointer}
+/* gift */
+#gift{padding:0 0 24px;text-align:center;position:relative}
+.gc{width:96px;height:96px;margin:22px auto 10px;border-radius:50%;background:#efe4d4;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 22px -14px rgba(60,20,20,.55)}
+.gc svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.gtap{font-size:11.5px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;background:none;border:0;cursor:pointer;font-family:inherit}
+.gbody{display:none;margin-top:14px}
+.gbody.on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.gbody p{font-size:13px;line-height:1.9;color:#6d4a4a;max-width:300px;margin:0 auto 12px}
+.gbody a{display:inline-flex;min-height:44px;align-items:center;padding:0 26px;border-radius:99px;background:var(--wine);color:#fff;text-decoration:none;font-size:14px}
+.spk{position:absolute;color:var(--gold);font-size:14px;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.foot{text-align:center;font-size:11.5px;color:#8b6b6b;padding:20px 0 calc(40px + env(safe-area-inset-bottom))}
+
+/* RSVP sheet */
+#rs{position:fixed;inset:0;z-index:20;background:rgba(40,8,14,.5);display:none;align-items:flex-end;justify-content:center;direction:rtl}
+#rs.on{display:flex}
+#rs form{width:min(100%,480px);background:var(--cream);border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));color:var(--ink);font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;animation:up .35s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#rs h3{margin:0 0 12px;text-align:center;font-family:"Aref",serif;font-size:22px}
+#rs input{width:100%;font:15px inherit;padding:12px;border:1px solid #d6c5b0;border-radius:12px;background:#fff;margin-bottom:10px}
+#rs .yn{display:flex;gap:8px;margin-bottom:10px}
+#rs .yn button,#rs .cnt button{flex:1;border:1px solid #d6c5b0;background:#fff;border-radius:12px;padding:11px;font:14px inherit;color:var(--ink);cursor:pointer}
+#rs .yn button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+#rs .cnt{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:12px}
+#rs .cnt button{flex:none;width:44px}
+#rs .go{width:100%;min-height:48px;border:0;border-radius:99px;background:var(--wine);color:#fff;font:600 15px inherit;cursor:pointer}
+#rs .x{display:block;margin:10px auto 0;background:none;border:0;color:#8a6b6f;font:14px inherit;cursor:pointer}
+#rsMsg{text-align:center;min-height:20px;font-size:13px;color:#8a2a2a;margin:6px 0 0}
+#again{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:15;display:none;border:1px solid rgba(110,40,30,.35);background:rgba(255,250,240,.85);color:var(--ink);border-radius:999px;padding:8px 14px;font:italic 15px "Cormorant",Georgia,serif;cursor:pointer}
+.done.pv #again{display:block}
+</style>
+</head>
+<body>
+<div id="scene">
+  <div id="cam">
+  <div id="env" aria-hidden="true">
+    <div id="inside" class="lay"></div>
+    <img id="base" src="img/base.webp" alt="">
+    <img id="left" src="img/left.webp" alt="">
+    <img id="right" src="img/right.webp" alt="">
+    <img id="bottom" src="img/bottom.webp" alt="">
+    <div id="sun" class="lay"></div>
+    <img id="glint" src="img3/glint2.webp" alt="">
+    <div id="under" class="lay"></div>
+    <div id="topWrap" class="lay">
+      <img id="top" src="img/top.webp" alt="">
+      <img id="seal" src="img/seal.webp" alt="">
+      <img id="emblem" src="img/emblem.webp" alt="">
+    </div>
+  </div>
+  </div>
+</div>
+<div id="bg" aria-hidden="true"><img id="palace" src="img/palace.webp" alt=""></div>
+
+<div id="page">
+  <section id="hero">
+    <div class="lbl" id="kindT"></div>
+    <div id="estage" aria-hidden="true"><div class="cv">
+      <img id="eBack" src="img2/back.webp" alt="">
+      <div id="cardClip" class="ly"><div id="card" class="ly"><div class="ph" id="heroPh"></div></div></div>
+      <img id="ePocket" src="img2/pocket.webp" alt="">
+      <img id="eRoses" src="img2/roses.webp" alt="">
+      <img id="eSeal" src="img2/seal.webp" alt="">
+    </div></div>
+    <div id="names"><div class="n" id="nG"></div><span class="amp">&amp;</span><div class="n" id="nB"></div></div>
+  </section>
+
+  <section id="info"><div class="col">
+    <div class="card rv">
+      <button id="snd" type="button" aria-label="الصوت" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l11-2v11.5a2.5 2.5 0 1 1-1.6-2.3V7.4L10.6 8.8v8.7A2.5 2.5 0 1 1 9 15.2z"/></svg></button>
+      <div class="h">معلومات الحفل</div>
+      <div class="two" id="pars"><div><small>أهل العريس</small><b id="gF"></b><b id="gM"></b></div><i></i><div><small>أهل العروس</small><b id="bF"></b><b id="bM"></b></div></div>
+      <div class="ln" id="l1"></div>
+      <div class="ln" id="l2"></div>
+      <div class="ln" id="l3"></div>
+      <div class="ln" id="l4"></div>
+      <div class="cpl"><b id="cG"></b><small>العريس</small><span class="a">&amp;</span><b id="cB"></b><small>العروس</small></div>
+      <hr class="d">
+      <div class="at" id="atT"></div>
+      <div class="row"><span id="iDay"></span><span id="iTime"></span></div>
+      <div class="date"><div class="m"><span id="iMon"></span><span id="iYr"></span></div><div class="d" id="iNum"></div></div>
+    </div>
+  </div></section>
+
+  <section id="album">
+    <div class="h rv">ألبوم الزفاف</div>
+    <div class="trk rv" id="trk" style="--d:.15s"></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section id="when"><div class="col">
+    <div class="card rv">
+      <span class="rose l" style="top:300px"></span>
+      <div class="h">معلومات حفل الاستقبال</div>
+      <div class="ln" style="margin-top:8px">ستقام حفلة الاستقبال في:</div>
+      <div class="row" style="margin-top:6px"><span id="wDay"></span><span id="wTime"></span></div>
+      <div class="date"><div class="m"><span id="wMon"></span><span id="wYr"></span></div><div class="d" id="wNum"></div></div>
+      <div class="tms" id="tms"><div><small>استقبال الضيوف</small><b id="t1"></b></div><div id="t2w"><small>انتهاء الحفل</small><b id="t2"></b></div></div>
+      <hr class="d">
+      <div class="cdl">العد التنازلي</div>
+      <div class="cd"><div><b id="cdD">0</b><small>أيام</small></div><div><b id="cdH">0</b><small>ساعات</small></div><div><b id="cdM">0</b><small>دقائق</small></div><div><b id="cdS">0</b><small>ثواني</small></div></div>
+      <div class="calw"><h4 id="calT"></h4><table class="cal"><thead><tr id="calH"></tr></thead><tbody id="calB"></tbody></table></div>
+      <a class="addc" id="addC" target="_blank" rel="noopener">أضف إلى التقويم</a>
+      <button class="pill" type="button" id="rsOpen">أكّد حضورك</button>
+    </div>
+  </div></section>
+
+  <section id="venue"><div class="col">
+    <div class="h rv">مكان حفل الاستقبال</div>
+    <div class="sub rv" id="vAddr"></div>
+    <div class="vmap rv" id="vMap"><div class="fake"></div></div>
+    <a class="lnk rv" id="vGo" target="_blank" rel="noopener">افتح في خرائط جوجل</a>
+  </div></section>
+
+  <section id="dress"><div class="col">
+    <div class="h rv">قواعد اللباس</div>
+    <div class="sub rv">ملابس الحفل</div>
+    <div class="sw rv" id="dCols"></div>
+    <div class="dnote rv" id="dNote"></div>
+  </div></section>
+
+  <section id="prog"><div class="col">
+    <div class="card rv">
+      <span class="rose l" style="top:40px"></span>
+      <div class="h">برنامج اليوم</div>
+      <div class="pl" id="pL"></div>
+    </div>
+  </div></section>
+
+  <section id="wish"><div class="col">
+    <div class="wbox rv">
+      <div class="h">سجل التهاني</div>
+      <form id="wF" novalidate>
+        <input id="wN" maxlength="60" placeholder="أدخل اسمك*" autocomplete="name">
+        <textarea id="wT" maxlength="400" placeholder="اكتب تهنئتك*"></textarea>
+        <div class="wrow"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><button class="go" type="submit" id="wGo">إرسال التهنئة</button></div>
+        <div class="wmsg" id="wM"></div>
+      </form>
+    </div>
+    <div class="wl" id="wL"></div><button class="wmore" id="wMore" type="button" hidden>عرض المزيد</button>
+  </div></section>
+
+  <section id="gift"><div class="col">
+    <span class="spk" style="right:12%;top:30px">✦</span><span class="spk" style="left:14%;top:120px;animation-delay:1s">✦</span>
+    <div class="h rv">صندوق الهدية</div>
+    <button class="gc rv" type="button" id="gOpen" aria-label="افتح صندوق الهدية"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1"/><path d="M2.5 9h19V6.5h-19zM12 6.5V20M12 6.5C10 3 6.5 3.5 7.5 6M12 6.5c2-3.5 5.5-3 4.5-.5"/></svg></button>
+    <button class="gtap rv" type="button" id="gTap">اضغط للفتح</button>
+    <div class="gbody" id="gB"><p id="gT"></p><a id="gGo" target="_blank" rel="noopener">قدّم هديتك</a></div>
+  </div></section>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<div id="rs" role="dialog" aria-modal="true" aria-labelledby="rsT"><form id="rsF" novalidate>
+  <h3 id="rsT">تأكيد الحضور</h3>
+  <input id="rsN" autocomplete="name" placeholder="اسمك" maxlength="60">
+  <div class="yn"><button type="button" data-v="1" aria-pressed="true">هحضر بإذن الله 🤍</button><button type="button" data-v="0" aria-pressed="false">معتذر</button></div>
+  <div class="cnt" id="rsC"><button type="button" id="rsMinus">−</button><b>عدد الأفراد: <span id="rsK">1</span></b><button type="button" id="rsPlus">+</button></div>
+  <button class="go" type="submit" id="rsGo">إرسال</button>
+  <p id="rsMsg"></p>
+  <button class="x" type="button" id="rsX">إغلاق</button>
+</form></div>
+
+<div id="flash"></div>
+<div id="white"></div>
+<div id="hint">اضغط لفتح الدعوة</div>
+<button id="tap" aria-label="اضغط لفتح الدعوة"></button>
+<button id="again" type="button">↺ Replay</button>
+<audio id="au" src="voice.mp3" preload="auto" loop playsinline></audio>
+<script src="../inv-data.js"></script>
+<script>
+{
+var D={groom:"أحمد",bride:"هبة",kind:"كتب كتاب",date:"2026-12-31",time:"19:00",timeEnd:"23:00",slug:"",
+  groomFather:"أ. محمود عبد الله",groomMother:"أ. منى إبراهيم",brideFather:"م. خالد مصطفى",brideMother:"أ. سارة يوسف",
+  lead:"يتشرفون بدعوتكم لحضور حفل كتب كتاب نجليهما",
+  hall:"قاعة جولدن",addr:"الركن، نادي المهندسين",map:"",lat:"",lng:"",
+  photo:"img4/p1.jpg",album:["img4/p1.jpg","img4/p2.jpg","img4/p3.jpg","img4/p4.jpg"],
+  showDress:true,dressColors:["#efe3c8","#3b3b3b","#6d1f2f"],dressNote:"",
+  showProgram:true,program:[{at:"19:00",t:"الاستقبال"},{at:"20:00",t:"كتب الكتاب"},{at:"21:00",t:"العشاء"},{at:"22:00",t:"الحفلة"}],
+  showWishes:true,showWishList:true,showGift:true,giftNote:"حضوركم هو أجمل هدية لنا، ولمن يحب أن يشاركنا فرحتنا بهدية",giftUrl:"#gift",music:""};
+var LIVE=window.farhetnaData&&farhetnaData("vlt");if(LIVE){for(var k in LIVE)D[k]=LIVE[k]}
+
+var B=document.body,$=function(i){return document.getElementById(i)},E=$("env"),PV=!/farhetnainvite\.com$/.test(location.hostname);
+function txt(i,v){var e=$(i);if(e)e.textContent=v||""}
+function fit(){var s=Math.max(innerWidth/941,innerHeight/1672);E.style.setProperty("--s",s);
+  var w=Math.min(innerWidth,480),h=innerHeight;$("page").style.setProperty("--u",Math.min(w*.7/833,h*.42/1170).toFixed(4))}
+fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200)});
+
+/* sound */
+var AU=$("au"),SN=$("snd");
+if(D.music==="none"){AU.removeAttribute("src")}else if(D.music)AU.src=D.music;
+function play(){if(D.music==="none")return;try{AU.play().catch(function(){SN.classList.add("off")})}catch(e){}}
+SN.addEventListener("click",function(e){e.stopPropagation();if(AU.paused){AU.play().catch(function(){});SN.classList.remove("off")}else{AU.pause();SN.classList.add("off")}});
+
+/* the opening, timed on the reference recording */
+var busy=false,T=[];
+function at(ms,f){T.push(setTimeout(f,ms))}
+function open(){if(busy)return;busy=true;if(D.music!=="none")SN.hidden=false;play();
+  B.classList.add("s1");
+  at(1300,function(){B.classList.add("s2")});
+  at(2900,function(){B.classList.add("s3")});
+  at(3900,function(){B.classList.add("s4")});
+  at(4600,function(){B.classList.add("s5");albumStart()});
+  at(5500,function(){B.classList.add("s6")});
+  at(7500,function(){B.classList.add("done");if(PV)B.classList.add("pv")});}
+$("tap").addEventListener("click",open);
+$("again").addEventListener("click",function(e){e.stopPropagation();T.forEach(clearTimeout);T=[];B.className="";busy=false;$("page").scrollTop=0;void B.offsetWidth;try{AU.pause();AU.currentTime=0}catch(e){}});
+
+/* ---- text ---- */
+var dd=new Date(D.date+"T12:00:00"),MON=dd.toLocaleDateString("ar-EG",{month:"long"}),DAY=dd.toLocaleDateString("ar-EG",{weekday:"long"}),YR=String(dd.getFullYear()),NUM=String(dd.getDate());
+function tm(v){if(!v)return"";var p=String(v).split(":"),h=+p[0];if(isNaN(h))return v;return(h%12||12)+":"+(p[1]||"00")+" "+(h<12?"صباحًا":"مساءً")}
+txt("kindT",D.kind?"يوم "+D.kind:"يوم الزفاف");txt("nG",D.groom);txt("nB",D.bride);txt("cG",D.groom);txt("cB",D.bride);
+$("heroPh").style.backgroundImage=D.photo?'url("'+String(D.photo).replace(/"/g,"")+'")':"";
+txt("gF",D.groomFather);txt("gM",D.groomMother);txt("bF",D.brideFather);txt("bM",D.brideMother);
+if(!D.groomFather&&!D.groomMother&&!D.brideFather&&!D.brideMother)$("pars").style.display="none";
+txt("l1",D.groom&&D.bride?"السيد "+D.groom+" والآنسة "+D.bride:"");
+txt("l2",D.lead);
+txt("l3","وذلك بمشيئة الله تعالى يوم "+DAY+" "+NUM+" "+MON+" "+YR+(D.time?" على الساعة "+tm(D.time):""));
+txt("l4",D.hall?"بـ"+D.hall:"");
+txt("atT",D.kind?"حفل "+D.kind+" في":"حفل الزفاف في");
+[["i",1],["w",1]].forEach(function(p){txt(p[0]+"Day",DAY);txt(p[0]+"Time",D.time?"الساعة "+tm(D.time):"");txt(p[0]+"Mon",MON);txt(p[0]+"Yr",YR);txt(p[0]+"Num",NUM)});
+txt("t1",D.time);if(D.timeEnd)txt("t2",D.timeEnd);else $("t2w").remove();
+txt("foot",D.groom+" & "+D.bride+" · "+YR+" ♡");
+
+/* ---- album ---- */
+var albumStart=function(){};
+(function(){var Tk=$("trk"),Ds=$("dots"),A=D.album||[];if(!A.length){$("album").remove();return}
+  Tk.innerHTML=A.map(function(u){return '<div class="slide" style="background-image:url(&quot;'+String(u).replace(/"/g,"")+'&quot;)"></div>'}).join("");
+  Ds.innerHTML=A.length>1?A.map(function(_,i){return '<button type="button" aria-label="صورة '+(i+1)+'"></button>'}).join(""):"";
+  var S=[].slice.call(Tk.children),Bt=[].slice.call(Ds.children),cur=0,auto=null,touched=false;
+  function mark(){var tr=Tk.getBoundingClientRect(),c=tr.left+tr.width/2,best=0,bd=1e9;S.forEach(function(s,i){var r=s.getBoundingClientRect(),q=Math.abs(r.left+r.width/2-c);if(q<bd){bd=q;best=i}});
+    cur=best;Bt.forEach(function(b,i){b.classList.toggle("on",i===cur)})}
+  function go(i){var s=S[(i+S.length)%S.length];if(!s)return;var tr=Tk.getBoundingClientRect(),r=s.getBoundingClientRect();Tk.scrollTo({left:Tk.scrollLeft+(r.left+r.width/2)-(tr.left+tr.width/2),behavior:"smooth"})}
+  Tk.addEventListener("scroll",function(){requestAnimationFrame(mark)},{passive:true});
+  ["touchstart","pointerdown"].forEach(function(ev){Tk.addEventListener(ev,function(){touched=true;clearInterval(auto)},{passive:true})});
+  Bt.forEach(function(b,i){b.onclick=function(){touched=true;clearInterval(auto);go(i)}});
+  albumStart=function(){setTimeout(function(){var s0=S[0];if(!s0)return;var tr=Tk.getBoundingClientRect(),r=s0.getBoundingClientRect();Tk.scrollLeft+=(r.left+r.width/2)-(tr.left+tr.width/2);mark()},150)};
+  new IntersectionObserver(function(es){if(es[0].isIntersecting&&!touched&&!auto&&S.length>1)auto=setInterval(function(){go(cur+1)},3800);else if(!es[0].isIntersecting){clearInterval(auto);auto=null}},{threshold:.4}).observe(Tk);
+  addEventListener("resize",mark)})();
+
+/* ---- countdown + calendar ---- */
+(function(){
+  var when=new Date(D.date+"T"+(D.time||"19:00")+":00");
+  function tick(){var s=Math.max(0,Math.floor((when-Date.now())/1000)),d=Math.floor(s/86400);s-=d*86400;var h=Math.floor(s/3600);s-=h*3600;var m=Math.floor(s/60);s-=m*60;
+    txt("cdD",d);txt("cdH",h);txt("cdM",m);txt("cdS",s)}
+  tick();setInterval(tick,1000);
+  txt("calT",MON+" "+YR);
+  $("calH").innerHTML=["إث","ث","أر","خم","جم","سب","أح"].map(function(n){return"<th>"+n+"</th>"}).join("");
+  var y=dd.getFullYear(),mo=dd.getMonth(),start=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate(),cells=[],i;
+  for(i=0;i<start;i++)cells.push("");for(i=1;i<=days;i++)cells.push(i);while(cells.length%7)cells.push("");
+  var rows="";for(i=0;i<cells.length;i+=7){rows+="<tr>"+cells.slice(i,i+7).map(function(c){return'<td'+(c===dd.getDate()?' class="wd"':'')+'><span>'+c+'</span></td>'}).join("")+"</tr>"}
+  $("calB").innerHTML=rows;
+  var z=function(n){return("0"+n).slice(-2)},st=when,en=D.timeEnd?new Date(D.date+"T"+D.timeEnd+":00"):new Date(+when+4*36e5);
+  var f=function(x){return x.getFullYear()+z(x.getMonth()+1)+z(x.getDate())+"T"+z(x.getHours())+z(x.getMinutes())+"00"};
+  $("addC").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((D.kind||"فرح")+" "+D.groom+" & "+D.bride)+"&dates="+f(st)+"/"+f(en)+"&location="+encodeURIComponent([D.hall,D.addr].filter(Boolean).join("، "));
+})();
+
+/* ---- RSVP ---- */
+var SB={url:"https://fjoyqftndulavcjcxaya.supabase.co",key:"sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui"};
+function rpc(fn,body){return fetch(SB.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:SB.key,Authorization:"Bearer "+SB.key},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw r.status;return r.status===204?null:r.json()})}
+(function(){
+  var yes=true,k=1,DEV="";try{DEV=localStorage.getItem("fh_dev")||Math.random().toString(36).slice(2,12);localStorage.setItem("fh_dev",DEV)}catch(e){}
+  var R=$("rs");
+  $("rsOpen").onclick=function(){R.classList.add("on");txt("rsMsg","");setTimeout(function(){try{$("rsN").focus()}catch(e){}},80)};
+  $("rsX").onclick=function(){R.classList.remove("on")};R.addEventListener("click",function(e){if(e.target===R)R.classList.remove("on")});
+  [].forEach.call(R.querySelectorAll(".yn button"),function(b){b.onclick=function(){yes=b.dataset.v==="1";[].forEach.call(R.querySelectorAll(".yn button"),function(x){x.setAttribute("aria-pressed",x===b)});$("rsC").style.visibility=yes?"":"hidden"}});
+  $("rsMinus").onclick=function(){k=Math.max(1,k-1);txt("rsK",k)};$("rsPlus").onclick=function(){k=Math.min(10,k+1);txt("rsK",k)};
+  $("rsF").onsubmit=function(e){e.preventDefault();var n=$("rsN").value.trim();if(n.length<2){txt("rsMsg","اكتب اسمك من فضلك");return}
+    var done=function(){var f=$("rsF");f.innerHTML='<h3></h3><p style="text-align:center;margin:0 0 14px"></p><button class="go" type="button">تمام</button>';
+      f.querySelector("h3").textContent="شكرًا يا "+n+" 🤍";f.querySelector("p").textContent=yes?"مستنيينك تنوّر فرحتنا":"هنفتقدك";f.querySelector("button").onclick=function(){R.classList.remove("on")}};
+    if(!D.slug){txt("rsMsg","ده عرض معاينة، فالرد مش بيتسجل.");setTimeout(done,900);return}
+    var b=$("rsGo");b.disabled=true;
+    rpc("add_rsvp",{p_slug:D.slug,p_name:n,p_attending:yes,p_guests:yes?k:0,p_note:"",p_device:DEV}).then(done).catch(function(){b.disabled=false;txt("rsMsg","حصلت مشكلة، جرّب تاني بعد شوية")})};
+})();
+
+/* ---- venue ---- */
+(function(){
+  if(!D.hall&&!D.addr){$("venue").remove();return}
+  txt("vAddr",[D.hall,D.addr].filter(Boolean).join("، "));
+  var q=encodeURIComponent([D.hall,D.addr].filter(Boolean).join("، "));
+  $("vGo").href=D.map&&/^https?:\/\//.test(D.map)?D.map:"https://www.google.com/maps/search/?api=1&query="+q;
+  if(!PV){var f=document.createElement("iframe");f.loading="lazy";f.title="خريطة مكان الحفل";
+    f.src="https://www.google.com/maps?q="+(D.lat&&D.lng?D.lat+","+D.lng:q)+"&z=14&output=embed";$("vMap").innerHTML="";$("vMap").appendChild(f)}
+})();
+
+/* ---- dress ---- */
+(function(){var C=(D.dressColors||[]).filter(function(c){return /^#[0-9a-f]{3,8}$/i.test(c)});if(D.showDress===false||(!C.length&&!D.dressNote)){$("dress").remove();return}
+  $("dCols").innerHTML=C.slice(0,6).map(function(c){return'<i style="background:'+c+'"></i>'}).join("");txt("dNote",D.dressNote)})();
+
+/* ---- programme ---- */
+(function(){var P=(D.program||[]).filter(function(p){return p&&(p.t||p.title)});if(D.showProgram===false||!P.length){$("prog").remove();return}
+  var esc=function(v){return String(v||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  function t12(v){var p=String(v||"").split(":"),h=+p[0];if(isNaN(h))return esc(v);return(h%12||12)+":"+(p[1]||"00")+" "+(h<12?"ص":"م")}
+  $("pL").innerHTML=P.map(function(p){return'<div class="pi"><span>'+esc(p.t||p.title)+'</span><span class="t">'+t12(p.at||p.time)+'</span></div>'}).join("")})();
+
+/* ---- guestbook ---- */
+(function(){if(D.showWishes===false){$("wish").remove();return}
+  var mm=location.hash.match(/[#&]m=([A-Za-z0-9]+)/),MANAGE=mm?mm[1]:"",L=$("wL"),all=[],shown=6;
+  var esc=function(v){return String(v||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  function draw(){L.innerHTML=all.slice(0,shown).map(function(w){return'<div class="wi'+(w.hidden?' hid':'')+'" data-id="'+(+w.id)+'"><p>'+esc(w.msg)+'</p><b>— '+esc(w.name)+'</b>'+
+      (MANAGE?'<div class="mod"><button type="button" data-a="h">'+(w.hidden?"إظهار":"إخفاء")+'</button><button type="button" data-a="d">حذف</button></div>':'')+'</div>'}).join("");
+    $("wMore").hidden=all.length<=shown;if(D.showWishList===false&&!MANAGE)L.hidden=true}
+  $("wMore").onclick=function(){shown+=6;draw()};
+  if(D.slug)(MANAGE?rpc("wishes_by_code",{p_code:MANAGE}):rpc("wishes_public",{p_slug:D.slug})).then(function(r){all=r||[];draw()}).catch(function(){all=[];draw()});
+  L.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!MANAGE)return;var id=+b.closest(".wi").dataset.id,w=all.filter(function(x){return +x.id===id})[0];if(!w)return;
+    if(b.dataset.a==="d"){if(!confirm("تحذفي التهنئة دي؟"))return;rpc("wish_delete",{p_code:MANAGE,p_id:id}).then(function(){all=all.filter(function(x){return x!==w});draw()})}
+    else rpc("wish_set",{p_code:MANAGE,p_id:id,p_hidden:!w.hidden}).then(function(){w.hidden=!w.hidden;draw()})});
+  $("wF").onsubmit=function(e){e.preventDefault();var n=$("wN").value.trim(),t=$("wT").value.trim();
+    if(n.length<2){txt("wM","اكتب اسمك");return}if(t.length<2){txt("wM","اكتب تهنئتك");return}
+    var add=function(id){all.unshift({id:id||Date.now(),name:n,msg:t});draw();$("wT").value="";txt("wM","وصلت تهنئتك 🤍")};
+    if(!D.slug){add();return}var b=$("wGo");b.disabled=true;
+    rpc("add_wish",{p_slug:D.slug,p_name:n,p_msg:t}).then(function(id){b.disabled=false;add(id)}).catch(function(){b.disabled=false;txt("wM","حصلت مشكلة، جرّب تاني")})};
+})();
+
+/* ---- gift ---- */
+(function(){if(D.showGift===false||!D.giftUrl&&!D.giftNote){$("gift").remove();return}
+  txt("gT",D.giftNote);var g=$("gGo");if(D.giftUrl&&/^(https?:\/\/|#)/.test(D.giftUrl)){g.href=D.giftUrl;if(/^#/.test(D.giftUrl))g.removeAttribute("target")}else g.remove();
+  var op=function(){$("gB").classList.toggle("on")};$("gOpen").onclick=op;$("gTap").onclick=op})();
+
+/* reveal while scrolling; the palace fades behind the cards */
+var PG=$("page"),io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{root:PG,threshold:.12});
+[].forEach.call(document.querySelectorAll(".rv"),function(el){io.observe(el)});
+var pal=$("palace"),pf=false;PG.addEventListener("scroll",function(){var on=PG.scrollTop>200;if(on!==pf){pf=on;pal.style.transition="opacity .9s ease";pal.style.opacity=on?".1":""}},{passive:true});
+}
+</script>
+</body>
+</html>

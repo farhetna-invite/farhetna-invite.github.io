@@ -133,7 +133,7 @@ window.farhetnaData=function(key){
       lead:(o.pGroom||o.pBride)?lead:(o.intro||("يسعدنا دعوتكم لمشاركتنا "+kind)),
       hall:o.venue||"",addr:o.addr||"",map:o.map||"",hallPhoto:"",photo:vh,album:album.length?album:(vh?[vh]:[]),
       program:prog.map(function(p){return{at:p[0],t:p[1]}}),showProgram:prog.length>0,
-      dressNote:o.dressNote||"",showDress:!!o.dressNote,
+      dressNote:o.dressNote||"",dressColors:(o.dress||[]).filter(function(c){return/^#[0-9a-f]{3,8}$/i.test(c)}),showDress:!!(o.dressNote||(o.dress||[]).length),
       giftNote:gu?"حضوركم هو أجمل هدية لنا، ولمن يحب أن يشاركنا فرحتنا بهدية":g,giftUrl:gu,showGift:!!g,
       music:mu||"",slug:String(o._slug||"").toLowerCase()};}
   if(key==="enp"){base.slug=String(o._slug||"").toLowerCase();base.intro=o.intro||"";if(!mu)delete base.music;return base;}
