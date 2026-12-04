@@ -1532,6 +1532,8 @@ html{scroll-padding-bottom:150px}
 </style>
 </head>
 <body>
+<script>/* a guest opening an invitation link sees only a soft loader, never the order page behind it */
+if(/[#&?]s=[a-z0-9-]+/i.test(location.hash+location.search)){document.write('<div class="loading-inv" id="bootLd">💌<div>بنجهّز الدعوة…</div></div>');}</script>
 
 <!-- ================= BUILDER ================= -->
 <main id="builder">
@@ -3834,8 +3836,8 @@ let INV_SLUG=null;let data=null;const h=location.hash.match(/[#&]i=([^&]+)/)||lo
 if(h){try{data=dec(h[1]);}catch(e){}}
 const sm=location.hash.match(/[#&]s=([a-z0-9-]+)/i)||location.search.match(/[?&]s=([a-z0-9-]+)/i);
 if(!data&&sm){
-  const ld=document.createElement("div");ld.className="loading-inv";ld.innerHTML="💌<div>بنجهّز الدعوة…</div>";document.body.appendChild(ld);
-  (async()=>{try{if(!SB)throw 0;const r=await SB.rpc("get_invite",{p_slug:sm[1].toLowerCase()});
+  let ld=document.getElementById("bootLd");if(!ld){ld=document.createElement("div");ld.className="loading-inv";document.body.appendChild(ld);}ld.innerHTML="💌<div>بنجهّز الدعوة…</div>";
+  (async()=>{try{if(!SB)throw 0;let r=await SB.rpc("get_invite",{p_slug:sm[1].toLowerCase()});if(r.error){await new Promise(z=>setTimeout(z,900));r=await SB.rpc("get_invite",{p_slug:sm[1].toLowerCase()});}
       if(r.error||!r.data)throw 0;const d=r.data;
       if(d._disabled){ld.innerHTML="💌<div>الدعوة دي مش متاحة حاليًا</div><small>كلّم صاحب الدعوة</small>";return;}
       if(d._pending){ld.innerHTML="💌<div>الدعوة قيد التجهيز</div><small>هتكون جاهزة خلال وقت قصير، جرّب تفتحها تاني بعد شوية 🤍</small>";return;}if(d.songUrl)customUrl=d.songUrl;INV_SLUG=sm[1].toLowerCase();ld.remove();showInvite(d,false);}
