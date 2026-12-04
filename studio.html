@@ -3652,6 +3652,9 @@ async function uploadSong(slug){
   const nm=(customFile.name||"").toLowerCase(),tp=(customFile.type||"").toLowerCase();
   let ext=(nm.match(/\.(mp3|m4a|aac|wav|ogg|opus|mp4|mov|caf|amr|3gp)$/)||[])[1]||(/mpeg|mp3/.test(tp)?"mp3":/mp4|m4a|aac|quicktime/.test(tp)?"m4a":/ogg|opus/.test(tp)?"ogg":/wav/.test(tp)?"wav":"mp3");
   if(ext==="mp4"||ext==="mov"||ext==="3gp")ext="m4a";
+  /* the name can lie (an .mp3 that is really m4a, as WhatsApp/converters often make): look at the file itself */
+  try{const h=new Uint8Array(await customFile.slice(0,12).arrayBuffer()),tag=String.fromCharCode(...h.slice(4,8)),head=String.fromCharCode(...h.slice(0,4));
+    if(tag==="ftyp")ext="m4a";else if(head==="OggS")ext="ogg";else if(head==="RIFF")ext="wav";else if(head==="ID3"||(h[0]===0xFF&&(h[1]&0xE0)===0xE0))ext="mp3";}catch(e){}
   /* a clean, standard audio type (iPhone/WhatsApp files often come as audio/x-m4a, video/mp4 or no type at all) */
   const type={mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",wav:"audio/wav",ogg:"audio/ogg",opus:"audio/ogg",caf:"audio/x-caf",amr:"audio/amr"}[ext]||"audio/mpeg";
   const path=`${slug||"song"}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
