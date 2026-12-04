@@ -3649,11 +3649,19 @@ $("rcptIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("rcptTxt
   catch(err){receiptData=null;$("rcptTxt").textContent="الصورة دي مش شغالة، جربي سكرين شوت تاني";}};
 async function uploadSong(slug){
   const o=collect();if(!(o.music==="custom"&&customFile))return;
-  const ext=/\.(mp3|m4a|aac|wav|ogg|opus)$/i.test(customFile.name)?customFile.name.split(".").pop().toLowerCase():(/mp4|m4a|aac/.test(customFile.type)?"m4a":/ogg|opus/.test(customFile.type)?"ogg":/wav/.test(customFile.type)?"wav":"mp3");
-  const path=`${slug}/${Date.now()}.${ext}`;
-  const up=await SB.storage.from("songs").upload(path,customFile,{contentType:customFile.type||"audio/mpeg",upsert:false});
-  if(up.error)throw new Error("song");
-  edit.songUrl=SB.storage.from("songs").getPublicUrl(path).data.publicUrl;customFile=null;}
+  const nm=(customFile.name||"").toLowerCase(),tp=(customFile.type||"").toLowerCase();
+  let ext=(nm.match(/\.(mp3|m4a|aac|wav|ogg|opus|mp4|mov|caf|amr|3gp)$/)||[])[1]||(/mpeg|mp3/.test(tp)?"mp3":/mp4|m4a|aac|quicktime/.test(tp)?"m4a":/ogg|opus/.test(tp)?"ogg":/wav/.test(tp)?"wav":"mp3");
+  if(ext==="mp4"||ext==="mov"||ext==="3gp")ext="m4a";
+  /* a clean, standard audio type (iPhone/WhatsApp files often come as audio/x-m4a, video/mp4 or no type at all) */
+  const type={mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",wav:"audio/wav",ogg:"audio/ogg",opus:"audio/ogg",caf:"audio/x-caf",amr:"audio/amr"}[ext]||"audio/mpeg";
+  const path=`${slug||"song"}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+  let last=null;
+  for(const [bucket,ct] of [["songs",type],["songs",customFile.type||type],["photos",type]]){
+    try{const up=await SB.storage.from(bucket).upload(path,customFile,{contentType:ct,upsert:true});
+      if(!up.error){edit.songUrl=SB.storage.from(bucket).getPublicUrl(path).data.publicUrl;customFile=null;return;}
+      last=up.error;}catch(e){last=e;}
+  }
+  const er=new Error("song");er.detail=((last&&(last.message||last.error||last.statusCode))||"")+"";throw er;}
 function showDone(slug,code,orderNo){
   const o=collect(),link=CFG.site+slug;
   $("qrCardBtn").onclick=()=>qrCard(o,link,slug);
@@ -3697,7 +3705,7 @@ $("saveBtn").onclick=async()=>{
       showDone(sv.data,code,null);
     }
     $("linkBtn").textContent="حفظ التعديلات 💾";try{updNote()}catch(e){}
-  }catch(e){const m=(e&&e.message)||"";err.textContent=m==="photo"?"الصور ماترفعتش، جربي تاني أو صور أقل":m==="song"?"الأغنية ماترفعتش، جربي ملف أصغر أو اختاري مزيكا جاهزة":m.includes("bad_receipt")?"صورة التحويل مش واضحة، جربي سكرين شوت تاني":errOf(e);}
+  }catch(e){const m=(e&&e.message)||"";err.textContent=m==="photo"?"الصور ماترفعتش، جربي تاني أو صور أقل":m==="song"?("الأغنية ماترفعتش 😕 جربي تاني، ولو فضلت كده ابعتيلنا صورة الرسالة دي على واتساب"+(e.detail?" ("+e.detail+")":"")):m.includes("bad_receipt")?"صورة التحويل مش واضحة، جربي سكرين شوت تاني":errOf(e);}
   finally{btn.disabled=false;btn.textContent=old;}
 };
 $("copyNum").onclick=async()=>{try{await navigator.clipboard.writeText(CFG.instapay);$("copyNum").textContent="اتنسخ ✅";setTimeout(()=>$("copyNum").textContent="نسخ",1500);}catch(e){toast("اضغطي مطوّل على الرقم وانسخيه");}};
