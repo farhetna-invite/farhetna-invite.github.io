@@ -91,23 +91,20 @@ section{position:relative}
 .rv.in{opacity:1;transform:none}
 
 /* hero */
-#hero{padding:calc(64px + env(safe-area-inset-top)) 0 18px;text-align:center;opacity:0}
-.s6 #hero{transition:opacity 1.3s ease;opacity:1}
-.lbl{font-size:13px;letter-spacing:.35em;color:#6d4a4a;margin-bottom:14px}
-#estage{position:relative;margin:0 auto;width:calc(860px*var(--u));height:calc(1170px*var(--u))}
-#estage .cv{position:absolute;left:calc(-50px*var(--u));top:0;width:941px;height:1671px;transform:translateY(-190px) scale(var(--u));transform-origin:0 190px}
-.cv img,.cv .ly{position:absolute;display:block}
-#eBack{left:60px;top:193px;width:833px;height:1148px}
-#cardClip{left:0;top:0;width:941px;height:1338px;overflow:hidden}
-#card{left:206px;top:400px;width:538px;height:700px;transform-origin:50% 100%;transform:rotate(6deg);background:#fbf8f2;border-radius:3px;
-  box-shadow:0 2px 3px rgba(60,20,20,.18),0 22px 40px -14px rgba(60,20,20,.5)}
-#card .ph{position:absolute;left:20px;right:20px;top:20px;bottom:20px;background:#e9ddd0 center/cover no-repeat}
-#ePocket{left:58px;top:645px;width:835px;height:698px;filter:drop-shadow(0 -6px 10px rgba(40,5,12,.25))}
-#eRoses{left:9px;top:326px;width:416px;height:926px;filter:drop-shadow(0 10px 14px rgba(40,5,12,.35))}
-#eSeal{left:412px;top:1043px;width:163px;height:148px;filter:drop-shadow(0 5px 6px rgba(60,20,10,.4))}
-#names{margin-top:22px}
-#names .n{font-family:"Aref",serif;font-weight:700;color:var(--ink);font-size:clamp(30px,8.6vw,36px);line-height:1.15}
-#names .amp{display:block;font-family:"Cormorant",serif;color:var(--gold);font-size:18px;line-height:1.2}
+#hero{padding:calc(54px + env(safe-area-inset-top)) 0 14px;text-align:center}
+#page{opacity:0}
+.s6 #page{transition:opacity 1.4s ease;opacity:1}
+.lbl{font-family:"Aref",serif;font-size:clamp(20px,5.6vw,24px);letter-spacing:.3em;color:#6d2a35;margin-bottom:4px}
+/* the inner envelope is one still picture: back, the replaceable photo, then the pocket, flowers and seal in front */
+#estage{position:relative;width:calc(900px*var(--u));height:calc(845px*var(--u));margin:0 auto;left:calc(-53px*var(--u))}
+#estage:before{content:"";position:absolute;left:-6%;right:-14%;top:-6%;bottom:-16%;background:radial-gradient(closest-side,rgba(255,252,247,.95),rgba(255,250,244,.5) 60%,rgba(255,250,244,0))}
+#estage>*{position:absolute;left:0;top:0;width:900px;height:845px;transform:scale(var(--u));transform-origin:0 0}
+#hPh{left:0;top:0}
+#hPh .ph{position:absolute;left:315.4px;top:119.1px;width:405px;height:476px;transform:rotate(6.2deg);background:#fff;box-shadow:0 0 0 0 transparent}
+#hPh .ph:after{content:"";position:absolute;inset:13px;background:var(--img) center/cover no-repeat #e9ddd0}
+#names{margin-top:6px}
+#names .n{font-family:"Aref",serif;font-weight:700;color:#6d1f2f;font-size:clamp(36px,10.5vw,44px);line-height:1.15}
+#names .amp{display:block;font-family:"Cormorant",serif;color:var(--gold);font-size:24px;line-height:1.1}
 
 /* wine cards */
 .card{position:relative;background:var(--wine);color:var(--txt);border-radius:22px;padding:30px 22px 28px;text-align:center;box-shadow:0 18px 30px -20px rgba(60,10,20,.7)}
@@ -263,13 +260,11 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
 <div id="page">
   <section id="hero">
     <div class="lbl" id="kindT"></div>
-    <div id="estage" aria-hidden="true"><div class="cv">
-      <img id="eBack" src="img2/back.webp" alt="">
-      <div id="cardClip" class="ly"><div id="card" class="ly"><div class="ph" id="heroPh"></div></div></div>
-      <img id="ePocket" src="img2/pocket.webp" alt="">
-      <img id="eRoses" src="img2/roses.webp" alt="">
-      <img id="eSeal" src="img2/seal.webp" alt="">
-    </div></div>
+    <div id="estage" aria-hidden="true">
+      <img id="hBack" src="img2/hback.webp" alt="">
+      <div id="hPh"><div class="ph" id="heroPh"></div></div>
+      <img id="hFront" src="img2/hfront.webp" alt="">
+    </div>
     <div id="names"><div class="n" id="nG"></div><span class="amp">&amp;</span><div class="n" id="nB"></div></div>
   </section>
 
@@ -391,7 +386,7 @@ var LIVE=window.farhetnaData&&farhetnaData("vlt");if(LIVE){for(var k in LIVE)D[k
 var B=document.body,$=function(i){return document.getElementById(i)},E=$("env"),PV=!/farhetnainvite\.com$/.test(location.hostname);
 function txt(i,v){var e=$(i);if(e)e.textContent=v||""}
 function fit(){var s=Math.max(innerWidth/941,innerHeight/1672);E.style.setProperty("--s",s);
-  var w=Math.min(innerWidth,480),h=innerHeight;$("page").style.setProperty("--u",Math.min(w*.7/833,h*.42/1170).toFixed(4))}
+  var w=Math.min(innerWidth,480),h=innerHeight;$("page").style.setProperty("--u",Math.min(w/1026,h*.5/845).toFixed(4))}
 fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200)});
 
 /* sound */
@@ -417,8 +412,8 @@ $("again").addEventListener("click",function(e){e.stopPropagation();T.forEach(cl
 /* ---- text ---- */
 var dd=new Date(D.date+"T12:00:00"),MON=dd.toLocaleDateString("ar-EG",{month:"long"}),DAY=dd.toLocaleDateString("ar-EG",{weekday:"long"}),YR=String(dd.getFullYear()),NUM=String(dd.getDate());
 function tm(v){if(!v)return"";var p=String(v).split(":"),h=+p[0];if(isNaN(h))return v;return(h%12||12)+":"+(p[1]||"00")+" "+(h<12?"صباحًا":"مساءً")}
-txt("kindT",D.kind?"يوم "+D.kind:"يوم الزفاف");txt("nG",D.groom);txt("nB",D.bride);txt("cG",D.groom);txt("cB",D.bride);
-$("heroPh").style.backgroundImage=D.photo?'url("'+String(D.photo).replace(/"/g,"")+'")':"";
+txt("kindT",D.heroLabel||"يوم الزفاف");txt("nG",D.groom);txt("nB",D.bride);txt("cG",D.groom);txt("cB",D.bride);
+if(D.photo)$("heroPh").style.setProperty("--img",'url("'+String(D.photo).replace(/"/g,"")+'")');
 txt("gF",D.groomFather);txt("gM",D.groomMother);txt("bF",D.brideFather);txt("bM",D.brideMother);
 if(!D.groomFather&&!D.groomMother&&!D.brideFather&&!D.brideMother)$("pars").style.display="none";
 txt("l1",D.groom&&D.bride?"السيد "+D.groom+" والآنسة "+D.bride:"");
