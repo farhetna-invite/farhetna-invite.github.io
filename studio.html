@@ -1394,7 +1394,7 @@ body:not(.inviting){background:#f6ece1;color:#4e3036;font-family:"Noto Naskh Ara
 #builder .btn.primary{background:linear-gradient(180deg,#7a414d,#622d38);box-shadow:0 8px 18px -8px rgba(71,32,40,.6)}
 #builder .btn.ghost{color:#4a262d;border-color:#6d3742;background:#fbf6f0}
 #builder .linkbox{border-color:#a96e7a;color:#6a3d46}
-.toast{background:#4a262d}
+.toast{background:#4a262d;z-index:2147483000!important}
 .acctbtn{border-color:#d7c1c5;color:#4a262d;box-shadow:0 3px 10px rgba(74,38,45,.08)}
 .acctbtn .av{background:#6d3742}
 .tabs2 button{color:#6a3d46}.tabs2 button[aria-pressed="true"]{color:#4a262d}
@@ -3713,7 +3713,7 @@ $("saveBtn").onclick=async()=>{
   finally{btn.disabled=false;btn.textContent=old;}
 };
 $("copyNum").onclick=async()=>{try{await navigator.clipboard.writeText(CFG.instapay);$("copyNum").textContent="اتنسخ ✅";setTimeout(()=>$("copyNum").textContent="نسخ",1500);}catch(e){toast("اضغطي مطوّل على الرقم وانسخيه");}};
-$("copyFinal").onclick=async()=>{try{await navigator.clipboard.writeText($("finalLink").textContent);toast("اتنسخ اللينك ✅");}catch(e){toast("اضغطي مطوّل على اللينك وانسخيه");}};
+$("copyFinal").onclick=async()=>{const b=$("copyFinal");try{await navigator.clipboard.writeText($("finalLink").textContent);toast("اتنسخ اللينك ✅");b.textContent="اتنسخ ✅";setTimeout(()=>b.textContent="انسخي اللينك",1800);}catch(e){toast("اضغطي مطوّل على اللينك وانسخيه");}};
 $("viewFinal").onclick=()=>{closeM("getMdl");Music.stop();drawBuilder();showInvite(collect(),true);};
 $("editCodeBtn").onclick=()=>{$("editErr").textContent="";openM("editMdl");};if(location.hash==="#edit")setTimeout(()=>{try{$("editCodeBtn").click()}catch(e){}},400);
 $("loadBtn").onclick=()=>loadCode($("editCodeIn").value);
