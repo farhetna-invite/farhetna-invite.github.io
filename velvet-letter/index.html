@@ -10,7 +10,7 @@
 <meta property="og:description" content="Velvet Letter · فرحتنا">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/base.webp"><link rel="preload" as="image" href="img/top.webp"><link rel="preload" as="image" href="img/seal.webp">
+<link rel="preload" as="image" href="img/base_w.webp"><link rel="preload" as="image" href="img/top_w.webp"><link rel="preload" as="image" href="img/left_w.webp"><link rel="preload" as="image" href="img/right_w.webp"><link rel="preload" as="image" href="img/seal.webp">
 <style>
 /* Follows the reference recording scene by scene: sealed velvet envelope → light from under the seal → flap and seal lift →
    yellow V → white → faint palace → small envelope with the photo, names, then plain wine cards on cream. */
@@ -33,12 +33,12 @@ html,body{height:100%;background:#3a0a14;overflow:hidden}
   background:radial-gradient(ellipse 34% 22% at 50% 56%,rgba(255,251,238,1) 0%,rgba(255,238,200,.9) 38%,rgba(255,220,160,0) 100%),
     radial-gradient(ellipse 85% 72% at 50% 50%,#f8e2b2 0%,#e8b86c 30%,#b8702e 58%,#5a1a12 85%,#3a0a10 100%)}
 #fshade{left:0;top:0;width:941px;height:1672px;opacity:0;background:linear-gradient(180deg,rgba(30,2,8,.7),rgba(30,2,8,.25) 30%,rgba(30,2,8,0) 48%)}
-#base{left:0;top:0;width:941px;height:1672px}
+#base,#baseL{left:0;top:0;width:941px;height:1672px}
 /* at rest the embossing is wine on wine; the light turns it copper */
-#left,#right,#base{filter:hue-rotate(-38deg) saturate(.75) brightness(.62)}
-#left{left:0;top:41px;width:413px;height:1499px}
-#right{left:528px;top:59px;width:413px;height:1505px}
-#bottom{left:0;top:677px;width:941px;height:995px;filter:hue-rotate(-38deg) saturate(.75) brightness(.62)}
+.lit{opacity:0}
+#left,#leftL{left:0;top:41px;width:413px;height:1499px}
+#right,#rightL{left:528px;top:59px;width:413px;height:1505px}
+#bottom,#bottomL{left:0;top:677px;width:941px;height:995px}
 #glint{left:0;top:0;width:941px;height:1672px;opacity:0;mix-blend-mode:screen}
 #under{left:250px;top:860px;width:440px;height:300px;opacity:0;border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,240,205,.95),rgba(255,214,150,.55) 45%,rgba(255,190,110,0) 100%)}
@@ -47,7 +47,7 @@ html,body{height:100%;background:#3a0a14;overflow:hidden}
   -webkit-mask:radial-gradient(ellipse 48% 40% at 50% 54%,#000 0%,rgba(0,0,0,.55) 45%,transparent 80%);mask:radial-gradient(ellipse 48% 40% at 50% 54%,#000 0%,rgba(0,0,0,.55) 45%,transparent 80%)}
 #haze{left:0;top:0;width:941px;height:1672px;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 42% 28% at 50% 54%,rgba(255,238,205,.8) 0%,rgba(255,222,170,.35) 45%,rgba(255,210,150,0) 80%)}
 #topWrap{left:0;top:0;width:941px;height:1011px;transform-origin:50% 0;transform-style:preserve-3d}
-#top{left:0;top:0;width:941px;height:922px;filter:hue-rotate(-38deg) saturate(.75) brightness(.62)}
+#top,#topL{left:0;top:0;width:941px;height:922px}
 #seal,#emblem{left:315px;top:700px;width:320px;height:345px}
 #seal{filter:drop-shadow(0 10px 14px rgba(25,2,8,.45)) drop-shadow(0 2px 3px rgba(25,2,8,.35));transform-origin:50% 45%}
 #emblem{opacity:0;filter:drop-shadow(0 0 5px rgba(255,210,140,.75))}
@@ -65,23 +65,23 @@ html,body{height:100%;background:#3a0a14;overflow:hidden}
 .s1 #cam{transform:scale(1.05)}
 .s1 #seal{animation:press .6s ease}
 @keyframes press{35%{transform:scale(.96)}70%{transform:scale(1.015)}}
-.s1 #left,.s1 #right,.s1 #bottom,.s1 #top,.s1 #base{transition:filter 1.6s ease .15s;filter:hue-rotate(-20deg) saturate(.95) brightness(.92)}
+.s1 .lit{transition:opacity 1.6s ease .15s;opacity:.65}
 .s1 #emblem{transition:opacity 1.2s ease .35s;opacity:.85}
 .s1 #under{transition:opacity 1.4s ease .3s;opacity:.85}
 .s1 #glint{transition:opacity 1.6s ease .4s;opacity:.45}
 /* 2 · the top fold lifts and tips back with the seal; light pours out softly, dust floats up */
-.s2 #base{opacity:0}
+.s2 #base,.s2 #baseL{opacity:0}
 .s2 #inside{transition:opacity .9s ease;opacity:1}
 .s2 #fshade{opacity:1;animation:shade 1.9s ease forwards}
 @keyframes shade{0%{opacity:1}100%{opacity:0}}
 .s2 #topWrap{animation:flap 2s cubic-bezier(.45,.05,.35,1) forwards}
 @keyframes flap{0%{transform:none;opacity:1}14%{transform:translateY(-.6%) rotateX(-9deg)}70%{opacity:1}100%{transform:translateY(-7%) rotateX(-96deg);opacity:0}}
-.s2 #top{transition:filter 1.6s ease;filter:hue-rotate(-14deg) saturate(.9) brightness(.7)}
+.s2 #topL{transition:opacity 1.2s ease;opacity:.2}
 .s2 #under{transition:opacity 1.2s ease;opacity:0}
 .s2 #sun{transition:opacity 1.6s ease .6s;opacity:.85;animation:turn 9s linear infinite}
 @keyframes turn{to{transform:rotate(14deg)}}
 .s2 #glint{transition:opacity 1.6s ease;opacity:.7}
-.s2 #left,.s2 #right,.s2 #bottom{transition:filter 1.8s ease;filter:hue-rotate(-12deg) saturate(1.05) brightness(1.12)}
+.s2 #leftL,.s2 #rightL,.s2 #bottomL{transition:opacity 1.6s ease;opacity:1}
 .s2 #dust{opacity:1}
 .s2 #haze{transition:opacity 1.6s ease .5s;opacity:.85}
 .s3 #haze{transition:opacity 1.2s ease;opacity:1}
@@ -281,16 +281,16 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
   <div id="env" aria-hidden="true">
     <div id="inside" class="lay"></div>
     <div id="fshade" class="lay"></div>
-    <img id="base" src="img/base.webp" alt="">
-    <img id="left" src="img/left.webp" alt="">
-    <img id="right" src="img/right.webp" alt="">
-    <img id="bottom" src="img/bottom.webp" alt="">
+    <img id="base" src="img/base_w.webp" alt=""><img id="baseL" class="lit" src="img/base_l.webp" alt="">
+    <img id="left" src="img/left_w.webp" alt=""><img id="leftL" class="lit" src="img/left_l.webp" alt="">
+    <img id="right" src="img/right_w.webp" alt=""><img id="rightL" class="lit" src="img/right_l.webp" alt="">
+    <img id="bottom" src="img/bottom_w.webp" alt=""><img id="bottomL" class="lit" src="img/bottom_l.webp" alt="">
     <div id="sun" class="lay"></div>
     <img id="glint" src="img3/glint2.webp" alt="">
     <div id="under" class="lay"></div>
     <div id="haze" class="lay"></div>
     <div id="topWrap" class="lay">
-      <img id="top" src="img/top.webp" alt="">
+      <img id="top" src="img/top_w.webp" alt=""><img id="topL" class="lit" src="img/top_l.webp" alt="">
       <img id="seal" src="img/seal.webp" alt="">
       <img id="emblem" src="img/emblem.webp" alt="">
     </div>
