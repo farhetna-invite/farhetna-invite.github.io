@@ -141,9 +141,10 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
 #info{padding:8px 0 40px}
 /* album */
 #album{padding:0 0 40px}
-.trk{display:flex;gap:3.5%;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 12% 16px;direction:ltr;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#album .h{font-size:clamp(24px,6.6vw,28px)}
+.trk{display:flex;gap:2.5vw;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 12.5vw 18px;direction:ltr;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .trk::-webkit-scrollbar{display:none}
-.slide{flex:0 0 76%;scroll-snap-align:center;aspect-ratio:3/4;border-radius:18px;background:#eadbcc center/cover no-repeat;box-shadow:0 14px 24px -16px rgba(60,20,20,.55)}
+.slide{flex:0 0 75vw;max-width:360px;scroll-snap-align:center;aspect-ratio:2/3;border-radius:12px;background:#eadbcc center/cover no-repeat;box-shadow:0 14px 24px -16px rgba(60,20,20,.55)}
 .dots{display:flex;gap:6px;justify-content:center;direction:ltr}
 .dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:#cdbdb3;cursor:pointer;transition:all .3s}
 .dots button.on{background:var(--wine);width:18px;border-radius:99px}
