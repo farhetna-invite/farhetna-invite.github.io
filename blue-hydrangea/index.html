@@ -277,6 +277,7 @@ main{position:relative;max-width:520px;margin:0 auto}
 .mute svg{stroke:var(--ink)}
 .h2s{color:var(--c3)!important}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+.alb2.one .anav,.alb2.one .adots,.alb2.one .thumbs,.alb2.one .all-btn{display:none!important}
 </style>
 </head>
 <body class="locked">
@@ -510,6 +511,8 @@ if($("album")){
     [...$("aDots").children].forEach((d,k)=>d.classList.toggle("on",k===cur));thumbs();
     const s1=$("aStage").querySelector(".s1"),s2=$("aStage").querySelector(".s2");s1.style.transform=`rotate(${cur%2?3:-3.5}deg) translateY(10px)`;s2.style.transform=`rotate(${cur%2?-3:3}deg) translateY(6px)`}
   A.src=P[0];B.classList.add("off");show(0);
+  /* just one photo: show it alone, without arrows, dots or the album button */
+  if(P.length<2)$("album").classList.add("one");
   $("aNext").onclick=()=>{stop();show(cur+1)};$("aPrev").onclick=()=>{stop();show(cur-1)};
   main.onclick=()=>{stop();openLb(cur)};
   // swipe on the main photo
