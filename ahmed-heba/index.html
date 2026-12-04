@@ -456,8 +456,8 @@ document.getElementById("again").addEventListener("click",function(e){e.stopProp
 /* ================= inner page ================= */
 /* every detail and picture comes from here (the invitation editor will fill it; #d= in the link overrides it) */
 var D={groom:"أحمد",bride:"هبة",kind:"كتب كتاب",date:"2026-12-31",
-  groomFather:"",groomMother:"",brideFather:"",brideMother:"",
-  lead:"يسعدنا دعوتكم لمشاركتنا فرحة كتب كتابنا",time:"",timeEnd:"",slug:"ahmed-heba",hall:"قاعة جولدن",addr:"الركن، نادي المهندسين",hallPhoto:"img2/hall.jpg",map:"",lat:"",lng:"",showDress:false,showWishes:true,showWishList:true,showGift:false,giftNote:"حضوركم هو أجمل هدية لنا، ولمن يحب أن يشاركنا فرحتنا بهدية",giftUrl:"",showProgram:false,program:[{at:"19:00",t:"الاستقبال"},{at:"20:00",t:"كتب الكتاب"},{at:"21:00",t:"العشاء"},{at:"22:00",t:"السهرة"}],dressColors:["#f4e9dc","#c9787c","#7a1424","#5a5a2e","#d4a464"],dressNote:"يسعدنا أن يختار ضيوفنا الكرام ملابسهم من هذه الألوان",venue:"قاعة جولدن · نادي المهندسين · الركن",
+  groomFather:"أ. محمود عبد الله",groomMother:"أ. منى إبراهيم",brideFather:"م. خالد مصطفى",brideMother:"أ. سارة يوسف",
+  lead:"يتشرفون بدعوتكم لحضور حفل كتب كتاب نجليهما",time:"19:00",timeEnd:"23:00",slug:"ahmed-heba",hall:"قاعة جولدن",addr:"الركن، نادي المهندسين",hallPhoto:"img2/hall.jpg",map:"",lat:"",lng:"",showDress:true,showWishes:true,showWishList:true,showGift:true,giftNote:"حضوركم هو أجمل هدية لنا، ولمن يحب أن يشاركنا فرحتنا بهدية",giftUrl:"#gift",showProgram:true,program:[{at:"19:00",t:"الاستقبال"},{at:"20:00",t:"كتب الكتاب"},{at:"21:00",t:"العشاء"},{at:"22:00",t:"السهرة"}],dressColors:["#f4e9dc","#c9787c","#7a1424","#5a5a2e","#d4a464"],dressNote:"يسعدنا أن يختار ضيوفنا الكرام ملابسهم من هذه الألوان",venue:"قاعة جولدن · نادي المهندسين · الركن",
   photo:"img2/couple.jpg",album:["img2/couple.jpg","img2/a2.webp","img2/a3.webp","img2/a4.webp"]};
 try{var hm=location.hash.match(/[#&]d=([^&]+)/);if(hm){var o=JSON.parse(decodeURIComponent(escape(atob(hm[1].replace(/-/g,"+").replace(/_/g,"/")))));for(var k in o)D[k]=o[k]}}catch(e){}
 function $(i){return document.getElementById(i)}
@@ -593,7 +593,7 @@ var AD=function(n){return String(n).replace(/\d/g,function(x){return "٠١٢٣٤
 (function(){
   if(D.showGift===false||!D.giftUrl&&!D.giftNote){$("gift").remove();return}
   txt("gT",D.giftNote);var g=$("gGo");
-  if(D.giftUrl&&/^https?:\/\//.test(D.giftUrl))g.href=D.giftUrl;else{g.removeAttribute("href");g.style.opacity=".55"}
+  if(D.giftUrl&&/^(https?:\/\/|#)/.test(D.giftUrl))g.href=D.giftUrl;if(/^#/.test(D.giftUrl))g.removeAttribute("target");else{g.removeAttribute("href");g.style.opacity=".55"}
 })();
 txt("eN",D.groom+" & "+D.bride);
 /* reveal sections as they scroll into view */
