@@ -1569,6 +1569,7 @@ if(/[#&?]s=[a-z0-9-]+/i.test(location.hash+location.search)){document.write('<st
     <label for="kind" class="wedOnly">المناسبة</label>
     <div class="kchips wedOnly" id="kindChips"></div>
     <select id="kind" class="wedOnly" style="display:none"><option value="حفل زفاف" data-en="Wedding">حفل زفاف</option><option value="حفل خطوبة" data-en="Engagement">حفل خطوبة</option><option value="عقد قران" data-en="Katb El-Ketab">عقد قران</option><option value="حفل حنة" data-en="Henna night">حفل حنة</option><option value="عيد ميلاد" data-en="Birthday">عيد ميلاد</option><option value="سبوع" data-en="Sebou">سبوع</option></select>
+    <div id="hlWrap" hidden><label for="heroLabel">العنوان اللي فوق الظرف</label><div class="kchips" id="hlChips"><button type="button">يوم الزفاف</button><button type="button">الخطوبة</button><button type="button">كتب الكتاب</button></div><input id="heroLabel" maxlength="30" placeholder="أو اكتبي عنوان تاني (اختياري)"></div>
     <div id="ilWrap" hidden><label for="invLang">لغة الدعوة (اللي الضيوف هيشوفوها)</label><select id="invLang"><option value="ar" data-en="Arabic">عربي</option><option value="en" data-en="English">English</option></select></div>
     <label class="sw2" id="surpWrap" hidden><input type="checkbox" id="surp"><span>🤫 الحفلة مفاجأة (هيظهر للضيوف تنبيه ما يقولوش)</span></label>
     <label for="intro">كلمة الدعوة</label>
@@ -2691,7 +2692,7 @@ function updNote(){const n=$("pNote");if(!n)return;let ed=false;try{ed=!!edit.co
   const en=document.documentElement.lang==="en",pr=priceOf({tpl:state.tpl});n.hidden=ed;
   n.textContent=en?String(pr).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("جنيه","EGP")+" once · see it free before you pay":pr+" مرة واحدة · تشوفيها ببلاش قبل ما تدفعي";}
 new MutationObserver(()=>{try{updNote()}catch(e){}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-function drawBuilder(){
+function drawBuilder(){{const w=$("hlWrap");if(w)w.hidden=state.tpl!=="vlt"}
   try{updNote()}catch(e){}
   document.querySelectorAll(".tpl").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===state.tpl));
   const pals=$("pals");pals.innerHTML="";
@@ -2708,7 +2709,7 @@ function drawBuilder(){
 
 /* ---------------- data ---------------- */
 const HIDE_KEYS=["cd","map","rsvp","extra"];
-const FIELDS=["bism","groom","bride","kind","intro","date","time","venue","addr","map","wa","program","dressNote","notes","gift","mono","poem","closing","story","pBride","pGroom","brideEn","groomEn","venueEn","dressEn","witnesses","band","ipay","ipayName","ipayLink","dressLadies","dressGents"];
+const FIELDS=["bism","groom","bride","kind","intro","date","time","venue","addr","map","wa","program","dressNote","notes","gift","mono","poem","closing","story","pBride","pGroom","brideEn","groomEn","venueEn","dressEn","witnesses","band","ipay","ipayName","ipayLink","dressLadies","dressGents","heroLabel"];
 /* ---- garden art helpers ---- */
 function gFlower(x,y,r,c){let s="";for(let k=0;k<6;k++){const a=k*60*Math.PI/180;s+=`<ellipse cx="${(x+Math.cos(a)*r*.55).toFixed(1)}" cy="${(y+Math.sin(a)*r*.55).toFixed(1)}" rx="${r*.55}" ry="${r*.42}" transform="rotate(${k*60} ${(x+Math.cos(a)*r*.55).toFixed(1)} ${(y+Math.sin(a)*r*.55).toFixed(1)})" fill="${c}" opacity=".92"/>`;}
   return s+`<circle cx="${x}" cy="${y}" r="${r*.42}" fill="${c}" stroke="rgba(150,80,70,.25)"/><circle cx="${x}" cy="${y}" r="${r*.18}" fill="rgba(170,110,80,.5)"/>`;}
@@ -3943,7 +3944,7 @@ const lk=B.querySelector(".lk7");if(lk)steps.tpl.appendChild(lk);
 /* ---------- step 1 ---------- */
 head("s1","الخطوة ١ من ٤","حكايتكم","نبدأ بأهم حاجة… أساميكم 🤍");
 const s1=el("div","wz-body");steps.s1.appendChild(s1);
-const kl=B.querySelector('label[for="kind"]');s1.appendChild(kl);s1.appendChild($("kindChips"));s1.appendChild($("kind"));
+const kl=B.querySelector('label[for="kind"]');s1.appendChild(kl);s1.appendChild($("kindChips"));s1.appendChild($("kind"));s1.appendChild($("hlWrap"));
 const nameRow=$("groom").closest(".row");s1.appendChild(nameRow);
 const enAcc=acc("en","الأسامي بالإنجليزي","بتظهر لما الضيف يختار English","op");enAcc.querySelector(".ic").innerHTML=IC.en;
 const ivy=$("ivyBox");const enNames=$("brideEn").closest(".row");IN(enAcc).appendChild(enNames);put(IN(enAcc),"mono");
@@ -4102,5 +4103,6 @@ go(st,true);vis();
 window.__test={showInvite,collect,state};
 })();
 </script>
+<script>(function(){var b=document.getElementById("hlChips");if(!b)return;var I=document.getElementById("heroLabel"),mk=function(){[].forEach.call(b.children,function(x){x.setAttribute("aria-pressed",x.textContent===I.value.trim())})};I.addEventListener("input",mk);setTimeout(mk,1500);b.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var i=document.getElementById("heroLabel");i.value=t.textContent;i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}))})})();</script>
 </body>
 </html>

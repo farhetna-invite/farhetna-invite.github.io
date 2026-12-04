@@ -15,6 +15,8 @@
 /* Follows the reference recording scene by scene: sealed velvet envelope → light from under the seal → flap and seal lift →
    yellow V → white → faint palace → small envelope with the photo, names, then plain wine cards on cream. */
 @font-face{font-family:"Cormorant";src:url("fonts/CormorantGaramond.woff") format("woff");font-display:swap}
+@font-face{font-family:"AmiriL";src:url("fonts/Amiri-Regular.woff") format("woff");font-display:swap}
+@font-face{font-family:"AmiriL";src:url("fonts/Amiri-Bold.woff") format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"Aref";src:url("fonts/ArefRuqaa-Bold.woff") format("woff");font-weight:700;font-display:swap}
 :root{--wine:#4b1020;--wine2:#5a1627;--cream:#f5efe6;--beige:#efe5d6;--ink:#4b1020;--mute:#c9a3a8;--txt:#f3e4d8;--gold:#c9a463}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -94,17 +96,19 @@ section{position:relative}
 #hero{padding:calc(54px + env(safe-area-inset-top)) 0 14px;text-align:center}
 #page{opacity:0}
 .s6 #page{transition:opacity 1.4s ease;opacity:1}
-.lbl{font-family:"Aref",serif;font-size:clamp(20px,5.6vw,24px);letter-spacing:.3em;color:#6d2a35;margin-bottom:4px}
+.lbl{font-family:"AmiriL",Amiri,serif;font-weight:400;font-size:clamp(22px,6.2vw,27px);letter-spacing:.06em;color:#6d2a35;margin:0 0 2px}
 /* the inner envelope is one still picture: back, the replaceable photo, then the pocket, flowers and seal in front */
 #estage{position:relative;width:calc(900px*var(--u));height:calc(845px*var(--u));margin:0 auto;left:calc(-53px*var(--u))}
 #estage:before{content:"";position:absolute;left:-6%;right:-14%;top:-6%;bottom:-16%;background:radial-gradient(closest-side,rgba(255,252,247,.95),rgba(255,250,244,.5) 60%,rgba(255,250,244,0))}
+#hBack{filter:drop-shadow(0 22px 24px rgba(70,15,25,.28))}
+#hFront{filter:drop-shadow(0 -4px 7px rgba(35,4,10,.32))}
 #estage>*{position:absolute;left:0;top:0;width:900px;height:845px;transform:scale(var(--u));transform-origin:0 0}
 #hPh{left:0;top:0}
-#hPh .ph{position:absolute;left:315.4px;top:119.1px;width:405px;height:476px;transform:rotate(6.2deg);background:#fff;box-shadow:0 0 0 0 transparent}
+#hPh .ph{position:absolute;left:315.4px;top:119.1px;width:405px;height:476px;transform:rotate(6.2deg);background:#fffdf9;box-shadow:0 2px 3px rgba(40,10,15,.25),0 14px 26px -8px rgba(40,10,15,.45)}
 #hPh .ph:after{content:"";position:absolute;inset:13px;background:var(--img) center/cover no-repeat #e9ddd0}
-#names{margin-top:6px}
-#names .n{font-family:"Aref",serif;font-weight:700;color:#6d1f2f;font-size:clamp(36px,10.5vw,44px);line-height:1.15}
-#names .amp{display:block;font-family:"Cormorant",serif;color:var(--gold);font-size:24px;line-height:1.1}
+#names{margin-top:2px}
+#names .n{font-family:"AmiriL",Amiri,serif;font-weight:700;color:#6d1f2f;font-size:clamp(42px,12.4vw,54px);line-height:1.2}
+#names .amp{display:block;font-family:"Cormorant",serif;color:#c9a463;font-size:30px;line-height:1;margin:2px 0}
 
 /* wine cards */
 .card{position:relative;background:var(--wine);color:var(--txt);border-radius:22px;padding:30px 22px 28px;text-align:center;box-shadow:0 18px 30px -20px rgba(60,10,20,.7)}
@@ -373,7 +377,7 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
 <script src="../inv-data.js"></script>
 <script>
 {
-var D={groom:"أحمد",bride:"هبة",kind:"كتب كتاب",date:"2026-12-31",time:"19:00",timeEnd:"23:00",slug:"",
+var D={groom:"أحمد",bride:"هبة",kind:"كتب كتاب",heroLabel:"كتب الكتاب",date:"2026-12-31",time:"19:00",timeEnd:"23:00",slug:"",
   groomFather:"أ. محمود عبد الله",groomMother:"أ. منى إبراهيم",brideFather:"م. خالد مصطفى",brideMother:"أ. سارة يوسف",
   lead:"يتشرفون بدعوتكم لحضور حفل كتب كتاب نجليهما",
   hall:"قاعة جولدن",addr:"الركن، نادي المهندسين",map:"",lat:"",lng:"",
@@ -386,7 +390,7 @@ var LIVE=window.farhetnaData&&farhetnaData("vlt");if(LIVE){for(var k in LIVE)D[k
 var B=document.body,$=function(i){return document.getElementById(i)},E=$("env"),PV=!/farhetnainvite\.com$/.test(location.hostname);
 function txt(i,v){var e=$(i);if(e)e.textContent=v||""}
 function fit(){var s=Math.max(innerWidth/941,innerHeight/1672);E.style.setProperty("--s",s);
-  var w=Math.min(innerWidth,480),h=innerHeight;$("page").style.setProperty("--u",Math.min(w/1026,h*.5/845).toFixed(4))}
+  var w=Math.min(innerWidth,480),h=innerHeight;$("page").style.setProperty("--u",Math.min(w*.7/690,h*.52/845).toFixed(4))}
 fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200)});
 
 /* sound */
@@ -412,7 +416,7 @@ $("again").addEventListener("click",function(e){e.stopPropagation();T.forEach(cl
 /* ---- text ---- */
 var dd=new Date(D.date+"T12:00:00"),MON=dd.toLocaleDateString("ar-EG",{month:"long"}),DAY=dd.toLocaleDateString("ar-EG",{weekday:"long"}),YR=String(dd.getFullYear()),NUM=String(dd.getDate());
 function tm(v){if(!v)return"";var p=String(v).split(":"),h=+p[0];if(isNaN(h))return v;return(h%12||12)+":"+(p[1]||"00")+" "+(h<12?"صباحًا":"مساءً")}
-txt("kindT",D.heroLabel||"يوم الزفاف");txt("nG",D.groom);txt("nB",D.bride);txt("cG",D.groom);txt("cB",D.bride);
+txt("kindT",String(D.heroLabel||"يوم الزفاف").replace(/([\u0628-\u0647\u064A\u0626\u0649])(?=[\u0621-\u064A])/g,function(m,c){return /[\u0629\u062F-\u0632]/.test(c)?c:c+"\u0640"}));txt("nG",D.groom);txt("nB",D.bride);txt("cG",D.groom);txt("cB",D.bride);
 if(D.photo)$("heroPh").style.setProperty("--img",'url("'+String(D.photo).replace(/"/g,"")+'")');
 txt("gF",D.groomFather);txt("gM",D.groomMother);txt("bF",D.brideFather);txt("bM",D.brideMother);
 if(!D.groomFather&&!D.groomMother&&!D.brideFather&&!D.brideMother)$("pars").style.display="none";

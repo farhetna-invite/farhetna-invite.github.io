@@ -128,7 +128,8 @@ window.farhetnaData=function(key){
     var vh=(o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:(album[0]||"");
     var kind=o.kind||"حفل زفاف",g=String(o.gift||"").trim(),gu=/^https?:\/\//.test(g)?g:"";
     var lead=o.intro||("يتشرفون بدعوتكم لحضور "+kind+" نجليهما");
-    return{groom:o.groom||"",bride:o.bride||"",kind:kind,date:o.date||"",time:o.time||"",timeEnd:"",
+    var hl=String(o.heroLabel||"").trim()||(/خطوب/.test(kind)?"الخطوبة":/قران|كتب/.test(kind)?"كتب الكتاب":/حن/.test(kind)?"ليلة الحنة":"يوم الزفاف");
+    return{groom:o.groom||"",bride:o.bride||"",kind:kind,heroLabel:hl,date:o.date||"",time:o.time||"",timeEnd:"",
       groomFather:o.pGroom||"",groomMother:"",brideFather:o.pBride||"",brideMother:"",
       lead:(o.pGroom||o.pBride)?lead:(o.intro||("يسعدنا دعوتكم لمشاركتنا "+kind)),
       hall:o.venue||"",addr:o.addr||"",map:o.map||"",hallPhoto:"",photo:vh,album:album.length?album:(vh?[vh]:[]),
