@@ -292,9 +292,12 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
   function go(){var L=window.FarhetnaLook;if(!L)return;
     L.watch(document.body,look);
     if(edit){var fields={};F.forEach(function(k){if(typeof raw[k]==="string"&&raw[k].trim())fields[k]=raw[k]});
-      L.editor(document.body,look,{fields:fields,onMode:function(v){try{parent.postMessage({fl:2,on:v},location.origin)}catch(e){}},onChange:function(l,ch){
+      var upN=0,upW={};addEventListener("message",function(e){var d=e.data;if(e.origin===location.origin&&d&&d.fl===4&&upW[d.id]){upW[d.id](d);delete upW[d.id]}});
+      var upload=function(blob,type){return new Promise(function(res,rej){var id=++upN;upW[id]=function(d){d.url?res(d.url):rej()};
+        try{parent.postMessage({fl:3,id:id,blob:blob,type:type},location.origin)}catch(e){rej(e)}setTimeout(function(){if(upW[id]){delete upW[id];rej()}},120000)})};
+      L.editor(document.body,look,{fields:fields,upload:upload,onMode:function(v){try{parent.postMessage({fl:2,on:v},location.origin)}catch(e){}},onChange:function(l,ch){
         try{raw.look=l;if(ch)raw[ch.field]=ch.value;sessionStorage.setItem("farhetna_preview",JSON.stringify(raw))}catch(e){}
         try{parent.postMessage({fl:1,look:l,change:ch},location.origin)}catch(e){}}})}}
-  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=2";sc.onload=go;document.head.appendChild(sc)}
+  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=3";sc.onload=go;document.head.appendChild(sc)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 })();
