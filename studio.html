@@ -3656,10 +3656,11 @@ async function uploadSong(slug){
   const type={mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",wav:"audio/wav",ogg:"audio/ogg",opus:"audio/ogg",caf:"audio/x-caf",amr:"audio/amr"}[ext]||"audio/mpeg";
   const path=`${slug||"song"}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
   let last=null;
-  for(const [bucket,ct] of [["songs",type],["songs",customFile.type||type],["photos",type]]){
+  const tries=[...new Set([type,customFile.type,"audio/mp3","audio/x-m4a","audio/mp4","audio/mpeg","application/octet-stream"].filter(Boolean))].map(ct=>["songs",ct]);
+  for(const [bucket,ct] of tries){
     try{const up=await SB.storage.from(bucket).upload(path,customFile,{contentType:ct,upsert:true});
       if(!up.error){edit.songUrl=SB.storage.from(bucket).getPublicUrl(path).data.publicUrl;customFile=null;return;}
-      last=up.error;}catch(e){last=e;}
+      last=last||up.error;}catch(e){last=last||e;}
   }
   const er=new Error("song");er.detail=((last&&(last.message||last.error||last.statusCode))||"")+"";throw er;}
 function showDone(slug,code,orderNo){
