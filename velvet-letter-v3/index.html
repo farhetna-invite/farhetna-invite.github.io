@@ -140,6 +140,25 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
 #snd.off svg{opacity:.45}
 
 #info{padding:8px 0 40px}
+/* info card: one plain wine surface, classic type, compact */
+#info .col{width:min(90vw,460px)}
+#info .card{border-radius:26px;padding:30px 20px 26px;box-shadow:0 16px 28px -22px rgba(60,10,20,.6)}
+#info .card>.h{font-family:"AmiriL",Amiri,serif;font-weight:700;font-size:clamp(24px,6.8vw,28px);color:#f6e8da;line-height:1.3}
+#info .two{margin:18px 0 4px;gap:14px}
+#info .two i{background:rgba(243,228,216,.22)}
+#info .two small{font-size:12.5px;margin-bottom:6px;color:#d4b3b0}
+#info .two b{font-family:"AmiriL",Amiri,serif;font-weight:700;font-size:clamp(15.5px,4.3vw,18px);line-height:1.6;color:#fbefe3}
+#info .two.one{grid-template-columns:1fr}
+#info .two.one i{display:none}
+#info .ln{margin-top:10px;font-size:12px;line-height:1.85}
+#info .ln:empty{display:none}
+#info .cpl{margin-top:18px}
+#info .cpl b{font-family:"AmiriL",Amiri,serif;font-size:22px}
+#info .cpl small{margin:0 0 6px}
+#info .cpl .a{margin-bottom:6px}
+#info hr.d{margin:18px 0}
+#info .at{margin-bottom:12px}
+#info .date{margin-top:14px}
 /* album */
 #album{padding:0 0 40px}
 #album .h{font-size:clamp(24px,6.6vw,28px)}
@@ -419,7 +438,10 @@ function tm(v){if(!v)return"";var p=String(v).split(":"),h=+p[0];if(isNaN(h))ret
 txt("kindT",String(D.heroLabel||"يوم الزفاف").replace(/([\u0628-\u0647\u064A\u0626\u0649])(?=[\u0621-\u064A])/g,function(m,c){return /[\u0629\u062F-\u0632]/.test(c)?c:c+"\u0640"}));txt("nG",D.groom);txt("nB",D.bride);txt("cG",D.groom);txt("cB",D.bride);
 if(D.photo)$("heroPh").style.setProperty("--img",'url("'+String(D.photo).replace(/"/g,"")+'")');
 txt("gF",D.groomFather);txt("gM",D.groomMother);txt("bF",D.brideFather);txt("bM",D.brideMother);
-if(!D.groomFather&&!D.groomMother&&!D.brideFather&&!D.brideMother)$("pars").style.display="none";
+(function(){var g=D.showParents!==false&&(D.groomFather||D.groomMother),b=D.showParents!==false&&(D.brideFather||D.brideMother),P=$("pars");
+  [["gF",D.groomFather],["gM",D.groomMother],["bF",D.brideFather],["bM",D.brideMother]].forEach(function(x){if(!x[1])$(x[0]).style.display="none"});
+  if(!g&&!b){P.style.display="none";return}
+  if(!g||!b){P.classList.add("one");P.children[g?2:0].style.display="none"}})();
 txt("l1",D.groom&&D.bride?"السيد "+D.groom+" والآنسة "+D.bride:"");
 txt("l2",D.lead);
 txt("l3","وذلك بمشيئة الله تعالى يوم "+DAY+" "+NUM+" "+MON+" "+YR+(D.time?" على الساعة "+tm(D.time):""));

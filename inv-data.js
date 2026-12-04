@@ -124,13 +124,15 @@ window.farhetnaData=function(key){
     return{groom:o.groom||"",bride:o.bride||"",groomEn:o.groomEn||"",brideEn:o.brideEn||"",mono:o.mono||"",date:o.date||"",time:base.time,
       venue:o.venue||"",venueEn:o.venueEn||"",addr:o.addr||"",addrEn:o.addrEn||"",map:o.map||"",intro:o.intro||"",kind:o.kind||"",
       bism:o.bism!=="off",music:mu||null,slug:String(o._slug||"").toLowerCase()};}
-  if(key==="vlt"){ /* Velvet Letter: every section follows what the couple filled; empty ones hide */
+  if(key==="vlt"){
+    /* "الأستاذ محمود والسيدة هالة" → father / mother lines; a new line, "/" or "،" also splits */
+    var pp=function(v){var t=String(v||"").trim();if(!t)return["",""];var q=t.split(/\s*[\n\/،,]\s*|\s+و(?=\s*(?:السيد|الأستاذ|الحاج|المهندس|الدكتور|اللواء|المستشار|أ\.|م\.|د\.))/).filter(Boolean);return[q[0]||"",q.slice(1).join(" و")]}; /* Velvet Letter: every section follows what the couple filled; empty ones hide */
     var vh=(o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:(album[0]||"");
     var kind=o.kind||"حفل زفاف",g=String(o.gift||"").trim(),gu=/^https?:\/\//.test(g)?g:"";
     var lead=o.intro||("يتشرفون بدعوتكم لحضور "+kind+" نجليهما");
     var hl=String(o.heroLabel||"").trim()||(/خطوب/.test(kind)?"الخطوبة":/قران|كتب/.test(kind)?"كتب الكتاب":/حن/.test(kind)?"ليلة الحنة":"يوم الزفاف");
     return{groom:o.groom||"",bride:o.bride||"",kind:kind,heroLabel:hl,date:o.date||"",time:o.time||"",timeEnd:"",
-      groomFather:o.pGroom||"",groomMother:"",brideFather:o.pBride||"",brideMother:"",
+      groomFather:pp(o.pGroom)[0],groomMother:pp(o.pGroom)[1],brideFather:pp(o.pBride)[0],brideMother:pp(o.pBride)[1],
       lead:(o.pGroom||o.pBride)?lead:(o.intro||("يسعدنا دعوتكم لمشاركتنا "+kind)),
       hall:o.venue||"",addr:o.addr||"",map:o.map||"",hallPhoto:"",photo:vh,album:album.length?album:(vh?[vh]:[]),
       program:prog.map(function(p){return{at:p[0],t:p[1]}}),showProgram:prog.length>0,
