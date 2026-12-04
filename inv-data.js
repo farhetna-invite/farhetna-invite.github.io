@@ -124,6 +124,18 @@ window.farhetnaData=function(key){
     return{groom:o.groom||"",bride:o.bride||"",groomEn:o.groomEn||"",brideEn:o.brideEn||"",mono:o.mono||"",date:o.date||"",time:base.time,
       venue:o.venue||"",venueEn:o.venueEn||"",addr:o.addr||"",addrEn:o.addrEn||"",map:o.map||"",intro:o.intro||"",kind:o.kind||"",
       bism:o.bism!=="off",music:mu||null,slug:String(o._slug||"").toLowerCase()};}
+  if(key==="vlt"){ /* Velvet Letter: every section follows what the couple filled; empty ones hide */
+    var vh=(o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:(album[0]||"");
+    var kind=o.kind||"حفل زفاف",g=String(o.gift||"").trim(),gu=/^https?:\/\//.test(g)?g:"";
+    var lead=o.intro||("يتشرفون بدعوتكم لحضور "+kind+" نجليهما");
+    return{groom:o.groom||"",bride:o.bride||"",kind:kind,date:o.date||"",time:o.time||"",timeEnd:"",
+      groomFather:o.pGroom||"",groomMother:"",brideFather:o.pBride||"",brideMother:"",
+      lead:(o.pGroom||o.pBride)?lead:(o.intro||("يسعدنا دعوتكم لمشاركتنا "+kind)),
+      hall:o.venue||"",addr:o.addr||"",map:o.map||"",hallPhoto:"",photo:vh,album:album.length?album:(vh?[vh]:[]),
+      program:prog.map(function(p){return{at:p[0],t:p[1]}}),showProgram:prog.length>0,
+      dressNote:o.dressNote||"",showDress:!!o.dressNote,
+      giftNote:gu?"حضوركم هو أجمل هدية لنا، ولمن يحب أن يشاركنا فرحتنا بهدية":g,giftUrl:gu,showGift:!!g,
+      music:mu||"",slug:String(o._slug||"").toLowerCase()};}
   if(key==="enp"){base.slug=String(o._slug||"").toLowerCase();base.intro=o.intro||"";if(!mu)delete base.music;return base;}
   if(key==="yqt"){
     var yh=(o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:"";
