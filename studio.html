@@ -1533,7 +1533,7 @@ html{scroll-padding-bottom:150px}
 </head>
 <body>
 <script>/* a guest opening an invitation link sees only a soft loader, never the order page behind it */
-if(/[#&?]s=[a-z0-9-]+/i.test(location.hash+location.search)){document.write('<div class="loading-inv" id="bootLd">💌<div>بنجهّز الدعوة…</div></div>');}</script>
+if(/[#&?]s=[a-z0-9-]+/i.test(location.hash+location.search)){document.write('<style>#bootLd>*{animation:fhIn .4s 2.5s both}@keyframes fhIn{from{opacity:0}to{opacity:1}}</style><div class="loading-inv" id="bootLd"><span>💌</span><div>بنجهّز الدعوة…</div></div>');}</script>
 
 <!-- ================= BUILDER ================= -->
 <main id="builder">
@@ -3836,7 +3836,7 @@ let INV_SLUG=null;let data=null;const h=location.hash.match(/[#&]i=([^&]+)/)||lo
 if(h){try{data=dec(h[1]);}catch(e){}}
 const sm=location.hash.match(/[#&]s=([a-z0-9-]+)/i)||location.search.match(/[?&]s=([a-z0-9-]+)/i);
 if(!data&&sm){
-  let ld=document.getElementById("bootLd");if(!ld){ld=document.createElement("div");ld.className="loading-inv";document.body.appendChild(ld);}ld.innerHTML="💌<div>بنجهّز الدعوة…</div>";
+  let ld=document.getElementById("bootLd");if(!ld){ld=document.createElement("div");ld.className="loading-inv";ld.innerHTML="💌<div>بنجهّز الدعوة…</div>";document.body.appendChild(ld);}
   (async()=>{try{if(!SB)throw 0;let r=await SB.rpc("get_invite",{p_slug:sm[1].toLowerCase()});if(r.error){await new Promise(z=>setTimeout(z,900));r=await SB.rpc("get_invite",{p_slug:sm[1].toLowerCase()});}
       if(r.error||!r.data)throw 0;const d=r.data;
       if(d._disabled){ld.innerHTML="💌<div>الدعوة دي مش متاحة حاليًا</div><small>كلّم صاحب الدعوة</small>";return;}
