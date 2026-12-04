@@ -79,6 +79,7 @@ a.l{color:#6d1f2f;direction:ltr;display:inline-block}
     <h3 style="color:#6d1f2f;margin-bottom:4px">الطلبات الجديدة <span id="pend" class="tag free"></span></h3>
     <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">الدعوة مش هتظهر للضيوف غير لما تضغطي ✅. افتحي InstaPay واتأكدي إن التحويل وصل: لو تمام اضغطي ✅ والدعوة تتفعّل، ولو مش موجود اضغطي ❌.</p>
     <input id="osearch" type="search" placeholder="🔎 دوّري باسم العروسة أو رقم موبايلها" style="margin-bottom:8px">
+    <div class="otabs" id="otabs"><button type="button" data-t="pending" class="on">⏳ جديدة <b id="tc_pending"></b></button><button type="button" data-t="approved">✅ مقبولة <b id="tc_approved"></b></button><button type="button" data-t="rejected">❌ مرفوضة <b id="tc_rejected"></b></button></div>
     <div id="orders"></div>
   </div>
   <div class="card">
@@ -137,11 +138,16 @@ async function srcTag(code,el){
     else{el.className+=" src-no";el.textContent="مش من إعلان";}
   }catch(e){el.remove();}
 }
-let ORDERS=[];
+let ORDERS=[],OTAB="pending";
+(function(){const st=document.createElement("style");st.textContent=".otabs{display:flex;gap:6px;margin:0 0 10px}.otabs button{flex:1;border:1.5px solid #e2cfc4;background:#fff;border-radius:12px;padding:10px 4px;font:inherit;font-size:.88rem;color:#6d1f2f;cursor:pointer}.otabs button.on{background:#6d1f2f;border-color:#6d1f2f;color:#fff}.otabs b{display:inline-block;min-width:18px;font-size:.78rem;background:rgba(0,0,0,.08);border-radius:99px;padding:0 6px;margin-inline-start:3px}.otabs button.on b{background:rgba(255,255,255,.22)}";document.head.appendChild(st);})();
+document.addEventListener("click",e=>{const b=e.target.closest("#otabs button");if(!b)return;OTAB=b.dataset.t;document.querySelectorAll("#otabs button").forEach(x=>x.classList.toggle("on",x===b));drawOrders();});
 function drawOrders(){const all=ORDERS;const q=($("osearch").value||"").trim();const qd=q.replace(/\D/g,"");
-  const box=$("orders");box.innerHTML="";const list=!q?all:all.filter(x=>(x.name||"").includes(q)||(qd.length>=3&&(x.phone||"").replace(/\D/g,"").includes(qd)));
+  const box=$("orders");box.innerHTML="";
+  ["pending","approved","rejected"].forEach(t=>{const n=all.filter(x=>x.status===t).length;$("tc_"+t).textContent=n||"";});
+  /* searching looks in every tab; otherwise show only the chosen tab */
+  const list=!q?all.filter(x=>x.status===OTAB):all.filter(x=>(x.name||"").includes(q)||(qd.length>=3&&(x.phone||"").replace(/\D/g,"").includes(qd)));
   const pend=all.filter(x=>x.status==="pending").length;$("pend").textContent=pend?pend+" مستني":"";
-  if(!list.length){box.innerHTML='<p style="color:#8a6b6f;text-align:center;padding:10px">لسه مفيش طلبات</p>';return;}
+  if(!list.length){box.innerHTML='<p style="color:#8a6b6f;text-align:center;padding:10px">'+(q?"مفيش نتيجة":OTAB==="pending"?"مفيش طلبات جديدة 🎉":"مفيش طلبات هنا")+'</p>';return;}
   list.forEach(x=>{
     const d=document.createElement("div");d.className="ord";
     const top=document.createElement("div");top.className="top";
