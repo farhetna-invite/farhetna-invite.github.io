@@ -41,16 +41,23 @@ function keyOf(n){return ORIG.has(n)?ORIG.get(n):trim(n.nodeValue)}
 function styleEl(el,st,doc){
   if(!el||!el.style)return;
   if(!BASE.has(el))BASE.set(el,{f:el.style.fontFamily,c:el.style.color,z:el.style.fontSize,
-    px:parseFloat((doc.defaultView||window).getComputedStyle(el).fontSize)||0,webkit:el.style.webkitTextFillColor,bg:el.style.backgroundImage});
+    px:parseFloat((doc.defaultView||window).getComputedStyle(el).fontSize)||0,webkit:el.style.webkitTextFillColor,bg:el.style.backgroundImage,tr:el.style.translate,d:el.style.display});
   var b=BASE.get(el);
   if(st&&st.f){loadFont(doc,st.f);el.style.fontFamily='"'+st.f+'",'+(b.f||"serif")}else el.style.fontFamily=b.f;
   if(st&&st.c){el.style.color=st.c;el.style.webkitTextFillColor=st.c;el.style.backgroundImage="none"}
   else{el.style.color=b.c;el.style.webkitTextFillColor=b.webkit;el.style.backgroundImage=b.bg}
   if(st&&st.z&&st.z!==1&&b.px)el.style.fontSize=(b.px*st.z).toFixed(1)+"px";else el.style.fontSize=b.z;
+  /* moved by hand: offsets are kept as a share of the screen width so they fit every phone */
+  if(st&&(st.x||st.y)){var vw=(doc.defaultView||window).innerWidth||390;
+    if((doc.defaultView||window).getComputedStyle(el).display==="inline")el.style.display="inline-block";
+    el.style.translate=((st.x||0)*vw).toFixed(1)+"px "+((st.y||0)*vw).toFixed(1)+"px"}
+  else{el.style.translate=b.tr;el.style.display=b.d}
 }
 
 function apply(root,look){
   if(!root||!look)return;var doc=root.ownerDocument||root,t=look.t||{},s=look.s||{};
+  /* while the bride is still choosing, show her draft on top of what is saved */
+  var dr=look.__draft;if(dr){t=Object.assign({},t);s=Object.assign({},s);if(dr.t!==dr.k)t[dr.k]=dr.t;else delete t[dr.k];s[dr.k]=dr.s}
   texts(root,function(n){var k=keyOf(n);
     if(Object.prototype.hasOwnProperty.call(t,k)){ORIG.set(n,k);var v=n.nodeValue,lead=v.match(/^\s*/)[0],tail=v.match(/\s*$/)[0],nv=lead+t[k]+tail;if(v!==nv)n.nodeValue=nv}
     else if(ORIG.has(n)&&ORIG.get(n)!==trim(n.nodeValue)){/* an edit was undone */var o=ORIG.get(n);n.nodeValue=o;ORIG.delete(n)}
@@ -96,6 +103,8 @@ function editor(root,look,opts){
   '#flSheet .cc.pick{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}'+
   '#flSheet .sz{display:flex;align-items:center;gap:10px}#flSheet .sz button{width:42px;height:38px;border-radius:12px;border:1.5px solid #e2cfc4;background:#fff;font-size:18px;color:#4a262d;cursor:pointer}'+
   '#flSheet .acts{display:flex;gap:8px;margin-top:14px}#flSheet .acts button{flex:1;border:0;border-radius:14px;padding:12px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}'+
+  '#flMove{position:fixed;z-index:2147483602;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));background:rgba(255,251,245,.97);border-radius:16px;padding:10px 12px;display:none;align-items:center;gap:10px;font-size:14px;box-shadow:0 8px 22px -10px rgba(40,10,15,.6)}'+
+  '#flMove.on{display:flex}#flMove span{flex:1}#flMove button{border:0;border-radius:12px;padding:10px 16px;background:#1e6b34;color:#fff;font-weight:700;font-size:15px;font-family:inherit}'+
   '#flSheet .ok{background:#1e6b34;color:#fff}#flSheet .rs{background:#f3e3dd;color:#6d1f2f}#flSheet .cx{background:#eee;color:#555}';
   doc.head.appendChild(css);
   var btn=doc.createElement("button");btn.type="button";btn.id="flBtn";btn.className="fl-ui";btn.textContent="✏️ عدّلي على الدعوة";
@@ -104,9 +113,12 @@ function editor(root,look,opts){
   sh.innerHTML='<h4>✏️ عدّلي الكلام ده</h4><textarea id="flTx" dir="auto"></textarea>'+
     '<div class="lb">الخط</div><div class="row" id="flF"></div>'+
     '<div class="lb">اللون</div><div class="row" id="flC"></div>'+
+    '<div class="lb">المكان</div><div class="sz"><button type="button" id="flMv" style="width:auto;padding:0 14px;font-size:15px">✥ حرّكيه بإيدك</button><button type="button" id="flMv0" style="width:auto;padding:0 12px;font-size:13px">مكانه الأصلي</button></div>'+
     '<div class="lb">الحجم</div><div class="sz"><button type="button" id="flM">−</button><b id="flZ">100%</b><button type="button" id="flP">+</button></div>'+
     '<div class="acts"><button type="button" class="ok" id="flOk">حفظ ✓</button><button type="button" class="rs" id="flRs">رجّعيه للأصل</button><button type="button" class="cx" id="flCx">إلغاء</button></div>';
-  doc.body.appendChild(btn);doc.body.appendChild(bar);doc.body.appendChild(sh);
+  var mv=doc.createElement("div");mv.id="flMove";mv.className="fl-ui";
+  mv.innerHTML='<span>اسحبي بصباعك في أي حتة على الشاشة، والكلام هيتحرك معاكِ ✥</span><button type="button" id="flMvOk">تم ✓</button>';
+  doc.body.appendChild(btn);doc.body.appendChild(bar);doc.body.appendChild(sh);doc.body.appendChild(mv);
   var $=function(i){return doc.getElementById(i)};
   FONTS.forEach(function(f){if(f.f)loadFont(doc,f.f);var b=doc.createElement("button");b.type="button";b.className="fc";b.dataset.f=f.f;
     b.innerHTML='<span style="font-family:'+(f.f?"'"+f.f+"'":"inherit")+'">فرحتنا Ab</span><small>'+f.n+'</small>';$("flF").appendChild(b)});
@@ -139,25 +151,36 @@ function editor(root,look,opts){
     [].forEach.call($("flC").querySelectorAll("button"),function(b){b.classList.toggle("on",(st.c||"")===b.dataset.c)});
     $("flZ").textContent=Math.round((st.z||1)*100)+"%";
     $("flTx").style.fontFamily=st.f?"'"+st.f+"',inherit":"inherit"}
-  function preview(){var tmp={t:Object.assign({},look.t),s:Object.assign({},look.s)};tmp.t[cur.k]=$("flTx").value.trim()||cur.k;tmp.s[cur.k]=st;apply(root,tmp)}
+  function preview(){look.__draft={k:cur.k,t:$("flTx").value.replace(/\s+/g," ").trim()||cur.k,s:st};apply(root,look)}
   function open(n){var k=keyOf(n);cur={n:n,k:k};st=Object.assign({},look.s[k]||{});
     $("flTx").value=Object.prototype.hasOwnProperty.call(look.t,k)?look.t[k]:k;mark(n.parentNode);syncUi();sh.classList.add("on");
     setTimeout(function(){try{$("flTx").focus()}catch(e){}},260)}
-  function close(){sh.classList.remove("on");mark(null);cur=null;apply(root,look)}
+  function close(){delete look.__draft;sh.classList.remove("on");mark(null);cur=null;apply(root,look)}
   /* a tap on words opens the editor; a tap anywhere else works as usual (so the invitation still opens) */
   function block(e){e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation()}
-  doc.addEventListener("click",function(e){if(!on||ui(e.target))return;var n=nodeAt(e);if(!n)return;e.preventDefault();block(e);open(n)},true);
-  ["pointerdown","touchstart","mousedown","pointerup","touchend","mouseup"].forEach(function(ev){doc.addEventListener(ev,function(e){if(on&&!ui(e.target)&&nodeAt(e))block(e)},{capture:true,passive:true})});
+  doc.addEventListener("click",function(e){if(!on||ui(e.target))return;if(moving){e.preventDefault();block(e);return}var n=nodeAt(e);if(!n)return;e.preventDefault();block(e);open(n)},true);
+  ["pointerdown","touchstart","mousedown","pointerup","touchend","mouseup"].forEach(function(ev){doc.addEventListener(ev,function(e){if(on&&!moving&&!ui(e.target)&&nodeAt(e))block(e)},{capture:true,passive:true})});
   $("flF").addEventListener("click",function(e){var b=e.target.closest(".fc");if(!b)return;st.f=b.dataset.f||"";syncUi();preview()});
   $("flC").addEventListener("click",function(e){var b=e.target.closest("button.cc");if(!b)return;st.c=b.dataset.c||"";syncUi();preview()});
   $("flPick").addEventListener("input",function(){st.c=this.value;syncUi();preview()});
   $("flM").onclick=function(){st.z=Math.max(.5,Math.round(((st.z||1)-.1)*10)/10);syncUi();preview()};
   $("flP").onclick=function(){st.z=Math.min(2.5,Math.round(((st.z||1)+.1)*10)/10);syncUi();preview()};
   $("flTx").addEventListener("input",preview);
+  /* move by hand */
+  var moving=false,last=null;
+  $("flMv").onclick=function(){moving=true;sh.classList.remove("on");mv.classList.add("on");bar.classList.remove("on");doc.documentElement.style.touchAction="none";doc.body.style.touchAction="none"};
+  $("flMv0").onclick=function(){delete st.x;delete st.y;preview()};
+  $("flMvOk").onclick=function(e){e.stopPropagation();moving=false;last=null;mv.classList.remove("on");sh.classList.add("on");bar.classList.add("on");doc.documentElement.style.touchAction="";doc.body.style.touchAction=""};
+  function pt(e){var q=e.touches&&e.touches[0]?e.touches[0]:e;return[q.clientX,q.clientY]}
+  function mdown(e){if(!moving||(e.target.closest&&e.target.closest("#flMove")))return;last=pt(e);e.stopPropagation();if(e.cancelable)e.preventDefault()}
+  function mmove(e){if(!moving||!last)return;var p=pt(e),vw=win.innerWidth||390;st.x=Math.round(((st.x||0)+(p[0]-last[0])/vw)*1000)/1000;st.y=Math.round(((st.y||0)+(p[1]-last[1])/vw)*1000)/1000;last=p;preview();e.stopPropagation();if(e.cancelable)e.preventDefault()}
+  function mup(){last=null}
+  doc.addEventListener("touchstart",mdown,{capture:true,passive:false});doc.addEventListener("touchmove",mmove,{capture:true,passive:false});doc.addEventListener("touchend",mup,true);
+  doc.addEventListener("mousedown",mdown,true);doc.addEventListener("mousemove",mmove,true);doc.addEventListener("mouseup",mup,true);
   $("flCx").onclick=close;
   $("flRs").onclick=function(){if(!cur)return;delete look.t[cur.k];delete look.s[cur.k];close();emit(null)};
   $("flOk").onclick=function(){if(!cur)return;var k=cur.k,v=$("flTx").value.replace(/\s+/g," ").trim()||k;
-    var clean={};if(st.f)clean.f=st.f;if(st.c)clean.c=st.c;if(st.z&&st.z!==1)clean.z=st.z;
+    var clean={};if(st.f)clean.f=st.f;if(st.c)clean.c=st.c;if(st.z&&st.z!==1)clean.z=st.z;if(st.x)clean.x=st.x;if(st.y)clean.y=st.y;
     var field=null;for(var f in fields){if(fields[f]&&trim(fields[f])===k){field=f;break}}
     if(field&&v!==k){
       /* a real detail (name, seal letters, sentence…): change it everywhere and tell the studio */
