@@ -64,6 +64,14 @@ a.l{color:#6d1f2f;direction:ltr;display:inline-block}
 </div>
 
 <div id="panel" hidden>
+  <div class="card">
+    <h3 style="color:#6d1f2f;margin-bottom:4px">الطلبات الجديدة <span id="pend" class="tag free"></span></h3>
+    <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">الدعوة مش هتظهر للضيوف غير لما تضغطي ✅. افتحي InstaPay واتأكدي إن التحويل وصل: لو تمام اضغطي ✅ والدعوة تتفعّل، ولو مش موجود اضغطي ❌.</p>
+    <input id="osearch" type="search" placeholder="🔎 دوّري باسم العروسة أو رقم موبايلها" style="margin-bottom:8px">
+    <div class="otabs" id="otabs"><button type="button" data-t="pending" class="on">⏳ جديدة <b id="tc_pending"></b></button><button type="button" data-t="approved">✅ مقبولة <b id="tc_approved"></b></button><button type="button" data-t="rejected">❌ مرفوضة <b id="tc_rejected"></b></button></div>
+    <div id="orders"></div>
+  </div>
+
   <div class="card" id="magCard">
     <h3 style="color:#0f2a22;margin-bottom:4px">📖 My Magazine <span id="gpend" class="tag free"></span></h3>
     <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">المجلة مش بتتنشر غير لما تضغطي ✅. بعد النشر العميلة تقدر تعدّل ٧ أيام، وبعدها المجلة تفضل للمشاهدة بس.</p>
@@ -74,13 +82,6 @@ a.l{color:#6d1f2f;direction:ltr;display:inline-block}
     <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">الألبوم مش هيستقبل صور غير لما تضغطي ✅. لينك الضيوف بيرفع بس، والصور نفسها مش بتظهر هنا (خصوصية العروسين).</p>
     <div id="mpass" hidden><label for="mpw">باسورد الألبومات</label><input id="mpw" type="password" autocomplete="off"><button class="btn p" id="mgo" style="background:#3c4733">دخول الألبومات</button></div>
     <div id="mems"></div><div class="err" id="merr"></div>
-  </div>
-  <div class="card">
-    <h3 style="color:#6d1f2f;margin-bottom:4px">الطلبات الجديدة <span id="pend" class="tag free"></span></h3>
-    <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">الدعوة مش هتظهر للضيوف غير لما تضغطي ✅. افتحي InstaPay واتأكدي إن التحويل وصل: لو تمام اضغطي ✅ والدعوة تتفعّل، ولو مش موجود اضغطي ❌.</p>
-    <input id="osearch" type="search" placeholder="🔎 دوّري باسم العروسة أو رقم موبايلها" style="margin-bottom:8px">
-    <div class="otabs" id="otabs"><button type="button" data-t="pending" class="on">⏳ جديدة <b id="tc_pending"></b></button><button type="button" data-t="approved">✅ مقبولة <b id="tc_approved"></b></button><button type="button" data-t="rejected">❌ مرفوضة <b id="tc_rejected"></b></button></div>
-    <div id="orders"></div>
   </div>
   <div class="card">
     <h3 style="color:#6d1f2f;margin-bottom:4px">🎁 أكواد التفعيل والباقات</h3>
