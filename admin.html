@@ -72,12 +72,12 @@ a.l{color:#6d1f2f;direction:ltr;display:inline-block}
     <div id="orders"></div>
   </div>
 
-  <div class="card" id="magCard">
+  <div class="card fold shut" id="magCard">
     <h3 style="color:#0f2a22;margin-bottom:4px">📖 My Magazine <span id="gpend" class="tag free"></span></h3>
     <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">المجلة مش بتتنشر غير لما تضغطي ✅. بعد النشر العميلة تقدر تعدّل ٧ أيام، وبعدها المجلة تفضل للمشاهدة بس.</p>
     <div id="mags"></div><div class="err" id="gerr"></div>
   </div>
-  <div class="card" id="memCard">
+  <div class="card fold shut" id="memCard">
     <h3 style="color:#3c4733;margin-bottom:4px">📸 ألبومات الذكريات <span id="mpend" class="tag free"></span></h3>
     <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">الألبوم مش هيستقبل صور غير لما تضغطي ✅. لينك الضيوف بيرفع بس، والصور نفسها مش بتظهر هنا (خصوصية العروسين).</p>
     <div id="mpass" hidden><label for="mpw">باسورد الألبومات</label><input id="mpw" type="password" autocomplete="off"><button class="btn p" id="mgo" style="background:#3c4733">دخول الألبومات</button></div>
@@ -140,6 +140,9 @@ async function srcTag(code,el){
   }catch(e){el.remove();}
 }
 let ORDERS=[],OTAB="pending";
+/* the magazine and memories cards stay folded under the orders; tap the title to open */
+(function(){const st=document.createElement("style");st.textContent=".fold>h3{cursor:pointer;position:relative;padding-inline-end:26px}.fold>h3:after{content:'▾';position:absolute;inset-inline-end:2px;top:0;color:#8a6b6f;transition:.2s}.fold.shut>h3:after{transform:rotate(90deg)}.fold.shut>:not(h3){display:none!important}";document.head.appendChild(st);
+  document.addEventListener("click",e=>{const h=e.target.closest(".fold>h3");if(h)h.parentNode.classList.toggle("shut");});})();
 (function(){const st=document.createElement("style");st.textContent=".otabs{display:flex;gap:6px;margin:0 0 10px}.otabs button{flex:1;border:1.5px solid #e2cfc4;background:#fff;border-radius:12px;padding:10px 4px;font:inherit;font-size:.88rem;color:#6d1f2f;cursor:pointer}.otabs button.on{background:#6d1f2f;border-color:#6d1f2f;color:#fff}.otabs b{display:inline-block;min-width:18px;font-size:.78rem;background:rgba(0,0,0,.08);border-radius:99px;padding:0 6px;margin-inline-start:3px}.otabs button.on b{background:rgba(255,255,255,.22)}";document.head.appendChild(st);})();
 document.addEventListener("click",e=>{const b=e.target.closest("#otabs button");if(!b)return;OTAB=b.dataset.t;document.querySelectorAll("#otabs button").forEach(x=>x.classList.toggle("on",x===b));drawOrders();});
 function drawOrders(){const all=ORDERS;const q=($("osearch").value||"").trim();const qd=q.replace(/\D/g,"");
