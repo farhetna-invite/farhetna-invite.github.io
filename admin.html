@@ -82,13 +82,25 @@ a.l{color:#6d1f2f;direction:ltr;display:inline-block}
     <div id="orders"></div>
   </div>
   <div class="card">
+    <h3 style="color:#6d1f2f;margin-bottom:4px">🎁 أكواد التفعيل والباقات</h3>
+    <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">بعد ما التحويل يوصل: اختاري الباقة، وهيتعمل كود لكل دعوة. العميلة بتعمل دعوتها وتكتب الكود في «معاكي كود تفعيل من فرحتنا؟»، والدعوة بتتنشر علطول من غير ما تكلمك. كل كود لدعوة واحدة.</p>
+    <label for="ncount">الباقة</label>
+    <select id="ncount" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid #e2cfc4;font:inherit;margin-bottom:8px;background:#fff">
+      <option value="1">دعوة واحدة (كود واحد)</option>
+      <option value="5">الأساسية · ٥ دعوات (٥ أكواد)</option>
+      <option value="10">المتقدمة · ١٠ دعوات (١٠ أكواد)</option>
+      <option value="50">الاحترافية · ٥٠ دعوة (٥٠ كود)</option>
+      <option value="x">عدد تاني…</option>
+    </select>
     <label for="note">اسم العميلة (علشان تفتكريها)</label>
     <input id="note" placeholder="مثلاً: مليكة – فرح ١٥ أبريل">
-    <button class="btn p" id="newc">اعملي كود جديد ✨</button>
+    <label for="nphone">موبايل العميلة (اختياري، عشان نفتح واتساب عليها علطول)</label>
+    <input id="nphone" inputmode="tel" placeholder="مثلاً 01012345678 أو +49…">
+    <button class="btn p" id="newc">اعملي الأكواد ✨</button>
     <div id="out" hidden>
-      <div class="code" id="codeOut"></div>
-      <button class="btn g" id="copyc">انسخي الكود</button>
-      <a class="btn w" id="sendc" target="_blank" rel="noopener">ابعتيه للعميلة على واتساب</a>
+      <div class="code" id="codeOut" style="white-space:pre-line;direction:ltr;text-align:center;line-height:1.9"></div>
+      <button class="btn g" id="copyc">انسخي الأكواد</button>
+      <a class="btn w" id="sendc" target="_blank" rel="noopener">ابعتيها للعميلة على واتساب 💬</a>
     </div>
     <div class="err" id="perr"></div>
   </div>
@@ -288,19 +300,26 @@ $("go").onclick=()=>{PASS=$("pw").value;enter();};
 $("pw").addEventListener("keydown",e=>{if(e.key==="Enter"){PASS=$("pw").value;enter();}});
 if(PASS)enter();
 
+function waTo(p){let d=(p||"").replace(/\D/g,"");if(!d)return"";if(/^\s*(\+|00)/.test(p))return d.replace(/^00/,"");if(/^01\d{9}$/.test(d))return"2"+d;return d;}
 $("newc").onclick=async()=>{
-  $("perr").textContent="";$("newc").disabled=true;
+  $("perr").textContent="";let n=$("ncount").value;if(n==="x"){n=prompt("كام دعوة؟","20");if(!n)return;}n=Math.max(1,Math.min(200,parseInt(n)||1));
+  const nm=$("note").value.trim();if(n>1&&!nm){$("perr").textContent="اكتبي اسم العميلة الأول عشان تعرفي الباقة بتاعة مين";return;}
+  const b=$("newc");b.disabled=true;const codes=[];
   try{
-    const r=await SB.rpc("admin_new_code",{p_pass:PASS,p_note:$("note").value});
-    if(r.error)throw r.error;
-    $("codeOut").textContent=r.data;$("out").hidden=false;
-    const msg=`أهلاً 🤍 ده كود تفعيل دعوتك من فرحتنا:\n${r.data}\n\nادخلي على ${SITE}studio.html واعملي دعوتك، وبعدين اضغطي «احصلي على لينك دعوتك» واكتبي الكود.\nولو حبيتي تعدّلي بعدين، اضغطي «عندك كود؟ عدّلي دعوتك» واكتبي نفس الكود.`;
-    $("sendc").href="https://wa.me/?text="+encodeURIComponent(msg);
-    $("note").value="";load();
-  }catch(e){$("perr").textContent="ماقدرناش نعمل كود، جربي تاني";}
-  finally{$("newc").disabled=false;}
+    for(let i=1;i<=n;i++){b.textContent=n>1?`بيتعمل ${i} من ${n}…`:"بيتعمل…";
+      const r=await SB.rpc("admin_new_code",{p_pass:PASS,p_note:n>1?`${nm} · باقة ${n} (${i}/${n})`:nm});
+      if(r.error)throw r.error;codes.push(r.data);}
+  }catch(e){$("perr").textContent=codes.length?`اتعمل ${codes.length} كود بس، حصلت مشكلة. الأكواد اللي اتعملت تحت، واعملي الباقي تاني.`:"ماقدرناش نعمل الأكواد، جربي تاني";}
+  finally{b.disabled=false;b.textContent="اعملي الأكواد ✨";}
+  if(!codes.length)return;
+  $("codeOut").textContent=codes.join("\n");$("out").hidden=false;
+  const how=`\n\nإزاي تستخدميه:\n١. ادخلي ${SITE}studio.html واختاري التصميم واعملي الدعوة\n٢. في الآخر اضغطي «معاكي كود تفعيل من فرحتنا؟» واكتبي الكود\n٣. الدعوة هتتنشر علطول 🎉\n\nولو حبيتي تعدّلي بعدين، ادخلي بنفس الكود من «عملتي دعوتك قبل كده؟ عدّليها من هنا ✏️».`;
+  const msg=codes.length===1?`أهلاً${nm?" "+nm:""} 🤍 ده كود تفعيل دعوتك من فرحتنا:\n${codes[0]}${how}`
+    :`أهلاً${nm?" "+nm:""} 🤍 باقتك من فرحتنا جاهزة: ${codes.length} دعوات 💌\nكل كود من دول لدعوة واحدة:\n\n${codes.map((c,i)=>`${i+1}. ${c}`).join("\n")}${how}\n\nخلّي الأكواد عندك ومتبعتيهاش لحد غير اللي هتعمليله دعوة.`;
+  $("sendc").href="https://wa.me/"+waTo($("nphone").value)+"?text="+encodeURIComponent(msg);
+  $("note").value="";try{load();}catch(e){}
 };
-$("copyc").onclick=async()=>{try{await navigator.clipboard.writeText($("codeOut").textContent);$("copyc").textContent="اتنسخ ✅";setTimeout(()=>$("copyc").textContent="انسخي الكود",1500);}catch(e){}};
+$("copyc").onclick=async()=>{try{await navigator.clipboard.writeText($("codeOut").textContent);$("copyc").textContent="اتنسخ ✅";setTimeout(()=>$("copyc").textContent="انسخي الأكواد",1500);}catch(e){}};
 </script>
 </body>
 </html>
