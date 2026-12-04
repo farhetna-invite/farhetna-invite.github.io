@@ -10,7 +10,7 @@ try{
     raw=JSON.parse(decodeURIComponent(escape(atob(b))));mode="live";}
   else if(/[#&]k=preview/.test(h)){raw=JSON.parse(sessionStorage.getItem("farhetna_preview")||"null");mode=raw?"preview":null;}
 }catch(e){raw=null;mode=null}
-window.farhetnaMode=mode;            // "live" (guest link) · "preview" (studio) · null (public demo)
+window.farhetnaMode=mode;window.__fhRaw=raw;            // "live" (guest link) · "preview" (studio) · null (public demo)
 
 var AD="٠١٢٣٤٥٦٧٨٩";
 function toEn(s){return String(s||"").replace(/[٠-٩]/g,function(d){return AD.indexOf(d)})}
@@ -280,4 +280,21 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
     var show=function(){b.classList.add("on")};document.addEventListener("pointerdown",function(){setTimeout(show,4500)},{once:true});setTimeout(show,9000);
   }
   if(document.readyState==="complete")go();else addEventListener("load",go);
+})();
+
+/* المحرر المباشر: تعديلات العروسة (كلام/خط/لون/حجم) على الدعوة، والمحرر نفسه في المعاينة */
+(function(){
+  var raw=window.__fhRaw,mode=window.farhetnaMode;if(!raw)return;
+  var inFrame=false;try{inFrame=window.top!==window.self}catch(e){inFrame=true}
+  var edit=mode==="preview"&&inFrame;if(!raw.look&&!edit)return;
+  var look=raw.look&&typeof raw.look==="object"?raw.look:{t:{},s:{}};
+  var F=["groom","bride","groomEn","brideEn","mono","intro","venue","addr","venueEn","closing","poem","bism","notes","dressNote","gift","story","kind"];
+  function go(){var L=window.FarhetnaLook;if(!L)return;
+    L.watch(document.body,look);
+    if(edit){var fields={};F.forEach(function(k){if(typeof raw[k]==="string"&&raw[k].trim())fields[k]=raw[k]});
+      L.editor(document.body,look,{fields:fields,onMode:function(v){try{parent.postMessage({fl:2,on:v},location.origin)}catch(e){}},onChange:function(l,ch){
+        try{raw.look=l;if(ch)raw[ch.field]=ch.value;sessionStorage.setItem("farhetna_preview",JSON.stringify(raw))}catch(e){}
+        try{parent.postMessage({fl:1,look:l,change:ch},location.origin)}catch(e){}}})}}
+  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=1";sc.onload=go;document.head.appendChild(sc)}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 })();
