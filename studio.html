@@ -3661,7 +3661,7 @@ async function uploadSong(slug){
   let last=null;
   const tries=[...new Set([type,customFile.type,"audio/mp3","audio/x-m4a","audio/mp4","audio/mpeg","application/octet-stream"].filter(Boolean))].map(ct=>["songs",ct]);
   for(const [bucket,ct] of tries){
-    try{const up=await SB.storage.from(bucket).upload(path,customFile,{contentType:ct,upsert:true});
+    try{const up=await SB.storage.from(bucket).upload(path,customFile,{contentType:ct,upsert:false});
       if(!up.error){edit.songUrl=SB.storage.from(bucket).getPublicUrl(path).data.publicUrl;customFile=null;return;}
       last=last||up.error;}catch(e){last=last||e;}
   }
