@@ -30,8 +30,8 @@ html,body{height:100%;background:#3a0a14;overflow:hidden}
 #env img,#env .lay{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
 /* the light inside the envelope: warm and soft, brightest at the mouth of the opening */
 #inside{left:0;top:0;width:941px;height:1672px;opacity:0;
-  background:radial-gradient(ellipse 34% 22% at 50% 56%,rgba(255,251,238,1) 0%,rgba(255,238,200,.9) 38%,rgba(255,220,160,0) 100%),
-    radial-gradient(ellipse 85% 72% at 50% 50%,#f8e2b2 0%,#e8b86c 30%,#b8702e 58%,#5a1a12 85%,#3a0a10 100%)}
+  background:radial-gradient(ellipse 16% 12% at 50% 54.2%,#fffef6 0%,rgba(255,248,210,.95) 40%,rgba(255,236,150,0) 100%),
+    radial-gradient(ellipse 60% 46% at 50% 50%,#fff2b8 0%,#ffd75e 30%,#f0b030 55%,#b8661c 80%,#6a2410 100%)}
 #fshade{left:0;top:0;width:941px;height:1672px;opacity:0;background:linear-gradient(180deg,rgba(30,2,8,.7),rgba(30,2,8,.25) 30%,rgba(30,2,8,0) 48%)}
 #base,#baseL{left:0;top:0;width:941px;height:1672px}
 /* at rest the embossing is wine on wine; the light turns it copper */
@@ -42,10 +42,10 @@ html,body{height:100%;background:#3a0a14;overflow:hidden}
 #glint{left:0;top:0;width:941px;height:1672px;opacity:0;mix-blend-mode:screen}
 #under{left:250px;top:860px;width:440px;height:300px;opacity:0;border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,240,205,.95),rgba(255,214,150,.55) 45%,rgba(255,190,110,0) 100%)}
-#sun{left:-200px;top:-200px;width:1341px;height:2072px;opacity:0;transform-origin:50% 54%;
+#sun{left:-200px;top:-200px;width:1341px;height:2072px;opacity:0;transform-origin:50% 53.5%;
   background:repeating-conic-gradient(from 0deg at 50% 54%,rgba(255,232,180,0) 0deg,rgba(255,232,180,.16) 5deg,rgba(255,232,180,0) 11deg,rgba(255,232,180,.07) 15deg,rgba(255,232,180,0) 19deg);
   -webkit-mask:radial-gradient(ellipse 48% 40% at 50% 54%,#000 0%,rgba(0,0,0,.55) 45%,transparent 80%);mask:radial-gradient(ellipse 48% 40% at 50% 54%,#000 0%,rgba(0,0,0,.55) 45%,transparent 80%)}
-#haze{left:0;top:0;width:941px;height:1672px;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 42% 28% at 50% 54%,rgba(255,238,205,.8) 0%,rgba(255,222,170,.35) 45%,rgba(255,210,150,0) 80%)}
+#haze{left:0;top:0;width:941px;height:1672px;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 26% 16% at 50% 54.4%,rgba(255,246,200,.95) 0%,rgba(255,224,130,.45) 45%,rgba(255,200,90,0) 85%),radial-gradient(ellipse 60% 45% at 50% 50%,rgba(255,210,110,.28),rgba(255,200,90,0) 80%)}
 #topWrap{left:0;top:0;width:941px;height:1011px;transform-origin:50% 0;transform-style:preserve-3d}
 #top,#topL{left:0;top:0;width:941px;height:922px}
 #seal,#emblem{left:315px;top:700px;width:320px;height:345px}
@@ -56,7 +56,7 @@ html,body{height:100%;background:#3a0a14;overflow:hidden}
 @keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
 #tap{position:fixed;inset:0;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .8s ease}
-#flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 70% 55% at 50% 56%,#fffcf4 0%,#fdf1d8 40%,#f6dfae 75%,#eccb8e 100%)}
+#flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 70% 55% at 50% 54%,#fffffa 0%,#fffbe2 35%,#fff0a8 70%,#f9dc70 100%)}
 #white{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 90% 70% at 50% 50%,#fffaf2,#f5efe6 80%)}
 
 /* 1 · the seal is pressed, warm light starts to leak between the folds, the camera leans in */
@@ -284,9 +284,9 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
     <img id="base" src="img/base_w.webp" alt=""><img id="baseL" class="lit" src="img/base_l.webp" alt="">
     <img id="left" src="img/left_w.webp" alt=""><img id="leftL" class="lit" src="img/left_l.webp" alt="">
     <img id="right" src="img/right_w.webp" alt=""><img id="rightL" class="lit" src="img/right_l.webp" alt="">
-    <img id="bottom" src="img/bottom_w.webp" alt=""><img id="bottomL" class="lit" src="img/bottom_l.webp" alt="">
+    <img id="bottom" src="img/bottom2_w.webp" alt=""><img id="bottomL" class="lit" src="img/bottom2_l.webp" alt="">
     <div id="sun" class="lay"></div>
-    <img id="glint" src="img3/glint2.webp" alt="">
+    <img id="glint" src="img3/glint3.webp" alt="">
     <div id="under" class="lay"></div>
     <div id="haze" class="lay"></div>
     <div id="topWrap" class="lay">
