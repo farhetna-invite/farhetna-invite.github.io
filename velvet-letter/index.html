@@ -304,9 +304,9 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
   <section id="hero">
     <div class="lbl" id="kindT"></div>
     <div id="estage" aria-hidden="true">
-      <img id="hBack" src="img2/hback.webp" alt="">
+      <img id="hBack" src="img2/hback.webp" alt="" data-fl-b="vlt-env-back">
       <div id="hPh"><div class="ph"><div class="pi" id="heroPh" data-fl-b="vlt-photo"></div></div></div>
-      <img id="hFront" src="img2/hfront.webp" alt="">
+      <img id="hFront" src="img2/hfront.webp" alt="" data-fl-b="vlt-env-front">
     </div>
     <div id="names"><div class="n" id="nG"></div><span class="amp">&amp;</span><div class="n" id="nB"></div></div>
   </section>
@@ -426,6 +426,8 @@ var D={groom:"أحمد",bride:"هبة",kind:"كتب كتاب",heroLabel:"كتب 
   showProgram:true,program:[{at:"19:00",t:"الاستقبال"},{at:"20:00",t:"كتب الكتاب"},{at:"21:00",t:"العشاء"},{at:"22:00",t:"الحفلة"}],
   showWishes:true,showWishList:true,showGift:true,giftNote:"حضوركم هو أجمل هدية لنا، ولمن يحب أن يشاركنا فرحتنا بهدية",giftUrl:"#gift",music:""};
 var LIVE=window.farhetnaData&&farhetnaData("vlt");if(LIVE){for(var k in LIVE)D[k]=LIVE[k]}
+/* a picture that was put on the whole envelope by mistake (older editor) goes into the photo card instead */
+try{var LK=window.__fhRaw&&window.__fhRaw.look;if(LK&&LK.b)for(var u in LK.b){if(/img2\/h(back|front)\.webp/.test(u)){if(LK.b[u]&&!LK.b["vlt-photo"])LK.b["vlt-photo"]=LK.b[u];delete LK.b[u]}}}catch(e){}
 
 var B=document.body,$=function(i){return document.getElementById(i)},E=$("env"),PV=!/farhetnainvite\.com$/.test(location.hostname);
 function txt(i,v){var e=$(i);if(e)e.textContent=v||""}
