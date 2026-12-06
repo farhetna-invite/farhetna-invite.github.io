@@ -1303,6 +1303,7 @@ body.inviting #builder{display:none}
 .payhelp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px;padding:10px 12px;border-radius:14px;text-decoration:none;font-size:13.5px;line-height:1.5;color:#4a1f29;background:#eef7ee;box-shadow:inset 0 0 0 1px rgba(37,163,90,.35)}
 .payhelp b{white-space:nowrap;color:#1d7a43;font-size:14px}
 .fl-editing .wz-cbar{display:none!important}
+.wz-fresh{display:inline-block;margin-top:8px;background:none;border:0;padding:4px 0;color:#8a5a63;font:inherit;font-size:.88rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -1548,7 +1549,7 @@ if(/[#&?]s=[a-z0-9-]+/i.test(location.hash+location.search)){document.write('<st
     <ol class="j7"><li><i>١</i>اختاري التصميم</li><li><i>٢</i>ضيفي تفاصيلك</li><li><i>٣</i>شوفي دعوتك</li><li><i>٤</i>أكدي الطلب</li></ol>
   </div>
   <div class="acctbar"><button class="acctbtn" id="acctBtn"><span class="av">👤</span><span id="acctTxt">تسجيل الدخول</span></button></div>
-  <div class="lk7"><button class="editcode" id="editCodeBtn">عملتي دعوتك قبل كده؟ عدّليها</button><span>·</span><a class="dfy" id="dfyLink" href="#" target="_blank" rel="noopener">عايزة نعملهالك إحنا؟ كلمينا واتساب</a></div>
+  <div class="lk7"><button class="editcode" id="editCodeBtn">عملتي دعوتك قبل كده؟ عدّليها</button><span>·</span><a class="dfy" id="dfyLink" href="#" target="_blank" rel="noopener">عايزة نعملهالك إحنا؟ كلمينا واتساب</a><span class="frSep" hidden>·</span><button class="editcode" id="freshBtn" type="button" hidden>ابدئي دعوة جديدة فاضية 🧹</button></div>
   <div id="gpBox" hidden><button class="btn ghost" id="rsBtn" type="button">ردود الحضور ✅</button><div class="gpw" id="rsWrap"></div><button class="btn ghost" id="gpBtn" type="button">صور الضيوف 📸</button><div class="gpw" id="gpWrap"></div><button class="btn ghost" id="vcBtn" type="button">رسايل الضيوف الصوتية 🎙️</button><div class="gpw" id="vcWrap"></div></div>
 
   <section class="card">
@@ -3829,6 +3830,13 @@ $("gpBtn").onclick=async()=>{const gw=$("gpWrap"),btn=$("gpBtn");if(gw.dataset.o
     rows.forEach(p=>{const u=SB.storage.from("photos").getPublicUrl(p.path).data.publicUrl;const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";
       a.style.backgroundImage=`url("${u}")`;const n=document.createElement("span");n.textContent=p.name||"";a.appendChild(n);g.appendChild(a);});gw.appendChild(g);}
   catch(e){gw.innerHTML='<p class="err" style="text-align:center">في مشكلة في الاتصال، جربي تاني</p>';}};
+/* start over: an empty invitation (clears the draft kept on this phone) */
+function freshStart(){if(!confirm("هتمسحي كل الكلام والصور اللي في الصفحة وتبدئي دعوة جديدة فاضية. الدعوات اللي اتبعتت قبل كده مش هتتأثر. تكمّلي؟"))return;
+  try{localStorage.removeItem("da3wati2");sessionStorage.removeItem("farhetna_preview");sessionStorage.removeItem("wz_step")}catch(e){}location.replace(location.pathname)}
+$("freshBtn").onclick=freshStart;
+(function(){let d=null;try{d=JSON.parse(localStorage.getItem("da3wati2")||"null")}catch(e){}
+  const has=!!(d&&((d.groom||"").trim()||(d.bride||"").trim()||(d.photos&&(d.photos.hero||(d.photos.album||[]).length))))||/[#&](p|s|c)=/.test(location.hash);
+  if(has){$("freshBtn").hidden=false;document.querySelector(".frSep").hidden=false}})();
 $("newInvBtn").onclick=()=>{closeM("acctMdl");edit.code=null;edit.slug=null;edit.songUrl=null;edit.src=null;$("linkBtn").textContent="شاركي الدعوة 💌";try{updNote()}catch(e){}window.scrollTo({top:0,behavior:"smooth"});toast("اختاري التصميم وابدئي 💌");};
 $("logoutBtn").onclick=async()=>{try{await SB.auth.signOut();}catch(e){}USER=null;showUser();closeM("acctMdl");toast("خرجتي من حسابك");};
 if(SB&&!/[#&](i|s)=/.test(location.hash)){SB.auth.getSession().then(r=>{USER=r.data&&r.data.session?r.data.session.user:null;showUser();}).catch(()=>{});
@@ -3942,7 +3950,7 @@ steps.tpl.appendChild(tplSec);
 const lk=B.querySelector(".lk7");if(lk)steps.tpl.appendChild(lk);
 
 /* ---------- step 1 ---------- */
-head("s1","الخطوة ١ من ٤","حكايتكم","نبدأ بأهم حاجة… أساميكم 🤍");
+head("s1","الخطوة ١ من ٤","حكايتكم","نبدأ بأهم حاجة… أساميكم 🤍");{const b=document.createElement("button");b.type="button";b.className="wz-fresh";b.textContent="🧹 ابدئي دعوة جديدة فاضية";b.onclick=()=>freshStart();steps.s1.querySelector(".wz-h").appendChild(b)}
 const s1=el("div","wz-body");steps.s1.appendChild(s1);
 const kl=B.querySelector('label[for="kind"]');s1.appendChild(kl);s1.appendChild($("kindChips"));s1.appendChild($("kind"));s1.appendChild($("hlWrap"));
 const nameRow=$("groom").closest(".row");s1.appendChild(nameRow);
