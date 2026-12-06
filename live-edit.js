@@ -77,7 +77,7 @@ function applyPics(root,b){
     if(!to){/* back to the original */
       if(el.dataset.flOld!=null){if(el.nodeName==="IMG"||el.nodeName==="VIDEO")el.src=el.dataset.flOld;else el.style.backgroundImage=el.dataset.flOld}
       var ov=el.__flVid;if(ov){ov.remove();el.__flVid=null;el.style.visibility=el.dataset.flVis||""}
-      delete el.dataset.flB;delete el.dataset.flOld;delete el.dataset.flNow;continue}
+      if(!el.hasAttribute("data-fl-fixed"))delete el.dataset.flB;delete el.dataset.flOld;delete el.dataset.flNow;continue}
     if(el.dataset.flNow===to.u)continue;
     if(el.dataset.flOld==null)el.dataset.flOld=(el.nodeName==="IMG"||el.nodeName==="VIDEO")?(el.getAttribute("src")||""):(el.style.backgroundImage||"");
     if(el.__flVid){el.__flVid.remove();el.__flVid=null;el.style.visibility=el.dataset.flVis||""}
