@@ -122,7 +122,8 @@ section{position:relative}
 #estage>*{position:absolute;left:0;top:0;width:900px;height:845px;transform:scale(var(--u));transform-origin:0 0}
 #hPh{left:0;top:0}
 #hPh .ph{position:absolute;left:315.4px;top:119.1px;width:405px;height:476px;transform:rotate(6.2deg);background:#fffdf9;box-shadow:0 2px 3px rgba(40,10,15,.25),0 14px 26px -8px rgba(40,10,15,.45)}
-#hPh .ph:after{content:"";position:absolute;inset:13px;background:var(--img) center/cover no-repeat #e9ddd0}
+#hPh .ph .pi{position:absolute;inset:13px;background:#efe6da center/cover no-repeat}
+#hBack,#hFront{pointer-events:none}
 #names{margin-top:2px}
 #names .n{font-family:"AmiriL",Amiri,serif;font-weight:700;color:#6d1f2f;font-size:clamp(42px,12.4vw,54px);line-height:1.2}
 #names .amp{display:block;font-family:"Cormorant",serif;color:#c9a463;font-size:30px;line-height:1;margin:2px 0}
@@ -304,7 +305,7 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
     <div class="lbl" id="kindT"></div>
     <div id="estage" aria-hidden="true">
       <img id="hBack" src="img2/hback.webp" alt="">
-      <div id="hPh"><div class="ph" id="heroPh"></div></div>
+      <div id="hPh"><div class="ph"><div class="pi" id="heroPh" data-fl-b="vlt-photo"></div></div></div>
       <img id="hFront" src="img2/hfront.webp" alt="">
     </div>
     <div id="names"><div class="n" id="nG"></div><span class="amp">&amp;</span><div class="n" id="nB"></div></div>
@@ -463,7 +464,8 @@ $("again").addEventListener("click",function(e){e.stopPropagation();T.forEach(cl
 var dd=new Date(D.date+"T12:00:00"),MON=dd.toLocaleDateString("ar-EG",{month:"long"}),DAY=dd.toLocaleDateString("ar-EG",{weekday:"long"}),YR=String(dd.getFullYear()),NUM=String(dd.getDate());
 function tm(v){if(!v)return"";var p=String(v).split(":"),h=+p[0];if(isNaN(h))return v;return(h%12||12)+":"+(p[1]||"00")+" "+(h<12?"صباحًا":"مساءً")}
 txt("kindT",String(D.heroLabel||"يوم الزفاف").replace(/([\u0628-\u0647\u064A\u0626\u0649])(?=[\u0621-\u064A])/g,function(m,c){return /[\u0629\u062F-\u0632]/.test(c)?c:c+"\u0640"}));txt("nG",D.groom);txt("nB",D.bride);txt("cG",D.groom);txt("cB",D.bride);
-if(D.photo)$("heroPh").style.setProperty("--img",'url("'+String(D.photo).replace(/"/g,"")+'")');
+if(!D.photo&&window.farhetnaMode==="preview")D.photo="img4/p1.jpg";
+if(D.photo)$("heroPh").style.backgroundImage='url("'+String(D.photo).replace(/"/g,"")+'")';
 txt("gF",D.groomFather);txt("gM",D.groomMother);txt("bF",D.brideFather);txt("bM",D.brideMother);
 (function(){var g=D.showParents!==false&&(D.groomFather||D.groomMother),b=D.showParents!==false&&(D.brideFather||D.brideMother),P=$("pars");
   [["gF",D.groomFather],["gM",D.groomMother],["bF",D.brideFather],["bM",D.brideMother]].forEach(function(x){if(!x[1])$(x[0]).style.display="none"});
