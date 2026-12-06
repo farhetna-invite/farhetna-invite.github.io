@@ -1544,7 +1544,7 @@ if(/[#&?]s=[a-z0-9-]+/i.test(location.hash+location.search)){document.write('<st
   <div class="hero7">
     <h2 class="h7" id="h7T">دعوة فرح تليق بحكايتكم</h2>
     <p class="s7" id="hdSub">اختاري تصميمك، ضيفي تفاصيل فرحك، وشاركيها مع حبايبك بلينك واحد.</p>
-    <div class="p7"><b>من ٢٥٠ جنيه</b><span>مرة واحدة · شوفي دعوتك قبل ما تدفعي</span></div>
+    <div class="p7"><b id="p7Price">٢٩٩ جنيه</b><span>مرة واحدة · شوفي دعوتك قبل ما تدفعي</span></div>
     <ol class="j7"><li><i>١</i>اختاري التصميم</li><li><i>٢</i>ضيفي تفاصيلك</li><li><i>٣</i>شوفي دعوتك</li><li><i>٤</i>أكدي الطلب</li></ol>
   </div>
   <div class="acctbar"><button class="acctbtn" id="acctBtn"><span class="av">👤</span><span id="acctTxt">تسجيل الدخول</span></button></div>
@@ -2688,7 +2688,7 @@ function applyMode(){const g=isBd(state.tpl)?"bd":isSb(state.tpl)?"sb":isRb(stat
     if(/العروسين|عروس|تجمع قلبين|خطوبتنا|عقد قراننا|ليلة الحنة|أحلى هدية|تنوّرها|لمشاركتها فرحتها/.test($("intro").value)||!$("intro").value.trim())$("intro").value=X.intro;
     if($("venue").value==="قاعة الياسمين")$("venue").value="";}
   else if(["عيد ميلاد","سبوع"].includes($("kind").value)){$("kind").value="حفل زفاف"}}
-function updNote(){const n=$("pNote");if(!n)return;let ed=false;try{ed=!!edit.code}catch(e){}
+function updNote(){{const b=$("p7Price");if(b){const P=priceOf({tpl:state.tpl}),E=document.documentElement.lang==="en";b.textContent=E?String(P).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("جنيه","EGP"):P}}const n=$("pNote");if(!n)return;let ed=false;try{ed=!!edit.code}catch(e){}
   const en=document.documentElement.lang==="en",pr=priceOf({tpl:state.tpl});n.hidden=ed;
   n.textContent=en?String(pr).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("جنيه","EGP")+" once · see it free before you pay":pr+" مرة واحدة · تشوفيها ببلاش قبل ما تدفعي";}
 new MutationObserver(()=>{try{updNote()}catch(e){}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
