@@ -32,7 +32,7 @@
       if (!d || d._disabled || d._pending || !DIR[d.tpl]) { location.replace(slow); return; }
       d = Object.assign({}, d); d._slug = slug;
       var b = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-      location.replace("/" + DIR[d.tpl] + "/index.html#d=" + b);
+      location.replace("/" + DIR[d.tpl] + "/index.html?v=20261206b#d=" + b);
     }).catch(function () { location.replace(slow); });
   } catch (e) { location.replace(slow); }
 })();
