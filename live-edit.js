@@ -73,7 +73,7 @@ function applyPics(root,b){
   for(var i=0;i<els.length;i++){var el=els[i];if(ui(el)||el.classList.contains("fl-vid"))continue;
     var k=el.dataset.flB||null;
     if(!k){if(!keys.length)continue;var p=picOf(el,doc);if(!p||!b[p.k])continue;k=p.k;el.dataset.flB=k}
-    var to=b[k];
+    var to=b[k];if(to&&el.dataset.flBad===to.u)to=null;
     if(!to){/* back to the original */
       if(el.dataset.flOld!=null){if(el.nodeName==="IMG"||el.nodeName==="VIDEO")el.src=el.dataset.flOld;else el.style.backgroundImage=el.dataset.flOld}
       var ov=el.__flVid;if(ov){ov.remove();el.__flVid=null;el.style.visibility=el.dataset.flVis||""}
@@ -93,8 +93,16 @@ function applyPics(root,b){
       else{var v2=vidFor(doc,to.u,"");v2.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none";
         if(win.getComputedStyle(el).position==="static")el.style.position="relative";el.style.isolation="isolate";el.style.backgroundImage="none";el.insertBefore(v2,el.firstChild);el.__flVid=v2}
     }
-    el.dataset.flNow=to.u}
+    el.dataset.flNow=to.u;guard(el,to,win)}
 }
+/* a swapped picture or video that cannot load must never leave a hole: put the design's own picture back */
+function guard(el,to,win){
+  function back(){if(el.dataset.flNow!==to.u)return;var ov=el.__flVid;if(ov){ov.remove();el.__flVid=null;el.style.visibility=el.dataset.flVis||""}
+    var o=el.dataset.flOld;if(o!=null){if(el.nodeName==="IMG")el.src=o;else if(el.nodeName==="VIDEO"){el.removeAttribute("poster");el.src=o;try{el.load()}catch(e){}}else{el.style.backgroundImage=o;el.style.isolation=""}}
+    el.dataset.flBad=to.u;el.dataset.flNow=""}
+  if(!to.v){var t=new win.Image();t.onerror=back;t.src=to.u;return}
+  var v=el.__flVid||(el.nodeName==="VIDEO"?el:null);if(!v)return;v.addEventListener("error",back);
+  setTimeout(function(){if(v.readyState<2&&!v.error)back()},9000)}
 
 function apply(root,look){
   if(!root||!look)return;var doc=root.ownerDocument||root,t=look.t||{},s=look.s||{};

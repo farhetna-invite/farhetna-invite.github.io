@@ -320,6 +320,6 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
       L.editor(document.body,look,{fields:fields,upload:upload,onMode:function(v){try{parent.postMessage({fl:2,on:v},location.origin)}catch(e){}},onChange:function(l,ch){
         try{raw.look=l;if(ch)raw[ch.field]=ch.value;sessionStorage.setItem("farhetna_preview",JSON.stringify(raw))}catch(e){}
         try{parent.postMessage({fl:1,look:l,change:ch},location.origin)}catch(e){}}})}}
-  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=5";sc.onload=go;document.head.appendChild(sc)}
+  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=6";sc.onload=go;document.head.appendChild(sc)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 })();
