@@ -179,11 +179,11 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
     /* designs that move screen by screen: the credit sits at the bottom of their last screen */
     var LAST={"blushing-garden":'section.page[data-k="thanks"]',"burgundy-bloom":"#s-thanks","pearl-silk":"#s-thanks","unwritten-story":"#s8"};
     var dir=(location.pathname.match(/\/([a-z-]+)\/(?:index\.html)?$/)||[])[1],sel=LAST[dir],host=sel&&document.querySelector(sel);
-    var st=document.createElement("style");st.textContent="#fhCredit{position:relative;z-index:5;text-align:center;padding:18px 12px calc(26px + env(safe-area-inset-bottom));font:600 13px/1.6 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;opacity:.8}#fhCredit a{color:inherit;text-decoration:underline;text-underline-offset:3px}#fhCredit.fh-abs{position:absolute;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));padding:8px 12px}";
+    var st=document.createElement("style");st.textContent="#fhCredit{position:relative;z-index:5;text-align:center;padding:14px 12px calc(22px + env(safe-area-inset-bottom));font:500 11.5px/1.6 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;opacity:.8}#fhCredit a{color:inherit;text-decoration:underline;text-underline-offset:3px}#fhCredit.fh-abs{position:absolute;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));padding:8px 12px}";
     document.head.appendChild(st);
     if(host){d.className="fh-abs";if(getComputedStyle(host).position==="static")host.style.position="relative";host.appendChild(d);}
     else if(LAST[dir])return;
-    else (document.querySelector("main")||document.body).appendChild(d);
+    else (document.querySelector("main")||(/^(velvet-letter|velvet-letter-v2|ahmed-heba|ahmed-heba-v2)$/.test(dir)&&document.getElementById("page"))||document.body).appendChild(d);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",put);else put();
 })();
@@ -264,8 +264,9 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
   function waOnly(link){var en=(document.documentElement.lang||"").slice(0,2)==="en";
     var w=document.createElement("a");w.id="farhetnaMw";w.target="_blank";w.rel="noopener";
     w.href="https://wa.me/201280067110?text="+encodeURIComponent(en?"Hello Farhetna 🤍 I saw one of your invitations and I'd like one like it":"أهلًا فرحتنا 🤍 شفت دعوة من تصميمكم وعايز أعمل دعوة زيها");
-    w.style.cssText="display:block;width:max-content;margin:8px auto 0;font-size:.85em;opacity:.8;color:inherit;text-decoration:none";
-    w.textContent=en?"💬 Chat with us on WhatsApp":"💬 كلّمنا واتساب";
+    w.setAttribute("aria-label",en?"WhatsApp Farhetna":"كلّمنا واتساب");
+    w.style.cssText="display:inline-flex;vertical-align:middle;width:22px;height:22px;margin-inline-start:8px;opacity:.9;text-decoration:none";
+    w.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#25a35a" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm5.6 13.9c-.2.7-1.4 1.3-2 1.3-.5.1-1.2.1-1.9-.1a14 14 0 0 1-1.7-.6 13.5 13.5 0 0 1-5.2-4.6c-.4-.5-1.1-1.6-1.1-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg>';
     try{var u=new URL(link.href);u.searchParams.set("utm_source","invite");u.searchParams.set("utm_medium","footer");u.searchParams.set("utm_campaign",key);link.href=u.toString()}catch(e){}
     link.parentNode.insertBefore(w,link.nextSibling)}
   function place(){if(document.getElementById("farhetnaMw"))return;
