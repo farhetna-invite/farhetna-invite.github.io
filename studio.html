@@ -3513,7 +3513,7 @@ function sigOpen(o,fromBuilder){
       ov.querySelector(".sigBack").onclick=()=>{document.body.classList.remove("fl-editing");ov.classList.remove("on");ov.querySelector("iframe").src="about:blank";document.body.style.overflow=""};}
     ov.querySelector("iframe").src=SIG[o.tpl].dir+"/index.html#k=preview";ov.classList.add("on");document.body.style.overflow="hidden";return;}
   const j=JSON.stringify(d),b=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  location.replace(SIG[o.tpl].dir+"/index.html?v=20261206b#d="+b);
+  location.replace(SIG[o.tpl].dir+"/index.html?t="+Math.floor(Date.now()/60000)+"#d="+b);
 }
 /* ===== المحرر المباشر: العروسة تدوس على أي كلام في الدعوة وتغيّره (كلام/خط/لون/حجم) ===== */
 const LK={t:{},s:{}},LKF={};let lkEd=null,lkRun=null;
