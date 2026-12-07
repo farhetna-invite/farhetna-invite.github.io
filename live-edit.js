@@ -270,7 +270,7 @@ function editor(root,look,opts){
     if(v!==k)look.t[k]=v;else delete look.t[k];
     if(Object.keys(clean).length)look.s[k]=clean;else delete look.s[k];
     close();emit(null)};
-  function emit(ch){try{opts.onChange&&opts.onChange(JSON.parse(JSON.stringify(look)),ch)}catch(e){}}
+  function emit(ch){try{var c=JSON.parse(JSON.stringify(look));if(c.b)for(var q in c.b){if(c.b[q]&&/^blob:/.test(c.b[q].u||""))delete c.b[q]}opts.onChange&&opts.onChange(c,ch)}catch(e){}}
   if(opts.hidden)btn.style.display="none";
   return{button:btn,show:function(v){btn.style.display=v?"":"none";if(!v)setOn(false)},off:function(){setOn(false)}};
 }

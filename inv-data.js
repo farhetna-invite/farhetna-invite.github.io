@@ -308,6 +308,8 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
   var inFrame=false;try{inFrame=window.top!==window.self}catch(e){inFrame=true}
   var edit=mode==="preview"&&inFrame;if(!raw.look&&!edit)return;
   var look=raw.look&&typeof raw.look==="object"?raw.look:{t:{},s:{}};
+  /* a picture saved before its upload finished keeps a local blob: link that only works on the phone that picked it; drop it so the design's own picture shows */
+  if(look.b&&!edit){for(var bk in look.b){var bv=look.b[bk];if(!bv||!bv.u||/^blob:/.test(bv.u))delete look.b[bk]}}
   var F=["groom","bride","groomEn","brideEn","mono","intro","venue","addr","venueEn","closing","poem","bism","notes","dressNote","gift","story","kind"];
   function go(){var L=window.FarhetnaLook;if(!L)return;
     L.watch(document.body,look);
@@ -318,6 +320,6 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
       L.editor(document.body,look,{fields:fields,upload:upload,onMode:function(v){try{parent.postMessage({fl:2,on:v},location.origin)}catch(e){}},onChange:function(l,ch){
         try{raw.look=l;if(ch)raw[ch.field]=ch.value;sessionStorage.setItem("farhetna_preview",JSON.stringify(raw))}catch(e){}
         try{parent.postMessage({fl:1,look:l,change:ch},location.origin)}catch(e){}}})}}
-  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=4";sc.onload=go;document.head.appendChild(sc)}
+  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=5";sc.onload=go;document.head.appendChild(sc)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 })();
