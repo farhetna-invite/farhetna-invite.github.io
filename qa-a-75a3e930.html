@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="أدمن فرحتنا">
+<link rel="manifest" href="/admin.webmanifest">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>فرحتنا | لوحة الأكواد</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<script>/* QA admin: fake data only, nothing leaves this page */
+window.__qaMem=[];window.__qaLog=function(t){var l=window.__qaMem;l.push(new Date().toLocaleTimeString("en-GB")+"  "+t);var e=document.getElementById("qaLogBox");if(e)e.textContent=l.slice().reverse().join("\n");var n=document.getElementById("qaN");if(n)n.textContent=l.length};
+(function(){var fails=0,ORD=[
+ {id:101,slug:"qa-fake-eg",code:"FAKECODE01",phone:"01000000001",price:"٢٩٩ جنيه",status:"pending",created_at:new Date().toISOString(),receipt:"",name:"عميلة تجريبية ١",price_egp:299,approved_amount:null},
+ {id:102,slug:"qa-fake-sa",code:"FAKECODE02",phone:"966500000000",price:"٣٩ ريال",status:"pending",created_at:new Date().toISOString(),receipt:"",name:"عميلة تجريبية ٢",price_egp:575,approved_amount:null},
+ {id:100,slug:"qa-fake-old",code:"FAKECODE00",phone:"01000000003",price:"٢٩٩ جنيه",status:"approved",created_at:new Date(Date.now()-864e5).toISOString(),receipt:"",name:"عميلة تجريبية ٣",price_egp:299,approved_amount:280}];
+function ok(d){return Promise.resolve({data:d,error:null})}function err(m){return Promise.resolve({data:null,error:{message:m}})}
+window.supabase={createClient:function(){return{rpc:function(fn,a){a=a||{};
+  if(fn==="admin_login"){if(fails>=5){__qaLog("دخول: مقفول (محاولات كتير)");return ok("locked")}if(a.p_pass==="Test1234"){__qaLog("دخول صح → مفتاح جلسة ("+a.p_kind+")");return ok("tok-"+a.p_kind)}fails++;__qaLog("دخول: باسورد غلط ("+fails+")");return ok(null)}
+  if(/^(admin_|load_by)/.test(fn)&&fn!=="load_by_code"&&a.p_pass!=="tok-admin")return err("denied");
+  if(/^(memories_|mag_)admin/.test(fn)&&a.p_pass!=="tok-memories")return err("denied");
+  if(fn==="admin_orders")return ok(ORD.map(function(o){return Object.assign({},o)}));
+  if(fn==="admin_set_order"){var o=ORD.find(function(x){return x.id===a.p_id});var first=o.status!=="approved"&&a.p_status==="approved";
+    o.status=a.p_status;if(a.p_status==="approved"){o.approved_amount=a.p_amount||o.approved_amount||o.price_egp}
+    __qaLog("الطلب F-"+a.p_id+" → "+a.p_status+(a.p_amount?" · المبلغ اللي وصل "+a.p_amount:"")+(first?" · Purchase هيتسجل مرة واحدة بقيمة "+o.approved_amount+" جنيه":" · مفيش Purchase جديد"));return ok(null)}
+  if(fn==="load_by_code")return ok({slug:"x",data:{_src:{ad:true,src:"facebook",camp:"Test"}}});
+  return ok([])},auth:{getSession:async function(){return{data:{session:null}}}}}}};})();
+</script>
+<script src="memories/qr.js"></script>
+<script src="memories/themes.js"></script>
+<script src="memories/card.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:#f7efe6;color:#3a1a20;padding:24px 16px 60px}
+.wrap{max-width:520px;margin:0 auto}
+h1{font-family:"Aref Ruqaa",serif;color:#6d1f2f;text-align:center;font-size:2rem}
+.sub{text-align:center;color:#8a6b6f;margin-bottom:20px}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 14px rgba(0,0,0,.06);margin-bottom:16px}
+label{display:block;font-size:.85rem;color:#8a6b6f;margin:8px 0 5px}
+input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #e3d6d0;border-radius:12px;background:#fffdfb}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:700;font-size:1rem;margin-top:12px;cursor:pointer;text-decoration:none}
+.p{background:#6d1f2f;color:#fff}.w{background:#25d366;color:#fff}.g{background:#fff;color:#6d1f2f;border:1.5px solid #6d1f2f}
+.code{font-size:2rem;font-weight:700;letter-spacing:.25em;text-align:center;direction:ltr;color:#6d1f2f;background:#f6ebe6;border-radius:14px;padding:14px;margin-top:12px}
+.err{color:#b3261e;text-align:center;margin-top:8px;min-height:1.2em}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:8px 4px;border-bottom:1px solid #f0e6e1;text-align:right}
+td.c{direction:ltr;font-weight:700;letter-spacing:.08em}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.75rem}
+.tag.src-ad{background:#c9a463;color:#3a2a10;font-weight:700}.tag.src-inv{background:#e9d6dc;color:#6d1f2f;font-weight:700}.tag.src-no{background:#e7e2da;color:#6b6457}
+.used{background:#e6f4ea;color:#1e6b34}.free{background:#fff4e0;color:#8a5a00}
+a.l{color:#6d1f2f;direction:ltr;display:inline-block}
+[hidden]{display:none!important}
+.ord{border:1px solid #f0e6e1;border-radius:14px;padding:12px;margin-top:10px}
+.ord .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ord .no{font-weight:700;color:#6d1f2f;direction:ltr}
+.ord .meta{font-size:.85rem;color:#8a6b6f;margin:6px 0;line-height:1.8}
+.ord img{width:100%;max-height:260px;object-fit:contain;border-radius:10px;background:#f6ebe6;cursor:zoom-in}
+.ord .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ord .amtl{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:14px;color:#6b4a50}
+.ord .amtl input{width:110px;padding:8px;border:1px solid #d9c3c6;border-radius:10px;font-size:16px;text-align:center}
+.ord .acts button{flex:1;margin-top:0;padding:10px}
+.ok{background:#1e6b34;color:#fff}.no-btn{background:#fff;color:#b3261e;border:1.5px solid #b3261e}
+.st-approved{background:#e6f4ea;color:#1e6b34}.st-pending{background:#fff4e0;color:#8a5a00}.st-rejected{background:#fde8e6;color:#b3261e}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.mrow button,.mrow a{margin-top:0;padding:9px;font-size:.85rem}
+.st-active{background:#e6f4ea;color:#1e6b34}.st-closed{background:#efe9e0;color:#6b6457}
+.mbar{height:6px;border-radius:6px;background:#efe6d6;overflow:hidden;margin-top:6px}.mbar i{display:block;height:100%;background:#c3a066}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.zoom img{max-width:100%;max-height:100%}
+</style>
+</head>
+<body><div id="qaGate" style="position:fixed;inset:0;z-index:2147483647;background:#f6efe7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:16px system-ui;direction:rtl"><b>نسخة تجريبية مقفولة (الأدمن)</b><input id="qaPw" inputmode="numeric" placeholder="كود الدخول" style="font-size:20px;padding:10px;border-radius:12px;border:1px solid #999;text-align:center;width:180px"><button type="button" id="qaGo" style="font-size:17px;padding:10px 26px;border-radius:20px;border:0;background:#6d1f2c;color:#fff">دخول</button><small id="qaErr" style="color:#b3261e"></small></div><div style="position:fixed;top:0;left:0;right:0;z-index:2147483646;background:#b3261e;color:#fff;font:12px system-ui;text-align:center;padding:4px 6px;direction:rtl">🧪 أدمن تجريبي · بيانات وهمية · باسورد التجربة: Test1234 · <button type="button" id="qaShow" style="font:inherit;color:#b3261e;background:#fff;border:0;border-radius:10px;padding:3px 10px">سجل الأحداث (<span id="qaN">0</span>)</button></div><div id="qaLogWrap" style="display:none;position:fixed;top:34px;left:6px;right:6px;z-index:2147483646;background:rgba(0,0,0,.88);border-radius:10px;padding:8px;direction:rtl"><button type="button" id="qaHide" style="float:left;font:13px system-ui;background:#fff;border:0;border-radius:8px;padding:3px 10px">قفل ✕</button><pre id="qaLogBox" style="margin:0;max-height:45vh;overflow:auto;color:#9f9;font:12px ui-monospace,monospace;white-space:pre-wrap">مفيش أحداث لسه</pre></div><script>(function(){var H="671928744cbdf745f68379332e9c915fab18fbfd95ee205a2f920cdd9291869a",g=document.getElementById("qaGate");function ok(){if(g)g.remove();g=null;try{sessionStorage.setItem("qa_ok","1")}catch(e){}}try{if(sessionStorage.getItem("qa_ok")==="1")ok()}catch(e){}var qg=document.getElementById("qaGo");if(qg)qg.addEventListener("click",async function(){var v=document.getElementById("qaPw").value.trim();var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));var x=[].map.call(new Uint8Array(b),function(n){return n.toString(16).padStart(2,"0")}).join("");if(x===H)ok();else document.getElementById("qaErr").textContent="الكود غلط"});var w=document.getElementById("qaLogWrap");document.getElementById("qaShow").addEventListener("click",function(e){e.preventDefault();w.style.display=w.style.display==="block"?"none":"block"},true);document.getElementById("qaHide").addEventListener("click",function(){w.style.display="none"},true)})();</script><div class="wrap">
+<h1>فرحتنا</h1><p class="sub">لوحة أكواد التفعيل (ليكي إنتي بس)</p>
+
+<div class="card" id="login">
+  <label for="pw">باسورد اللوحة</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <button class="btn p" id="go">دخول</button>
+  <div class="err" id="lerr"></div>
+</div>
+
+<div id="panel" hidden>
+  <div class="card">
+    <h3 style="color:#6d1f2f;margin-bottom:4px">الطلبات الجديدة <span id="pend" class="tag free"></span></h3>
+    <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">الدعوة مش هتظهر للضيوف غير لما تضغطي ✅. افتحي InstaPay واتأكدي إن التحويل وصل: لو تمام اضغطي ✅ والدعوة تتفعّل، ولو مش موجود اضغطي ❌.</p>
+    <input id="osearch" type="search" placeholder="🔎 دوّري باسم العروسة أو رقم موبايلها" style="margin-bottom:8px">
+    <div class="otabs" id="otabs"><button type="button" data-t="pending" class="on">⏳ جديدة <b id="tc_pending"></b></button><button type="button" data-t="approved">✅ مقبولة <b id="tc_approved"></b></button><button type="button" data-t="rejected">❌ مرفوضة <b id="tc_rejected"></b></button></div>
+    <div id="orders"></div>
+  </div>
+
+  <div class="card fold shut" id="magCard">
+    <h3 style="color:#0f2a22;margin-bottom:4px">📖 My Magazine <span id="gpend" class="tag free"></span></h3>
+    <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">المجلة مش بتتنشر غير لما تضغطي ✅. بعد النشر العميلة تقدر تعدّل ٧ أيام، وبعدها المجلة تفضل للمشاهدة بس.</p>
+    <div id="mags"></div><div class="err" id="gerr"></div>
+  </div>
+  <div class="card fold shut" id="memCard">
+    <h3 style="color:#3c4733;margin-bottom:4px">📸 ألبومات الذكريات <span id="mpend" class="tag free"></span></h3>
+    <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">الألبوم مش هيستقبل صور غير لما تضغطي ✅. لينك الضيوف بيرفع بس، والصور نفسها مش بتظهر هنا (خصوصية العروسين).</p>
+    <div id="mpass" hidden><label for="mpw">باسورد الألبومات</label><input id="mpw" type="password" autocomplete="off"><button class="btn p" id="mgo" style="background:#3c4733">دخول الألبومات</button></div>
+    <div id="mems"></div><div class="err" id="merr"></div>
+  </div>
+  <div class="card">
+    <h3 style="color:#6d1f2f;margin-bottom:4px">🎁 أكواد التفعيل والباقات</h3>
+    <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">بعد ما التحويل يوصل: اختاري الباقة، وهيتعمل كود لكل دعوة. العميلة بتعمل دعوتها وتكتب الكود في «معاكي كود تفعيل من فرحتنا؟»، والدعوة بتتنشر علطول من غير ما تكلمك. كل كود لدعوة واحدة.</p>
+    <label for="ncount">الباقة</label>
+    <select id="ncount" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid #e2cfc4;font:inherit;margin-bottom:8px;background:#fff">
+      <option value="1">دعوة واحدة (كود واحد)</option>
+      <option value="5">الأساسية · ٥ دعوات (٥ أكواد)</option>
+      <option value="10">المتقدمة · ١٠ دعوات (١٠ أكواد)</option>
+      <option value="50">الاحترافية · ٥٠ دعوة (٥٠ كود)</option>
+      <option value="x">عدد تاني…</option>
+    </select>
+    <label for="note">اسم العميلة (علشان تفتكريها)</label>
+    <input id="note" placeholder="مثلاً: مليكة – فرح ١٥ أبريل">
+    <label for="nphone">موبايل العميلة (اختياري، عشان نفتح واتساب عليها علطول)</label>
+    <input id="nphone" inputmode="tel" placeholder="مثلاً 01012345678 أو +49…">
+    <button class="btn p" id="newc">اعملي الأكواد ✨</button>
+    <div id="out" hidden>
+      <div class="code" id="codeOut" style="white-space:pre-line;direction:ltr;text-align:center;line-height:1.9"></div>
+      <button class="btn g" id="copyc">انسخي الأكواد</button>
+      <a class="btn w" id="sendc" target="_blank" rel="noopener">ابعتيها للعميلة على واتساب 💬</a>
+    </div>
+    <div class="err" id="perr"></div>
+  </div>
+  <div class="card">
+    <h3 style="color:#6d1f2f;margin-bottom:4px">العميلات <span id="ucount" class="tag free"></span></h3>
+    <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">ملف الداتا فيه اسم وموبايل كل عروسة طلبت (من الطلبات) + العميلات اللي كانوا عاملين حساب قبل كده. تقدري ترفعيه على إعلانات فيسبوك وإنستجرام (Custom Audience).</p>
+    <button class="btn g" id="csvBtn">⬇️ نزّلي الداتا (ملف Excel)</button>
+    <table style="margin-top:10px"><thead><tr><th>الاسم</th><th>الموبايل</th><th>دعوات</th></tr></thead><tbody id="users"></tbody></table>
+  </div>
+  <div class="card">
+    <h3 style="color:#6d1f2f;margin-bottom:8px">كل الأكواد</h3>
+    <table><thead><tr><th>الكود</th><th>العميلة</th><th>الدعوة</th></tr></thead><tbody id="list"></tbody></table>
+  </div>
+</div>
+</div>
+<script>
+const SB = supabase.createClient("https://fjoyqftndulavcjcxaya.supabase.co","sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui",{auth:{persistSession:false}});
+const SITE="https://farhetnainvite.com/";
+const $=id=>document.getElementById(id);
+let PASS="";
+try{PASS=sessionStorage.getItem("qa_fp")||"";}catch(e){}
+
+const ST={pending:"⏳ مستني موافقتك",approved:"مقبول ✅",rejected:"مرفوض ❌"};
+async function loadOrders(){
+  const r=await SB.rpc("admin_orders",{p_pass:PASS});
+  if(r.error)throw r.error;
+  ORDERS=r.data||[];drawOrders();}
+const SRC={};
+async function srcTag(code,el){
+  try{if(!(code in SRC)){const r=await SB.rpc("load_by_code",{p_code:code});SRC[code]=(r.data&&r.data.data&&r.data.data._src)||null;}
+    const s=SRC[code];if(!s){el.remove();return;}
+    if(s.ad){el.className+=" src-ad";el.textContent="📣 من إعلان"+(s.camp?" · "+s.camp:"");}
+    else if(s.src==="invite"){el.className+=" src-inv";el.textContent="💌 من دعوة ضيف";}
+    else{el.className+=" src-no";el.textContent="مش من إعلان";}
+  }catch(e){el.remove();}
+}
+let ORDERS=[],OTAB="pending";
+/* the magazine and memories cards stay folded under the orders; tap the title to open */
+(function(){const st=document.createElement("style");st.textContent=".fold>h3{cursor:pointer;position:relative;padding-inline-end:26px}.fold>h3:after{content:'▾';position:absolute;inset-inline-end:2px;top:0;color:#8a6b6f;transition:.2s}.fold.shut>h3:after{transform:rotate(90deg)}.fold.shut>:not(h3){display:none!important}";document.head.appendChild(st);
+  document.addEventListener("click",e=>{const h=e.target.closest(".fold>h3");if(h)h.parentNode.classList.toggle("shut");});})();
+(function(){const st=document.createElement("style");st.textContent=".otabs{display:flex;gap:6px;margin:0 0 10px}.otabs button{flex:1;border:1.5px solid #e2cfc4;background:#fff;border-radius:12px;padding:10px 4px;font:inherit;font-size:.88rem;color:#6d1f2f;cursor:pointer}.otabs button.on{background:#6d1f2f;border-color:#6d1f2f;color:#fff}.otabs b{display:inline-block;min-width:18px;font-size:.78rem;background:rgba(0,0,0,.08);border-radius:99px;padding:0 6px;margin-inline-start:3px}.otabs button.on b{background:rgba(255,255,255,.22)}";document.head.appendChild(st);})();
+document.addEventListener("click",e=>{const b=e.target.closest("#otabs button");if(!b)return;OTAB=b.dataset.t;document.querySelectorAll("#otabs button").forEach(x=>x.classList.toggle("on",x===b));drawOrders();});
+function drawOrders(){const all=ORDERS;const q=($("osearch").value||"").trim();const qd=q.replace(/\D/g,"");
+  const box=$("orders");box.innerHTML="";
+  ["pending","approved","rejected"].forEach(t=>{const n=all.filter(x=>x.status===t).length;$("tc_"+t).textContent=n||"";});
+  /* searching looks in every tab; otherwise show only the chosen tab */
+  const list=!q?all.filter(x=>x.status===OTAB):all.filter(x=>(x.name||"").includes(q)||(qd.length>=3&&(x.phone||"").replace(/\D/g,"").includes(qd)));
+  const pend=all.filter(x=>x.status==="pending").length;$("pend").textContent=pend?pend+" مستني":"";
+  if(!list.length){box.innerHTML='<p style="color:#8a6b6f;text-align:center;padding:10px">'+(q?"مفيش نتيجة":OTAB==="pending"?"مفيش طلبات جديدة 🎉":"مفيش طلبات هنا")+'</p>';return;}
+  list.forEach(x=>{
+    const d=document.createElement("div");d.className="ord";
+    const top=document.createElement("div");top.className="top";
+    const no=document.createElement("span");no.className="no";no.textContent="F-"+x.id;
+    const st=document.createElement("span");st.className="tag st-"+x.status;st.textContent=ST[x.status]||x.status;
+    top.append(no,st);
+    if(x.code){const sr=document.createElement("span");sr.className="tag";sr.style.marginInlineStart="6px";top.append(sr);srcTag(x.code,sr);}
+    const meta=document.createElement("div");meta.className="meta";
+    const a=document.createElement("a");a.className="l";a.href=SITE+x.slug;a.target="_blank";a.textContent=x.slug;
+    if(x.name){const nm=document.createElement("b");nm.textContent="👰 "+x.name;meta.append(nm,document.createElement("br"));}
+    meta.append("الدعوة: ",a,document.createElement("br"),"المبلغ: "+(x.price||"—")+(x.approved_amount?" · وصل: "+x.approved_amount+" جنيه":"")+" · موبايل: ");
+    const ph=document.createElement("a");ph.className="l";ph.href="https://wa.me/"+waNum(x.phone);ph.target="_blank";ph.textContent=x.phone||"—";meta.append(ph);
+    meta.append(document.createElement("br"),new Date(x.created_at).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}));
+    if(x.code){const cd=document.createElement("div");cd.style.cssText="margin-top:6px";cd.append("كود التعديل: ");const cb=document.createElement("b");cb.dir="ltr";cb.style.letterSpacing=".12em";cb.textContent=x.code;cd.append(cb," ");
+      const sc=document.createElement("a");sc.className="l";sc.target="_blank";sc.rel="noopener";sc.textContent="ابعتيلها الكود 💬";
+      sc.href="https://wa.me/"+waNum(x.phone)+"?text="+encodeURIComponent(`أهلاً${x.name?" "+x.name:""} 🤍 ده كود تعديل دعوتك من فرحتنا (متبعتهوش لحد):\n${x.code}\n\nللتعديل: ${SITE}studio.html#e=${x.code}\nلينك الدعوة: ${SITE}${x.slug}`);
+      cd.append(sc);meta.append(cd);}
+    const img=document.createElement("img");img.alt="صورة التحويل";img.src=x.receipt||"";
+    img.onclick=()=>{const z=document.createElement("div");z.className="zoom";const i=document.createElement("img");i.src=img.src;z.appendChild(i);z.onclick=()=>z.remove();document.body.appendChild(z);};
+    const acts=document.createElement("div");acts.className="acts";
+    const ok=document.createElement("button");ok.className="btn ok";ok.textContent="✅ التحويل وصل";
+    const no2=document.createElement("button");no2.className="btn no-btn";no2.textContent="❌ مفيش تحويل";
+    let amt=null;
+    if(x.status!=="approved"){amt=document.createElement("input");amt.type="number";amt.inputMode="numeric";amt.min="1";
+      amt.value=x.price_egp||parseInt(String(x.price||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g,""))||"";
+      const lb=document.createElement("label");lb.className="amtl";lb.append("المبلغ اللي وصلك (جنيه):",amt);acts.append(lb);}
+    ok.onclick=()=>{let v=null;if(amt){v=parseInt(amt.value,10);if(!(v>0&&v<=100000)){alert("اكتبي المبلغ اللي وصلك بالجنيه");amt.focus();return}}setOrder(x.id,"approved",ok,v);};no2.onclick=()=>{if(window.confirm?confirm("الدعوة هتتقفل عند الضيوف. متأكدة؟"):true)setOrder(x.id,"rejected",no2);};
+    if(x.status!=="pending"){ok.hidden=x.status==="approved";}
+    acts.append(ok,no2);
+    d.append(top,meta,img,acts);box.appendChild(d);
+  });
+}
+$("osearch").addEventListener("input",()=>drawOrders());
+async function setOrder(id,st,b,amount){const t=b?b.textContent:"";if(b){b.disabled=true;b.textContent="⏳ لحظة…";}
+  let r;try{const args={p_pass:PASS,p_id:id,p_status:st};if(st==="approved"&&amount)args.p_amount=amount;r=await SB.rpc("admin_set_order",args);}catch(e){r={error:e};}
+  if(r.error){if(b){b.disabled=false;b.textContent=t;}alert("حصلت مشكلة ومتسجلش 😕\n"+((r.error&&(r.error.message||r.error.hint))||"")+"\nاقفلي الأدمن وافتحيه تاني وادخلي بالباسورد، وجربي.");return;}
+  try{await loadOrders();}catch(e){}
+  const o=ORDERS.find(x=>x.id===id);
+  if(o&&o.status!==st){alert("الطلب لسه متغيرش 😕 اقفلي الأدمن وافتحيه تاني وادخلي بالباسورد، وجربي تاني.");return;}
+  toast(st==="approved"?"✅ اتفعّلت الدعوة F-"+id:"❌ اترفض الطلب F-"+id);}
+function toast(m){const d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e6b34;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25)";document.body.appendChild(d);setTimeout(()=>d.remove(),3500);}
+function waNum(p){let d=(p||"").replace(/\D/g,"");const intl=/^\s*(\+|00)/.test(p||"");if(intl)return d.replace(/^00/,"");if(/^01\d{9}$/.test(d))return "2"+d;if(/^20\d{10}$/.test(d))return d;return "2"+d.replace(/^2/,"");}
+async function load(){
+  const r=await SB.rpc("admin_list",{p_pass:PASS});
+  if(r.error)throw r.error;
+  const tb=$("list");tb.innerHTML="";
+  (r.data||[]).forEach(x=>{
+    const tr=document.createElement("tr");
+    const c=document.createElement("td");c.className="c";c.textContent=x.code;
+    const n=document.createElement("td");n.textContent=x.note||"—";
+    const s=document.createElement("td");
+    if(x.slug){const a=document.createElement("a");a.className="l";a.href=SITE+x.slug;a.target="_blank";a.textContent=x.slug;s.appendChild(a);}
+    else{const t=document.createElement("span");t.className="tag free";t.textContent="لسه ما اتفعّلش";s.appendChild(t);}
+    tr.append(c,n,s);tb.appendChild(tr);
+  });
+}
+let USERS=[];
+async function loadUsers(){
+  const r=await SB.rpc("admin_users",{p_pass:PASS});if(r.error){$("users").innerHTML='<tr><td colspan="3" style="color:#8a6b6f">شغّلي ملف accounts.sql في Supabase الأول</td></tr>';return;}
+  USERS=r.data||[];$("ucount").textContent=USERS.length+" عميلة";const tb=$("users");tb.innerHTML="";
+  if(!USERS.length){tb.innerHTML='<tr><td colspan="3" style="color:#8a6b6f">لسه محدش سجل</td></tr>';return;}
+  USERS.forEach(u=>{const tr=document.createElement("tr");const n=document.createElement("td");n.textContent=(u.name||"—")+(u.offers?" ✉️":"");
+    const small=document.createElement("div");small.style.cssText="font-size:.75rem;color:#8a6b6f;direction:ltr;text-align:right";small.textContent=u.email||"";n.appendChild(small);
+    const p=document.createElement("td");const a=document.createElement("a");a.className="l";a.target="_blank";a.href="https://wa.me/2"+(u.phone||"").replace(/\D/g,"").replace(/^2/,"");a.textContent=u.phone||"—";p.appendChild(a);
+    const c=document.createElement("td");c.textContent=u.invites;tr.append(n,p,c);tb.appendChild(tr);});
+}
+$("csvBtn").onclick=()=>{if(!USERS.length&&!ORDERS.length){alert("لسه مفيش داتا");return;}
+  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const ph=v=>{let d=String(v||"").replace(/\D/g,"");if(d.startsWith("0"))d="2"+d;return d?"+"+d:"";};
+  const seen=new Set(),out=[];
+  ORDERS.forEach(o=>{const p=ph(o.phone);if(!p||seen.has(p))return;seen.add(p);out.push([o.name||"",p,"","EG","",o.status==="approved"?"paid":"order",(o.created_at||"").slice(0,10)]);});
+  USERS.forEach(u=>{const p=ph(u.phone);if(p&&seen.has(p))return;if(p)seen.add(p);out.push([u.name,p,u.email,"EG",u.offers?"yes":"no",u.invites,(u.created_at||"").slice(0,10)]);});
+  const rows=[["fn","phone","email","country","offers","status_or_invites","date"]].concat(out);
+  const csv="\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="farhetna-customers.csv";document.body.appendChild(a);a.click();a.remove();};
+/* ---------- Memories albums ---------- */
+let MPASS="";try{MPASS=sessionStorage.getItem("qa_fmp")||"";}catch(e){}
+const MST={pending:"⏳ مستني موافقتك",active:"شغال ✅",closed:"مقفول",rejected:"مرفوض ❌"};
+const gb=b=>(b/1073741824).toFixed(b<1073741824?2:1)+" جيجا";
+async function loadMems(){const pw=MPASS||PASS;const r=await SB.rpc("memories_admin_list",{p_pass:pw});
+  if(r.error){if((r.error.message||"").includes("denied")){$("mpass").hidden=false;$("mems").innerHTML="";return}
+    if((r.error.message||"").includes("function")||r.error.code==="PGRST202"){$("memCard").hidden=true;return}
+    $("merr").textContent="في مشكلة في الاتصال";return}
+  MPASS=pw;try{sessionStorage.setItem("qa_fmp",pw)}catch(e){}$("mpass").hidden=true;drawMems(r.data||[]);loadMags()}
+function drawMems(list){const box=$("mems");box.innerHTML="";const pend=list.filter(x=>x.status==="pending").length;$("mpend").textContent=pend?pend+" مستني":"";
+  if(!list.length){box.innerHTML='<p style="color:#8a6b6f;text-align:center;padding:10px">لسه مفيش طلبات ألبومات</p>';return}
+  list.forEach(x=>{const d=document.createElement("div");d.className="ord";
+    const top=document.createElement("div");top.className="top";const no=document.createElement("b");no.style.color="#3c4733";no.textContent=x.groom+" & "+x.bride;
+    const st=document.createElement("span");st.className="tag st-"+x.status;st.textContent=MST[x.status]||x.status;top.append(no,st);
+    if(window.FMThemes){const th=document.createElement("span");th.className="tag";th.style.cssText="background:#eef1e8;color:#3c4733;font-weight:700";th.textContent="🎨 "+FMThemes.get(x.card_style).name;top.append(th)}
+    if(x.src){const sr=document.createElement("span");sr.className="tag "+(x.src.ad?"src-ad":"src-no");sr.textContent=x.src.ad?"📣 من إعلان"+(x.src.camp?" · "+x.src.camp:""):"مش من إعلان";top.append(sr)}
+    const meta=document.createElement("div");meta.className="meta";const url=SITE+"m/#"+x.slug;
+    const a=document.createElement("a");a.className="l";a.href=url;a.target="_blank";a.textContent="m/#"+x.slug;
+    const ph=document.createElement("a");ph.className="l";ph.target="_blank";ph.href="https://wa.me/2"+(x.buyer_phone||"").replace(/\D/g,"").replace(/^2/,"");ph.textContent=x.buyer_phone||"—";
+    meta.append("👰 "+(x.buyer_name||"—")+" · ",ph,document.createElement("br"),"الفرح: "+(x.event_date||"—")+" · المبلغ: "+x.price,document.createElement("br"),"لينك الضيوف: ",a,document.createElement("br"),
+      `📸 ${x.photo_count} · 🎬 ${x.video_count} · 💌 ${x.message_count} · ${gb(x.used_bytes)} من ${gb(x.quota_bytes)}`,document.createElement("br"),
+      "الرفع: "+(x.uploads_open?"مفتوح":"مقفول")+(x.expires_at?" · ينتهي: "+x.expires_at.slice(0,10):""),document.createElement("br"),
+      new Date(x.created_at).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}));
+    const bar=document.createElement("div");bar.className="mbar";const bi=document.createElement("i");bi.style.width=Math.min(100,x.used_bytes/x.quota_bytes*100)+"%";bar.appendChild(bi);
+    const img=document.createElement("img");img.alt="صورة التحويل";img.hidden=true;
+    const rc=document.createElement("button");rc.className="btn g";rc.style.marginTop="8px";rc.textContent="🧾 اعرضي صورة التحويل";
+    rc.onclick=async()=>{if(!img.hidden){img.hidden=true;rc.textContent="🧾 اعرضي صورة التحويل";return}const r=await SB.rpc("memories_admin_receipt",{p_pass:MPASS,p_id:x.id});if(r.error){alert("حصلت مشكلة");return}img.src=r.data||"";img.hidden=false;rc.textContent="اخفي الصورة";};
+    img.onclick=()=>{const z=document.createElement("div");z.className="zoom";const i=document.createElement("img");i.src=img.src;z.appendChild(i);z.onclick=()=>z.remove();document.body.appendChild(z);};
+    const acts=document.createElement("div");acts.className="mrow";
+    const btn=(t,cls,fn)=>{const b=document.createElement("button");b.className="btn "+cls;b.textContent=t;b.onclick=fn;acts.appendChild(b);return b};
+    if(x.status==="pending"){btn("✅ التحويل وصل — فعّلي","ok",()=>memSet(x.id,{p_status:"active"}));btn("❌ مفيش تحويل","no-btn",()=>{if(confirm("ترفضي الطلب ده؟"))memSet(x.id,{p_status:"rejected"})})}
+    else{
+      btn(x.uploads_open?"🔒 اقفلي الرفع":"🔓 افتحي الرفع","g",()=>memSet(x.id,{p_open:!x.uploads_open}));
+      btn(x.status==="active"?"⏸ اقفلي الألبوم":"▶️ رجّعيه شغال","g",()=>memSet(x.id,{p_status:x.status==="active"?"closed":"active"}));
+      btn("💾 غيّري المساحة","g",()=>{const v=prompt("المساحة بالجيجا:",(x.quota_bytes/1073741824).toFixed(0));if(v&&+v>0)memSet(x.id,{p_quota_gb:+v})});
+      btn("📅 غيّري تاريخ الانتهاء","g",()=>{const v=prompt("تاريخ الانتهاء (سنة-شهر-يوم):",(x.expires_at||"").slice(0,10));if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v))memSet(x.id,{p_expires:v})});
+      btn("🔑 كود جديد للعروسة","g",async()=>{if(!confirm("الكود القديم هيتلغي، والأجهزة اللي دخلت بيه هتخرج. تكمّلي؟"))return;const r=await SB.rpc("memories_admin_new_code",{p_pass:MPASS,p_id:x.id});if(r.error){alert("حصلت مشكلة");return}
+        prompt("الكود الجديد (انسخيه وابعتيه للعروسة):",r.data)});
+      btn("⬇️ كارت الـQR","g",async()=>{if(!window.FMCard){alert("الكارت مش متاح");return}const cv=document.createElement("canvas");
+        await FMCard.draw(cv,{groom:x.groom,bride:x.bride,date:x.event_date,url:SITE+"m/#"+x.slug,theme:FMThemes.get(x.card_style).id,base:"memories/"});
+        cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="farhetna-qr-"+x.slug+".png";document.body.appendChild(a);a.click();a.remove()},"image/png")});
+      const wa=document.createElement("a");wa.className="btn w";wa.target="_blank";wa.rel="noopener";wa.textContent="💬 بلّغيها إن الألبوم اتفعّل";
+      wa.href="https://wa.me/2"+(x.buyer_phone||"").replace(/\D/g,"").replace(/^2/,"")+"?text="+encodeURIComponent(`أهلاً${x.buyer_name?" "+x.buyer_name:""} 🤍 ألبوم الذكريات بتاعكم اتفعّل!\n\nادخلي لوحة الألبوم بالكود السري اللي ظهرلك وقت الطلب:\n${SITE}memories/album.html\n\nهتلاقي لينك الضيوف وكارت الـQR جاهزين للطباعة.`);
+      acts.appendChild(wa)}
+    d.append(top,meta,bar,rc,img,acts);box.appendChild(d)})}
+/* ---------- My Magazine ---------- */
+const GST={draft:"✏️ لسه بتتصمم",pending:"⏳ مستني موافقتك",active:"منشورة ✅",rejected:"مرفوض ❌"};
+const OCCN={birthday:"عيد ميلاد",friendship:"صداقة",love:"حب",anniversary:"ذكرى ارتباط",mother:"للأم",father:"للأب",graduation:"تخرج",other:"مناسبة تانية"};
+async function loadMags(){const r=await SB.rpc("mag_admin_list",{p_pass:MPASS||PASS});
+  if(r.error){if((r.error.message||"").includes("function")||r.error.code==="PGRST202"){$("magCard").hidden=true;return}if((r.error.message||"").includes("denied")){$("mags").innerHTML='<p style="color:#8a6b6f">ادخلي باسورد الألبومات تحت الأول</p>';return}$("gerr").textContent="في مشكلة في الاتصال";return}
+  const list=r.data||[],box=$("mags");box.innerHTML="";const pend=list.filter(x=>x.status==="pending").length;$("gpend").textContent=pend?pend+" مستني":"";
+  if(!list.length){box.innerHTML='<p style="color:#8a6b6f;text-align:center;padding:10px">لسه مفيش مجلات</p>';return}
+  const dd=x=>x?new Date(x).toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"}):"—";
+  list.forEach(x=>{const d=document.createElement("div");d.className="ord";
+    const top=document.createElement("div");top.className="top";const no=document.createElement("b");no.style.color="#0f2a22";no.textContent="📖 "+(x.recipient||"—");
+    const st=document.createElement("span");st.className="tag st-"+(x.status==="active"?"active":x.status);st.textContent=GST[x.status]||x.status;
+    const ed=document.createElement("span");ed.className="tag";ed.style.cssText="background:#e7efe9;color:#0f2a22;font-weight:700";ed.textContent="🎨 "+(x.edition||"emerald");top.append(no,st,ed);if(x.src){const sr=document.createElement("span");sr.className="tag "+(x.src.ad?"src-ad":"src-no");sr.textContent=x.src.ad?"📣 من إعلان"+(x.src.camp?" · "+x.src.camp:""):"مش من إعلان";top.append(sr)}
+    const meta=document.createElement("div");meta.className="meta";const view=SITE+"magazine/view.html#"+x.slug;
+    const editOpen=x.edit_until&&new Date(x.edit_until)>new Date();
+    meta.append("المناسبة: "+(OCCN[x.occasion]||x.occasion||"—")+" · اللغة: "+(x.lang==="en"?"English":"عربي")+" · 📷 "+x.photos+" صورة",document.createElement("br"),
+      "العميلة: "+(x.buyer_name||"—")+" · ",Object.assign(document.createElement("a"),{className:"l",target:"_blank",href:"https://wa.me/2"+(x.buyer_phone||"").replace(/\D/g,"").replace(/^2/,""),textContent:x.buyer_phone||"—"}),
+      document.createElement("br"),"المبلغ: "+(x.price||"—")+" · الطلب: "+dd(x.submitted_at),document.createElement("br"),
+      "النشر: "+dd(x.activated_at)+" · التعديل: "+(x.status==="active"?(editOpen?"مفتوح لحد "+dd(x.edit_until):"اتقفل "+dd(x.edit_until)):"—"));
+    if(x.status==="active"){meta.append(document.createElement("br"),"اللينك: ",Object.assign(document.createElement("a"),{className:"l",target:"_blank",href:view,textContent:"magazine/#"+x.slug}))}
+    const img=document.createElement("img");img.alt="صورة التحويل";img.hidden=true;
+    const acts=document.createElement("div");acts.className="mrow";
+    const btn=(t,cls,fn)=>{const b=document.createElement("button");b.className="btn "+cls;b.textContent=t;b.onclick=fn;acts.appendChild(b);return b};
+    if(x.status!=="draft")btn("🧾 صورة التحويل","g",async()=>{if(!img.hidden){img.hidden=true;return}const r=await SB.rpc("mag_admin_receipt",{p_pass:MPASS||PASS,p_id:x.id});if(r.error){alert("حصلت مشكلة");return}img.src=r.data||"";img.hidden=false});
+    img.onclick=()=>{const z=document.createElement("div");z.className="zoom";const i=document.createElement("img");i.src=img.src;z.appendChild(i);z.onclick=()=>z.remove();document.body.appendChild(z)};
+    if(x.status==="pending"){btn("✅ التحويل وصل — انشري","ok",()=>magSet(x.id,{p_status:"active"}));btn("❌ مفيش تحويل","no-btn",()=>{if(confirm("ترفضي الطلب ده؟"))magSet(x.id,{p_status:"rejected"})})}
+    if(x.status==="active"){btn("✏️ افتحي التعديل ٣ أيام كمان","g",()=>magSet(x.id,{p_edit_days:3}));
+      btn("🔑 كود جديد للعميلة","g",async()=>{if(!confirm("الكود القديم هيتلغي. تكمّلي؟"))return;const r=await SB.rpc("mag_admin_new_code",{p_pass:MPASS||PASS,p_id:x.id});if(r.error){alert("حصلت مشكلة");return}prompt("الكود الجديد:",r.data)});
+      const wa=document.createElement("a");wa.className="btn w";wa.target="_blank";wa.rel="noopener";wa.textContent="💬 بلّغيها إن المجلة اتنشرت";
+      wa.href="https://wa.me/2"+(x.buyer_phone||"").replace(/\D/g,"").replace(/^2/,"")+"?text="+encodeURIComponent(`أهلاً${x.buyer_name?" "+x.buyer_name:""} 🤍 مجلة ${x.recipient||""} اتنشرت!\n\n${view}\n\nتقدري تعدّلي فيها لمدة ٧ أيام من صفحة التصميم بنفس الكود.`);acts.appendChild(wa)}
+    d.append(top,meta,img,acts);box.appendChild(d)})}
+async function magSet(id,args){const r=await SB.rpc("mag_admin_set",Object.assign({p_pass:MPASS||PASS,p_id:id},args));if(r.error){alert("حصلت مشكلة، جربي تاني");return}loadMags()}
+async function memSet(id,args){const r=await SB.rpc("memories_admin_set",Object.assign({p_pass:MPASS,p_id:id},args));if(r.error){alert("حصلت مشكلة، جربي تاني");return}loadMems()}
+$("mgo").onclick=()=>{keyFor("memories",$("mpw").value).then(k=>{if(!k){$("merr").textContent="الباسورد غلط";return}$("merr").textContent="";MPASS=k;loadMems()}).catch(e=>{$("merr").textContent=e.message==="locked"?"محاولات كتير — استني ربع ساعة":"في مشكلة في الاتصال"})};
+async function enter(){
+  $("lerr").textContent="";
+  try{await load();await loadOrders();loadUsers();loadMems();$("login").hidden=true;$("panel").hidden=false;try{sessionStorage.setItem("qa_fp",PASS);}catch(e){}}
+  catch(e){PASS="";try{sessionStorage.removeItem("qa_fp")}catch(_){ }$("lerr").textContent=(e.message||"").includes("denied")?"ادخلي بالباسورد":"في مشكلة في الاتصال، جربي تاني";}
+}
+async function keyFor(kind,pw){if(!pw)return null;const r=await SB.rpc("admin_login",{p_kind:kind,p_pass:pw});if(r.error)throw r.error;if(r.data==="locked")throw new Error("locked");return r.data||null}
+async function login(pw){$("lerr").textContent="";
+  try{const k=await keyFor("admin",pw);if(!k){$("lerr").textContent="الباسورد غلط";return}
+    PASS=k;try{const m=await keyFor("memories",pw);if(m){MPASS=m;try{sessionStorage.setItem("qa_fmp",m)}catch(e){}}}catch(e){}
+    $("pw").value="";enter();}
+  catch(e){$("lerr").textContent=(e.message==="locked")?"محاولات غلط كتير — استني ربع ساعة وجربي تاني":"في مشكلة في الاتصال، جربي تاني";}}
+$("go").onclick=()=>login($("pw").value);
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")login($("pw").value);});
+if(PASS)enter();
+
+function waTo(p){let d=(p||"").replace(/\D/g,"");if(!d)return"";if(/^\s*(\+|00)/.test(p))return d.replace(/^00/,"");if(/^01\d{9}$/.test(d))return"2"+d;return d;}
+$("newc").onclick=async()=>{
+  $("perr").textContent="";let n=$("ncount").value;if(n==="x"){n=prompt("كام دعوة؟","20");if(!n)return;}n=Math.max(1,Math.min(200,parseInt(n)||1));
+  const nm=$("note").value.trim();if(n>1&&!nm){$("perr").textContent="اكتبي اسم العميلة الأول عشان تعرفي الباقة بتاعة مين";return;}
+  const b=$("newc");b.disabled=true;const codes=[];
+  try{
+    for(let i=1;i<=n;i++){b.textContent=n>1?`بيتعمل ${i} من ${n}…`:"بيتعمل…";
+      const r=await SB.rpc("admin_new_code",{p_pass:PASS,p_note:n>1?`${nm} · باقة ${n} (${i}/${n})`:nm});
+      if(r.error)throw r.error;codes.push(r.data);}
+  }catch(e){$("perr").textContent=codes.length?`اتعمل ${codes.length} كود بس، حصلت مشكلة. الأكواد اللي اتعملت تحت، واعملي الباقي تاني.`:"ماقدرناش نعمل الأكواد، جربي تاني";}
+  finally{b.disabled=false;b.textContent="اعملي الأكواد ✨";}
+  if(!codes.length)return;
+  $("codeOut").textContent=codes.join("\n");$("out").hidden=false;
+  const how=`\n\nإزاي تستخدميه:\n١. ادخلي ${SITE}studio.html واختاري التصميم واعملي الدعوة\n٢. في الآخر اضغطي «معاكي كود تفعيل من فرحتنا؟» واكتبي الكود\n٣. الدعوة هتتنشر علطول 🎉\n\nولو حبيتي تعدّلي بعدين، ادخلي بنفس الكود من «عملتي دعوتك قبل كده؟ عدّليها من هنا ✏️».`;
+  const msg=codes.length===1?`أهلاً${nm?" "+nm:""} 🤍 ده كود تفعيل دعوتك من فرحتنا:\n${codes[0]}${how}`
+    :`أهلاً${nm?" "+nm:""} 🤍 باقتك من فرحتنا جاهزة: ${codes.length} دعوات 💌\nكل كود من دول لدعوة واحدة:\n\n${codes.map((c,i)=>`${i+1}. ${c}`).join("\n")}${how}\n\nخلّي الأكواد عندك ومتبعتيهاش لحد غير اللي هتعمليله دعوة.`;
+  $("sendc").href="https://wa.me/"+waTo($("nphone").value)+"?text="+encodeURIComponent(msg);
+  $("note").value="";try{load();}catch(e){}
+};
+$("copyc").onclick=async()=>{try{await navigator.clipboard.writeText($("codeOut").textContent);$("copyc").textContent="اتنسخ ✅";setTimeout(()=>$("copyc").textContent="انسخي الأكواد",1500);}catch(e){}};
+</script>
+<script src="/ptr.js" defer></script>
+</body>
+</html>
