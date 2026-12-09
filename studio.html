@@ -2436,7 +2436,10 @@ const CFG={
   pixel:"" // رقم Meta Pixel (فيسبوك/إنستجرام) لما يبقى عندك
 };
 /* ads pixel (Meta) – only runs when CFG.pixel is set */
-function px(ev,p){try{if(window.fbq)fbq("track",ev,p||{});}catch(e){}}
+function px(ev,p,opt){try{if(window.farhetnaTrack)return farhetnaTrack(ev,p||{},opt||{});(window.__faQ=window.__faQ||[]).push([ev,p||{},opt||{}]);}catch(e){}}
+/* the price in EGP as a number (abroad visitors see local money, but orders are charged in EGP) */
+function egpOf(o){const k=(o.tpl==="ssg"||o.tpl==="ssb")?"sebouStory":isRb(o.tpl)?"milestone":isKid(o.tpl)?"birthday":CFG.premium.includes(o.tpl)?"premium":"basic";if(window.FG&&FG.abroad&&FG.price)return FG.price(k)||0;return parseInt(String(priceOf(o)||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g,""))||0}
+function evData(o){const t=SIG[o.tpl]||TPL[o.tpl]||{};return{content_type:"product",content_ids:[o.tpl],content_name:t.name||o.tpl,value:egpOf(o),currency:"EGP"}}
 if(CFG.pixel&&!/[#&](i|s)=/.test(location.hash)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",CFG.pixel);fbq("track","PageView");}
 let SB=null;try{if(window.supabase)SB=window.supabase.createClient(CFG.sbUrl,CFG.sbKey,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"farhetna-auth"}});}catch(e){}
 let customFile=null;
@@ -2652,7 +2655,7 @@ function thumb(k){
 ["vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>{
   const b=document.createElement("button");b.className="tpl"+(isKid(k)?" bdt":"");b.dataset.k=k;if(isBd(k))b.dataset.g="bd";if(isSb(k))b.dataset.g="sb";if(isRb(k))b.dataset.g="rb";
   b.innerHTML=thumb(k)+`<b>${TPL[k].name}</b>`+(CFG.premium.includes(k)?`<span class="prem">فاخر ✦</span>`:"");
-  b.onclick=()=>{const was=!!SIG[state.tpl];state.tpl=k;if(k==="swp"&&$("kind").value==="حفل زفاف")$("kind").value="حفل خطوبة";state.pal=0;if(SIG[k]&&!was)state.music="design";if(!SIG[k]&&state.music==="design")state.music="box";drawBuilder();save();};
+  b.onclick=()=>{const was=!!SIG[state.tpl];state.tpl=k;px("ViewContent",evData({tpl:k}),{once:"vc:"+k});if(k==="swp"&&$("kind").value==="حفل زفاف")$("kind").value="حفل خطوبة";state.pal=0;if(SIG[k]&&!was)state.music="design";if(!SIG[k]&&state.music==="design")state.music="box";drawBuilder();save();};
   $("tpls").appendChild(b);
 });
 TRACKS.forEach(t=>{
@@ -3632,7 +3635,7 @@ async function qrCard(o,link,slug){const b=$("qrCardBtn"),t0=b.textContent;b.tex
   }catch(e){toast("ما قدرناش نجهّز الكارت، جرّبي تاني")}finally{b.textContent=t0;b.disabled=false}}
 function waLink(t){return `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;}
 function errOf(e){const m=(e&&(e.message||e.details||""))+"";for(const k in MSG)if(m.includes(k))return MSG[k];return MSG.net;}
-function payload(o){const d=Object.assign({},o);const src=edit.src||(window.farhetnaSource&&window.farhetnaSource());if(src)d._src=src;if(d.music==="custom"){d.songUrl=edit.songUrl||null;if(!d.songUrl)d.music="piano";}return d;}
+function payload(o){const d=Object.assign({},o);const src=edit.src||(window.farhetnaAttribution?window.farhetnaAttribution():(window.farhetnaSource&&window.farhetnaSource()));if(src)d._src=src;if(d.music==="custom"){d.songUrl=edit.songUrl||null;if(!d.songUrl)d.music="piano";}return d;}
 let receiptData=null,useCode=false;
 function setMode(code){useCode=code;$("orderBox").hidden=code;$("codeBox").hidden=!code;
   $("saveBtn").textContent=edit.code?"حفظ التعديلات 💾":(code?"تفعيل ونشر الدعوة 💌":"تأكيد ونشر الدعوة 💌");}
@@ -3643,7 +3646,7 @@ function priceOf(o){if(o.tpl==="ssg"||o.tpl==="ssb")return window.FG&&FG.abroad?
 $("linkBtn").onclick=()=>{const o=collect();
   if(!o.groom||(!o.bride&&!/اختياري/.test(($("lBride")||{}).textContent||""))){toast("اكتبي اسم العريس والعروسة الأول");return;}
   if(!o.date){toast("اختاري تاريخ المناسبة الأول 📅");$("date").scrollIntoView({behavior:"smooth",block:"center"});return;}
-  px("InitiateCheckout",{value:parseInt((priceOf(o)||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)))||0,currency:"EGP"});
+  px("InitiateCheckout",evData(o),{once:"ic:"+o.tpl});
   $("getForm").hidden=false;$("getDone").hidden=true;$("getErr").textContent="";
   $("payPrice").textContent=priceOf(o);$("payNum").textContent=CFG.instapay;
   if(window.FG&&FG.abroad){const k=CFG.premium.includes(o.tpl)?"premium":"basic",pp=$("payPrice");
@@ -3710,7 +3713,7 @@ $("saveBtn").onclick=async()=>{
       if(r.error&&(r.error.code==="PGRST202"||/function|p_name/i.test(r.error.message||"")))r=await SB.rpc("create_order",args); // older database without the name field
       if(r.error)throw r.error;
       edit.code=r.data.code;edit.slug=r.data.slug;receiptData=null;
-      showDone(r.data.slug,r.data.code,r.data.order);px("Lead",{value:parseInt((priceOf(o)||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)))||0,currency:"EGP"});
+      showDone(r.data.slug,r.data.code,r.data.order);px("Lead",evData(o),{eventID:"lead-"+r.data.slug,once:"lead:"+r.data.slug});if(window.farhetnaNewAttempt)farhetnaNewAttempt();
     }else{
       const chk=await SB.rpc("check_code",{p_code:code,p_slug:slug});
       if(chk.error)throw chk.error;
@@ -3769,7 +3772,7 @@ $("authGo").onclick=async()=>{const err=$("authErr");err.textContent="";if(!SB){
       if(name.length<2){err.textContent="اكتبي اسمك";return;}if(phone.replace(/\D/g,"").length<10){err.textContent="اكتبي رقم موبايلك";return;}
       r=await SB.auth.signUp({email,password:pass,options:{data:{name,phone,offers:$("aOffers").checked}}});
       if(r.error)throw r.error;if(!r.data.session){err.textContent="بعتنالك رسالة على الإيميل، افتحيها واضغطي على اللينك وبعدين ادخلي";return;}
-      px("CompleteRegistration");if(!$("phoneIn").value)$("phoneIn").value=phone;}
+      px("CompleteRegistration",{},{once:"reg"});if(!$("phoneIn").value)$("phoneIn").value=phone;}
     else{r=await SB.auth.signInWithPassword({email,password:pass});if(r.error)throw r.error;}
     USER=r.data.user;showUser();closeM("authMdl");toast("أهلاً بيكي 🤍");
     if(afterAuth){const f=afterAuth;afterAuth=null;f();}
@@ -4114,7 +4117,7 @@ const vv=window.visualViewport;if(vv){const kb=()=>document.body.classList.toggl
 
 /* ---------- start ---------- */
 let st="s1";try{st=sessionStorage.getItem("wz_step")||st}catch(e){}
-const hasT=/[#&]t=/.test(location.hash),hasDraft=(()=>{try{return!!localStorage.getItem("da3wati2")}catch(e){return false}})();
+const hasT=/[#&]t=/.test(location.hash);if(hasT&&state.tpl)px("ViewContent",evData(state),{once:"vc:"+state.tpl});const hasT_=hasT,hasDraft=(()=>{try{return!!localStorage.getItem("da3wati2")}catch(e){return false}})();
 if(!hasT&&!hasDraft)st="tpl";if(hasT&&st==="tpl")st="s1";if(!STEPS.includes(st))st="s1";
 go(st,true);vis();
 })();
