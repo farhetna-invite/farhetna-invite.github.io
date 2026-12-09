@@ -42,7 +42,9 @@ a.l{color:#6d1f2f;direction:ltr;display:inline-block}
 .ord .no{font-weight:700;color:#6d1f2f;direction:ltr}
 .ord .meta{font-size:.85rem;color:#8a6b6f;margin:6px 0;line-height:1.8}
 .ord img{width:100%;max-height:260px;object-fit:contain;border-radius:10px;background:#f6ebe6;cursor:zoom-in}
-.ord .acts{display:flex;gap:8px;margin-top:8px}
+.ord .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ord .amtl{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:14px;color:#6b4a50}
+.ord .amtl input{width:110px;padding:8px;border:1px solid #d9c3c6;border-radius:10px;font-size:16px;text-align:center}
 .ord .acts button{flex:1;margin-top:0;padding:10px}
 .ok{background:#1e6b34;color:#fff}.no-btn{background:#fff;color:#b3261e;border:1.5px solid #b3261e}
 .st-approved{background:#e6f4ea;color:#1e6b34}.st-pending{background:#fff4e0;color:#8a5a00}.st-rejected{background:#fde8e6;color:#b3261e}
@@ -162,7 +164,7 @@ function drawOrders(){const all=ORDERS;const q=($("osearch").value||"").trim();c
     const meta=document.createElement("div");meta.className="meta";
     const a=document.createElement("a");a.className="l";a.href=SITE+x.slug;a.target="_blank";a.textContent=x.slug;
     if(x.name){const nm=document.createElement("b");nm.textContent="👰 "+x.name;meta.append(nm,document.createElement("br"));}
-    meta.append("الدعوة: ",a,document.createElement("br"),"المبلغ: "+(x.price||"—")+" · موبايل: ");
+    meta.append("الدعوة: ",a,document.createElement("br"),"المبلغ: "+(x.price||"—")+(x.approved_amount?" · وصل: "+x.approved_amount+" جنيه":"")+" · موبايل: ");
     const ph=document.createElement("a");ph.className="l";ph.href="https://wa.me/"+waNum(x.phone);ph.target="_blank";ph.textContent=x.phone||"—";meta.append(ph);
     meta.append(document.createElement("br"),new Date(x.created_at).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}));
     if(x.code){const cd=document.createElement("div");cd.style.cssText="margin-top:6px";cd.append("كود التعديل: ");const cb=document.createElement("b");cb.dir="ltr";cb.style.letterSpacing=".12em";cb.textContent=x.code;cd.append(cb," ");
@@ -174,15 +176,21 @@ function drawOrders(){const all=ORDERS;const q=($("osearch").value||"").trim();c
     const acts=document.createElement("div");acts.className="acts";
     const ok=document.createElement("button");ok.className="btn ok";ok.textContent="✅ التحويل وصل";
     const no2=document.createElement("button");no2.className="btn no-btn";no2.textContent="❌ مفيش تحويل";
-    ok.onclick=()=>setOrder(x.id,"approved",ok);no2.onclick=()=>{if(window.confirm?confirm("الدعوة هتتقفل عند الضيوف. متأكدة؟"):true)setOrder(x.id,"rejected",no2);};
+    let amt=null;
+    if(x.status!=="approved"){amt=document.createElement("input");amt.type="number";amt.inputMode="numeric";amt.min="1";
+      amt.value=x.price_egp||parseInt(String(x.price||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g,""))||"";
+      const lb=document.createElement("label");lb.className="amtl";lb.append("المبلغ اللي وصلك (جنيه):",amt);acts.append(lb);}
+    ok.onclick=()=>{let v=null;if(amt){v=parseInt(amt.value,10);if(!(v>0&&v<=100000)){alert("اكتبي المبلغ اللي وصلك بالجنيه");amt.focus();return}}setOrder(x.id,"approved",ok,v);};no2.onclick=()=>{if(window.confirm?confirm("الدعوة هتتقفل عند الضيوف. متأكدة؟"):true)setOrder(x.id,"rejected",no2);};
     if(x.status!=="pending"){ok.hidden=x.status==="approved";}
+    if(x.status==="approved"&&!LEGACY){const ed=document.createElement("button");ed.className="btn";ed.textContent="✏️ تعديل المبلغ";
+      ed.onclick=()=>{const v=parseInt(prompt("المبلغ اللي وصلك فعلًا (جنيه):",x.approved_amount||x.price_egp||"")||"",10);if(!(v>0&&v<=100000))return;setOrder(x.id,"approved",ed,v);};acts.append(ed);}
     acts.append(ok,no2);
     d.append(top,meta,img,acts);box.appendChild(d);
   });
 }
 $("osearch").addEventListener("input",()=>drawOrders());
-async function setOrder(id,st,b){const t=b?b.textContent:"";if(b){b.disabled=true;b.textContent="⏳ لحظة…";}
-  let r;try{r=await SB.rpc("admin_set_order",{p_pass:PASS,p_id:id,p_status:st});}catch(e){r={error:e};}
+async function setOrder(id,st,b,amount){const t=b?b.textContent:"";if(b){b.disabled=true;b.textContent="⏳ لحظة…";}
+  let r;try{const args={p_pass:PASS,p_id:id,p_status:st};if(st==="approved"&&amount&&!LEGACY)args.p_amount=amount;r=await SB.rpc("admin_set_order",args);}catch(e){r={error:e};}
   if(r.error){if(b){b.disabled=false;b.textContent=t;}alert("حصلت مشكلة ومتسجلش 😕\n"+((r.error&&(r.error.message||r.error.hint))||"")+"\nاقفلي الأدمن وافتحيه تاني وادخلي بالباسورد، وجربي.");return;}
   try{await loadOrders();}catch(e){}
   const o=ORDERS.find(x=>x.id===id);
@@ -300,14 +308,23 @@ async function loadMags(){const r=await SB.rpc("mag_admin_list",{p_pass:MPASS||P
     d.append(top,meta,img,acts);box.appendChild(d)})}
 async function magSet(id,args){const r=await SB.rpc("mag_admin_set",Object.assign({p_pass:MPASS||PASS,p_id:id},args));if(r.error){alert("حصلت مشكلة، جربي تاني");return}loadMags()}
 async function memSet(id,args){const r=await SB.rpc("memories_admin_set",Object.assign({p_pass:MPASS,p_id:id},args));if(r.error){alert("حصلت مشكلة، جربي تاني");return}loadMems()}
-$("mgo").onclick=()=>{MPASS=$("mpw").value;loadMems()};
+$("mgo").onclick=()=>{keyFor("memories",$("mpw").value).then(k=>{if(!k){$("merr").textContent="الباسورد غلط";return}$("merr").textContent="";MPASS=k;loadMems()}).catch(e=>{$("merr").textContent=e.message==="locked"?"محاولات كتير — استني ربع ساعة":"في مشكلة في الاتصال"})};
 async function enter(){
   $("lerr").textContent="";
   try{await load();await loadOrders();loadUsers();loadMems();$("login").hidden=true;$("panel").hidden=false;try{sessionStorage.setItem("fp",PASS);}catch(e){}}
-  catch(e){$("lerr").textContent=(e.message||"").includes("denied")?"الباسورد غلط":"في مشكلة في الاتصال، جربي تاني";}
+  catch(e){PASS="";try{sessionStorage.removeItem("fp")}catch(_){ }$("lerr").textContent=(e.message||"").includes("denied")?"ادخلي بالباسورد":"في مشكلة في الاتصال، جربي تاني";}
 }
-$("go").onclick=()=>{PASS=$("pw").value;enter();};
-$("pw").addEventListener("keydown",e=>{if(e.key==="Enter"){PASS=$("pw").value;enter();}});
+let LEGACY=false;
+async function keyFor(kind,pw){if(!pw)return null;const r=await SB.rpc("admin_login",{p_kind:kind,p_pass:pw});
+  if(r.error){if(r.error.code==="PGRST202"||/admin_login|function/.test(r.error.message||"")){LEGACY=true;return pw}throw r.error}   /* database not updated yet: use the password as before */
+  if(r.data==="locked")throw new Error("locked");return r.data||null}
+async function login(pw){$("lerr").textContent="";
+  try{const k=await keyFor("admin",pw);if(!k){$("lerr").textContent="الباسورد غلط";return}
+    PASS=k;try{const m=await keyFor("memories",pw);if(m){MPASS=m;try{sessionStorage.setItem("fmp",m)}catch(e){}}}catch(e){}
+    $("pw").value="";enter();}
+  catch(e){$("lerr").textContent=(e.message==="locked")?"محاولات غلط كتير — استني ربع ساعة وجربي تاني":"في مشكلة في الاتصال، جربي تاني";}}
+$("go").onclick=()=>login($("pw").value);
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")login($("pw").value);});
 if(PASS)enter();
 
 function waTo(p){let d=(p||"").replace(/\D/g,"");if(!d)return"";if(/^\s*(\+|00)/.test(p))return d.replace(/^00/,"");if(/^01\d{9}$/.test(d))return"2"+d;return d;}
