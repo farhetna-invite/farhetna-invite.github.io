@@ -3694,6 +3694,7 @@ function showDone(slug,code,orderNo){
   $("orderNo").hidden=!orderNo;$("pendNote").hidden=!orderNo;if(orderNo)$("orderNo").innerHTML=`رقم طلبك: <b>F-${orderNo}</b>`;
   $("getForm").hidden=true;$("getDone").hidden=false;}
 $("saveBtn").onclick=async()=>{
+  if(PREP.tok&&!PREP.staff&&!edit.code)return prepSubmit();
   const btn=$("saveBtn"),err=$("getErr");err.textContent="";
   if(!SB){err.textContent=MSG.net;return;}
   const o=collect(),slug=edit.code?null:$("slugIn").value.trim();
@@ -3733,6 +3734,135 @@ $("saveBtn").onclick=async()=>{
 $("copyNum").onclick=async()=>{try{await navigator.clipboard.writeText(CFG.instapay);$("copyNum").textContent="اتنسخ ✅";setTimeout(()=>$("copyNum").textContent="نسخ",1500);}catch(e){toast("اضغطي مطوّل على الرقم وانسخيه");}};
 $("copyFinal").onclick=async()=>{const b=$("copyFinal");try{await navigator.clipboard.writeText($("finalLink").textContent);toast("اتنسخ اللينك ✅");b.textContent="اتنسخ ✅";setTimeout(()=>b.textContent="انسخي اللينك",1800);}catch(e){toast("اضغطي مطوّل على اللينك وانسخيه");}};
 $("viewFinal").onclick=()=>{closeM("getMdl");Music.stop();drawBuilder();showInvite(collect(),true);};
+/* ===== prepared invites: staff tools (#prep) and the customer payment link (#k=…) ===== */
+const PREP={tok:null,state:null,price:0,ver:0,firstVer:null,id:null,staff:false,look:false};
+const AKEY=(()=>{try{return sessionStorage.getItem("fp")||""}catch(e){return""}})();
+/* this device never counts as a customer: an admin tab, or a device the admin switched off in the dashboard */
+const NO_COUNT=(()=>{try{return !!AKEY||localStorage.getItem("farhetna_staff")==="1"}catch(e){return !!AKEY}})();
+const ARN=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function prepPing(kind){if(NO_COUNT||!PREP.tok||!SB)return;try{SB.rpc("prep_event",{p_token:PREP.tok,p_kind:kind}).then(()=>{},()=>{})}catch(e){}}
+function prepLoad(d){fill(d);edit.src=null;edit.songUrl=d.songUrl||null;if(edit.songUrl){try{customUrl=edit.songUrl;$("upName").textContent="✔ الأغنية محفوظة"}catch(e){}}drawBuilder();}
+function prepBox(html){let b=$("prepMsg");if(!b){b=document.createElement("div");b.id="prepMsg";
+  b.style.cssText="position:fixed;inset:0;z-index:90;background:rgba(40,12,18,.55);display:flex;align-items:center;justify-content:center;padding:20px";document.body.appendChild(b)}
+  b.innerHTML='<div style="background:#fffaf4;border-radius:22px;padding:26px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);font-size:16px;line-height:1.8;color:#3d2228">'+html+'</div>';return b}
+const WA_HELP=t=>`<a class="btn primary" style="display:inline-flex;margin-top:14px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}">💬 كلّمينا واتساب</a>`;
+
+/* ---------- customer: open the payment step straight away ---------- */
+function prepFab(){let f=$("prepFab");if(!f){f=document.createElement("button");f.id="prepFab";f.type="button";f.textContent="💳 الدفع ورفع صورة التحويل";
+  f.style.cssText="position:fixed;z-index:85;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));padding:14px 22px;border:0;border-radius:99px;font:inherit;font-weight:700;font-size:16px;color:#fff8ef;background:linear-gradient(180deg,#7d2236,#5a1424);box-shadow:inset 0 0 0 1.5px #d9b46e,0 12px 26px -8px rgba(90,20,36,.7);white-space:nowrap";
+  f.onclick=prepPay;document.body.appendChild(f);
+  new MutationObserver(()=>{f.hidden=PREP.state!=="ready"||$("getMdl").classList.contains("open")}).observe($("getMdl"),{attributes:true,attributeFilter:["class"]})}
+  f.hidden=PREP.state!=="ready";}
+function prepPriceUi(){$("payPrice").textContent=ARN(PREP.price)+" جنيه";}
+function prepPay(){if(PREP.state!=="ready")return;
+  if(PREP.firstVer===null)PREP.firstVer=PREP.ver;
+  const o=collect();
+  px("InitiateCheckout",Object.assign(evData(o),{value:PREP.price}),{once:"ic:prep:"+PREP.tok.slice(0,8)});
+  $("getForm").hidden=false;$("getDone").hidden=true;$("getErr").textContent="";setMode(false);
+  $("haveCode").hidden=true;$("slugWrap").hidden=false;
+  $("getSub").textContent="دعوتك جاهزة ✨ حوّلي المبلغ، وارفعي صورة التحويل، واختاري اسم اللينك اللي هيتبعت لضيوفك.";
+  if(!$("slugIn").value&&PREP.slug)$("slugIn").value=PREP.slug;
+  prepPriceUi();$("payNum").textContent=CFG.instapay;
+  let pv=$("prepLook");if(!pv){pv=document.createElement("button");pv.type="button";pv.id="prepLook";pv.className="btn ghost";pv.style.cssText="width:100%;margin:4px 0 10px";pv.textContent="👀 شوفي دعوتك كاملة قبل الدفع";
+    pv.onclick=()=>{closeM("getMdl");prepPing("preview");Music.stop();drawBuilder();showInvite(collect(),true)};$("orderBox").prepend(pv)}
+  openM("getMdl");prepPing("pay");}
+async function prepRefresh(){if(PREP.state!=="ready"||!PREP.tok)return;
+  try{const r=await SB.rpc("get_prepared",{p_token:PREP.tok});const d=r.data||{};
+    if(d.state&&d.state!=="ready"){PREP.state=d.state;prepFab();if(d.state==="ordered")return;closeM("getMdl");prepBox("⛔ اللينك ده مبقاش شغال."+WA_HELP("أهلاً فرحتنا 🤍 لينك الدفع بتاع دعوتي مبقاش شغال"));return}
+    if(d.ver!==PREP.ver){const old=PREP.price;PREP.ver=d.ver;PREP.price=d.price;prepLoad(d.data);prepPriceUi();
+      let n=$("prepNew");if(!n){n=document.createElement("div");n.id="prepNew";n.style.cssText="background:#fff4e0;color:#8a5a00;border-radius:12px;padding:10px;margin:0 0 10px;font-size:14.5px;line-height:1.7";$("orderBox").prepend(n)}
+      n.textContent="⚠️ السعر اتحدث: "+ARN(d.price)+" جنيه (كان "+ARN(old)+"). لو كنتي حوّلتي قبل التحديث، ارفعي الإيصال عادي وهنراجعه معاكي.";}
+  }catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&PREP.tok&&!PREP.staff)prepRefresh()});
+async function prepSubmit(){
+  const btn=$("saveBtn"),err=$("getErr");err.textContent="";
+  const slug=$("slugIn").value.trim();
+  if(!slugOk(slug)){err.textContent=MSG.bad_slug;return}
+  if(!receiptData){err.textContent="ارفعي صورة التحويل الأول";return}
+  if($("nameIn").value.trim().length<2){err.textContent="اكتبي اسمك";$("nameIn").focus();return}
+  if($("phoneIn").value.replace(/\D/g,"").length<10){err.textContent="اكتبي رقم موبايلك";return}
+  btn.disabled=true;const old=btn.textContent;btn.textContent="بيتبعت…";
+  try{
+    const src=window.farhetnaAttribution?window.farhetnaAttribution():(window.farhetnaSource&&window.farhetnaSource());
+    const r=await SB.rpc("create_prep_order",{p_token:PREP.tok,p_ver:PREP.firstVer===null?PREP.ver:PREP.firstVer,p_name:$("nameIn").value.trim(),
+      p_slug:slug,p_receipt:receiptData,p_phone:$("phoneIn").value.trim(),p_src:src||null});
+    if(r.error)throw r.error;
+    edit.code=r.data.code;edit.slug=r.data.slug;receiptData=null;PREP.state="ordered";prepFab();
+    showDone(r.data.slug,r.data.code,r.data.order);
+    if(r.data.price_changed){const pn=$("pendNote");pn.textContent="⏳ وصلنا طلبك. السعر كان اتحدث لـ "+ARN(r.data.price)+" جنيه وإنتي بتدفعي، فهنراجع المبلغ اللي وصلنا ونكلمك لو فيه فرق.";}
+    const o=collect();px("Lead",Object.assign(evData(o),{value:PREP.price}),{eventID:"lead-"+r.data.slug,once:"lead:"+r.data.slug});if(window.farhetnaNewAttempt)farhetnaNewAttempt();
+  }catch(e){const m=(e&&(e.message||e.details||""))+"";
+    err.textContent=m.includes("prep_ordered")?"الطلب ده اتبعت قبل كده ✅ هنراجعه ونكلمك":m.includes("prep_expired")||m.includes("prep_cancelled")||m.includes("prep_missing")?"اللينك ده مبقاش شغال، كلّمينا واتساب":
+      m.includes("bad_receipt")?"صورة التحويل مش واضحة، جربي سكرين شوت تاني":m.includes("rate")?"محاولات كتير، استني شوية وجربي":errOf(e);
+    if(m.includes("prep_ordered")){PREP.state="ordered";prepFab()}}
+  finally{btn.disabled=false;btn.textContent=old;}}
+async function prepCustomer(tok){
+  PREP.tok=tok;if(!SB){prepBox("في مشكلة في الاتصال، جربي تاني بعد شوية");return}
+  let d;try{const r=await SB.rpc("get_prepared",{p_token:tok});if(r.error)throw r.error;d=r.data||{}}catch(e){prepBox("في مشكلة في الاتصال، افتحي اللينك تاني بعد شوية 🙏");return}
+  PREP.state=d.state;
+  if(d.state==="ordered"){prepBox("<b style='font-size:20px'>طلبك وصلنا ✅</b><br>بنراجع التحويل، ودعوتك هتتفعّل في أقرب وقت."+WA_HELP("أهلاً فرحتنا 🤍 بعت طلب دعوتي من لينك الدفع وعايزة أتابع"));return}
+  if(d.state!=="ready"){prepBox((d.state==="expired"?"⏰ لينك الدفع ده انتهت صلاحيته.":"⛔ اللينك ده مش شغال.")+"<br>كلّمينا ونبعتلك لينك جديد."+WA_HELP("أهلاً فرحتنا 🤍 لينك الدفع بتاع دعوتي مش شغال"));return}
+  PREP.price=d.price;PREP.ver=d.ver;PREP.slug=d.slug||"";
+  prepLoad(d.data);
+  $("linkBtn").onclick=prepPay;            /* every "share / pay" button leads to THIS order, never to a normal one */
+  prepPing("open");prepFab();setTimeout(prepPay,350);}
+
+/* ---------- staff: prepare, save, copy the payment link, preview ---------- */
+async function prepStaff(id,look){
+  if(!AKEY||!SB){prepBox("🔒 الصفحة دي للأدمن بس. افتحيها من لوحة الأدمن بعد الدخول.");return}
+  let ok=false;try{const r=await SB.rpc("admin_session_ok",{p_pass:AKEY});ok=r.data===true}catch(e){}
+  if(!ok){prepBox("🔒 جلسة الأدمن انتهت. ادخلي الأدمن تاني وافتحي «تجهيز دعوة» من هناك.");return}
+  PREP.staff=true;PREP.id=id||null;
+  try{if(!id&&localStorage.getItem("farhetna_prep_of")){localStorage.removeItem("da3wati2");localStorage.removeItem("farhetna_prep_of");location.reload();return}}catch(e){}
+  const meta={price:egpOf(collect())||0,name:"",phone:"",note:"",slug:""};
+  if(id){try{const r=await SB.rpc("admin_prep_get",{p_pass:AKEY,p_id:id});if(r.error)throw r.error;const g=r.data;
+      prepLoad(g.data);Object.assign(meta,{price:g.price,name:g.name||"",phone:g.phone||"",note:g.note||"",slug:g.slug||""});PREP.tok=g.token;PREP.state=g.status;
+      try{localStorage.setItem("farhetna_prep_of",String(id))}catch(e){}}
+    catch(e){prepBox("ماقدرناش نفتح الدعوة دي");return}
+    if(look){Music.stop();drawBuilder();showInvite(collect(),true);}}
+  const css=document.createElement("style");css.textContent=`#prepBar{position:fixed;z-index:88;top:0;left:0;right:0;background:#3d1520;color:#fff;padding:8px 10px calc(8px);box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:14px}
+#prepBar .r{max-width:560px;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}#prepBar b{flex:1 1 100%;font-size:13px;color:#f3d995}
+#prepBar button{flex:1;min-width:0;border:0;border-radius:10px;padding:9px 6px;font:inherit;font-size:13.5px;font-weight:700;background:#f8e2a6;color:#3a1309}
+#prepBar button.g{background:rgba(255,255,255,.12);color:#fff}#prepSet{display:none;max-width:560px;margin:8px auto 0;gap:6px;grid-template-columns:1fr 1fr}#prepSet.on{display:grid}
+#prepSet label{font-size:12px;color:#f3d995}#prepSet input{width:100%;padding:8px;border-radius:9px;border:0;font:inherit;font-size:16px}#prepSet .w{grid-column:1/-1}
+body.prep-staff{padding-top:96px}`;document.head.appendChild(css);
+  const bar=document.createElement("div");bar.id="prepBar";
+  bar.innerHTML=`<div class="r"><b id="pbT"></b><button id="pbSave">💾 حفظ</button><button id="pbCopy">📋 نسخ لينك الدفع</button><button class="g" id="pbLook">👀 معاينة</button><button class="g" id="pbSet">⚙️ السعر والعميلة</button></div>
+<div id="prepSet"><div><label>السعر المتفق عليه (جنيه)</label><input id="pbPrice" type="number" inputmode="numeric" min="1"></div><div><label>اسم اللينك (اختياري)</label><input id="pbSlug" dir="ltr" placeholder="omar-malika" autocapitalize="off"></div>
+<div><label>اسم العميلة</label><input id="pbName"></div><div><label>موبايلها</label><input id="pbPhone" type="tel" dir="ltr"></div><div class="w"><label>ملاحظة ليكي</label><input id="pbNote"></div></div>`;
+  document.body.appendChild(bar);document.body.classList.add("prep-staff");
+  const T=()=>{$("pbT").textContent=(PREP.id?"✏️ تعديل دعوة مجهزة":"✨ تجهيز دعوة لعميلة")+(PREP.tok?" · اللينك جاهز":" · لسه ما اتحفظتش")+(PREP.state&&PREP.state!=="ready"?" · ⛔ مش قابلة للتعديل":"")};T();
+  $("pbPrice").value=meta.price||"";$("pbSlug").value=meta.slug;$("pbName").value=meta.name;$("pbPhone").value=meta.phone;$("pbNote").value=meta.note;
+  if(!id)$("prepSet").classList.add("on");
+  $("pbSet").onclick=()=>$("prepSet").classList.toggle("on");
+  $("pbSlug").addEventListener("input",e=>{e.target.value=e.target.value.toLowerCase().replace(/[\s_]+/g,"-").replace(/[^a-z0-9-]/g,"")});
+  $("pbLook").onclick=()=>{Music.stop();drawBuilder();showInvite(collect(),true)};
+  const linkOf=t=>location.origin+location.pathname+"#k="+t;
+  async function save(){const b=$("pbSave"),t0=b.textContent;
+    const o=collect(),price=parseInt($("pbPrice").value,10);
+    if(!o.groom){toast("اكتبي الأسامي الأول");return false}
+    if(!(price>0&&price<=100000)){$("prepSet").classList.add("on");toast("اكتبي السعر المتفق عليه");$("pbPrice").focus();return false}
+    const sl=$("pbSlug").value.trim();if(sl&&!slugOk(sl)){$("prepSet").classList.add("on");toast(MSG.bad_slug);return false}
+    b.disabled=true;b.textContent="⏳ بيتحفظ…";
+    try{const folder="p-"+Array.from(crypto.getRandomValues(new Uint8Array(9)),x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("");
+      await uploadSong(folder);await uploadPhotos(folder);
+      const d=payload(collect());delete d._src;
+      const r=await SB.rpc("admin_prep_save",{p_pass:AKEY,p_id:PREP.id,p_data:d,p_slug:sl||null,p_price:price,p_name:$("pbName").value,p_phone:$("pbPhone").value,p_note:$("pbNote").value});
+      if(r.error)throw r.error;
+      PREP.id=r.data.id;PREP.tok=r.data.token;PREP.state="ready";try{localStorage.setItem("farhetna_prep_of",String(PREP.id))}catch(e){}
+      history.replaceState(null,"",location.pathname+"#prep="+PREP.id);T();$("prepSet").classList.remove("on");toast("✅ اتحفظت · اللينك ما بيتغيرش لو عدّلتي");return true}
+    catch(e){const m=(e&&e.message)||"";toast(m==="photo"?"الصور ماترفعتش، جربي تاني":m==="song"?"الأغنية ماترفعتش، جربي تاني":m.includes("not_editable")?"الدعوة دي اتطلبت أو اتلغت، ومينفعش تتعدّل":m.includes("denied")?"جلسة الأدمن انتهت، ادخلي تاني":m.includes("bad_slug")?MSG.bad_slug:"ماتحفظتش 😕 جربي تاني");return false}
+    finally{b.disabled=false;b.textContent=t0}}
+  $("pbSave").onclick=save;
+  $("pbCopy").onclick=async()=>{if(!(await save()))return;const u=linkOf(PREP.tok);
+    try{await navigator.clipboard.writeText(u);toast("✅ اتنسخ لينك الدفع، ابعتيه للعميلة")}catch(e){prompt("انسخي لينك الدفع:",u)}};
+  $("linkBtn").onclick=()=>$("pbCopy").click();}
+
+/* ---------- start ---------- */
+(function(){const h=location.hash;
+  const k=h.match(/[#&]k=([A-Za-z0-9_-]{16,40})/);const p=h.match(/[#&]prep(?:=(\d+))?(?:&|$)/);
+  if(p)setTimeout(()=>prepStaff(p[1]?+p[1]:null,/[#&]look\b/.test(h)),200);
+  else if(k)setTimeout(()=>prepCustomer(k[1]),200);})();
 $("editCodeBtn").onclick=()=>{$("editErr").textContent="";openM("editMdl");};if(location.hash==="#edit")setTimeout(()=>{try{$("editCodeBtn").click()}catch(e){}},400);
 $("loadBtn").onclick=()=>loadCode($("editCodeIn").value);
 async function loadCode(raw){

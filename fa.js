@@ -11,6 +11,9 @@ var PIXEL_ID="1645602507052286";
 var QA=typeof window.__qaLog==="function";
 var DAY=864e5,AKEY="farhetna_attr",SKEY="farhetna_src";
 var GUEST=/[#&](s|i)=/.test(location.hash)&&(/studio/.test(location.pathname)||!!document.getElementById("tpls"));   /* guests viewing an invite are not shoppers */
+/* the owner's own visits are not shoppers: an admin tab (session key) or a device switched off from the admin dashboard */
+var STAFF=(function(){try{return !!sessionStorage.getItem("fp")||localStorage.getItem("farhetna_staff")==="1"}catch(e){return false}})();
+if(STAFF)GUEST=true;
 
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
