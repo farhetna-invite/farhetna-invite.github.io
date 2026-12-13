@@ -1440,6 +1440,7 @@ body.inviting .stbar{display:none}
 <script src="live-edit.js?v=6"></script>
 <script src="i18n.js" defer></script>
 <script src="fa.js" defer></script>
+<script src="stats.js?v=1" defer></script>
 <style id="wzcss">/* ===== wizard (beta) ===== */
 body.wz-on #builder>.stbar,body.wz-on #builder>.brand,body.wz-on #builder>.hero7,body.wz-on #builder>.acctbar,body.wz-on #builder .actions,body.wz-on #builder>.lk7,body.wz-on .wz-old,body.wz-on #hlpBtn,body.wz-on .wa-help{display:none!important}
 body.wz-on #builder{padding-bottom:140px}
@@ -2436,7 +2437,7 @@ const CFG={
   pixel:"" // رقم Meta Pixel (فيسبوك/إنستجرام) لما يبقى عندك
 };
 /* ads pixel (Meta) – only runs when CFG.pixel is set */
-function px(ev,p,opt){try{if(window.farhetnaTrack)return farhetnaTrack(ev,p||{},opt||{});(window.__faQ=window.__faQ||[]).push([ev,p||{},opt||{}]);}catch(e){}}
+function px(ev,p,opt){try{if(window.farhetnaStat)farhetnaStat(ev,p||{});else(window.__stQ=window.__stQ||[]).push([ev,p||{}])}catch(e){}try{if(window.farhetnaTrack)return farhetnaTrack(ev,p||{},opt||{});(window.__faQ=window.__faQ||[]).push([ev,p||{},opt||{}]);}catch(e){}}
 /* the price in EGP as a number (abroad visitors see local money, but orders are charged in EGP) */
 function egpOf(o){const k=(o.tpl==="ssg"||o.tpl==="ssb")?"sebouStory":isRb(o.tpl)?"milestone":isKid(o.tpl)?"birthday":CFG.premium.includes(o.tpl)?"premium":"basic";if(window.FG&&FG.abroad&&FG.price)return FG.price(k)||0;return parseInt(String(priceOf(o)||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g,""))||0}
 function evData(o){const t=SIG[o.tpl]||TPL[o.tpl]||{};return{content_type:"product",content_ids:[o.tpl],content_name:t.name||o.tpl,value:egpOf(o),currency:"EGP"}}
@@ -3634,7 +3635,7 @@ async function qrCard(o,link,slug){const b=$("qrCardBtn"),t0=b.textContent;b.tex
     toast("الكارت اتحمّل 🖨️ اطبعيه وحطيه على الترابيزات أو في المدخل");
   }catch(e){toast("ما قدرناش نجهّز الكارت، جرّبي تاني")}finally{b.textContent=t0;b.disabled=false}}
 function waLink(t){return `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;}
-function errOf(e){const m=(e&&(e.message||e.details||""))+"";for(const k in MSG)if(m.includes(k))return MSG[k];return MSG.net;}
+function errOf(e){const m=(e&&(e.message||e.details||""))+"";try{if(window.farhetnaStat)farhetnaStat("err",{i:Object.keys(MSG).find(k=>m.includes(k))||"net"})}catch(_){}for(const k in MSG)if(m.includes(k))return MSG[k];return MSG.net;}
 function payload(o){const d=Object.assign({},o);const src=edit.src||(window.farhetnaAttribution?window.farhetnaAttribution():(window.farhetnaSource&&window.farhetnaSource()));if(src)d._src=src;if(d.music==="custom"){d.songUrl=edit.songUrl||null;if(!d.songUrl)d.music="piano";}return d;}
 let receiptData=null,useCode=false;
 function setMode(code){useCode=code;$("orderBox").hidden=code;$("codeBox").hidden=!code;
