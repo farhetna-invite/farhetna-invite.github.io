@@ -32,7 +32,7 @@ function attr(){var a={},L=null;try{var x=JSON.parse(localStorage.getItem("farhe
   if(!a.ref){try{var r=document.referrer?new URL(document.referrer).hostname:"";if(r&&r!==location.hostname)a.ref=r}catch(e){}}
   for(var k in a)if(a[k]===undefined||a[k]===""||a[k]===null)delete a[k];return a}
 
-var vid=null,sid=null,ready=false,stopped=false,q=[],tpl=null,step="visit",started={},A=null;
+var vid=null,sid=null,ready=false,stopped=false,q=[],tpl=null,step="visit",started={},A=null,price=0;
 function session(){var now=Date.now(),s=ss("fst_s"),t=+ss("fst_t")||0;if(!s||now-t>30*60e3){s=rid();ss("fst_s",s);ss("fst_ok","")}ss("fst_t",String(now));return s}
 function post(body,cb){try{fetch(URL_,{method:"POST",keepalive:true,headers:{"apikey":KEY,"Content-Type":"application/json"},body:JSON.stringify({p:body})})
   .then(function(r){return r.ok?r.json():null}).then(function(j){cb&&cb(j)}).catch(function(){cb&&cb(null)})}catch(e){cb&&cb(null)}}
@@ -41,7 +41,7 @@ function flush(live){if(!ready||stopped)return;if(!q.length&&!live)return;
   ss("fst_t",String(Date.now()));
   var ev=q.splice(0,10),b={vid:vid,sid:sid,ev:ev,a:A,d:{dev:dev,os:os,br:br},live:{p:page,t:tpl,st:step}};if(PREP)b.prep=true;
   post(b,function(j){if(j&&j.stop)stop(j.eu)});if(q.length)setTimeout(flush,300)}
-function push(k,t,extra){if(stopped)return;var e={k:k,p:page};if(t)e.t=t;if(extra)e.i=extra;q.push(e);if(ready)flush()}
+function push(k,t,extra){try{window.__fhState={tpl:tpl,step:step,price:price};window.dispatchEvent(new CustomEvent("farhetna:step",{detail:{k:k,t:t||tpl,i:extra||null}}))}catch(e){}if(stopped)return;var e={k:k,p:page};if(t)e.t=t;if(extra)e.i=extra;q.push(e);if(ready)flush()}
 function begin(){
   sid=session();A=attr();
   var go=function(){vid=ls("fst_v");if(!vid||!/^[a-z0-9]{16}$/.test(vid)){vid=rid();ls("fst_v",vid)}ready=true;q.unshift({k:"visit",p:page});flush()};
@@ -54,7 +54,11 @@ window.farhetnaStat=function(ev,d){try{d=d||{};var t=(d.content_ids&&d.content_i
   if(ev==="ViewContent"&&t){tpl=t;step="view";push("view",t)}
   else if(ev==="InitiateCheckout"&&t){tpl=t;step="pay";push("pay",t)}
   else if(ev==="Lead"&&t){step="sent";push("sent",t)}
-  else if(ev==="err"){push("err",null,String(d.i||"x").slice(0,30))}}catch(e){}};
+  else if(ev==="err"){push("err",null,String(d.i||"x").slice(0,30))}
+  else if(ev==="help"){push("help",t)}
+  else if(ev==="save"&&t){push("save",t)}
+  if(d.value)price=+d.value||price}catch(e){}};
+window.farhetnaVid=function(){return vid};
 /* steps that happened before this file loaded (the studio queues them) */
 try{(window.__stQ||[]).splice(0).forEach(function(x){window.farhetnaStat(x[0],x[1])})}catch(e){}
 if(page==="studio"){document.addEventListener("input",function(e){try{if(!tpl||started[tpl]||!e.target.closest||!e.target.closest("#builder"))return;started[tpl]=1;step="start";push("start",tpl)}catch(x){}},true)}

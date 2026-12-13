@@ -1440,7 +1440,8 @@ body.inviting .stbar{display:none}
 <script src="live-edit.js?v=6"></script>
 <script src="i18n.js" defer></script>
 <script src="fa.js" defer></script>
-<script src="stats.js?v=1" defer></script>
+<script src="stats.js?v=2" defer></script>
+<script src="assist.js?v=1" defer></script>
 <style id="wzcss">/* ===== wizard (beta) ===== */
 body.wz-on #builder>.stbar,body.wz-on #builder>.brand,body.wz-on #builder>.hero7,body.wz-on #builder>.acctbar,body.wz-on #builder .actions,body.wz-on #builder>.lk7,body.wz-on .wz-old,body.wz-on #hlpBtn,body.wz-on .wa-help{display:none!important}
 body.wz-on #builder{padding-bottom:140px}
@@ -3865,6 +3866,63 @@ body.prep-staff{padding-top:96px}`;document.head.appendChild(css);
   const k=h.match(/[#&]k=([A-Za-z0-9_-]{16,40})/);const p=h.match(/[#&]prep(?:=(\d+))?(?:&|$)/);
   if(p)setTimeout(()=>prepStaff(p[1]?+p[1]:null,/[#&]look\b/.test(h)),200);
   else if(k)setTimeout(()=>prepCustomer(k[1]),200);})();
+/* ===== saved drafts: continue later from any device (secret link), and the customer's account lists ===== */
+const DTOK_KEY="farhetna_draft_tok";
+function dTok(v){try{if(v===undefined)return localStorage.getItem(DTOK_KEY)||"";if(v)localStorage.setItem(DTOK_KEY,v);else localStorage.removeItem(DTOK_KEY)}catch(e){return""}}
+function draftLink(t){return location.origin+location.pathname+"#d="+t}
+async function saveDraft(){
+  if(!SB)throw new Error("offline");const o=collect();if(!o.tpl)throw new Error("tpl");
+  const folder="d-"+Array.from(crypto.getRandomValues(new Uint8Array(9)),x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("");
+  await uploadSong(folder);await uploadPhotos(folder);
+  const d=payload(collect());delete d._src;
+  let st="";try{st=window.farhetnaWzCur?farhetnaWzCur():""}catch(e){}
+  const r=await SB.rpc("save_draft",{p_token:dTok()||null,p_data:d,p_step:st||null,p_vid:(window.farhetnaVid&&farhetnaVid())||null});
+  if(r.error)throw r.error;dTok(r.data.token);
+  try{window.farhetnaStat&&farhetnaStat("save",{tpl:o.tpl})}catch(e){}
+  return{token:r.data.token,link:draftLink(r.data.token)};}
+window.farhetnaSaveDraft=saveDraft;
+window.farhetnaDraftTok=()=>dTok();
+function draftSheet(res){const b=prepBox(`<b style="font-size:19px">💾 دعوتك اتحفظت</b><br><span style="font-size:14.5px;color:#6b4a50">من اللينك ده تكمّلي من أي موبايل أو كمبيوتر، لحد ٦٠ يوم.${USER?" ولقيتيها كمان في «حسابي».":""}</span>
+  <div dir="ltr" style="margin:12px 0;padding:10px;border-radius:12px;background:#f6ede8;font-size:12.5px;word-break:break-all">${res.link.replace(/[<>&"]/g,"")}</div>
+  <button type="button" class="btn primary" id="dCopy" style="width:100%">📋 انسخي اللينك</button>
+  <a class="btn ghost" style="display:flex;justify-content:center;margin-top:8px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("دعوتي على فرحتنا 💌 أكمّلها من هنا: "+res.link)}">💬 ابعتيه لنفسك على واتساب</a>
+  <button type="button" class="editcode" id="dClose" style="margin:12px auto 0">رجوع لدعوتي</button>`);
+  b.querySelector("#dCopy").onclick=async()=>{try{await navigator.clipboard.writeText(res.link);toast("✅ اتنسخ")}catch(e){prompt("انسخي اللينك:",res.link)}};
+  b.querySelector("#dClose").onclick=()=>b.remove();b.onclick=e=>{if(e.target===b)b.remove()};}
+async function saveDraftUi(){try{toast("⏳ بنحفظ دعوتك…");draftSheet(await saveDraft())}
+  catch(e){const m=(e&&e.message)||"";toast(m==="tpl"?"اختاري تصميم الأول":m==="photo"?"الصور ماترفعتش، جربي تاني":m.includes("rate")?"استني شوية وجربي تاني":"ماتحفظتش 😕 جربي تاني");
+    try{window.farhetnaStat&&farhetnaStat("err",{i:"draft"})}catch(_){}}}
+window.farhetnaSaveDraftUi=saveDraftUi;
+/* a quiet "save and continue later" line at the end of the design steps (not for guests, staff tools or payment links) */
+(function(){const h=location.hash;if(/[#&](s|i|e|k)=|[#&]prep\b/.test(h))return;
+  const b=$("builder");if(!b)return;const p=document.createElement("p");p.id="draftLine";p.style.cssText="text-align:center;margin:14px 0 6px;font-size:14px";
+  p.innerHTML='<button type="button" class="editcode" style="margin:0 auto">💾 احفظي دعوتك وكمّليها بعدين من أي جهاز</button>';p.querySelector("button").onclick=saveDraftUi;b.appendChild(p);})();
+/* open a saved draft: studio.html#d=… */
+(async function(){const m=location.hash.match(/[#&]d=([A-Za-z0-9_-]{16,40})/);if(!m||!SB)return;
+  try{const r=await SB.rpc("get_draft",{p_token:m[1]});const d=r.data||{};
+    if(d.missing){toast("اللينك ده خلص أو مش موجود 😕");return}
+    prepLoad(d.data);dTok(m[1]);history.replaceState(null,"",location.pathname);
+    setTimeout(()=>{try{if(d.step&&window.farhetnaWzGo)farhetnaWzGo(d.step)}catch(e){}toast("رجعتلك دعوتك ✨ كمّلي من مكان ما وقفتي")},400);
+  }catch(e){toast("ماقدرناش نفتح دعوتك، جربي تاني")}})();
+/* account: orders with payment status + saved drafts, under the existing invitations list */
+(function(){const mdl=$("acctMdl");if(!mdl)return;const ST={pending:"⏳ بنراجع التحويل",approved:"✅ اتدفع",rejected:"❌ التحويل ماوصلش"};
+  async function more(){if(!USER||!SB)return;let box=$("acctMore");if(!box){box=document.createElement("div");box.id="acctMore";$("myList").after(box)}
+    box.innerHTML="";const sec=(t)=>{const h=document.createElement("h4");h.style.cssText="margin:16px 0 6px;color:#6d1f2f;font-size:15px";h.textContent=t;box.appendChild(h)};
+    try{const [o,d]=await Promise.all([SB.rpc("my_orders"),SB.rpc("my_drafts")]);
+      if((o.data||[]).length){sec("طلباتي والدفع");o.data.forEach(x=>{const r=document.createElement("div");r.className="minv";const t=document.createElement("div");t.className="t";
+        const b=document.createElement("b");b.textContent="طلب F-"+x.id+(x.price?" · "+x.price+" جنيه":"");const s=document.createElement("span");s.className="st "+(x.status==="approved"?"active":x.status==="rejected"?"disabled":"pending");s.textContent=ST[x.status]||x.status;t.append(b,s);
+        const l=document.createElement("div");l.className="l";l.textContent=CFG.site+x.slug;r.append(t,l);box.appendChild(r)})}
+      if((d.data||[]).length){sec("دعوات لسه بتتجهز");d.data.forEach(x=>{const r=document.createElement("div");r.className="minv";const t=document.createElement("div");t.className="t";
+        const b=document.createElement("b");b.textContent=((x.groom||"")+(x.bride?" و"+x.bride:""))||"دعوة من غير أسامي";const s=document.createElement("span");s.className="st pending";s.textContent="مسودة";t.append(b,s);
+        const a=document.createElement("a");a.className="editcode";a.style.cssText="display:inline-block;margin-top:6px;text-decoration:none";a.href=draftLink(x.token);a.textContent="كمّلي ✨";
+        a.onclick=e=>{e.preventDefault();location.href=draftLink(x.token);location.reload()};r.append(t,a);box.appendChild(r)})}
+      const sv=document.createElement("p");sv.style.cssText="text-align:center;margin-top:10px";sv.innerHTML='<button type="button" class="editcode" style="margin:0 auto">💾 احفظي الدعوة اللي بتعمليها دلوقتي في حسابك</button>';
+      sv.querySelector("button").onclick=()=>{closeM("acctMdl");saveDraftUi()};box.appendChild(sv);
+    }catch(e){}}
+  new MutationObserver(()=>{if(mdl.classList.contains("open"))more()}).observe(mdl,{attributes:true,attributeFilter:["class"]});})();
+/* receipt / photo problems are recorded as codes only (no image, no personal data) */
+(function(){const r=$("rcptTxt");if(!r)return;new MutationObserver(()=>{if(/مش شغالة/.test(r.textContent)){try{window.farhetnaStat&&farhetnaStat("err",{i:"receipt_read"})}catch(e){}}}).observe(r,{childList:true,characterData:true,subtree:true})})();
+
 $("editCodeBtn").onclick=()=>{$("editErr").textContent="";openM("editMdl");};if(location.hash==="#edit")setTimeout(()=>{try{$("editCodeBtn").click()}catch(e){}},400);
 $("loadBtn").onclick=()=>loadCode($("editCodeIn").value);
 async function loadCode(raw){
@@ -4081,6 +4139,7 @@ const IN=d=>d.querySelector(".in");
 
 /* ---------- shell ---------- */
 const STEPS=["tpl","s1","s2","s3","s4"],LBL=["حكايتكم","تفاصيل اليوم","لمستكم","شوفي دعوتك"];
+window.farhetnaWzGo=st=>{if(STEPS.includes(st))go(st)};window.farhetnaWzCur=()=>cur;
 const top=el("div","wz-top",'<button type="button" class="wz-back" id="wzHome">‹ <span>التصميمات</span></button><b>فرحتنا</b><a class="wz-help" href="https://wa.me/'+CFG.whatsapp+'" target="_blank" rel="noopener" aria-label="مساعدة"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/></svg></a>');
 const prog=el("div","wz-prog",'<div class="bars">'+LBL.map(()=>"<i></i>").join("")+'</div><div class="lbl">'+LBL.map(t=>"<span>"+t+"</span>").join("")+"</div>");
 const mini=el("div","wz-mini",'<button type="button" class="mh"><span class="th"></span><span class="tx"><small><span id="wzTn"></span> · معاينة تقريبية</small><b id="wzNm" class="ph">أساميكم هتظهر هنا</b><small id="wzDt"></small></span><span class="tg" id="wzTg">كبّري ▾</span></button><div class="mb"><span class="big"></span><p><b>معاينة تقريبية</b><br>بتوريكي أساميكم وتفاصيلكم وإنتي بتكتبي.<br>الدعوة النهائية <b>بالحركات والمزيكا</b> هتشوفيها في خطوة «شوفي دعوتك» ✨</p></div>');

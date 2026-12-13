@@ -78,7 +78,7 @@ card.innerHTML=`<div class="st-top"><h3>📊 إحصائيات وتحليل ال�
 <div class="st-sec"><h4>🚫 طلبات مستبعدة من الإحصائيات <small>الطلب نفسه ما بيتغيرش، ومفيش حاجة بتتبعت لميتا</small></h4><div id="stFlags"></div></div>
 <div class="st-sec"><h4>⬇️ تصدير</h4><div class="st-btns"><button type="button" class="btn g" data-x="daily">يوم بيوم</button><button type="button" class="btn g" data-x="sources">المصادر والإعلانات</button><button type="button" class="btn g" data-x="designs">التصميمات</button><button type="button" class="btn g" data-x="funnel">رحلة العميل</button></div><p class="st-sub">ملفات CSV بتتفتح في Excel وGoogle Sheets.</p></div>
 <div class="st-sec"><h4>🗄️ مساحة قاعدة البيانات</h4><div id="stDb"></div></div>
-<div class="st-sec"><h4>📣 أداء الحملات من ميتا (الإنفاق، تكلفة الشراء، ROAS)</h4><p class="st-sub" style="font-size:.84rem;line-height:1.8">لسه مش متوصل. ده محتاج صلاحية قراءة الإعلانات من حساب ميتا بتاعك، فمستني موافقتك قبل أي ربط. المبيعات هنا كلها من طلباتك الفعلية بس.</p></div>`;
+<div class="st-sec"><h4>📣 أداء الحملات من ميتا <small>قراءة بس</small></h4><div id="stMeta"></div></div></div>`;
 const panel=document.getElementById("panel");const firstCard=panel.querySelector(".card");
 if(firstCard)panel.insertBefore(card,firstCard);else panel.appendChild(card);
 const $$=id=>document.getElementById(id);
@@ -100,7 +100,7 @@ async function load(){if(MISSING)return;const g=range();FROM=g.f;TO=g.t;$$("stSu
     DATA=a;PREV=b;FLAGS={};(fl||[]).forEach(x=>FLAGS[x.id]=x);draw();tagOrders();drawFlags(fl||[]);
     $$("stSub").textContent=`من ${fmtD(g.f)} لـ ${fmtD(g.t)} · مقارنة بالـ${AR(g.days)} ${g.days>1?"أيام":"يوم"} اللي قبلها${a.raw?"":" · الزوار هنا تقريبي (ملخصات يومية)"}`;}
   catch(e){if(MISSING){card.hidden=true;return}$$("stSub").textContent="ماقدرناش نجيب الإحصائيات ("+((e.message||"")+"").slice(0,60)+")"}
-  health();live();}
+  health();live();meta();}
 const fmtD=s=>new Date(s+"T00:00").toLocaleDateString("ar-EG",{day:"numeric",month:"short"});
 function delta(a,b){if(!b&&!a)return'<span class="st-d eq">—</span>';if(!b)return'<span class="st-d up">جديد</span>';const p=Math.round((a-b)/b*100);return`<span class="st-d ${p>0?"up":p<0?"dn":"eq"}">${p>0?"▲":p<0?"▼":"="} ${AR(Math.abs(p))}٪</span>`}
 
@@ -189,6 +189,22 @@ async function live(open){try{const l=await rpc("admin_stats_live");$$("stLiveN"
   catch(e){$$("stLiveN").textContent="—"}}
 $$("stLive").onclick=()=>live(true);
 
+
+/* ---------- Meta spend (read-only; shows nothing invented) ---------- */
+async function meta(){const box=$$("stMeta");try{const m=await rpc("admin_meta",{p_from:FROM,p_to:TO});
+  const ads=(DATA&&DATA.sources||[]).filter(x=>/ads$/.test(x.src)&&x.src!=="google_ads"),aA=ads.reduce((a,x)=>a+(+x.a||0),0),aS=ads.reduce((a,x)=>a+(+x.s||0),0);
+  if(!m.configured){box.innerHTML=`<p class="st-sub" style="font-size:.84rem;line-height:1.8">لسه مش متوصل. أول ما تحطي توكن القراءة <code>meta_ads_read_token</code> في Vault، اكتبي رقم حساب الإعلانات هنا وفعّليه. الأرقام بتتحدث كل ٦ ساعات، ومفيش أي تعديل على الحملات.</p>
+    <div class="st-range on"><input id="stAct" dir="ltr" placeholder="act_123456789" value="${esc(m.ad_account||"")}"><button type="button" class="btn p" id="stActGo" style="flex:none;margin:0;padding:9px 14px">تفعيل</button></div>`;
+    $$("stActGo").onclick=async()=>{const v=$$("stAct").value.trim();if(!/^act_\d{5,25}$/.test(v)){alert("اكتبي الرقم بالشكل act_123456789");return}
+      try{await rpc("admin_meta_config",{p_ad_account:v,p_enabled:true});toast("✅ اتفعّل. أول أرقام هتظهر خلال ساعة");meta()}catch(e){alert("ماتسجلش")}};return}
+  if(!m.has_data){box.innerHTML=`<p class="st-sub">متوصل بحساب ${esc(m.ad_account)}. ${m.error?"⚠️ آخر محاولة: "+esc(m.error):"مستنيين أول بيانات من ميتا (بتتحدث كل ٦ ساعات)."}</p>`;return}
+  const sp=+m.spend||0;
+  box.innerHTML=`<div class="st-k"><div><p>الإنفاق</p><b>${N(sp)} ج</b></div><div><p>مبيعات فعلية من الإعلانات</p><b>${N(aS)} ج</b><span class="st-d eq">${AR(aA)} طلب مقبول</span></div>
+   <div><p>تكلفة الشراء الفعلية</p><b>${aA?N(sp/aA)+" ج":"—"}</b></div><div><p>ROAS فعلي</p><b>${sp?AR((aS/sp).toFixed(2)):"—"}</b></div>
+   <div style="grid-column:1/-1;background:#f3f3f3"><p>حسب ميتا (منسوب، مش فعلي): ${N(m.meta_purchases)} شراء · ${N(m.meta_value)} ج · ROAS ${sp?AR(((+m.meta_value||0)/sp).toFixed(2)):"—"}</p></div></div>
+   <div class="st-scroll" style="margin-top:8px"><table class="st-t"><tr><th>الحملة</th><th>إنفاق</th><th>شراء (ميتا)</th><th>مقبول فعلي*</th></tr>${(m.campaigns||[]).map(c=>`<tr><td>${esc(c.name||c.id)}</td><td class="n">${N(c.spend)}</td><td class="n">${N(c.meta_purchases)}</td><td class="n">${N(c.actual_orders)}</td></tr>`).join("")}</table></div>
+   <p class="st-sub">* الطلبات الفعلية بتترِبط بالحملة لما يكون اللينك فيه UTM بالـcampaign_id. «حسب ميتا» هو اللي ميتا بتنسبه لنفسها، وممكن يختلف عن الفعلي.${m.error?" ⚠️ آخر تحديث فشل: "+esc(m.error):""}</p>`}
+  catch(e){box.innerHTML='<p class="st-sub">مش متاح دلوقتي</p>'}}
 /* ---------- alerts + database size ---------- */
 async function health(){try{const h=await rpc("admin_stats_health");const a=[];
     const used=h.db_bytes/h.db_limit;const mb=x=>AR(Math.round(x/1048576))+" MB";
