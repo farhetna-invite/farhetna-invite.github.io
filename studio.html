@@ -3838,7 +3838,8 @@ body.prep-staff{padding-top:96px}`;document.head.appendChild(css);
   $("pbSlug").addEventListener("input",e=>{e.target.value=e.target.value.toLowerCase().replace(/[\s_]+/g,"-").replace(/[^a-z0-9-]/g,"")});
   $("pbLook").onclick=()=>{Music.stop();drawBuilder();showInvite(collect(),true)};
   const linkOf=t=>location.origin+location.pathname+"#k="+t;
-  async function save(){const b=$("pbSave"),t0=b.textContent;
+  let saving=null;async function save(){if(saving)return saving;saving=save1().finally(()=>{saving=null});return saving}
+  async function save1(){const b=$("pbSave"),t0=b.textContent;
     const o=collect(),price=parseInt($("pbPrice").value,10);
     if(!o.groom){toast("اكتبي الأسامي الأول");return false}
     if(!(price>0&&price<=100000)){$("prepSet").classList.add("on");toast("اكتبي السعر المتفق عليه");$("pbPrice").focus();return false}
