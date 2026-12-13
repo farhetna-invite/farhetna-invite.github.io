@@ -53,7 +53,10 @@ const editIn=id=>{location.href="studio.html#prep="+id};
 async function loadPrep(){
   const r=await SB.rpc("admin_prep_list",{p_pass:PASS});
   if(r.error){if(r.error.code==="PGRST202"||/admin_prep_list/.test(r.error.message||"")){MISSING=true;card.hidden=true;return}
-    document.getElementById("prerr").textContent="ماقدرناش نجيب الدعوات المجهزة";return}
+    if(!loadPrep._retry){loadPrep._retry=1;setTimeout(loadPrep,1500);return}
+    const er=document.getElementById("prerr");er.textContent="ماقدرناش نجيب الدعوات المجهزة ("+((r.error.message||r.error.code||"")+"").slice(0,80)+")";
+    const rb=document.createElement("button");rb.className="btn g";rb.textContent="🔄 جربي تاني";rb.onclick=()=>{loadPrep._retry=0;er.textContent="";loadPrep()};er.appendChild(document.createElement("br"));er.appendChild(rb);return}
+  loadPrep._retry=0;document.getElementById("prerr").textContent="";
   LIST=r.data||[];draw();tagOrders();}
 window.farhetnaLoadPrep=loadPrep;
 const isLate=x=>x.status==="ready"&&!x.expired&&(Date.now()-new Date(x.created_at))>864e5;
