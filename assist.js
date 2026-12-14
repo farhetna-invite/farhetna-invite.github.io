@@ -25,6 +25,8 @@ function wa(){return"https://wa.me/"+WA+"?text="+encodeURIComponent(waText())}
 function helped(){try{window.farhetnaStat&&farhetnaStat("help",{tpl:tpl})}catch(e){}}
 function close(perm){var a=document.getElementById("fhA");if(a)a.remove();if(perm)ls("fh_assist_off",String(Date.now()+864e5))}
 function show(kind,title,text,btns){
+  if(window.__fhTourOn&&kind!=="err")return;                                        /* the guided tour is already with her */
+  shown=+(ss("fh_assist_n")||0);try{seen=JSON.parse(ss("fh_assist_seen")||"{}")}catch(e){}
   if(sent||shown>=2||seen[kind]||document.getElementById("fhA")||document.getElementById("fhL"))return;
   var ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&kind!=="err")return;   /* never while typing */
   seen[kind]=1;shown++;ss("fh_assist_seen",JSON.stringify(seen));ss("fh_assist_n",String(shown));

@@ -8,7 +8,8 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const SRC={ig_ads:"إعلانات إنستجرام",fb_ads:"إعلانات فيسبوك",meta_ads:"إعلانات ميتا",google_ads:"إعلانات جوجل",search:"بحث (طبيعي)",social:"سوشيال (طبيعي)",direct:"مباشر",other:"مصادر أخرى",prepared:"لينك دفع مجهز",unknown:"غير معروف"};
 const DEV={mobile:"موبايل",desktop:"كمبيوتر",tablet:"تابلت",unknown:"غير معروف"};
 const BR={instagram:"متصفح إنستجرام",facebook:"متصفح فيسبوك",safari:"Safari",chrome:"Chrome",samsung:"Samsung",firefox:"Firefox",other:"أخرى"};
-const STEP={visit:"دخل الموقع",view:"شاف تصميم",start:"بدأ يصمم",pay:"وصل للدفع",sent:"بعت الطلب",err:"مشكلة"};
+const STEP={visit:"دخل الموقع",view:"شاف تصميم",start:"بدأ يصمم",pay:"وصل للدفع",sent:"بعت الطلب",err:"مشكلة",help:"طلب مساعدة",save:"حفظ دعوته",tour:"الجولة"};
+const TSTEP={tpl:"اختيار التصميم",start:"بداية التصميم",kind:"نوع المناسبة",groom:"اسم العريس",bride:"اسم العروسة",n1:"التالي (حكايتكم)",date:"التاريخ والميعاد",venue:"اسم القاعة",addr:"العنوان",map:"اللوكيشن",n2:"التالي (تفاصيل اليوم)",photos:"الصور",music:"المزيكا",n3:"التالي (لمستكم)",cover:"معاينة الدعوة",pay:"زرار الدفع",slug:"اسم اللينك",transfer:"بيانات التحويل",receipt:"رفع الإيصال",name:"الاسم",phone:"الموبايل",send:"إرسال الطلب",need:"خانة مطلوبة",x:"—"};
 const PAGE={home:"الرئيسية",designs:"التصميمات",studio:"الاستوديو",other:"صفحة تانية"};
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
@@ -78,7 +79,7 @@ card.innerHTML=`<div class="st-top"><h3>📊 إحصائيات وتحليل ال�
 <div class="st-sec"><h4>🚫 طلبات مستبعدة من الإحصائيات <small>الطلب نفسه ما بيتغيرش، ومفيش حاجة بتتبعت لميتا</small></h4><div id="stFlags"></div></div>
 <div class="st-sec"><h4>⬇️ تصدير</h4><div class="st-btns"><button type="button" class="btn g" data-x="daily">يوم بيوم</button><button type="button" class="btn g" data-x="sources">المصادر والإعلانات</button><button type="button" class="btn g" data-x="designs">التصميمات</button><button type="button" class="btn g" data-x="funnel">رحلة العميل</button></div><p class="st-sub">ملفات CSV بتتفتح في Excel وGoogle Sheets.</p></div>
 <div class="st-sec"><h4>🗄️ مساحة قاعدة البيانات</h4><div id="stDb"></div></div>
-<div class="st-sec"><h4>📣 أداء الحملات من ميتا <small>قراءة بس</small></h4><div id="stMeta"></div></div></div>`;
+<div class="st-sec"><h4>🧭 الجولة الإرشادية</h4><div id="stTour"></div></div><div class="st-sec"><h4>📣 أداء الحملات من ميتا <small>قراءة بس</small></h4><div id="stMeta"></div></div></div>`;
 const panel=document.getElementById("panel");const firstCard=panel.querySelector(".card");
 if(firstCard)panel.insertBefore(card,firstCard);else panel.appendChild(card);
 const $$=id=>document.getElementById(id);
@@ -100,7 +101,7 @@ async function load(){if(MISSING)return;const g=range();FROM=g.f;TO=g.t;$$("stSu
     DATA=a;PREV=b;FLAGS={};(fl||[]).forEach(x=>FLAGS[x.id]=x);draw();tagOrders();drawFlags(fl||[]);
     $$("stSub").textContent=`من ${fmtD(g.f)} لـ ${fmtD(g.t)} · مقارنة بالـ${AR(g.days)} ${g.days>1?"أيام":"يوم"} اللي قبلها${a.raw?"":" · الزوار هنا تقريبي (ملخصات يومية)"}`;}
   catch(e){if(MISSING){card.hidden=true;return}$$("stSub").textContent="ماقدرناش نجيب الإحصائيات ("+((e.message||"")+"").slice(0,60)+")"}
-  health();live();meta();}
+  health();live();meta();tour();}
 const fmtD=s=>new Date(s+"T00:00").toLocaleDateString("ar-EG",{day:"numeric",month:"short"});
 function delta(a,b){if(!b&&!a)return'<span class="st-d eq">—</span>';if(!b)return'<span class="st-d up">جديد</span>';const p=Math.round((a-b)/b*100);return`<span class="st-d ${p>0?"up":p<0?"dn":"eq"}">${p>0?"▲":p<0?"▼":"="} ${AR(Math.abs(p))}٪</span>`}
 
@@ -179,7 +180,7 @@ async function stage(st,prep,title){const s=sheet(title||("وقفوا عند: "+
 async function journey(vid){sheet("رحلة زائر "+String(vid).slice(0,6),"⏳ بيحمّل…");
   try{const j=await rpc("admin_stats_journey",{p_vid:vid});const e=j.events||[];
     let h=e.length?`<p class="st-sub" style="margin-top:0">${SRC[e[0].src]||e[0].src}${e[0].camp?" · "+esc(e[0].camp):""}${e[0].ad?" · إعلان "+esc(e[0].ad):""} · ${DEV[e[0].dev]||""} · ${BR[e[0].br]||""}${e[0].cc?" · "+esc(e[0].cc):""}</p><div class="st-tl">`+
-      e.map(x=>`<div><b>${STEP[x.k]||x.k}</b>${x.t?" · "+esc(x.t):""}${x.k==="err"?" · "+esc(x.i||""):""}<br><small>${fmtT(x.at)} · ${PAGE[x.p]||x.p||""}</small></div>`).join("")+`</div>`:"<p>مفيش خطوات متسجلة</p>";
+      e.map(x=>`<div><b>${STEP[x.k]||x.k}</b>${x.t?" · "+esc(x.t):""}${x.k==="err"?" · "+esc(x.i||""):x.k==="tour"?" · "+esc((({start:"بدأت",st:"",skip:"تخطت عند",done:"خلصت",back:"رجعت من"})[(x.i||"").split(":")[0]]||"")+" "+(TSTEP[(x.i||"").split(":")[1]]||(x.i||"").split(":")[1]||"")):""}<br><small>${fmtT(x.at)} · ${PAGE[x.p]||x.p||""}</small></div>`).join("")+`</div>`:"<p>مفيش خطوات متسجلة</p>";
     (j.orders||[]).forEach(o=>h+=`<p style="margin:10px 0 0;font-size:.86rem">🧾 طلب F-${o.id} · ${o.status==="approved"?"✅ اتقبل":o.status==="rejected"?"❌ اترفض":"⏳ مستني"}${o.prep?" · مجهز":""} · ${fmtT(o.at)}</p>`);
     $$("stSheetB").innerHTML=h}catch(e){$$("stSheetB").textContent="حصلت مشكلة، جربي تاني"}}
 let liveT=null;
@@ -191,6 +192,18 @@ $$("stLive").onclick=()=>live(true);
 
 
 /* ---------- Meta spend (read-only; shows nothing invented) ---------- */
+async function tour(){const box=$$("stTour");if(!box)return;try{const q=await SB.rpc("admin_tour",{p_pass:PASS,p_from:FROM,p_to:TO});if(q.error)throw q.error;const t=q.data;
+  const st=+t.started||0,w=t.with_tour||{},o=t.without_tour||{},rw=PCT(+w.bought||0,+w.n||0),ro=PCT(+o.bought||0,+o.n||0);
+  if(!st){box.innerHTML='<p class="st-sub">لسه مفيش حد استخدم الجولة في الفترة دي.</p>';return}
+  const steps=(t.steps||[]).filter(x=>x.s!=="x");const hard=steps.slice().sort((a,b)=>((+b.skips||0)+(+b.exits||0))-((+a.skips||0)+(+a.exits||0))||(+b.sec||0)-(+a.sec||0))[0];
+  box.innerHTML=`<div class="st-k"><div><p>استخدموا الجولة</p><b>${AR(st)}</b><span class="st-d eq">${AR(+t.auto||0)} تلقائي · ${AR(+t.manual||0)} من الزرار</span></div>
+   <div><p>كمّلوها للآخر</p><b>${AR(+t.completed||0)}</b><span class="st-d eq">${AR(PCT(+t.completed||0,st))}٪</span></div>
+   <div><p>تخطوها</p><b>${AR(+t.skipped||0)}</b><span class="st-d eq">${AR(PCT(+t.skipped||0,st))}٪</span></div>
+   <div><p>أصعب خطوة</p><b style="font-size:1rem">${hard?esc(TSTEP[hard.s]||hard.s):"—"}</b>${hard?`<span class="st-d eq">${AR(+hard.skips||0)} تخطي · ${AR(+hard.exits||0)} وقفوا</span>`:""}</div>
+   <div style="grid-column:1/-1;background:#f6f1ea"><p>نسبة الشراء (طلبات مقبولة فعلًا): مع الجولة <b style="display:inline;font-size:1rem">${AR(rw)}٪</b> (${AR(+w.bought||0)} من ${AR(+w.n||0)}) · من غيرها <b style="display:inline;font-size:1rem">${AR(ro)}٪</b> (${AR(+o.bought||0)} من ${AR(+o.n||0)})</p></div></div>
+   <div class="st-scroll" style="margin-top:8px"><table class="st-t"><tr><th>الخطوة</th><th>وصلوا</th><th>تخطوا هنا</th><th>وقفوا هنا</th><th>الوقت (متوسط)</th></tr>${steps.map(x=>`<tr><td>${esc(TSTEP[x.s]||x.s)}</td><td class="n">${AR(+x.reached||0)}</td><td class="n">${AR(+x.skips||0)}</td><td class="n">${AR(+x.exits||0)}</td><td class="n">${x.sec!=null?AR(x.sec)+" ث":"—"}</td></tr>`).join("")}</table></div>
+   <p class="st-sub">المقارنة مؤشر مش دليل: اللي بيكمّلوا الجولة غالبًا مهتمين أكتر من الأول. الأرقام من الزوار اللي بيتسجلوا في الإحصائيات بس، حسب اختيارات الخصوصية.</p>`}
+  catch(e){box.innerHTML='<p class="st-sub">مش متاح دلوقتي</p>'}}
 async function meta(){const box=$$("stMeta");try{const m=await rpc("admin_meta",{p_from:FROM,p_to:TO});
   const ads=(DATA&&DATA.sources||[]).filter(x=>/ads$/.test(x.src)&&x.src!=="google_ads"),aA=ads.reduce((a,x)=>a+(+x.a||0),0),aS=ads.reduce((a,x)=>a+(+x.s||0),0);
   if(!m.configured){box.innerHTML=`<p class="st-sub" style="font-size:.84rem;line-height:1.8">لسه مش متوصل. أول ما تحطي توكن القراءة <code>meta_ads_read_token</code> في Vault، اكتبي رقم حساب الإعلانات هنا وفعّليه. الأرقام بتتحدث كل ٦ ساعات، ومفيش أي تعديل على الحملات.</p>

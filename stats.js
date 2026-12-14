@@ -57,6 +57,7 @@ window.farhetnaStat=function(ev,d){try{d=d||{};var t=(d.content_ids&&d.content_i
   else if(ev==="err"){push("err",null,String(d.i||"x").slice(0,30))}
   else if(ev==="help"){push("help",t)}
   else if(ev==="save"&&t){push("save",t)}
+  else if(ev==="tour"&&/^(start|st|skip|done|back):[a-z0-9_]{1,20}$/.test(d.i||"")){push("tour",t,d.i)}
   if(d.value)price=+d.value||price}catch(e){}};
 window.farhetnaVid=function(){return vid};
 /* steps that happened before this file loaded (the studio queues them) */
