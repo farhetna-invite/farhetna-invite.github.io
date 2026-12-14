@@ -34,7 +34,7 @@ window.farhetnaData=function(key){
   var hasEn=!!(o.groomEn&&o.brideEn),prog=parseProgram(o.program);
   var album=(o.photos&&o.photos.album||[]).filter(function(u){return u&&/^(https?:|data:|blob:)/.test(u)});
   var base={groom:o.groom||"",bride:o.bride||"",date:o.date||"",time:o.time||"19:00",venue:o.venue||"",addr:o.addr||"",
-    city:lastPart(o.addr),map:o.map||"",wa:(o.wa||"").replace(/\D/g,""),album:album,program:prog};
+    city:lastPart(o.addr),map:o.map||"",wa:(o.wa||"").replace(/\D/g,""),album:album,program:prog,nofx:(o.hide||[]).indexOf("fx")>=0};
   var mu=music(o);if(mu)base.music=mu;
   if(key==="olg"){
     var oh=(o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:"";

@@ -1326,7 +1326,7 @@ var sbNow=/[#&?](s|i|d|k|e|code|edit)=|[#&]prep\b/.test(h);try{sbNow=sbNow||!!lo
 var sb=function(){add("js/supabase-2.120.0.min.js",function(){dispatchEvent(new Event("farhetna:sb"))})};
 if(sbNow)sb();else later(sb);
 try{var q=new URLSearchParams(L.search).get("lang");lg=(q==="en"||q==="ar")?q:(localStorage.getItem("farhetna_lang")||"")}catch(e){}
-var i18n=function(){add("i18n.js");add("i18n-studio.js?v=2")};
+var i18n=function(){add("i18n.js");add("i18n-studio.js?v=3")};
 if(lg==="en")i18n();else later(i18n);})();</script>
 <style>
 .editcode{display:block;margin:-8px auto 18px;background:none;border:0;color:#6d1f2f;font-weight:700;font-size:.95rem;text-decoration:underline;cursor:pointer}
@@ -1459,7 +1459,7 @@ body.inviting .stbar{display:none}
 </style>
 <script src="geo.js" defer></script>
 <script src="live-edit.js?v=6" defer></script>
-<script src="js/studio-app.js?v=3" defer></script>
+<script src="js/studio-app.js?v=4" defer></script>
 
 <script src="fa.js" defer></script>
 <script src="stats.js?v=3" defer></script>
@@ -1746,6 +1746,7 @@ if(/[#&?]s=[a-z0-9-]+/i.test(location.hash+location.search)){document.write('<st
     <p class="note" style="margin:8px 0 4px">كل الأقسام ظاهرة. اقفلي اللي مش محتاجاه بس.</p>
     <label class="sw2"><input type="checkbox" id="h_cd" checked><span>العدّ التنازلي</span></label>
     <label class="sw2"><input type="checkbox" id="h_map" checked><span>الخريطة جوه كروت المناسبات</span></label>
+    <label class="sw2" id="fxSw" hidden><input type="checkbox" id="h_fx" checked><span>النجوم واللمعات وبتلات الورد فوق الصورة</span></label>
     <label class="sw2"><input type="checkbox" id="h_rsvp" checked><span>تأكيد الحضور</span></label>
     <label class="sw2"><input type="checkbox" id="h_extra" checked><span>في تأكيد الحضور: الأطفال والمواصلات والإقامة</span></label>
     </details>
