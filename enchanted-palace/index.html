@@ -357,8 +357,8 @@ var scene=$("scene");
 /* ---------- the couple's details: studio (live / preview) or demo ---------- */
 var CP={groom:"يوسف",bride:"ليلى",date:"2027-04-15",time:"19:00",venue:"Royal Hall",addr:"القاهرة",map:"",wa:"",slug:"",intro:"",music:""};
 var L=window.farhetnaData&&farhetnaData("enp");if(L)CP=Object.assign(CP,L);
-/* the couple chose «without sparkles on the picture»: no flames / twinkles / petals over the hall picture, and the gold dust waits until the picture is scrolled past */
-var NOFX=!!CP.nofx;
+/* the couple chose «without sparkles on the picture»: no flames, twinkles, petals, gold dust, moon glow or breathing-dwarf copies over the picture (the copies would not line up with a photo of their own) */
+var NOFX=!!CP.nofx;if(NOFX){var mo=document.querySelector("#scene .moon");if(mo)mo.remove()}
 var MODE=window.farhetnaMode||null;if(MODE)$("demo").style.display="none";
 var WD=new Date(CP.date+"T12:00:00"),HM=(CP.time||"19:00").split(":"),hh=+HM[0],mm=HM[1]||"00";
 var dayN=WD.toLocaleDateString("ar-EG",{weekday:"long"}),dateS=WD.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}),
@@ -397,7 +397,7 @@ var D=[
 ];
 var dws={};
 D.forEach(function(d,i){
-  if(d.act!=="place"&&d.act!=="count"||true){
+  if(!NOFX){
     var e=document.createElement("span");e.className="dw";var b=d.box;
     e.style.cssText="left:"+b[0]+"%;top:"+b[1]+"%;width:"+b[2]+"%;height:"+b[3]+"%;--bw:"+(10000/b[2]).toFixed(2)+"%;--bh:"+(10000/b[3]).toFixed(2)+"%;--bx:"+(b[0]/(100-b[2])*100).toFixed(3)+"%;--by:"+(b[1]/(100-b[3])*100).toFixed(3)+"%;--d:"+rnd(2.8,4.2).toFixed(2)+"s;--dl:-"+rnd(0,3).toFixed(2)+"s";
     scene.appendChild(e);dws[d.id]=e;
@@ -447,7 +447,7 @@ function loop(){if(!running)return;cx.clearRect(0,0,W,H);
     if(p.t==="p"){if(NOFX||petalAmt<=.02)continue;p.sw+=.02;p.x+=p.vx+Math.sin(p.sw)*.35;p.y+=p.vy;p.a+=p.va;if(p.y>H+20){parts[i]=petal();continue}
       cx.save();cx.globalAlpha=.85*petalAmt;cx.translate(p.x,p.y);cx.rotate(p.a);cx.scale(1,.62+.38*Math.sin(p.sw*1.7));cx.fillStyle=p.c;cx.beginPath();cx.moveTo(0,-p.r);cx.bezierCurveTo(p.r,-p.r*.6,p.r*.7,p.r*.8,0,p.r);cx.bezierCurveTo(-p.r*.7,p.r*.8,-p.r,-p.r*.6,0,-p.r);cx.fill();cx.restore()}
     else{p.x+=p.vx;p.y+=p.vy;p.life+=p.sp;if(p.life>1||p.y<-5){parts[i]=dust();parts[i].life=0;continue}
-      var al=Math.sin(p.life*Math.PI)*.8*(NOFX?1-petalAmt:1);if(al<=.01)continue;cx.globalAlpha=al;cx.fillStyle="#ffe2a0";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}}
+      if(NOFX)continue;var al=Math.sin(p.life*Math.PI)*.8;if(al<=.01)continue;cx.globalAlpha=al;cx.fillStyle="#ffe2a0";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}}
   for(i=bursts.length-1;i>=0;i--){var b=bursts[i];b.x+=b.vx;b.y+=b.vy;b.vy+=.06;b.vx*=.98;b.l-=.018;if(b.l<=0){bursts.splice(i,1);continue}
     cx.globalAlpha=b.l;cx.fillStyle=b.c;cx.beginPath();cx.arc(b.x,b.y,b.r*b.l+.4,0,6.3);cx.fill()}
   cx.globalAlpha=1;requestAnimationFrame(loop)}
