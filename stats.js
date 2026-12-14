@@ -16,7 +16,7 @@ if(/[?&](qa|test|e2e)=/.test(Q))return;
 if(navigator.webdriver&&!window.__statsTest)return;
 if(/bot|crawl|spider|preview|headless|lighthouse/i.test(navigator.userAgent))return;
 
-var page=/studio/.test(P)?"studio":/designs/.test(P)?"designs":(P==="/"||/index\.html$/.test(P))?"home":"other";
+var page=/studio/.test(P)?"studio":/account/.test(P)?"account":/designs/.test(P)?"designs":(P==="/"||/index\.html$/.test(P))?"home":"other";
 var PREP=/[#&]k=[A-Za-z0-9_-]{16,}/.test(H);
 var ua=navigator.userAgent;
 var dev=/ipad|tablet/i.test(ua)?"tablet":/mobi|iphone|android/i.test(ua)?"mobile":"desktop";
@@ -58,6 +58,7 @@ window.farhetnaStat=function(ev,d){try{d=d||{};var t=(d.content_ids&&d.content_i
   else if(ev==="help"){push("help",t)}
   else if(ev==="save"&&t){push("save",t)}
   else if(ev==="tour"&&/^(start|st|skip|done|back):[a-z0-9_]{1,20}$/.test(d.i||"")){push("tour",t,d.i)}
+  else if(ev==="acct"&&/^(gate|start|done|login|price|fail|reset|leave):[a-z_]{1,20}$/.test(d.i||"")){push("acct",null,d.i)}
   if(d.value)price=+d.value||price}catch(e){}};
 window.farhetnaVid=function(){return vid};
 /* steps that happened before this file loaded (the studio queues them) */

@@ -1530,6 +1530,9 @@ async function loadCode(raw){
 
 
 /* ---------------- accounts ---------------- */
+/* the customer's own row for the admin «العملاء» list (name / phone / consent only from what they typed; step codes in the statistics never carry them) */
+function stA(p){try{if(window.farhetnaStat)farhetnaStat("acct",p);else(window.__stQ=window.__stQ||[]).push(["acct",p])}catch(e){}}
+function custSync(p){try{if(!SB)return;p=Object.assign({},p||{});try{p.vid=(window.farhetnaVid&&farhetnaVid())||null}catch(e){}SB.rpc("customer_sync",{p:p}).then(()=>{},()=>{})}catch(e){}}
 let USER=null,afterAuth=null,authMode="up";
 function setAuthMode(m){authMode=m;$("tabUp").setAttribute("aria-pressed",m==="up");$("tabIn").setAttribute("aria-pressed",m==="in");
   $("upBox").hidden=m!=="up";$("offersRow").hidden=m!=="up";$("forgotRow").hidden=m!=="in";$("authErr").textContent="";
@@ -1550,8 +1553,8 @@ $("authGo").onclick=async()=>{const err=$("authErr");err.textContent="";if(!SB)a
       if(name.length<2){err.textContent="اكتبي اسمك";return;}if(phone.replace(/\D/g,"").length<10){err.textContent="اكتبي رقم موبايلك";return;}
       r=await SB.auth.signUp({email,password:pass,options:{data:{name,phone,offers:$("aOffers").checked}}});
       if(r.error)throw r.error;if(!r.data.session){err.textContent="بعتنالك رسالة على الإيميل، افتحيها واضغطي على اللينك وبعدين ادخلي";return;}
-      px("CompleteRegistration",{},{once:"reg"});if(!$("phoneIn").value)$("phoneIn").value=phone;}
-    else{r=await SB.auth.signInWithPassword({email,password:pass});if(r.error)throw r.error;}
+      px("CompleteRegistration",{},{once:"reg"});custSync({name,phone,terms:true,marketing:$("aOffers").checked,marketing_text:$("aOffers").checked?"ابعتولي العروض والتصميمات الجديدة على الإيميل والواتساب":null});stA({i:"done:studio"});if(!$("phoneIn").value)$("phoneIn").value=phone;}
+    else{r=await SB.auth.signInWithPassword({email,password:pass});if(r.error)throw r.error;custSync({});stA({i:"login:studio"});}
     USER=r.data.user;showUser();closeM("authMdl");toast("أهلاً بيكي 🤍");
     if(afterAuth){const f=afterAuth;afterAuth=null;f();}
   }catch(e){err.textContent=AERR((e&&e.message)||"");}finally{b.disabled=false;}};
@@ -1630,7 +1633,7 @@ $("freshBtn").onclick=freshStart;
   if(has){$("freshBtn").hidden=false;document.querySelector(".frSep").hidden=false}})();
 $("newInvBtn").onclick=()=>{closeM("acctMdl");edit.code=null;edit.slug=null;edit.songUrl=null;edit.src=null;$("linkBtn").textContent="شاركي الدعوة 💌";try{updNote()}catch(e){}window.scrollTo({top:0,behavior:"smooth"});toast("اختاري التصميم وابدئي 💌");};
 $("logoutBtn").onclick=async()=>{try{await SB.auth.signOut();}catch(e){}USER=null;showUser();closeM("acctMdl");toast("خرجتي من حسابك");};
-sbReady().then(()=>{if(SB&&!/[#&](i|s)=/.test(location.hash)){SB.auth.getSession().then(r=>{USER=r.data&&r.data.session?r.data.session.user:null;showUser();}).catch(()=>{});
+sbReady().then(()=>{if(SB&&!/[#&](i|s)=/.test(location.hash)){SB.auth.getSession().then(r=>{USER=r.data&&r.data.session?r.data.session.user:null;showUser();if(USER){try{if(!sessionStorage.getItem("fh_cs")){sessionStorage.setItem("fh_cs","1");setTimeout(()=>custSync({}),4000);stA({i:"price:studio"})}}catch(e){}}}).catch(()=>{});
   SB.auth.onAuthStateChange((ev,ses)=>{USER=ses?ses.user:null;showUser();});}});
 /* ---------------- boot ---------------- */
 let INV_SLUG=null;let data=null;const h=location.hash.match(/[#&]i=([^&]+)/)||location.search.match(/[?&]i=([^&]+)/);
