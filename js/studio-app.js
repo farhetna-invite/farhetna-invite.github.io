@@ -1403,7 +1403,7 @@ async function prepStaff(id,look){
   let ok=false;try{const r=await SB.rpc("admin_session_ok",{p_pass:AKEY});ok=r.data===true}catch(e){}
   if(!ok){prepBox("🔒 جلسة الأدمن انتهت. ادخلي الأدمن تاني وافتحي «تجهيز دعوة» من هناك.");return}
   PREP.staff=true;PREP.id=id||null;
-  try{if(!id&&localStorage.getItem("farhetna_prep_of")){localStorage.removeItem("da3wati2");localStorage.removeItem("farhetna_prep_of");location.reload();return}}catch(e){}
+  try{if(!id&&localStorage.getItem("farhetna_prep_of")){localStorage.removeItem("farhetna_prep_of");if(localStorage.getItem("da3wati2")&&!confirm("فيه بيانات دعوة متكتبة على الموبايل ده.\nتكمّلي بيها في الدعوة الجديدة؟\n\n(إلغاء = نبدأ دعوة فاضية)")){localStorage.removeItem("da3wati2");location.reload();return}}}catch(e){}
   const meta={price:egpOf(collect())||0,name:"",phone:"",note:"",slug:""};
   if(id){try{const r=await SB.rpc("admin_prep_get",{p_pass:AKEY,p_id:id});if(r.error)throw r.error;const g=r.data;
       prepLoad(g.data);Object.assign(meta,{price:g.price,name:g.name||"",phone:g.phone||"",note:g.note||"",slug:g.slug||""});PREP.tok=g.token;PREP.state=g.status;
