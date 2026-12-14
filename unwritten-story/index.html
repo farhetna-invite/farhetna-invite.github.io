@@ -809,12 +809,19 @@ const Music=(()=>{let ctx,master,rev,dry,on=false,timer=null,nextT=0,e=0;
 const mb=$('#musicBtn');mb.classList.add('invite');
 /* the couple's own song, when they added one (plays even with the phone on silent, unlike generated sound on iPhone) */
 const UM=(window.__UM||"").trim();let ua=null;
-if(UM==="none"){mb.style.display="none"}else if(UM){ua=new Audio();ua.src=UM;ua.loop=true;ua.preload="none";ua.setAttribute("playsinline","")}
+if(UM==="none"){mb.style.display="none"}else if(UM){ua=new Audio();ua.src=UM;ua.loop=true;ua.preload="auto";ua.setAttribute("playsinline","")}
 mb.onclick=async()=>{if(ua){mb.classList.remove('invite');if(!ua.paused){ua.pause();mb.textContent='♪ موسيقى';mb.setAttribute('aria-pressed','false')}else{try{await ua.play();mb.textContent='♪ إيقاف';mb.setAttribute('aria-pressed','true')}catch(_){}}return}mb.classList.remove('invite');if(Music.on){Music.stop();mb.textContent='♪ موسيقى';mb.setAttribute('aria-pressed','false');mb.setAttribute('aria-label','تشغيل الموسيقى')}
   else if(await Music.start()){mb.textContent='♪ إيقاف';mb.setAttribute('aria-pressed','true');mb.setAttribute('aria-label','إيقاف الموسيقى')}};
 
+/* music starts by itself with the guest's first touch anywhere (phones never allow sound before a touch) */
+(()=>{let done=false;const go=e=>{if(done)return;done=true;['pointerdown','touchstart','keydown'].forEach(k=>removeEventListener(k,go,true));
+  if(e&&e.target&&e.target.closest&&e.target.closest('#musicBtn'))return;if(mb.style.display==='none')return;
+  if(ua){if(ua.paused){const p=ua.play();if(p&&p.then)p.then(()=>{mb.classList.remove('invite');mb.textContent='♪ إيقاف';mb.setAttribute('aria-pressed','true')},()=>{done=false})}}
+  else if(!Music.on){Music.start().then(ok=>{if(ok){mb.classList.remove('invite');mb.textContent='♪ إيقاف';mb.setAttribute('aria-pressed','true')}})}};
+  ['pointerdown','touchstart','keydown'].forEach(k=>addEventListener(k,go,{capture:true,passive:true}))})();
+
 /* ---------- boot ---------- */
-Promise.race([Promise.all(Object.values(imgs).map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())),new Promise(r=>setTimeout(r,2500))]).then(()=>{  /* some phones never finish decode(): start anyway */
+Promise.race([Promise.all(Object.values(imgs).map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())),new Promise(r=>setTimeout(r,1500))]).then(()=>{  /* some phones never finish decode(): start anyway */
   resize();requestAnimationFrame(frame);
   const start=()=>{if(guestCode&&!guest){/* unknown code: still works as general invite */}s1Enter();after(2200,()=>on('#detailsBtn'))};
   (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(start);
