@@ -115,7 +115,7 @@ function waLink(){var t=T.waMsg,d=window.farhetnaDraftTok&&farhetnaDraftTok();if
 function helped(){try{window.farhetnaStat&&farhetnaStat("help",{})}catch(e){}}
 function build(){style();R=document.createElement("div");R.id="fhT";R.dir=EN?"ltr":"rtl";
   R.innerHTML='<div class="rg"></div><div class="pt">'+(touch?HAND:ARROW)+'</div><div class="rpw"><div class="rp"></div></div>'+
-   '<div class="bb" role="dialog" aria-live="polite"><div class="tl"></div><div class="hd"><span class="av">✦</span><span class="cn"></span><button type="button" class="x" aria-label="×">×</button></div>'+
+   '<div class="bb" role="dialog" aria-live="polite" aria-label="الجولة الإرشادية"><div class="tl"></div><div class="hd"><span class="av">✦</span><span class="cn"></span><button type="button" class="x" aria-label="×">×</button></div>'+
    '<b></b><p></p><div class="ft"><span class="dots"></span><button type="button" class="k sk"></button><button type="button" class="k bk"></button><button type="button" class="k p nx"></button></div><a class="hl" target="_blank" rel="noopener" hidden></a></div><div class="ok"></div>';
   document.body.appendChild(R);
   var bb=R.querySelector(".bb");bb.querySelector(".sk").textContent=T.skip;bb.querySelector(".bk").textContent=T.back;bb.querySelector(".nx").textContent=T.next;

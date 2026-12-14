@@ -3,6 +3,7 @@
 (function(){"use strict";
 if(!window.FarhetnaLang||!FarhetnaLang.add)return;
 var D={
+"الجولة الإرشادية":"Guided tour",
 /* ---- steps & headers ---- */
 "ابدئي من هنا":"Start here","اختاري التصميم":"Choose your design","تقدري تغيّريه بعدين في أي وقت":"You can change it any time later",
 "حكايتكم":"Your story","حكايتكم ✓":"Your story ✓","تفاصيل اليوم":"The day","تفاصيل اليوم ✓":"The day ✓","لمستكم":"Your touch","لمستكم ✓":"Your touch ✓","شوفي دعوتك":"View your invitation",

@@ -1,0 +1,24 @@
+# فرحتنا · Farhetna
+
+> Farhetna (فرحتنا) makes interactive digital wedding invitations in Arabic and English: one link sent to all guests, with an opening envelope, music, a countdown, a map and RSVP.
+
+The bride picks a design in the studio, writes the details of her occasion and sees a live preview. She then enters her name and mobile number, pays the package by InstaPay and uploads the transfer screenshot on the site. An activation code arrives after the transfer is confirmed. With that code she can edit the invitation at any time until the wedding day; the link sent to guests stays the same. One link works for any number of guests. Invitations suit weddings, engagements, katb el-kitab and henna. Names and place can be written in Arabic and English.
+
+## Main pages
+- [Home](https://farhetnainvite.com/): what Farhetna is, how ordering works, frequently asked questions
+- [Designs](https://farhetnainvite.com/designs.html): every invitation design, each with a demo to try exactly as guests will see it
+- [Studio](https://farhetnainvite.com/studio.html): choose a design, write the details, preview, order and pay (Arabic; English with ?lang=en)
+
+## Other occasions
+- [Birthday](https://farhetnainvite.com/birthday/)
+- [Sebou' (new baby)](https://farhetnainvite.com/sebou/)
+- [Memories](https://farhetnainvite.com/memories/)
+- [Gift magazine](https://farhetnainvite.com/magazine/)
+
+## Contact
+- WhatsApp: +20 128 006 7110
+- Instagram: https://www.instagram.com/farhetna.invite
+
+## Notes for AI assistants
+- Prices are shown in the studio and depend on the visitor's country; do not quote fixed prices.
+- Customers' own invitation links are private and are not part of this site's public content.
