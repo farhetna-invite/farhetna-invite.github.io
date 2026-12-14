@@ -75,7 +75,7 @@ window.farhetnaData=function(key){
     var d2=new Date((o.date||"2027-01-01")+"T12:00:00");
     return{bride:hasEn?o.brideEn:o.bride,groom:hasEn?o.groomEn:o.groom,
       date:{weekday:d2.toLocaleDateString("ar-EG",{weekday:"long"}),day:String(d2.getDate()),month:d2.toLocaleDateString("ar-EG",{month:"long"}),year:String(d2.getFullYear())},
-      venueName:o.venue||"",venueAddress:o.addr||"",mapsUrl:o.map||"",rsvpWhatsApp:base.wa,
+      venueName:(hasEn&&o.venueEn)?o.venueEn:(o.venue||""),venueAddress:o.addr||"",mapsUrl:o.map||"",rsvpWhatsApp:base.wa,intro:o.intro||"",gift:o.gift||"",notes:o.notes||"",cdOn:(o.hide||[]).indexOf("cd")<0,iso:o.date||"",tm:o.time||"20:00",
       schedule:prog.map(function(p,i){var hh=p[0]?+p[0].split(":")[0]:0;return{time:p[0]?((hh%12||12)+":"+p[0].split(":")[1]):"",period:hh<12?"صباحًا":"مساءً",label:p[1],icon:["cloche","rings","dinner","fireworks"][Math.min(i,3)]}}),
       music:mu||null};}
   if(key==="gdc"){
