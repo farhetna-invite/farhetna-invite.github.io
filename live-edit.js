@@ -137,7 +137,7 @@ function editor(root,look,opts){
   '#flBtn{position:fixed;z-index:2147483600;left:max(12px,env(safe-area-inset-left));bottom:calc(150px + env(safe-area-inset-bottom));border:0;border-radius:999px;padding:9px 14px;background:linear-gradient(180deg,#7a2a36,#5a1420);color:#fbeedd;font-size:14px;font-weight:700;box-shadow:0 8px 22px -8px rgba(40,10,15,.7);cursor:pointer}'+
   '#flBtn.on{background:#1e6b34}'+
   '#flBar{position:fixed;z-index:2147483600;left:50%;top:calc(62px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(255,251,245,.96);border-radius:16px;padding:9px 14px;font-size:14px;box-shadow:0 8px 22px -10px rgba(40,10,15,.6);display:none;max-width:92vw;text-align:center}'+
-  '#flBar.on{display:block}#flBar .sw{display:flex;gap:6px;justify-content:center;margin-top:7px}#flBar .sw button{border:1.5px solid #e2cfc4;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-family:inherit;color:#4a262d;cursor:pointer}#flBar .sw button.on{background:#6d1f2f;border-color:#6d1f2f;color:#fff}'+
+  '#flBar.on{display:block}#flBar.mini{padding:5px 8px;opacity:.92}#flBar.mini #flBarT{display:none}#flBar.mini .sw{margin-top:0}#flBar.mini .sw button{padding:4px 10px;font-size:12px}#flBar .sw{display:flex;gap:6px;justify-content:center;margin-top:7px}#flBar .sw button{border:1.5px solid #e2cfc4;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-family:inherit;color:#4a262d;cursor:pointer}#flBar .sw button.on{background:#6d1f2f;border-color:#6d1f2f;color:#fff}'+
   '.fl-pic{outline:3px dashed rgba(201,162,74,.95)!important;outline-offset:-3px!important}'+
   '#flPic{position:fixed;z-index:2147483601;left:0;right:0;bottom:0;background:#fffaf4;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px -10px rgba(40,10,15,.5);padding:16px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s}#flPic.on{transform:none}'+
   '#flPic h4{margin:0 0 4px;font-size:15px;color:#6d1f2f}#flPic p{margin:0 0 12px;font-size:13px;color:#8a6b6f}#flPic .acts{display:flex;flex-direction:column;gap:8px}'+
@@ -186,7 +186,7 @@ function editor(root,look,opts){
   var pk=doc.createElement("label");pk.className="cc pick";pk.innerHTML='<input type="color" id="flPick" value="#c9a24a">';$("flC").appendChild(pk);
 
   var on=false,cur=null,st=null,hit=null;
-  function setOn(v){on=v;if(!v){try{closePic()}catch(e){}}try{opts.onMode&&opts.onMode(on)}catch(e){}btn.classList.toggle("on",on);btn.textContent=on?"✓ خلّصت التعديل":"✏️ عدّلي على الدعوة";bar.classList.toggle("on",on);if(!on)close()}
+  function setOn(v){on=v;if(!v){try{closePic()}catch(e){}}try{opts.onMode&&opts.onMode(on)}catch(e){}btn.classList.toggle("on",on);btn.textContent=on?"✓ خلّصت التعديل":"✏️ عدّلي على الدعوة";bar.classList.toggle("on",on);if(on){bar.classList.remove("mini");clearTimeout(bar._t);bar._t=setTimeout(function(){bar.classList.add("mini")},4500)}if(!on)close()}
   btn.addEventListener("click",function(e){e.stopPropagation();e.preventDefault();setOn(!on)},true);
   function inRects(n,x,y){try{var r=doc.createRange();r.selectNodeContents(n);var rs=r.getClientRects();
       for(var i=0;i<rs.length;i++){var q=rs[i];if(x>=q.left-6&&x<=q.right+6&&y>=q.top-6&&y<=q.bottom+6)return true}}catch(e){}return false}
@@ -205,7 +205,7 @@ function editor(root,look,opts){
     var best=null;texts(root,function(t){if(best)return;var p=t.parentNode,cs=win.getComputedStyle(p);
       if(cs.visibility==="hidden"||+cs.opacity===0)return;if(inRects(t,x,y))best=t});
     return best}
-  function mark(el){if(hit)hit.classList.remove("fl-hit");hit=el;if(el&&el.classList)el.classList.add("fl-hit")}
+  function mark(el){try{if(el)bar.classList.add("mini")}catch(e){}if(hit)hit.classList.remove("fl-hit");hit=el;if(el&&el.classList)el.classList.add("fl-hit")}
   function syncUi(){
     [].forEach.call($("flF").children,function(b){b.classList.toggle("on",(st.f||"")===b.dataset.f)});
     [].forEach.call($("flC").querySelectorAll("button"),function(b){b.classList.toggle("on",(st.c||"")===b.dataset.c)});
@@ -224,7 +224,7 @@ function editor(root,look,opts){
   /* ---- pictures mode ---- */
   var bgMode=false,curPic=null;look.b=look.b||{};
   function setMode(bg){bgMode=bg;$("flMtx").classList.toggle("on",!bg);$("flMbg").classList.toggle("on",bg);
-    $("flBarT").textContent=bg?"دوسي على أي صورة أو خلفية في الدعوة وغيّريها بصورة أو فيديو من عندك 🖼️":"دوسي على أي كلام في الدعوة (الأسامي، الختم، الجملة…) وغيّريه ✨";close();closePic()}
+    bar.classList.remove("mini");clearTimeout(bar._t);bar._t=setTimeout(function(){bar.classList.add("mini")},4500);$("flBarT").textContent=bg?"دوسي على أي صورة أو خلفية في الدعوة وغيّريها بصورة أو فيديو من عندك 🖼️":"دوسي على أي كلام في الدعوة (الأسامي، الختم، الجملة…) وغيّريه ✨";close();closePic()}
   $("flMtx").onclick=function(e){e.stopPropagation();setMode(false)};$("flMbg").onclick=function(e){e.stopPropagation();setMode(true)};
   function picAt(e){var x=e.clientX,y=e.clientY,st=[];try{st=doc.elementsFromPoint(x,y)}catch(er){st=[e.target]}
     for(var i=0;i<st.length;i++){var el=st[i];for(var k=0;el&&k<6&&el!==doc.documentElement;k++,el=el.parentNode){if(ui(el))break;var p=picOf(el,doc);if(p)return p}}

@@ -276,7 +276,7 @@ const CONFIG = {
 };
 </script>
 <script src="../inv-data.js"></script>
-<script>(()=>{const L=window.farhetnaData&&farhetnaData("uws");if(!L)return;delete L.music;Object.assign(CONFIG,L)})();</script>
+<script>(()=>{const L=window.farhetnaData&&farhetnaData("uws");if(!L)return;window.__UM=typeof L.music==="string"?L.music:"";delete L.music;Object.assign(CONFIG,L)})();</script>
 
 <script>
 (()=>{'use strict';
@@ -322,6 +322,12 @@ $('#ticks').innerHTML=s})();
 /* ---------- layout ---------- */
 function place(el,x,y,w,h){el.style.left=(x-OX)+'px';el.style.top=y+'px';el.style.width=w+'px';if(h!=null)el.style.height=h+'px'}
 function placeT(el,y){el.style.top=y+'px'}
+/* long names stay inside the heart: shrink only when a line would cross the heart's outline at its height */
+function heartHalf(dy){let w=0;for(let t=0;t<=Math.PI;t+=Math.PI/720){const y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));if(Math.abs(y-dy)<.35){const x=16*Math.pow(Math.sin(t),3);if(x>w)w=x}}return w}
+function fitNames(nm,hs){nm.style.fontSize='';const top=-6*hs;let k=1;
+  for(const q of ['#nBride','#nGroom']){const e=$(q);if(!e)continue;const r=e.getBoundingClientRect(),n=nm.getBoundingClientRect();
+    const mid=(top+(r.top-n.top)+r.height/2)/hs,half=heartHalf(mid)*hs*.9;if(r.width>0&&half>0)k=Math.min(k,2*half/r.width)}
+  if(k<1){const cs=parseFloat(getComputedStyle(nm).fontSize)||48;nm.style.fontSize=Math.max(Math.round(cs*.72),Math.floor(cs*k))+'px'}}
 function layout(){
   // 1 orb
   let w=W*1.04,h=w*930/941,y=Math.max(-H*.01,Math.min(H*.03,H*.5-h));
@@ -336,7 +342,7 @@ function layout(){
   placeT($('#s2title'),H*.53);placeT($('#s2hint'),H*.8);
   // 3 heart
   const hs=Math.min(W*.0215,H*.0135);G.heart={cx:OX+W/2,cy:H*.08+12*hs+H*.02,s:hs};
-  const nm=$('#names');placeT(nm,G.heart.cy-hs*6);
+  const nm=$('#names');fitNames(nm,hs);placeT(nm,G.heart.cy-hs*6);
   placeT($('#invite'),G.heart.cy+17*hs+H*.035);placeT($('#verse'),G.heart.cy+17*hs+H*.13);placeT($('#s3hint'),H*.88);
   // 4 date
   w=W;h=w*1030/941;if(h>H*.72){h=H*.72;w=h*941/1030}
@@ -778,7 +784,10 @@ const Music=(()=>{let ctx,master,rev,dry,on=false,timer=null,nextT=0,e=0;
   document.addEventListener('visibilitychange',()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
   return{start,stop,get on(){return on}}})();
 const mb=$('#musicBtn');mb.classList.add('invite');
-mb.onclick=async()=>{mb.classList.remove('invite');if(Music.on){Music.stop();mb.textContent='♪ موسيقى';mb.setAttribute('aria-pressed','false');mb.setAttribute('aria-label','تشغيل الموسيقى')}
+/* the couple's own song, when they added one (plays even with the phone on silent, unlike generated sound on iPhone) */
+const UM=(window.__UM||"").trim();let ua=null;
+if(UM==="none"){mb.style.display="none"}else if(UM){ua=new Audio();ua.src=UM;ua.loop=true;ua.preload="none";ua.setAttribute("playsinline","")}
+mb.onclick=async()=>{if(ua){mb.classList.remove('invite');if(!ua.paused){ua.pause();mb.textContent='♪ موسيقى';mb.setAttribute('aria-pressed','false')}else{try{await ua.play();mb.textContent='♪ إيقاف';mb.setAttribute('aria-pressed','true')}catch(_){}}return}mb.classList.remove('invite');if(Music.on){Music.stop();mb.textContent='♪ موسيقى';mb.setAttribute('aria-pressed','false');mb.setAttribute('aria-label','تشغيل الموسيقى')}
   else if(await Music.start()){mb.textContent='♪ إيقاف';mb.setAttribute('aria-pressed','true');mb.setAttribute('aria-label','إيقاف الموسيقى')}};
 
 /* ---------- boot ---------- */
