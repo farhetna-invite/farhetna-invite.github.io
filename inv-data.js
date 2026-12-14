@@ -50,7 +50,9 @@ window.farhetnaData=function(key){
     return{name:o.groom||"",age:sb?"":(o.bride||""),parents:sb?(o.bride||""):"",intro:o.intro||"",date:o.date||"",time:o.time||"17:00",venue:o.venue||"",addr:o.addr||"",map:o.map||"",wa:base.wa,
       program:prog,dress:o.dressNote||"",gift:o.gift||"",notes:o.notes||"",hero:bh,photos:album,music:mu||"",slug:String(o._slug||"").toLowerCase(),lang:o.invLang==="en"?"en":"ar"};}
   if(key==="bbl"||key==="bgd"){
-    base.lang=hasEn?"en":"ar";if(hasEn){base.groom=o.groomEn;base.bride=o.brideEn;if(o.venueEn)base.venue=o.venueEn;}
+    var lat=function(x){return /[A-Za-z]/.test(x||"")&&!/[\u0600-\u06FF]/.test(x||"")};
+    if(!hasEn&&(o.invLang==="en"||(lat(o.groom)&&lat(o.bride))))hasEn=true; /* names typed in English (or English chosen) → English invitation */
+    base.lang=hasEn?"en":"ar";if(hasEn){base.groom=o.groomEn||o.groom;base.bride=o.brideEn||o.bride;if(o.venueEn)base.venue=o.venueEn;}
     if(key==="bbl")base.look={env:"burgundy",seal:"orig"};
     if(!hasEn){base.welcome="يسعدنا ويشرّفنا وجودكم معانا في أجمل أيامنا";base.thanks="شكرًا لأنكم جزء من حكايتنا، ووجودكم معانا هو أجمل هدية. مستنيينكم تنوّروا فرحتنا."}
     if(key==="bgd")base.program=prog.map(function(p,i){return[p[0],p[1],["arrive","rings","couple","dinner","music"][i%5]]});
