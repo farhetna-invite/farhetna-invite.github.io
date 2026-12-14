@@ -234,7 +234,7 @@ function apply(){
   busy=true;
   var h=document.documentElement;h.lang=lang;h.dir=lang==="en"?"ltr":"rtl";h.classList.toggle("lang-en",lang==="en");
   head();walk(document.body);opts(document);
-  document.querySelectorAll("[data-lang-btn]").forEach(function(b){b.textContent=lang==="en"?"ع":"EN";b.setAttribute("aria-label",lang==="en"?"التبديل للعربية":"Switch to English");b.setAttribute("lang",lang==="en"?"ar":"en")});
+  document.querySelectorAll("[data-lang-btn]").forEach(function(b){b.textContent=lang==="en"?"ع":"EN";b.setAttribute("aria-label",lang==="en"?"ع · التبديل للعربية":"EN · Switch to English");b.setAttribute("lang",lang==="en"?"ar":"en")});
   busy=false;
   try{document.dispatchEvent(new CustomEvent("farhetna:lang",{detail:lang}))}catch(e){}
 }
