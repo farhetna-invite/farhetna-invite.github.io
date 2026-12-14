@@ -1313,7 +1313,12 @@ $("saveBtn").onclick=async()=>{
       showDone(sv.data,code,null);
     }
     $("linkBtn").textContent="حفظ التعديلات 💾";try{updNote()}catch(e){}
-  }catch(e){const m=(e&&e.message)||"";err.textContent=m==="photo"?"الصور ماترفعتش، جربي تاني أو صور أقل":m==="song"?("الأغنية ماترفعتش 😕 جربي تاني، ولو فضلت كده ابعتيلنا صورة الرسالة دي على واتساب"+(e.detail?" ("+e.detail+")":"")):m.includes("bad_receipt")?"صورة التحويل مش واضحة، جربي سكرين شوت تاني":errOf(e);}
+  }catch(e){const m=(e&&e.message)||"";
+    /* the order may have reached us before the connection dropped: a retry then says "link taken" — tell her it probably went through, instead of letting her send it again under another name */
+    let tried=null;try{tried=sessionStorage.getItem("farhetna_try")}catch(x){}
+    if(viaOrder&&/slug_taken/.test(m+((e&&e.details)||""))&&tried===slug){err.innerHTML='غالبًا طلبك وصلنا فعلًا قبل ما النت يقطع 🤍 ماتبعتيهوش تاني باسم لينك تاني. ابعتيلنا على <a href="https://wa.me/201280067110?text='+encodeURIComponent("أهلاً فرحتنا 🤍 بعت طلب باسم اللينك "+slug+" والنت قطع، ممكن تأكدولي وصل؟")+'" target="_blank" rel="noopener">واتساب</a> ونأكدلك في دقايق.';return}
+    if(viaOrder&&/fetch|network|load failed|timeout|aborted|canceling statement/i.test(m+" "+((e&&e.details)||"")))try{sessionStorage.setItem("farhetna_try",slug)}catch(x){}
+    err.textContent=m==="photo"?"الصور ماترفعتش، جربي تاني أو صور أقل":m==="song"?("الأغنية ماترفعتش 😕 جربي تاني، ولو فضلت كده ابعتيلنا صورة الرسالة دي على واتساب"+(e.detail?" ("+e.detail+")":"")):m.includes("bad_receipt")?"صورة التحويل مش واضحة، جربي سكرين شوت تاني":errOf(e);}
   finally{btn.disabled=false;btn.textContent=old;}
 };
 $("copyNum").onclick=async()=>{try{await navigator.clipboard.writeText(CFG.instapay);$("copyNum").textContent="اتنسخ ✅";setTimeout(()=>$("copyNum").textContent="نسخ",1500);}catch(e){toast("اضغطي مطوّل على الرقم وانسخيه");}};

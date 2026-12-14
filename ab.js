@@ -12,7 +12,7 @@ var H=location.hash||"",Q=location.search||"";
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 try{
   if(sessionStorage.getItem("fp")||ls("farhetna_staff")==="1")return;
-  if(ls("farhetna_consent")==="essential")return;                                  /* privacy choice: essential only */
+  var cs=null;try{cs=JSON.parse(ls("farhetna_consent")||"null")}catch(e){}if(cs&&cs.c==="essential")return;   /* privacy choice «الضروري بس»: never entered */
 }catch(e){return}
 if(/[#&](s|i|e|code|edit|k)=|[#&]prep\b/.test(H)||/[?&](qa|test|e2e)=/.test(Q))return;
 if(navigator.webdriver&&!window.__abTest)return;
