@@ -686,10 +686,10 @@ function s7Enter(direct){
 const S7h={
   down(x,y){if(S7.state!=='sealed')return;const e=G.env;if(dist([x,y],e.seal)<e.w*.2||(x>e.x&&x<e.x+e.w&&y>e.y&&y<e.y+e.h))s7Open();else emit(x,y,6,1.2,.8)},
   update(){if(S7.state==='sealed'){const s=26+Math.sin(T*3)*6;g.globalAlpha=.6;g.drawImage(SP,G.env.seal[0]-s,G.env.seal[1]-s,s*2,s*2);g.globalAlpha=1}},
-  skip(){s7Open()}
+  skip(){if(S7.state==='sealed')s7Open();else s8Enter()}   /* «متابعة» on the reply card: go on to the closing scene without replying */
 };
 function s7Open(){if(S7.state!=='sealed')return;S7.state='open';$('#skip').classList.remove('show');on('#seal',false);on('#s7hint',false);emit(G.env.seal[0],G.env.seal[1],70,3.6,1.4,2);
-  imgs.env.classList.add('open');on('#s7head',false);after(700,()=>{$('#rsvp').classList.add('show');$('#yes').focus({preventScroll:true})})}
+  imgs.env.classList.add('open');on('#s7head',false);after(700,()=>{$('#rsvp').classList.add('show');$('#yes').focus({preventScroll:true})});after(1300,()=>{if(cur===7)$('#skip').classList.add('show')})}
 
 /* ---------- RSVP logic & storage ---------- */
 const DB={ref:null,ready:false,tried:false};
