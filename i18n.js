@@ -239,7 +239,9 @@ function apply(){
   try{document.dispatchEvent(new CustomEvent("farhetna:lang",{detail:lang}))}catch(e){}
 }
 function set(l){lang=l==="en"?"en":"ar";try{localStorage.setItem(KEY,lang)}catch(e){}apply()}
-window.FarhetnaLang={get:function(){return lang},set:set,t:function(s){return lang==="en"?(trans(s)||s):s}};
+window.FarhetnaLang={get:function(){return lang},set:set,t:function(s){return lang==="en"?(trans(s)||s):s},
+  /* page-specific dictionaries (e.g. the studio) register here; they are applied at once if English is on */
+  add:function(d,r){if(d)Object.assign(D,d);if(r)R=r.concat(R);if(lang==="en"&&document.body){busy=true;walk(document.body);opts(document);busy=false}}};
 var BIL=/(^|\/)(palace-gate|sunset-doors|swan-palace|rose-veil|azure-lake|blush-swan|golden-calla|ivory-lantern|sage-arch|sage-meadow|sage-peony|terracotta-sunset|birthday-balloons|birthday-gold|sebou-girl|sebou-boy|sebou-story-girl|sebou-story-boy|rabee-her|rabee-him)\/(index\.html)?$/;
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;
   try{var u=new URL(a.getAttribute("href"),location.href);if(u.origin===location.origin&&BIL.test(u.pathname)){u.searchParams.set("lang",lang);a.setAttribute("href",u.pathname+u.search+u.hash)}}catch(x){}},true);
@@ -247,7 +249,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 var mo=new MutationObserver(function(ms){if(busy||lang!=="en")return;busy=true;
   for(var i=0;i<ms.length;i++){var m=ms[i];
     if(m.type==="characterData")doText(m.target);
-    else if(m.type==="attributes"){if(ATTRS.indexOf(m.attributeName)>=0&&!m.target.hasAttribute("data-i18n-"+m.attributeName))doAttrs(m.target)}
+    else if(m.type==="attributes"){var an=m.attributeName;if(ATTRS.indexOf(an)>=0){var av=m.target.getAttribute(an)||"";if(/[\u0600-\u06FF]/.test(av))m.target.removeAttribute("data-i18n-"+an);if(!m.target.hasAttribute("data-i18n-"+an))doAttrs(m.target)}}
     else m.addedNodes.forEach(function(n){walk(n);opts(n)})}
   busy=false});
 function start(){apply();mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS})}

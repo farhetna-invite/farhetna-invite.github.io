@@ -6,8 +6,8 @@
 var H=location.hash||"";
 if(/[#&](s|i|e|code|edit|k)=|[#&]prep\b/.test(H))return;                    /* guests, the bride editing, prepared invites, staff tools */
 if(!document.getElementById("wzNext")||!window.farhetnaWzCur)return;
-var EN=/^en/i.test(document.documentElement.lang||"")||/[?&#]lang=en\b/.test(location.search+H);
-var T=EN?{
+var EN=(window.FarhetnaLang&&FarhetnaLang.get()==="en")||/^en/i.test(document.documentElement.lang||"")||/[?&#]lang=en\b/.test(location.search+H);
+var TE={
   tpl:["Choose the design you love","Tap any design, you can change it later"],start:["Tap here to start designing your invite",""],
   kind:["Choose the occasion","Wedding, engagement, katb ketab…"],groom:["Write the groom's name here",""],bride:["Now write the bride's name",""],
   n1:["Your story is done, tap next",""],date:["Pick the date and time",""],venue:["Write the venue name",""],addr:["Write the address","Area and city"],need:["This field is required, write it here",""],map:["Add the venue location","Optional, but easier for your guests"],
@@ -16,9 +16,9 @@ var T=EN?{
   slug:["Choose your invite link name",""],transfer:["Here are the transfer details","Transfer the amount by InstaPay to this number"],
   receipt:["After transferring, upload the receipt here",""],name:["Write your name",""],phone:["Write your mobile number","Only if we need to reach you"],
   send:["Tap send, we'll check the payment and activate your invite",""],
-  of:" of ",guide:"Your design guide",next:"Next ←",back:"‹ Back",skip:"Skip tour",help:"💬 Need help?",btn:"✨ Help me design",btnS:"✨ Help",
+  of:" of ",guide:"Your design guide",next:"Next →",back:"‹ Back",skip:"Skip tour",help:"💬 Need help?",btn:"✨ Help me design",btnS:"✨ Help",
   bye:"You can restart the tour any time from ✨ Help",need:"Still need help? We're here on WhatsApp 🤍",wa:"💬 WhatsApp",ok:"OK",sent:"Your order arrived 🎉 we'll check the transfer and activate your invite",
-  waMsg:"Hi Farhetna 🤍 I'm designing my invite and need help:"}:{
+  waMsg:"Hi Farhetna 🤍 I'm designing my invite and need help:"},TA={
   tpl:["اختاري التصميم اللي عجبك","دوسي على أي تصميم، وتقدري تغيّريه بعدين"],start:["اضغطي هنا عشان تبدأي تصميم دعوتك",""],
   kind:["اختاري نوع المناسبة","فرح، خطوبة، كتب كتاب…"],groom:["اكتبي اسم العريس هنا",""],bride:["دلوقتي اكتبي اسم العروسة",""],
   n1:["كده حكايتكم خلصت، كمّلي",""],date:["اختاري تاريخ وميعاد المناسبة",""],venue:["اكتبي اسم القاعة أو المكان",""],addr:["اكتبي العنوان","المنطقة والمدينة"],need:["الخانة دي مطلوبة، اكتبيها هنا",""],map:["ضيفي لوكيشن القاعة","اختياري، بس بيسهّل على ضيوفك"],
@@ -30,6 +30,7 @@ var T=EN?{
   of:" من ",guide:"مساعدتك في التصميم",next:"التالي ←",back:"→ رجوع",skip:"تخطي الجولة",help:"💬 محتاجة مساعدة؟",btn:"✨ ساعديني أصمم دعوتي",btnS:"✨ ساعديني",
   bye:"تقدري ترجعي للجولة في أي وقت من «✨ ساعديني» فوق",need:"لسه محتاجة مساعدة؟ إحنا معاكي على واتساب 🤍",wa:"💬 كلّمينا واتساب",ok:"تمام",sent:"طلبك وصل 🎉 هنراجع التحويل ونفعّل دعوتك",
   waMsg:"أهلاً فرحتنا 🤍 أنا بصمم دعوتي ومحتاجة مساعدة:"};
+var T=EN?TE:TA;
 var WA="201280067110";
 function $(i){return document.getElementById(i)}
 function q(s){return document.querySelector(s)}
@@ -112,7 +113,7 @@ var styled=false;function style(){if(styled)return;styled=true;var s=document.cr
 
 function waLink(){var t=T.waMsg,d=window.farhetnaDraftTok&&farhetnaDraftTok();if(d)t+="\n"+location.origin+location.pathname+"#d="+d;return"https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function helped(){try{window.farhetnaStat&&farhetnaStat("help",{})}catch(e){}}
-function build(){style();R=document.createElement("div");R.id="fhT";if(EN)R.dir="ltr";
+function build(){style();R=document.createElement("div");R.id="fhT";R.dir=EN?"ltr":"rtl";
   R.innerHTML='<div class="rg"></div><div class="pt">'+(touch?HAND:ARROW)+'</div><div class="rp"></div>'+
    '<div class="bb" role="dialog" aria-live="polite"><div class="tl"></div><div class="hd"><span class="av">✦</span><span class="cn"></span><button type="button" class="x" aria-label="×">×</button></div>'+
    '<b></b><p></p><div class="ft"><span class="dots"></span><button type="button" class="k sk"></button><button type="button" class="k bk"></button><button type="button" class="k p nx"></button></div><a class="hl" target="_blank" rel="noopener" hidden></a></div><div class="ok"></div>';
@@ -175,7 +176,7 @@ function back(){var p=prevOf(cur);stat("back:"+ID[cur]);
     for(var j=S.length-1;j>=0;j--)if(S[j][1]===st[k-1]){var e=S[j][2]();if(e){hold=j;break}}cur=-1;setTimeout(step,350)}}
 function ok(){var o=R.querySelector(".ok"),r=R.querySelector(".rg").getBoundingClientRect();o.textContent=EN?"Done ✓":"تمام ✓";
   o.style.left=Math.max(10,r.left+r.width/2-30)+"px";o.style.top=Math.max(10,r.top-34)+"px";o.style.opacity=1;setTimeout(function(){o.style.opacity=0},900)}
-function toast(t,btns){var n=$("fhTn");if(n)n.remove();style();n=document.createElement("div");n.id="fhTn";if(EN)n.dir="ltr";n.setAttribute("role","status");
+function toast(t,btns){var n=$("fhTn");if(n)n.remove();style();n=document.createElement("div");n.id="fhTn";n.dir=EN?"ltr":"rtl";n.setAttribute("role","status");
   var d=document.createElement("div");d.textContent=t;n.appendChild(d);var r=document.createElement("div");r.className="r";
   (btns||[]).forEach(function(b){var e=document.createElement(b.href?"a":"button");e.textContent=b.t;if(b.href){e.href=b.href;e.target="_blank";e.rel="noopener"}
     e.onclick=function(){b.fn&&b.fn();setTimeout(function(){n.remove()},200)};r.appendChild(e)});
@@ -189,6 +190,9 @@ function start(how){if(on)return;if(!R)build();on=true;window.__fhTourOn=true;R.
   var a=$("fhA");if(a)a.remove();stat("start:"+how);step();clearInterval(tick);tick=setInterval(step,400)}
 function end(help){on=false;window.__fhTourOn=false;clearInterval(tick);if(R)R.hidden=true;cur=-1;if(help)offerHelp()}
 function stop(why){if(!on)return;stat("skip:"+(cur>=0?ID[cur]:"x"));end(true)}
+document.addEventListener("farhetna:lang",function(e){EN=e.detail==="en";T=EN?TE:TA;
+  var b=q(".fhTB");if(b){b.textContent=innerWidth<520?T.btnS:T.btn;b.setAttribute("aria-label",T.btn)}
+  if(R){R.dir=EN?"ltr":"rtl";var bb=R.querySelector(".bb");bb.querySelector(".sk").textContent=T.skip;bb.querySelector(".bk").textContent=T.back;bb.querySelector(".nx").textContent=T.next;bb.querySelector(".hl").textContent=T.help;if(on&&cur>=0)show(false)}});
 window.farhetnaTour={start:function(){start("manual")},stop:function(){stop("skip")},on:function(){return on}};
 
 /* what she does on the page */
