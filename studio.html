@@ -10,8 +10,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فرحتنا | دعوات أفراح ديجيتال</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@400;500&family=Tajawal:wght@300;400;500&family=Cormorant+Garamond:wght@500;600&family=Lateef:wght@400;600&family=Pinyon+Script&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="صممي دعوة فرحك الديجيتال بنفسك في دقايق: اختاري التصميم، اكتبي تفاصيل يومكم، وشوفي دعوتك كاملة قبل ما تدفعي.">
+<link rel="canonical" href="https://farhetnainvite.com/studio.html">
+<style>html.wz-wait body:not(.wz-on) #builder{visibility:hidden}html.wz-wait body:not(.wz-on)::before{content:"";position:fixed;top:42%;left:50%;width:30px;height:30px;margin:-15px;border:3px solid #ead9c6;border-top-color:#8a2a3c;border-radius:50%;animation:wzSpin .8s linear infinite;z-index:5}@keyframes wzSpin{to{transform:rotate(360deg)}}</style>
+<script>document.documentElement.classList.add("wz-wait");setTimeout(function(){document.documentElement.classList.remove("wz-wait")},6000)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@400;500&family=Tajawal:wght@300;400;500&family=Cormorant+Garamond:wght@500;600&family=Lateef:wght@400;600&family=Pinyon+Script&family=Cinzel:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@400;500&family=Tajawal:wght@300;400;500&family=Cormorant+Garamond:wght@500;600&family=Lateef:wght@400;600&family=Pinyon+Script&family=Cinzel:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -1542,7 +1546,8 @@ function scan(root){(root.querySelectorAll?root:document).querySelectorAll("imag
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n)})})}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener("DOMContentLoaded",function(){scan(document)});
 var ALL=["sa/0b58d57b93.webp", "sa/1681f61299.webp", "sa/1bbb7fee7d.webp", "sa/24e7f6c447.webp", "sa/26ac48a725.webp", "sa/26c5ad3dc3.webp", "sa/2eb77e1ff2.webp", "sa/2f5356e305.webp", "sa/3388e02f6f.webp", "sa/3bba13af6c.webp", "sa/3ca57caa79.webp", "sa/3e5e5b9f7b.webp", "sa/3ec4920683.webp", "sa/43e6c76ea8.webp", "sa/51c235e610.webp", "sa/529faa73ee.webp", "sa/53a3916c3f.webp", "sa/57f965a024.webp", "sa/5b98cee000.webp", "sa/5bd26ce878.webp", "sa/616df59e5d.webp", "sa/61ade2dae0.webp", "sa/66dd8913eb.webp", "sa/76286f5e31.webp", "sa/798c0e552a.webp", "sa/7bf7bbc6fd.webp", "sa/7d69ad5a0d.webp", "sa/81b3ed29c6.webp", "sa/83b30490a6.jpg", "sa/8b1b3e4dd5.webp", "sa/8e5e7be16d.webp", "sa/8f68061575.webp", "sa/912dabd43d.webp", "sa/9c56850df4.webp", "sa/a00db94293.webp", "sa/a460288da1.webp", "sa/a658a64fa8.webp", "sa/a77ed115a9.webp", "sa/ac96fd55ad.webp", "sa/b04f9a5e1f.webp", "sa/b18e47c86c.webp", "sa/b1c8688ce6.webp", "sa/b3899f4fd7.webp", "sa/b7a2cf00da.webp", "sa/bb2b7c4f7a.webp", "sa/bba692a1b4.webp", "sa/bc085f4cb0.webp", "sa/bc9759e4af.webp", "sa/c43b8fa445.webp", "sa/cc6a0a2968.webp", "sa/d376ec3133.webp", "sa/d87f66f908.webp", "sa/dace8c362f.webp", "sa/db8f74b003.webp", "sa/dd10f64903.webp", "sa/e3a271a8e2.webp", "sa/e3df0a4c10.webp", "sa/e601df2f7f.webp", "sa/eb48604c5b.webp", "sa/f3fdac23da.webp", "sa/f567cbede6.webp", "sa/f7ba6bb6ed.webp", "sa/f93f4ed9c0.jpg", "sa/f947b8e06b.webp"];
-function warm(){document.querySelectorAll("image[data-lz]").forEach(function(im){var sv=im.ownerSVGElement||im.parentNode;show(sv)});
+function warm(){var cn=navigator.connection||{};if(cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||"")||matchMedia("(pointer:coarse)").matches)return;   /* phones / mobile data: pictures load only when they are shown */
+  document.querySelectorAll("image[data-lz]").forEach(function(im){var sv=im.ownerSVGElement||im.parentNode;show(sv)});
   var i=0;function next(){if(i>=ALL.length)return;var im=new Image();im.decoding="async";im.onload=im.onerror=next;im.src=ALL[i++]}next();next();next()}
 window.addEventListener("load",function(){setTimeout(warm,1200)});})();</script>
 <script>/* a guest opening an invitation link sees only a soft loader, never the order page behind it */
@@ -2633,7 +2638,7 @@ function islamicMedal(g,bg){
 const d0=new Date(Date.now()+60*864e5);$("date").dataset.demo=d0.toISOString().slice(0,10);
 
 function thumb(k){
-  if(SIG[k])return `<svg class="thumb" viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice"><image href="" data-lz="${SIG[k].th}" x="0" y="-60" width="160" height="285" preserveAspectRatio="xMidYMid slice"/></svg>`;
+  if(SIG[k])return `<svg class="thumb" viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice"><image href="" data-lz="${/^home-t-/.test(SIG[k].th)?"th/"+SIG[k].th:SIG[k].th}" x="0" y="-60" width="160" height="285" preserveAspectRatio="xMidYMid slice"/></svg>`;
   const p=TPL[k].pals[0];
   const art={
     classic:`<rect width="160" height="110" fill="${p.bg}"/><rect x="50" y="12" width="60" height="86" rx="4" fill="${p.main}"/><path d="M50 12l30 40 30-40" fill="${p["main-l"]}"/><circle cx="80" cy="52" r="9" fill="${p.gold}"/>`,

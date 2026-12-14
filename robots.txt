@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /m/
+Disallow: /c/
+
+Sitemap: https://farhetnainvite.com/sitemap.xml
