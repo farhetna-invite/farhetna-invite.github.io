@@ -323,7 +323,7 @@ function fill(){
   $('#dDate').textContent=`${d.weekday} ${d.day} ${d.month} ${d.year}`;
   $('#dVenue').textContent=C.venueName;$('#dAddr').textContent=C.venueAddress||'';
   $('#dSched').innerHTML=C.schedule.map(s=>`<li><span>${esc(s.label)}</span><span>${esc(s.time)} ${esc(s.period||'')}</span></li>`).join('');
-  if(C.intro&&C.intro.trim()){const iv=$('#invite');iv.textContent='';const p=document.createElement('div');p.className='intro';p.textContent=C.intro.trim();iv.appendChild(p);const dv=document.createElement('span');dv.className='divider';iv.appendChild(dv)}
+  try{if(C.intro&&C.intro.trim()){const iv=$('#invite');iv.textContent='';const p=document.createElement('div');p.className='intro';p.textContent=C.intro.trim();iv.appendChild(p);const dv=document.createElement('span');dv.className='divider';iv.appendChild(dv)}
   if(C.gift&&C.gift.trim()){$('#dGift').textContent=C.gift.trim();$('#dGiftW').hidden=false}
   if(C.notes&&C.notes.trim()){$('#dNotes').textContent=C.notes.trim();$('#dNotesW').hidden=false}
   /* countdown + hourglass (the studio's «العدّ التنازلي» switch; on unless turned off) */
@@ -333,7 +333,7 @@ function fill(){
       const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
       const t=d>0?`باقي <b>${A(d)}</b> ${d>10?'يوم':d>2?'أيام':'يوم'} و<b>${A(h)}</b> ${h>10||h<3?'ساعة':'ساعات'} على فرحتنا`:`باقي <b>${A(h)}</b> ساعة و<b>${A(m)}</b> دقيقة على فرحتنا`;
       $('#cdT').innerHTML=t;$('#dCd').innerHTML=t.replace(' على فرحتنا','');$('#s8cd').hidden=false;$('#dCdW').hidden=false};
-    tick();setInterval(tick,30000)})();
+    tick();setInterval(tick,30000)})()}catch(e){}
 }
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 fill();
@@ -365,7 +365,7 @@ function layout(){
   placeT($('#s2title'),H*.53);placeT($('#s2hint'),H*.8);
   // 3 heart
   const hs=Math.min(W*.0215,H*.0135);G.heart={cx:OX+W/2,cy:H*.08+12*hs+H*.02,s:hs};
-  const nm=$('#names');fitNames(nm,hs);placeT(nm,G.heart.cy-hs*6);
+  const nm=$('#names');try{fitNames(nm,hs)}catch(e){}placeT(nm,G.heart.cy-hs*6);
   placeT($('#invite'),G.heart.cy+17*hs+H*.035);{const iv=$('#invite'),vy=Math.max(G.heart.cy+17*hs+H*.13,G.heart.cy+17*hs+H*.035+iv.offsetHeight+12);placeT($('#verse'),vy);$('#verse').style.visibility=(vy+$('#verse').offsetHeight>H*.86)?'hidden':''}placeT($('#s3hint'),H*.88);
   // 4 date
   w=W;h=w*1030/941;if(h>H*.72){h=H*.72;w=h*941/1030}
@@ -814,7 +814,7 @@ mb.onclick=async()=>{if(ua){mb.classList.remove('invite');if(!ua.paused){ua.paus
   else if(await Music.start()){mb.textContent='♪ إيقاف';mb.setAttribute('aria-pressed','true');mb.setAttribute('aria-label','إيقاف الموسيقى')}};
 
 /* ---------- boot ---------- */
-Promise.all(Object.values(imgs).map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())).then(()=>{
+Promise.race([Promise.all(Object.values(imgs).map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())),new Promise(r=>setTimeout(r,2500))]).then(()=>{  /* some phones never finish decode(): start anyway */
   resize();requestAnimationFrame(frame);
   const start=()=>{if(guestCode&&!guest){/* unknown code: still works as general invite */}s1Enter();after(2200,()=>on('#detailsBtn'))};
   (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(start);
