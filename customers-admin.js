@@ -32,7 +32,8 @@ const $$=id=>document.getElementById(id);
 Object.keys(STAGE).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=STAGE[k][0];$$("cuSt").appendChild(o)});
 async function call(fn,a){const q=await SB.rpc(fn,Object.assign({p_pass:PASS},a||{}));if(q.error)throw q.error;return q.data}
 const day=n=>{const d=new Date(Date.now()-n*864e5);return d.toISOString().slice(0,10)};
-function waMsg(x){const nm=x.name?" "+String(x.name).split(" ")[0]:"",d=(x.s.tpls||[])[0]?" ("+x.s.tpls[0]+")":"",s=x.s.stage;
+function waMsg(x){return waMsg0(x)+"\n\n(رسالة متابعة من فرحتنا. لو مش حابة نكلمك تاني ردي بكلمة «إلغاء» ومش هنبعتلك تاني.)"}
+function waMsg0(x){const nm=x.name?" "+String(x.name).split(" ")[0]:"",d=(x.s.tpls||[])[0]?" ("+x.s.tpls[0]+")":"",s=x.s.stage;
   if(s==="receipt")return`أهلاً${nm} 🤍 معاكي فرحتنا. وصلنا طلبك وبنراجعه، ولو محتاجة أي حاجة في دعوتك${d} إحنا معاكي.`;
   if(s==="pay")return`أهلاً${nm} 🤍 معاكي فرحتنا. شفنا إنك وصلتي لخطوة الدفع في دعوتك${d}. لو واجهتي أي مشكلة في التحويل أو رفع صورة الإيصال، نكمّلها سوا خطوة بخطوة.`;
   if(s==="draft"||s==="start")return`أهلاً${nm} 🤍 معاكي فرحتنا. شفنا إنك بدأتي تجهزي دعوتك${d}. تحبي نساعدك تكمّليها؟ ولو حابة أجهزهالك أنا وأبعتلك لينك جاهز للدفع.`;

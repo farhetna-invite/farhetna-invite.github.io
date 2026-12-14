@@ -46,7 +46,7 @@ $$("rcRep").addEventListener("click",e=>{const b=e.target.closest("button");if(!
 function waMsg(x){const nm=x.name?" "+x.name:"",d=x.tpl?" ("+x.tpl+")":"",link=x.draft?"\nدعوتك محفوظة هنا: "+location.origin+location.pathname.replace(/[^/]*$/,"")+"studio.html#d="+x.draft:"";
   if(x.err||x.step==="pay"||x.step==="sent"||x.kind==="pay")return`أهلاً${nm} 🤍 معاكي فرحتنا. شفنا إنك كنتي بتكمّلي طلب دعوتك${d}، ولو واجهتي أي مشكلة في التحويل أو رفع صورة الإيصال إحنا معاكي نكمّلها سوا خطوة بخطوة.${link}`;
   if(x.step==="start")return`أهلاً${nm} 🤍 معاكي فرحتنا. شفنا إنك بدأتي تجهزي دعوتك${d}، تحبي نساعدك تكمّليها؟ ولو حابة أجهزهالك أنا وأبعتلك لينك جاهز للدفع.${link}`;
-  if(x.kind==="acct")return`أهلاً${nm} 🤍 معاكي فرحتنا. شكرًا إنك عملتي حساب عندنا. تحبي نساعدك تختاري التصميم المناسب لفرحك؟${link}`;
+  if(x.kind==="acct")return`أهلاً${nm} 🤍 معاكي فرحتنا. شكرًا إنك عملتي حساب عندنا. تحبي نساعدك تختاري التصميم المناسب لفرحك؟${link}\n\n(رسالة متابعة من فرحتنا. لو مش حابة نكلمك تاني ردي بكلمة «إلغاء» ومش هنبعتلك تاني.)`;
   return`أهلاً${nm} 🤍 معاكي فرحتنا. وصلتنا رسالتك، تحبي نساعدك تختاري التصميم المناسب ليكي؟${link}`}
 const waNumOf=p=>String(p||"").replace(/\D/g,"");
 function draw(){
