@@ -58,12 +58,14 @@ a.l{color:#6d1f2f;direction:ltr;display:inline-block}
 <body><div class="wrap">
 <h1>فرحتنا</h1><p class="sub">لوحة أكواد التفعيل (ليكي إنتي بس)</p>
 
-<div class="card" id="login">
+<form class="card" id="login" action="#" method="post" autocomplete="on">
+  <!-- a real form with a user name, so the phone offers to save the password (iCloud Keychain / Google) and fills it with Face ID -->
+  <input type="text" name="username" autocomplete="username" value="admin@farhetnainvite.com" readonly tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
   <label for="pw">باسورد اللوحة</label>
-  <input id="pw" type="password" autocomplete="current-password">
-  <button class="btn p" id="go">دخول</button>
+  <input id="pw" name="password" type="password" autocomplete="current-password">
+  <button class="btn p" id="go" type="submit">دخول</button>
   <div class="err" id="lerr"></div>
-</div>
+</form>
 
 <div id="panel" hidden>
   <div class="card">
@@ -323,8 +325,7 @@ async function login(pw){$("lerr").textContent="";
     PASS=k;try{const m=await keyFor("memories",pw);if(m){MPASS=m;try{sessionStorage.setItem("fmp",m)}catch(e){}}}catch(e){}
     $("pw").value="";enter();}
   catch(e){$("lerr").textContent=(e.message==="locked")?"محاولات غلط كتير — استني ربع ساعة وجربي تاني":"في مشكلة في الاتصال، جربي تاني";}}
-$("go").onclick=()=>login($("pw").value);
-$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")login($("pw").value);});
+$("login").addEventListener("submit",e=>{e.preventDefault();login($("pw").value);});
 if(PASS)enter();
 
 function waTo(p){let d=(p||"").replace(/\D/g,"");if(!d)return"";if(/^\s*(\+|00)/.test(p))return d.replace(/^00/,"");if(/^01\d{9}$/.test(d))return"2"+d;return d;}
