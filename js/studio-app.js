@@ -181,6 +181,10 @@ const SIG_PALS={vlt:[P("#f6e9dc","#6d1f2f","#4a0f1c","#8a2c3f","#fbf4ea","#3a1a2
 const BD_TPL=["bdy","bdn"];const isBd=k=>BD_TPL.includes(k);
 const SB_TPL=["sbg","sbb","ssg","ssb"];const isSb=k=>SB_TPL.includes(k);const RB_TPL=["rbw","rbm"];const isRb=k=>RB_TPL.includes(k);const KID_TPL=BD_TPL.concat(SB_TPL,RB_TPL);const isKid=k=>KID_TPL.includes(k);
 Object.keys(SIG).forEach(k=>TPL[k]={name:SIG[k].name,opener:"ext",pals:SIG_PALS[k]});
+/* designs made in the dashboard studio (folder custom/, key "x"+6): registered like a Signature design so the order, edit, preview and payment paths stay the same */
+const CD_RE=/^x[a-z0-9]{6}$/;
+function cdReg(k,info){if(!CD_RE.test(k||""))return false;info=info||{};const o=SIG[k]||{};SIG[k]={dir:"custom",name:info.name||o.name||"تصميم خاص",th:info.thumb||o.th||"",cd:1};
+  TPL[k]={name:SIG[k].name,opener:"ext",pals:SIG_PALS.vlt};if(info.category==="birthday"&&!BD_TPL.includes(k)){BD_TPL.push(k);KID_TPL.push(k)}if(!CFG.premium.includes(k))CFG.premium.push(k);return true}
 const SIG_ALBUM=["vlt","yqt","olg","bbl","ilr","bhy","bgd","sgm","ilt","tsn","azl","gdc","sga","bsw"];
 const HIDDEN_TPL=["classic","modern","islamic","floral"];let state={tpl:"brd",pal:0,music:"box"};
 let customUrl=null;
@@ -237,12 +241,26 @@ function thumb(k){
   }[k];
   return `<svg class="thumb" viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice">${art}</svg>`;
 }
-["vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>{
+["vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
+function mkTpl(k,first){
   const b=document.createElement("button");b.className="tpl"+(isKid(k)?" bdt":"");b.dataset.k=k;if(isBd(k))b.dataset.g="bd";if(isSb(k))b.dataset.g="sb";if(isRb(k))b.dataset.g="rb";
   b.innerHTML=thumb(k)+`<b>${TPL[k].name}</b>`+(CFG.premium.includes(k)?`<span class="prem">فاخر ✦</span>`:"");
   b.onclick=()=>{const was=!!SIG[state.tpl];state.tpl=k;px("ViewContent",evData({tpl:k}),{once:"vc:"+k});if(k==="swp"&&$("kind").value==="حفل زفاف")$("kind").value="حفل خطوبة";state.pal=0;if(SIG[k]&&!was)state.music="design";if(!SIG[k]&&state.music==="design")state.music="box";drawBuilder();save();};
-  $("tpls").appendChild(b);
-});
+  if(first&&$("tpls").firstChild)$("tpls").insertBefore(b,$("tpls").firstChild);else $("tpls").appendChild(b);
+  if(SIG[k]&&SIG[k].cd){const im=b.querySelector("image");if(im&&SIG[k].th)im.setAttribute("href",SIG[k].th)}
+  return b;
+}
+/* public studio designs join the list; a private one opens by its link (#cd=ID) already chosen */
+(function(){try{
+  const url="https://fjoyqftndulavcjcxaya.supabase.co/rest/v1/rpc/",key="sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui";
+  const rpc=(f,b)=>fetch(url+f,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const m=location.hash.match(/[#&]cd=(x[a-z0-9]{6})/);
+  rpc("list_custom_designs").then(l=>{(l||[]).slice().reverse().forEach(x=>{if(document.querySelector('.tpl[data-k="'+x.id+'"]'))return;cdReg(x.id,x);mkTpl(x.id,true)});
+    if(CD_RE.test(state.tpl)&&!document.querySelector('.tpl[data-k="'+state.tpl+'"]')){rpc("custom_design_info",{p_id:state.tpl}).then(x=>{if(x){cdReg(x.id,x);mkTpl(x.id,true);drawBuilder()}})}
+    if(m)rpc("custom_design_info",{p_id:m[1]}).then(x=>{if(!x)return;cdReg(x.id,x);let b=document.querySelector('.tpl[data-k="'+x.id+'"]');if(!b)b=mkTpl(x.id,true);
+      state.tpl=x.id;state.pal=0;state.music="design";drawBuilder();save();try{b.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}});
+    else drawBuilder()});
+}catch(e){}})();
 TRACKS.forEach(t=>{
   const d=document.createElement("div");d.className="trk";d.dataset.k=t.id;
   d.innerHTML=`<button class="nm">${t.name}${t.sub?`<small>${t.sub}</small>`:""}</button>`+((t.id!=="none"&&t.id!=="custom"&&t.id!=="design")?`<button class="play" aria-label="اسمعي">▶</button>`:"");
@@ -343,7 +361,7 @@ const COR="sa/0b58d57b93.webp";document.querySelectorAll("[data-cor]").forEach(i
 const HERO="sa/f947b8e06b.webp",ROSE="sa/3ca57caa79.webp";
 const DRESS=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0","#7a1c2e","#1f2c4d","#d4af5f","#1d1b1c"];
 function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());o.hide=HIDE_KEYS.filter(k=>!$("h_"+k).checked);o.surprise=$("surp").checked;o.invLang=$("invLang").value;if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length))o.look=state.look;return o;}
-function fill(o){FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.invLang;$("invLang").dataset.set="1"}if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
+function fill(o){FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
 function save(){try{const o=collect();o.photos={hero:/^http/.test(PH.hero||"")?PH.hero:null,album:PH.album.filter(u=>/^http/.test(u))};localStorage.setItem("da3wati2",JSON.stringify(o))}catch(e){}}
 FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"){il.value="en";save()}},0);$("bism").addEventListener("change",save);
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -1129,6 +1147,7 @@ addEventListener("message",e=>{if(e.origin!==location.origin)return;const d=e.da
   if(d.fl===3){lookUpload(d.blob,d.type).then(url=>e.source.postMessage({fl:4,id:d.id,url},location.origin)).catch(()=>e.source.postMessage({fl:4,id:d.id},location.origin));return}
   if(d.fl===2){document.body.classList.toggle("fl-editing",!!d.on);return}lookChanged(d.look,d.change);});
 function showInvite(o,fromBuilder){
+  cdReg(o.tpl);
   if(SIG[o.tpl]){sigOpen(o,fromBuilder);return}
   Music.stop();cur=o;
   const op=render(o);

@@ -51,9 +51,10 @@ home.innerHTML=`<div class="nv-hero" data-go="stats:sales"><p>المبيعات �
  <button class="nv-t" data-go="cust:leads"><p>فرص بيع محتاجة متابعة</p><b id="nvLead">…</b></button>
  <button class="nv-t" data-go="stats:journey"><p>زوار الموقع</p><b id="nvVis">…</b></button>
 </div>
-<div class="nv-qa"><button class="btn p" id="nvPrepNew">＋ تجهيز دعوة لعميلة</button><button class="btn g" data-go="more:codes">🎁 أكواد التفعيل</button></div>`;
+<div class="nv-qa"><button class="btn p" id="nvPrepNew">＋ تجهيز دعوة لعميلة</button><button class="btn g" data-go="more:codes">🎁 أكواد التفعيل</button><button class="btn g" onclick="location.href='designer.html'" style="grid-column:1/-1">🎨 استوديو التصميمات</button></div>`;
 const moreMenu=document.createElement("div");moreMenu.id="nvMore";
 const ITEMS=[
+ ["studio","🎨","استوديو التصميمات","تصميم دعوة جديدة بالكامل من الموبايل"],
  ["codes","🎁","أكواد التفعيل والباقات","عمل أكواد لعميلة بعد التحويل"],
  ["allcodes","🔑","كل الأكواد","الأكواد واستخدامها"],
  ["mag","📖","My Magazine","مراجعة ونشر المجلات"],
@@ -114,7 +115,7 @@ const bar=document.createElement("nav");bar.id="nvBar";
 bar.innerHTML=TABS.map(x=>`<button type="button" data-t="${x[0]}"><svg viewBox="0 0 24 24">${IC[x[0]]}</svg>${x[1]}${x[0]==="orders"?'<span class="bd" id="nvBd" hidden></span>':""}</button>`).join("");
 bar.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)});
 seg.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(T,b.dataset.s)});
-moreMenu.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const k=b.dataset.open;if(k==="tools")go("stats","tools");else go("more",k)});
+moreMenu.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const k=b.dataset.open;if(k==="studio"){location.href="designer.html";return}if(k==="tools")go("stats","tools");else go("more",k)});
 home.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const[t,s]=b.dataset.go.split(":");go(t,s)});
 $("nvPrepNew").onclick=()=>{const b=$("prepNew");if(b)b.click();else go("orders","prep")};
 

@@ -29,6 +29,7 @@
   }
   try {
     get(1).then(function (d) {
+      if (d && /^x[a-z0-9]{6}$/.test(d.tpl || "")) DIR[d.tpl] = "custom";   /* designs made in the dashboard studio */
       if (!d || d._disabled || d._pending || !DIR[d.tpl]) { location.replace(slow); return; }
       d = Object.assign({}, d); d._slug = slug;
       var b = btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
