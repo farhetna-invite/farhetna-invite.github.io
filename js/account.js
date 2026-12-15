@@ -12,7 +12,7 @@ var EN=document.documentElement.lang==="en";
 var T={
   back:["رجوع","Back"],tUp:["حساب جديد","New account"],tIn:["عندي حساب","I have an account"],name:["الاسم","Name"],email:["الإيميل","Email"],
   pass:["كلمة المرور","Password"],show:["إظهار","Show"],hide:["إخفاء","Hide"],passHint:["٦ حروف أو أرقام على الأقل","At least 6 characters"],
-  phone:["رقم الموبايل (واتساب)","Mobile number (WhatsApp)"],country:["الدولة","Country"],cc:["كود الدولة","Country code"],
+  phone:["رقم الواتساب (اختياري)","WhatsApp number (optional)"],country:["الدولة","Country"],cc:["كود الدولة","Country code"],
   mk:["أوافق إن فريق فرحتنا يتواصل معايا على واتساب بخصوص دعوتي والعروض الجديدة. أقدر ألغي الموافقة في أي وقت، ومش لازم أوافق عشان أشتري.",
       "I agree that the Farhetna team may contact me on WhatsApp about my invitation and new offers. I can withdraw this at any time, and it is not needed to buy."],
   terms:['بإنشاء الحساب بتوافقي على <a href="/terms.html" target="_blank" rel="noopener">الشروط</a> و<a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.',
@@ -24,7 +24,7 @@ var T={
   hello:{price:["سجّلي في دقيقة وشوفي الأسعار والباقات كلها 🤍","Sign up in a minute to see all prices and packages 🤍"],
          design:["خطوة صغيرة قبل ما تبدئي تصميم دعوتك: اعملي حسابك، ودعوتك هتتحفظ فيه وتقدري ترجعيلها في أي وقت 🤍","One small step before you design your invitation: create your account so it is saved and you can come back any time 🤍"],
          start:["خطوة صغيرة قبل ما تبدئي تصميم دعوتك: اعملي حسابك، ودعوتك هتتحفظ فيه وتقدري ترجعيلها في أي وقت 🤍","One small step before you design your invitation: create your account so it is saved and you can come back any time 🤍"],
-         menu:["اعملي حسابك في دقيقة، وتابعي دعوتك وارجعيلها في أي وقت 🤍","Create your account in a minute and come back to your invitation any time 🤍"]},
+         menu:["سجّلي دخولك: احفظي دعواتك، وتابعي طلبك، وكمّلي تصميمك في أي وقت 🤍","Sign in to save your invitations, follow your order and finish your design any time 🤍"]},
   e:{name:["اكتبي اسمك","Please type your name"],email:["اكتبي إيميل صحيح","Please type a valid email"],pass:["كلمة المرور لازم تكون ٦ حروف أو أرقام على الأقل","The password needs at least 6 characters"],
      phone:["اكتبي رقم موبايل صحيح","Please type a valid mobile number"],exists:["الإيميل ده عليه حساب بالفعل. دوسي «عندي حساب» وادخلي","This email already has an account. Tap «I have an account» to sign in"],
      bad:["الإيميل أو كلمة المرور غلط","Wrong email or password"],net:["في مشكلة في الاتصال، جربي تاني بعد ثواني","Connection problem, please try again in a few seconds"],
@@ -61,6 +61,7 @@ var TZ={"Africa/Cairo":"EG","Asia/Riyadh":"SA","Asia/Dubai":"AE","Asia/Kuwait":"
 var cur=(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(TZ[z])return TZ[z];if(/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax)/.test(z))return"CA";if(/^America\//.test(z))return"US"}catch(e){}return"EG"})();
 function fillCountries(){var s=$("country"),v=s.value||cur;s.innerHTML="";C.forEach(function(c){var o=document.createElement("option");o.value=c[0];o.textContent=c[EN?2:1];s.appendChild(o)});s.value=v}
 $("country").onchange=function(){var c=C.filter(function(x){return x[0]===$("country").value})[0];if(c&&c[3])$("cc").value="+"+c[3];$("phone").placeholder=$("country").value==="EG"?"01xxxxxxxxx":""};
+function mkShow(){var l=$("mk").closest("label");if(l)l.hidden=!$("phone").value.trim()}$("phone").addEventListener("input",mkShow);mkShow();
 $("cc").addEventListener("input",function(){var v="+"+$("cc").value.replace(/[^\d]/g,"").slice(0,4);$("cc").value=v});
 function phoneFull(){var cc=$("cc").value.replace(/\D/g,""),p=$("phone").value.replace(/[^\d]/g,"").replace(/^00/,"");
   if(cc==="20"){p=p.replace(/^20(?=1)/,"").replace(/^0/,"");if(!/^1[0125]\d{8}$/.test(p))return null}else{p=p.replace(/^0+/,"");if(p.length<6||p.length>13)return null}
@@ -69,7 +70,7 @@ function phoneFull(){var cc=$("cc").value.replace(/\D/g,""),p=$("phone").value.r
 /* ---------- modes ---------- */
 var mode="up";
 function setMode(m){mode=m;$("tUp").setAttribute("aria-pressed",m==="up");$("tIn").setAttribute("aria-pressed",m==="in");
-  $("upOnly").hidden=$("upOnly2").hidden=m!=="up";$("passHint").hidden=m!=="up";$("forgot").hidden=m!=="in";
+  $("upOnly2").hidden=m!=="up";$("passHint").hidden=m!=="up";$("forgot").hidden=m!=="in";
   $("go").textContent=t(m==="up"?"goUp":"goIn");$("pass").autocomplete=m==="up"?"new-password":"current-password";$("err").textContent=""}
 $("tUp").onclick=function(){setMode("up")};$("tIn").onclick=function(){setMode("in")};
 function eye(b,i){b.onclick=function(){var s=$(i).type==="password";$(i).type=s?"text":"password";b.textContent=t(s?"hide":"show")}}
@@ -90,19 +91,20 @@ function goNext(){done=true;$("go").disabled=true;setTimeout(function(){location
 
 $("f").addEventListener("submit",async function(ev){ev.preventDefault();var err=$("err");err.textContent="";
   var email=$("email").value.trim().toLowerCase(),pass=$("pass").value,name="",ph=null;
-  if(mode==="up"){name=$("name").value.trim();if(name.length<2)return err.textContent=T.e.name[EN?1:0]}
+
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return err.textContent=T.e.email[EN?1:0];
   if(pass.length<6)return err.textContent=T.e.pass[EN?1:0];
-  if(mode==="up"){ph=phoneFull();if(!ph)return err.textContent=T.e.phone[EN?1:0]}
+  if(mode==="up"&&$("phone").value.trim()){ph=phoneFull();if(!ph)return err.textContent=T.e.phone[EN?1:0]}
   var b=$("go");b.disabled=true;
   try{var S=await ready(10000);if(!S)throw new Error("network");var r;
     if(mode==="up"){
-      var mk=$("mk").checked;
-      r=await S.auth.signUp({email:email,password:pass,options:{data:{name:name,phone:ph.full,cc:ph.cc,country:$("country").value,offers:mk}}});
+      var mk=!!ph&&$("mk").checked;   /* contact only with a number and a separate yes */
+      var md={offers:mk};if(ph){md.phone=ph.full;md.cc=ph.cc;md.country=$("country").value}
+      r=await S.auth.signUp({email:email,password:pass,options:{data:md}});
       if(r.error)throw r.error;
       if(r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0)throw new Error("already registered");
       if(!r.data.session){err.textContent=T.e.confirm[EN?1:0];b.disabled=false;return}
-      try{await S.rpc("customer_sync",{p:{vid:vid(),name:name,phone:ph.full,cc:ph.cc,country:$("country").value==="XX"?null:$("country").value,terms:true,marketing:mk,marketing_text:mk?T.mk[0]:null}})}catch(x){}
+      try{var cp={vid:vid(),marketing:mk,marketing_text:mk?T.mk[0]:null};if(ph){cp.phone=ph.full;cp.cc=ph.cc;cp.country=$("country").value==="XX"?null:$("country").value}await S.rpc("customer_sync",{p:cp})}catch(x){}
       step("done:"+WHY);
       try{if(window.farhetnaTrack)farhetnaTrack("CompleteRegistration",{},{once:"reg"});else(window.__faQ=window.__faQ||[]).push(["CompleteRegistration",{},{once:"reg"}])}catch(x){}
     }else{

@@ -62,12 +62,12 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 <main class="wrap">
   <div class="top"><a class="back" id="back" href="/">‹ <span data-t="back">رجوع</span></a><button class="lng" id="lng" type="button">EN</button></div>
   <span class="logo" id="logo">فرحتنا</span>
-  <p class="hello" id="hello">اعملي حسابك في دقيقة، وتابعي دعوتك وارجعيلها في أي وقت 🤍</p>
+  <p class="hello" id="hello">سجّلي دخولك: احفظي دعواتك، وتابعي طلبك، وكمّلي تصميمك في أي وقت 🤍</p>
 
   <section class="card" id="mainCard">
     <div class="tabs" role="group"><button type="button" id="tUp" aria-pressed="true" data-t="tUp">حساب جديد</button><button type="button" id="tIn" aria-pressed="false" data-t="tIn">عندي حساب</button></div>
     <form id="f" novalidate autocomplete="on">
-      <div id="upOnly">
+      <div id="upOnly" hidden>
         <label class="l" for="name" data-t="name">الاسم</label>
         <input class="in" id="name" name="name" autocomplete="name" maxlength="60">
       </div>
@@ -77,14 +77,14 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
       <div class="pw"><input class="in ltr" id="pass" name="password" type="password" autocomplete="new-password" minlength="6"><button type="button" class="eye" id="eye" data-t="show" aria-controls="pass">إظهار</button></div>
       <p class="hint" id="passHint" data-t="passHint">٦ حروف أو أرقام على الأقل</p>
       <div id="upOnly2">
-        <label class="l" for="phone" data-t="phone">رقم الموبايل (واتساب)</label>
+        <label class="l" for="phone" data-t="phone">رقم الواتساب (اختياري)</label>
         <div class="ph">
           <select class="in" id="country" aria-label="الدولة" data-ta="country"></select>
           <input class="in cc" id="cc" inputmode="tel" maxlength="5" aria-label="كود الدولة" data-ta="cc" value="+20">
           <input class="in" id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="01xxxxxxxxx" maxlength="16">
         </div>
         <label class="chk"><input type="checkbox" id="mk"><span id="mkText" data-t="mk">أوافق إن فريق فرحتنا يتواصل معايا على واتساب بخصوص دعوتي والعروض الجديدة. أقدر ألغي الموافقة في أي وقت، ومش لازم أوافق عشان أشتري.</span></label>
-        <p class="terms" data-t="terms" data-html="1">بإنشاء الحساب بتوافقي على <a href="/terms.html" target="_blank" rel="noopener">الشروط</a> و<a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</p>
+        
       </div>
       <div class="err" id="err" role="alert"></div>
       <button class="go" id="go" type="submit" data-t="goUp">اعملي حسابي</button>
@@ -118,6 +118,6 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 <script src="fa.js" defer></script>
 <script src="stats.js?v=4" defer></script>
 <script src="js/supabase-2.120.0.min.js" defer></script>
-<script src="js/account.js?v=1" defer></script>
+<script src="js/account.js?v=2" defer></script>
 </body>
 </html>
