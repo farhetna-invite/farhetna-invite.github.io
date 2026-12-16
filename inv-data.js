@@ -165,6 +165,14 @@ window.farhetnaRsvp=function(r){
   if(r.msg)msg+="\n"+r.msg;
   setTimeout(function(){location.href="https://wa.me/"+wa+"?text="+encodeURIComponent(msg)},600);return true;
 };
+/* saves a guest's reply on the site (same add_rsvp as the other designs); the bride sees it in «ردود الحضور» with her edit code */
+window.farhetnaSaveRsvp=function(r){
+  if(mode!=="live"||!raw||!raw._slug)return Promise.resolve(false);
+  var dev="";try{dev=localStorage.getItem("farhetna_dev");if(!dev){dev=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("farhetna_dev",dev)}}catch(e){}
+  var K="sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui";
+  return fetch("https://fjoyqftndulavcjcxaya.supabase.co/rest/v1/rpc/add_rsvp",{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},
+    body:JSON.stringify({p_slug:String(raw._slug).toLowerCase(),p_name:String(r.name||"").slice(0,60),p_attending:!!r.yes,p_guests:r.yes?(+r.count||1):0,p_note:String(r.msg||"").slice(0,300),p_device:dev})})
+    .then(function(x){return x.ok}).catch(function(){return false})};
 /* the "demo" ribbon is only for the public demo */
 if(mode){document.addEventListener("DOMContentLoaded",function(){
   document.querySelectorAll("#demoFlag,.demo,.demo-flag").forEach(function(e){if(mode==="preview")e.textContent="معاينة";else e.remove()})});}

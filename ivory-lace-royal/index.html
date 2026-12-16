@@ -394,7 +394,7 @@ body.locked:not(.shown) .hero{transform:scale(.965);filter:brightness(.97)}
 <button class="mute" id="mute" aria-label="المزيكا"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path id="mW" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
 <audio id="aud" src="../music-canon.mp3" loop preload="none"></audio>
 
-<script src="../inv-data.js"></script>
+<script src="../inv-data.js?v=9"></script>
 <script>
 /* ===== Demo data (in the studio this comes from the bride's form) ===== */
 const D={
@@ -526,7 +526,9 @@ $("rForm").onsubmit=e=>{e.preventDefault();const n=$("rName").value.trim();if(n.
   const msg=att==="yes"?`أهلاً ${D.bride} و${D.groom} 🤍\nأنا ${n}، هحضر الفرح بإذن الله${cnt>1?` (${cnt} أفراد)`:""}.${$("rMsg").value.trim()?"\n"+$("rMsg").value.trim():""}`:`أهلاً ${D.bride} و${D.groom} 🤍\nأنا ${n}، للأسف مش هقدر أحضر، ألف مبروك.${$("rMsg").value.trim()?"\n"+$("rMsg").value.trim():""}`;
   $("rWa").href=`https://wa.me/${D.wa}?text=${encodeURIComponent(msg)}`;
   $("rOkT").textContent=att==="yes"?`شكرًا يا ${n} 🤍 مستنيينك تنوّر فرحتنا`:`شكرًا يا ${n} 🤍 هنفتقدك`;
-  $("rsvp").classList.add("done")};
+  $("rsvp").classList.add("done");
+  /* the reply is saved on the site for the couple; WhatsApp stays as an extra option */
+  if(window.farhetnaSaveRsvp)farhetnaSaveRsvp({name:n,yes:att==="yes",count:cnt,msg:$("rMsg").value.trim()}).then(ok=>{if(!ok)return;const w=$("rWa");$("rOkT").textContent+=" · ردّك وصل للعروسين ✓";if(w)w.lastChild.textContent="ابعت كمان على واتساب (اختياري)"})};
 
 /* ===== guest album (preview: simulated upload) ===== */
 if($("guests")){let files=[];
