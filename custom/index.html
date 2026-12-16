@@ -69,9 +69,11 @@ function fail(){document.getElementById("cdLoad").style.display="none";document.
 function load(){
   if(/[#&]cdp\b/.test(location.hash)){try{var s=JSON.parse(localStorage.getItem("cd_spec")||"null");if(s)return Promise.resolve(s)}catch(e){}}
   if(!/^x[a-z0-9]{6}$/.test(id))return Promise.reject();
-  try{var c=JSON.parse(sessionStorage.getItem("cd_"+id)||"null");if(c&&Date.now()-c.t<600000)return Promise.resolve(c.s)}catch(e){}
-  return fetch(U,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_id:id})})
-    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(s){if(!s||!s.pages)throw 0;try{sessionStorage.setItem("cd_"+id,JSON.stringify({t:Date.now(),s:s}))}catch(e){}return s})}
+  /* a published invitation shows the version it was made with (or its own edit) */
+  var slug=raw&&/^[a-z0-9-]{2,60}$/.test(String(raw._slug||""))?String(raw._slug):"",ck="cd_"+id+"_"+slug,body={p_id:id};if(slug)body.p_slug=slug;
+  try{var c=JSON.parse(sessionStorage.getItem(ck)||"null");if(c&&Date.now()-c.t<600000)return Promise.resolve(c.s)}catch(e){}
+  return fetch(U,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify(body)})
+    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(s){if(!s||!s.pages)throw 0;try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),s:s}))}catch(e){}return s})}
 load().then(start,fail);
 
 function start(spec){

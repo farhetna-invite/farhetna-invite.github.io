@@ -44,7 +44,7 @@ async function copyDesign(id){busy("بنجهّز النسخة…");try{const d=a
   const sp=clone(d.spec);(sp.pages||[]).forEach(p=>{p.id=uid();(p.els||[]).forEach(x=>x.id=uid())});
   CUR={id:null,name:(d.name||"")+" (نسخة)",category:d.category,status:"draft",tpl:false,spec:sp};startEd();toast("دي نسخة جديدة، الأصل زي ما هو")}catch(e){busy();alert("مقدرتش أفتحه")}}
 async function openDesign(id){busy("بنفتح التصميم…");try{const d=await rpc("admin_cd_get",{p_id:id});busy();
-  CUR={id:d.id,name:d.name,category:d.category,status:d.status,tpl:d.tpl,spec:d.spec};
+  CUR={id:d.id,name:d.name,category:d.category,status:d.status,tpl:d.tpl,spec:d.spec,pub0:d.status!=="draft",base:JSON.stringify(d.spec)};
   try{const loc=JSON.parse(localStorage.getItem("cd_local_"+id)||"null");if(loc&&loc.t>Date.parse(LIST.find(x=>x.id===id).updated_at)+2000&&confirm("فيه تعديلات على الموبايل ده ماتحفظتش. أكمّل بيها؟"))CUR.spec=loc.s}catch(e){}
   startEd()}catch(e){busy();alert("مقدرتش أفتحه")}}
 
@@ -52,7 +52,7 @@ async function openDesign(id){busy("بنفتح التصميم…");try{const d=a
 let CUR=null,P=0,SEL=null,TAB="add",UNDO=[],DIRTY=false;
 const S=()=>CUR.spec,PG=()=>S().pages[P],EL=()=>SEL&&PG()?(PG().els||[]).find(x=>x.id===SEL):null;
 function snap(){UNDO.push(JSON.stringify(S()));if(UNDO.length>40)UNDO.shift();$("undo").disabled=false}
-function changed(){DIRTY=true;$("saveBtn").textContent="حفظ •";try{localStorage.setItem("cd_local_"+(CUR.id||"new"),JSON.stringify({t:Date.now(),s:S()}))}catch(e){}}
+function changed(){DIRTY=true;$("saveBtn").textContent="حفظ •";try{localStorage.setItem("cd_local_"+(CUR.inv?"i-"+CUR.inv:CUR.id||"new"),JSON.stringify({t:Date.now(),s:S()}))}catch(e){}}
 $("undo").onclick=()=>{if(!UNDO.length)return;CUR.spec=JSON.parse(UNDO.pop());if(P>=S().pages.length)P=S().pages.length-1;$("undo").disabled=!UNDO.length;changed();draw()};
 function startEd(){$("list").hidden=true;$("ed").hidden=false;P=0;SEL=null;TAB="add";UNDO=[];DIRTY=false;$("saveBtn").textContent="حفظ";$("undo").disabled=true;draw();history.pushState({ed:1},"")}
 addEventListener("popstate",()=>{if(!$("ed").hidden)leave()});
@@ -74,7 +74,7 @@ function stageRect(){const s=$("cv").querySelector(".cd-stage");return s.getBoun
 $("cv").addEventListener("pointerdown",e=>{const n=e.target.closest(".cd-el");ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptr.size===1){if(!n){SEL=null;mark();if(TAB==="el"){TAB="add";drawTabs();drawPanel()}return}
     if(SEL!==n.dataset.eid){SEL=n.dataset.eid;TAB="el";mark();drawTabs();drawPanel()}
-    const el=EL();if(!el)return;$("cv").setPointerCapture(e.pointerId);const r=stageRect();G={m:"drag",el:el,n:n,r:r,sx:e.clientX,sy:e.clientY,x0:el.x,y0:el.y,snapped:0}}
+    const el=EL();if(!el)return;try{$("cv").setPointerCapture(e.pointerId)}catch(x){}const r=stageRect();G={m:"drag",el:el,n:n,r:r,sx:e.clientX,sy:e.clientY,x0:el.x,y0:el.y,snapped:0}}
   else if(ptr.size===2&&EL()){const el=EL(),[a,b]=[...ptr.values()];G={m:"pinch",el:el,n:$("cv").querySelector('.cd-el[data-eid="'+el.id+'"]'),d0:Math.hypot(b.x-a.x,b.y-a.y),a0:Math.atan2(b.y-a.y,b.x-a.x),w0:+el.w||60,s0:+el.size||5,r0:+el.r||0}}});
 $("cv").addEventListener("pointermove",e=>{if(!ptr.has(e.pointerId)||!G)return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(G.m==="drag"){if(!G.snapped){G.snapped=1;snap()}let x=G.x0+(e.clientX-G.sx)/G.r.width*100,y=G.y0+(e.clientY-G.sy)/G.r.height*100;
@@ -129,6 +129,9 @@ function drawPanel(){const p=$("pan"),el=EL(),pg=PG(),s=S();let h="";
       `<div class="row"><label>جملة الضغط</label><input data-k="hint" value="${E(o.hint||"")}"></div>`+col("otc","لون الجملة",o.tc||"#ffffff");
     h+=`<div class="h">الانتقال بين الصفحات</div><div class="row"><label>الطريقة</label><select data-k="tr">${opt(F.TRANS,s.tr||"scroll")}</select></div>`+rng("tsp","سرعة الانتقال",s.tsp||.8,.3,2,.1);
     h+=`<div class="h">الموسيقى</div><div class="row"><select data-k="music">${opt(TRACKS.concat(s.music&&!/^track:|^$/.test(s.music)?[[s.music,"🎵 أغنية مرفوعة"]]:[]),s.music||"")}</select></div>`+up("mus","🎵 رفع أغنية","audio/*")+chk("muBtn","زرار الموسيقى ظاهر",s.muBtn!==false)+`<div class="tip">لو العروسة اختارت أغنية في الاستوديو، أغنيتها هي اللي بتشتغل.</div>`}
+  else if(TAB==="pub"&&CUR.inv){h=`<div class="tip" style="margin-top:0">✏️ بتعدلي <b>دعوة ${E(CUR.inv)}</b> بس. التصميم الأصلي ودعوات باقي العميلات مش هيتغيروا، وبيانات الدعوة والدفع وتأكيدات الحضور زي ما هي.</div>
+      <button class="ib p" data-do="save" style="width:100%;padding:12px;margin-top:8px">💾 حفظ للدعوة دي بس</button><button class="ib" data-do="pv" style="width:100%;padding:12px;margin-top:8px">▶ معاينة</button>
+      <div class="lnk">${SITE}${E(CUR.inv)}</div>`+(CUR.own?`<button class="add" data-do="ireset" style="width:100%;margin-top:6px">↩️ رجّعيها لشكل التصميم الأصلي</button>`:"")}
   else if(TAB==="pub"){const id=CUR.id;
     h=`<div class="h" style="margin-top:0">مين يشوف التصميم؟</div><div class="seg2">${[["draft","📝 مسودة"],["private","🔒 خاص لعميلة"],["public","🌍 عام"]].map(x=>`<button data-st="${x[0]}" class="${CUR.status===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
       <div class="tip">${{draft:"المسودة محدش يقدر يطلبها. احفظي وكمّلي وقت ما تحبي.",private:"مش ظاهر في التصميمات العامة. العميلة بتوصله باللينك بس.",public:"ظاهر لكل العملاء في الاستوديو."}[CUR.status]}</div>`+
@@ -136,7 +139,10 @@ function drawPanel(){const p=$("pan"),el=EL(),pg=PG(),s=S();let h="";
       `<button class="ib p" data-do="save" style="width:100%;padding:12px;margin-top:8px">💾 حفظ</button><button class="ib" data-do="pv" style="width:100%;padding:12px;margin-top:8px">▶ معاينة كاملة بكل الخصائص</button>`;
     if(id&&CUR.status!=="draft")h+=`<div class="h">اللينكات (بعد الحفظ)</div><div class="tip">لينك للعميلة تعمل دعوتها وتدفع بنفسها:</div><div class="lnk">${SITE}studio.html#cd=${id}</div><button class="add" data-copy="${SITE}studio.html#cd=${id}" style="width:100%">📋 نسخ لينك العميلة</button>
       <button class="add" data-do="prep" style="width:100%;margin-top:6px">✨ تجهيز دعوة لعميلة بالتصميم ده</button>`;
-    else if(CUR.status!=="draft")h+=`<div class="tip">احفظي الأول عشان يطلع اللينك.</div>`}
+    else if(CUR.status!=="draft")h+=`<div class="tip">احفظي الأول عشان يطلع اللينك.</div>`
+    if(id)h+=`<div class="h">الدعوات اللي اتعملت بالتصميم ده</div><div id="invL" class="tip">بنحمّل…</div>`;
+    if(id)setTimeout(async()=>{const l=$("invL");if(!l)return;try{const r=await rpc("admin_cd_invites",{p_id:id});
+      l.outerHTML=r.length?`<div class="tip">أي تعديل على التصميم بيوصل للدعوات الجديدة بس، إلا لو اخترتي غير كده وقت الحفظ.</div>`+r.map(x=>`<div class="row" style="border-bottom:1px solid #f3e9e4;padding-bottom:6px"><span style="flex:1;font-size:.85rem"><b>${E(x.names||x.slug)}</b><br><small style="color:#8a6b6f">${E(x.slug)}${x.own?" · متعدلة لوحدها":""}</small></span><button class="add" data-inv="${E(x.slug)}">✏️ الدعوة دي بس</button></div>`).join(""):`<div class="tip">لسه مفيش دعوات بالتصميم ده.</div>`}catch(e){l.textContent="مقدرتش أحمّل الدعوات"}},0)}
   p.innerHTML=h;const fc=p.querySelector('[data-add="field"]');if(fc)fc.onclick=()=>{$("fieldChips").hidden=!$("fieldChips").hidden}}
 
 /* panel events */
@@ -163,6 +169,7 @@ $("pan").addEventListener("click",async e=>{const t=e.target,el=EL(),pg=PG(),s=S
   if(b=t.closest("[data-k0]")){snap();delete el[b.dataset.k0];changed();drawCanvas();drawPanel();return}
   if(b=t.closest("[data-clr]")){e.preventDefault();snap();el.media=[];changed();drawCanvas();drawPanel();return}
   if(b=t.closest("[data-z]")){snap();const z=b.dataset.z,els=pg.els,zs=els.map(x=>+x.z||1);if(z==="up")el.z=Math.max(...zs)+1;else if(z==="down"){el.z=Math.max(0,Math.min(...zs)-1)}else{el.x=50;el.y=50}changed();drawCanvas();drawPanel();return}
+  if(b=t.closest("[data-inv]")){openInvite(b.dataset.inv);return}
   if(b=t.closest("[data-st]")){CUR.status=b.dataset.st;changed();drawPanel();return}
   if(b=t.closest("[data-copy]")){try{await navigator.clipboard.writeText(b.dataset.copy);toast("✅ اتنسخ")}catch(x){prompt("انسخي اللينك:",b.dataset.copy)}return}
   if(b=t.closest("[data-up]")){const k=b.dataset.up;pick(b.dataset.acc,f=>upFor(k,f));return}
@@ -175,13 +182,14 @@ $("pan").addEventListener("click",async e=>{const t=e.target,el=EL(),pg=PG(),s=S
     else if(d==="pdown"&&P<s.pages.length-1){snap();const a=s.pages;[a[P+1],a[P]]=[a[P],a[P+1]];P++;changed();draw()}
     else if(d==="pdup"){snap();const c=clone(pg);c.id=uid();c.els.forEach(x=>x.id=uid());s.pages.splice(P+1,0,c);P++;changed();draw()}
     else if(d==="pdel"){if(s.pages.length<2){alert("لازم الدعوة يكون فيها صفحة واحدة على الأقل");return}if(!confirm("تحذفي الصفحة "+F.ar(P+1)+"؟"))return;snap();s.pages.splice(P,1);P=Math.max(0,P-1);SEL=null;changed();draw()}
+    else if(d==="ireset"){if(!confirm("ترجّعي الدعوة دي لشكل التصميم؟ تعديلاتها الخاصة هتتشال."))return;busy("لحظة…");try{await rpc("admin_cd_invite_reset",{p_slug:CUR.inv});busy();DIRTY=false;toast("↩️ رجعت لشكل التصميم");$("ed").hidden=true;$("list").hidden=false;loadList()}catch(x){busy();alert("ماتمش")}}
     else if(d==="save")save();else if(d==="pv")preview();
     else if(d==="prep"){if(DIRTY&&!(await save()))return;location.href="studio.html#prep&cd="+CUR.id}}});
 function addEl(x){snap();PG().els=PG().els||[];x.z=Math.max(1,...PG().els.map(e=>+e.z||1))+1;PG().els.push(x);SEL=x.id;TAB="el";changed();drawCanvas();drawTabs();drawPanel()}
 function pick(acc,cb){const i=document.createElement("input");i.type="file";i.accept=acc;i.onchange=()=>{const f=i.files[0];if(f)cb(f)};i.click()}
 
 /* ---------------- uploads: compressed on the phone, stored in the existing public buckets ---------------- */
-const folder=()=>"cd/"+(CUR.id||"new-"+(CUR._tmp||(CUR._tmp=uid())));
+const folder=()=>"cd/"+(CUR.inv?"inv-"+CUR.inv:CUR.id||"new-"+(CUR._tmp||(CUR._tmp=uid())));
 async function blobOf(c,type,q){return await new Promise(r=>c.toBlob(r,type,q))}
 async function shrinkImage(f,maxSide){const bmp=await new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=u});
   let w=bmp.naturalWidth,h=bmp.naturalHeight;const k=Math.min(1,maxSide/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
@@ -222,10 +230,26 @@ async function upFor(k,f){const s=S(),pg=PG(),el=EL(),o=s.opener||(s.opener={});
 
 /* ---------------- save / preview ---------------- */
 function thumbOf(){const s=S(),o=s.opener||{};if(o.img)return o.img;const p=s.pages.find(p=>p.bg&&!p.bgv);return p?p.bg:""}
-async function save(){busy("بنحفظ…");try{const id=await rpc("admin_cd_save",{p_id:CUR.id,p_name:CUR.name||"تصميم",p_category:CUR.category,p_status:CUR.status,p_tpl:!!CUR.tpl,p_spec:S(),p_thumb:thumbOf()});
-    const was=CUR.id;CUR.id=id;DIRTY=false;$("saveBtn").textContent="حفظ";try{localStorage.removeItem("cd_local_"+(was||"new"))}catch(e){}busy();toast("✅ اتحفظ");if(TAB==="pub")drawPanel();return true}
+function askApply(n){return new Promise(res=>{const d=document.createElement("div");d.id="busy";
+  d.innerHTML=`<div style="text-align:start"><b>التصميم ده اتعمل بيه ${F.ar(n)} دعوة.</b><p style="font-size:.9rem;opacity:.9">التعديلات تتطبق على إيه؟</p>
+  <button class="ib p" data-a="new" style="width:100%;padding:12px;margin:4px 0">✅ الطلبات والدعوات الجديدة بس</button>
+  <button class="ib" data-a="all" style="width:100%;padding:12px;margin:4px 0">كل الدعوات، حتى القديمة</button>
+  <button class="ib" data-a="" style="width:100%;padding:10px;margin-top:4px;background:none;color:#fff">إلغاء</button></div>`;
+  document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;let a=b.dataset.a;
+    if(a==="all"&&!confirm("متأكدة؟ شكل الـ"+F.ar(n)+" دعوة القديمة هيتغير للشكل الجديد.\n(الدعوات اللي عدلتيها لوحدها مش هتتغير)"))return;d.remove();res(a||null)}})}
+async function save(){if(CUR.inv)return saveInvite();
+  let apply="new";
+  if(CUR.id&&CUR.pub0&&CUR.status!=="draft"&&CUR.base!==JSON.stringify(S())){let n=0;try{n=(await rpc("admin_cd_invites",{p_id:CUR.id})).length}catch(e){}
+    if(n){apply=await askApply(n);if(!apply)return false}}
+  busy("بنحفظ…");try{const id=await rpc("admin_cd_save",{p_id:CUR.id,p_name:CUR.name||"تصميم",p_category:CUR.category,p_status:CUR.status,p_tpl:!!CUR.tpl,p_spec:S(),p_thumb:thumbOf(),p_apply:apply});
+    CUR.pub0=CUR.status!=="draft";CUR.base=JSON.stringify(S());
+    const was=CUR.id;CUR.id=id;DIRTY=false;$("saveBtn").textContent="حفظ";try{localStorage.removeItem("cd_local_"+(was||"new"))}catch(e){}busy();toast(apply==="all"?"✅ اتحفظ واتطبق على كل الدعوات":"✅ اتحفظ");if(TAB==="pub")drawPanel();return true}
   catch(e){busy();alert("ماتحفظش: "+(e.message||"جربي تاني"));return false}}
 $("saveBtn").onclick=save;
+async function openInvite(slug){if(DIRTY&&!confirm("فيه تعديلات على التصميم ماتحفظتش. تكمّلي من غير حفظ؟"))return;busy("بنفتح الدعوة…");try{const d=await rpc("admin_cd_invite_get",{p_slug:slug});busy();
+  CUR={id:d.design_id,inv:slug,name:"دعوة "+slug,spec:d.spec,own:d.own,status:"private",category:"wedding"};startEd();TAB="pub";draw();toast("التعديل هنا للدعوة دي بس")}catch(e){busy();alert("مقدرتش أفتح الدعوة")}}
+async function saveInvite(){busy("بنحفظ الدعوة…");try{await rpc("admin_cd_invite_save",{p_slug:CUR.inv,p_spec:S()});CUR.own=true;DIRTY=false;$("saveBtn").textContent="حفظ";busy();toast("✅ اتحفظ للدعوة دي بس");if(TAB==="pub")drawPanel();return true}
+  catch(e){busy();alert("ماتحفظش: "+(e.message||"جربي تاني"));return false}}
 function preview(){try{localStorage.setItem("cd_spec",JSON.stringify(S()))}catch(e){alert("مش قادرة أعرض المعاينة");return}
   const d=document.createElement("div");d.id="pv";d.innerHTML='<button type="button">✕ رجوع للتعديل</button><iframe src="custom/index.html?pv='+Date.now()+'#cdp" allow="autoplay"></iframe>';document.body.appendChild(d);d.querySelector("button").onclick=()=>d.remove()}
 $("pvBtn").onclick=preview;
