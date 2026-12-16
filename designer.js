@@ -128,7 +128,7 @@ function drawPanel(){const p=$("pan"),el=EL(),pg=PG(),s=S();let h="";
       (o.type!=="video"?up("oseal","🔴 "+(o.seal?"تغيير":"رفع")+" صورة الختم (PNG)","image/*")+(o.seal?`<div class="row"><button class="add" data-do="noseal" style="flex:1">ختم بالحروف بدل الصورة</button></div>`:`<div class="row"><label>حروف الختم</label><input data-k="sealTxt" value="${E(o.sealTxt==null?"{g1}&{b1}":o.sealTxt)}"></div>`)+rng("ss","حجم الختم",o.ss||30,10,70)+chk("noSeal","من غير ختم",o.noSeal):"")+
       `<div class="row"><label>جملة الضغط</label><input data-k="hint" value="${E(o.hint||"")}"></div>`+col("otc","لون الجملة",o.tc||"#ffffff");
     h+=`<div class="h">الانتقال بين الصفحات</div><div class="row"><label>الطريقة</label><select data-k="tr">${opt(F.TRANS,s.tr||"scroll")}</select></div>`+rng("tsp","سرعة الانتقال",s.tsp||.8,.3,2,.1);
-    h+=`<div class="h">الموسيقى</div><div class="row"><select data-k="music">${opt(TRACKS.concat(s.music&&!/^track:|^$/.test(s.music)?[[s.music,"🎵 أغنية مرفوعة"]]:[]),s.music||"")}</select></div>`+up("mus","🎵 رفع أغنية","audio/*")+chk("muBtn","زرار الموسيقى ظاهر",s.muBtn!==false)+`<div class="tip">لو العروسة اختارت أغنية في الاستوديو، أغنيتها هي اللي بتشتغل.</div>`}
+    h+=`<div class="h">الموسيقى</div><div class="row"><select data-k="music">${opt(TRACKS.concat(s.music&&!/^track:|^$/.test(s.music)?[[s.music,"🎵 أغنية مرفوعة"]]:[]),s.music||"")}</select></div>`+up("mus","🎵 رفع أغنية (MP3 / M4A / WAV)","")+chk("muBtn","زرار الموسيقى ظاهر",s.muBtn!==false)+`<div class="tip">لو العروسة اختارت أغنية في الاستوديو، أغنيتها هي اللي بتشتغل.</div>`}
   else if(TAB==="pub"&&CUR.inv){h=`<div class="tip" style="margin-top:0">✏️ بتعدلي <b>دعوة ${E(CUR.inv)}</b> بس. التصميم الأصلي ودعوات باقي العميلات مش هيتغيروا، وبيانات الدعوة والدفع وتأكيدات الحضور زي ما هي.</div>
       <button class="ib p" data-do="save" style="width:100%;padding:12px;margin-top:8px">💾 حفظ للدعوة دي بس</button><button class="ib" data-do="pv" style="width:100%;padding:12px;margin-top:8px">▶ معاينة</button>
       <div class="lnk">${SITE}${E(CUR.inv)}</div>`+(CUR.own?`<button class="add" data-do="ireset" style="width:100%;margin-top:6px">↩️ رجّعيها لشكل التصميم الأصلي</button>`:"")}
@@ -209,7 +209,8 @@ async function shrinkVideo(f,maxSide,kbps,onP){
   const done=new Promise(r=>rec.onstop=r);let run=true;const loop=()=>{if(!run)return;x.drawImage(v,0,0,w,h);onP&&onP(Math.min(99,Math.round(v.currentTime/v.duration*100)));requestAnimationFrame(loop)};
   rec.start(500);await v.play();loop();await new Promise(r=>v.onended=r);run=false;rec.stop();await done;
   const b=new Blob(ch,{type:"video/mp4"});if(!b.size||b.size>f.size)return{b:f,ct:"video/mp4",ext:"mp4"};return{b,ct:"video/mp4",ext:"mp4"}}
-async function upload(bucket,o){const path=folder()+"/"+Date.now().toString(36)+uid()+"."+o.ext;
+async function upload(bucket,o){if(o.b&&o.b.type!==o.ct)o=Object.assign({},o,{b:new Blob([o.b],{type:o.ct})});/* the stored file keeps the right type (iPhone files can come without one) */
+  const path=folder()+"/"+Date.now().toString(36)+uid()+"."+o.ext;
   const r=await SB.storage.from(bucket).upload(path,o.b,{contentType:o.ct,upsert:false,cacheControl:"31536000"});if(r.error)throw r.error;return SB.storage.from(bucket).getPublicUrl(path).data.publicUrl}
 async function img(f,maxSide){busy("بنضغط الصورة ونرفعها…");try{const o=await shrinkImage(f,maxSide);if(o.b.size>5e6)throw new Error("big");const u=await upload("photos",o);busy();return{u,w:o.w,h:o.h}}catch(e){busy();alert(e.message==="big"?"الصورة كبيرة أوي حتى بعد الضغط":"الصورة ماترفعتش، جربي تاني");return null}}
 async function vid(f){if(f.size>200e6){alert("الفيديو كبير أوي. قصّريه الأول (أقل من دقيقة).");return null}
@@ -225,7 +226,10 @@ async function upFor(k,f){const s=S(),pg=PG(),el=EL(),o=s.opener||(s.opener={});
   else if(k==="ovid"){r=await vid(f);if(!r)return;snap();o.video=r.u}
   else if(k==="rep"&&el){r=el.v?await vid(f):await img(f,1400);if(!r)return;snap();el.src=r.u}
   else if(k==="gal"&&el){const isV=/^video/.test(f.type);r=isV?await vid(f):await img(f,1400);if(!r)return;snap();(el.media=el.media||[]).push({src:r.u,v:isV||undefined})}
-  else if(k==="mus"){if(f.size>20e6){alert("الأغنية أكبر من ٢٠ ميجا");return}busy("بنرفع الأغنية…");try{const u=await upload("songs",{b:f,ct:f.type||"audio/mpeg",ext:(f.name.split(".").pop()||"mp3").toLowerCase().replace(/[^a-z0-9]/g,"")||"mp3"});busy();snap();s.music=u}catch(e){busy();alert("الأغنية ماترفعتش");return}}
+  else if(k==="mus"){/* no accept filter: on the iPhone "audio/*" opens the video library instead of Files */
+    const ext=(f.name.split(".").pop()||"").toLowerCase(),AU={mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",wav:"audio/wav"};
+    if(!AU[ext]){alert("اختاري ملف صوت MP3 أو M4A أو WAV من «الملفات» (Files)");return}
+    if(f.size>20e6){alert("الأغنية أكبر من ٢٠ ميجا");return}busy("بنرفع الأغنية…");try{const u=await upload("songs",{b:f,ct:AU[ext],ext:ext});busy();snap();s.music=u}catch(e){busy();alert("الأغنية ماترفعتش");return}}
   changed();drawCanvas();drawPanel()}
 
 /* ---------------- save / preview ---------------- */
