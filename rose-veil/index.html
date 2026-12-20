@@ -189,11 +189,11 @@ body{background:#ead4d2;color:var(--ink)}main{background:#efd9d6;box-shadow:0 0 
 #gate{position:fixed;inset:0;z-index:50;background:#e4c3c4;overflow:hidden;cursor:pointer;transition:opacity .8s,visibility .8s}
 #gate.gone{visibility:hidden;opacity:0;pointer-events:none}
 .stage{position:relative;width:min(100vw,65svh);height:100%;margin:auto;container-type:inline-size;text-align:center;perspective:1400px;background:url(8e56.webp) center/100% 100%;overflow:hidden}
-.sheet{position:absolute;inset:0;background:var(--cover) center/100% 100%;transition:transform 2.45s cubic-bezier(.52,.02,.19,1) .68s;backface-visibility:hidden}
+.sheet{position:absolute;inset:0;background:var(--cover) center/100% 100%;transition:transform 6.1s cubic-bezier(.44,.04,.32,1) .95s;backface-visibility:hidden}
 .lhs{clip-path:polygon(0 0,50.1% 0,50.1% 100%,0 100%);transform-origin:left}
 .rhs{clip-path:polygon(49.9% 0,100% 0,100% 100%,49.9% 100%);transform-origin:right}
 .s1 .lhs{transform:translateX(-54%) rotateY(-30deg)}.s1 .rhs{transform:translateX(54%) rotateY(30deg)}
-.coin{clip-path:ellipse(14.2% 8.35% at 49% 39.7%);transition:opacity .65s .25s,transform 1s;transform-origin:49% 39.7%}
+.coin{clip-path:ellipse(14.2% 8.35% at 49% 39.7%);transition:opacity 1.1s .38s,transform 1.6s;transform-origin:49% 39.7%}
 .s1 .coin{transform:scale(1.18) rotate(-8deg);opacity:0}
 .mon{position:absolute;top:39.7%;left:49%;transform:translate(-50%,-48%);font:400 9.2cqw/1 var(--scr);color:#c0967b;text-shadow:-1px -1px 1px #fff9e9,1px 1px 1px #694430;white-space:nowrap}
 .g-names,.tap{position:absolute;left:5%;width:90%;color:#612e38;transition:opacity .65s}
@@ -221,7 +221,7 @@ body.locked #mu{opacity:0;pointer-events:none}.flag{background:#fff6eecc;color:#
 <button class="ctl" id="lg" type="button" title="اللغة / Language">EN</button>
 <button class="ctl off" id="mu" type="button" aria-label="Music"><svg class="bars" viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="5" width="2" height="11" rx="1"/><rect x="7.5" y="3" width="2" height="13" rx="1"/><rect x="12" y="6" width="2" height="10" rx="1"/><rect x="16" y="4" width="2" height="12" rx="1"/></svg></button>
 <div class="flag" id="demoFlag">تجربة</div>
-<audio id="bgm" loop preload="none" src="../music-piano2.mp3"></audio>
+<audio id="bgm" loop preload="auto" src="veil-waltz.mp3"></audio>
 
 <div id="gate" role="button" tabindex="0" aria-label="Open the invitation">
   <div class="stage"><div class="sheet lhs"></div><div class="sheet rhs"></div><div class="sheet coin"><span class="mon" data-f="ini"></span></div><div class="g-names"><div class="nm" data-f="names"></div><div class="dt" data-f="dots"></div></div><div class="tap" data-t="tap"></div></div></div><main id="main" aria-hidden="true">
@@ -459,7 +459,7 @@ function watch(){document.querySelectorAll(".rv:not(.in)").forEach(function(e){i
 /* ---------- music (the romantic piano by default) ---------- */
 var au=$("bgm");if(D.music==="none"){au.removeAttribute("src");$("mu").hidden=true}else if(D.music)au.src=D.music;
 var playing=false;function setMu(on){playing=on;$("mu").classList.toggle("off",!on);
-  if(on){au.volume=0;var p=au.play();if(p&&p.catch)p.catch(function(){playing=false;$("mu").classList.add("off")});var v=0,f=setInterval(function(){v+=.05;au.volume=Math.min(.85,v);if(v>=.85)clearInterval(f)},120)}else au.pause()}
+  if(on){au.volume=0;var p=au.play();if(p&&p.catch)p.catch(function(){playing=false;$("mu").classList.add("off")});var v=0,f=setInterval(function(){v+=.085;au.volume=Math.min(.85,v);if(v>=.85)clearInterval(f)},120)}else au.pause()}
 $("mu").onclick=function(){setMu(!playing)};
 
 $("lg").onclick=function(){lang=lang==="en"?"ar":"en";render();document.querySelectorAll("main .rv").forEach(function(e){e.classList.add("in")})};
@@ -475,7 +475,7 @@ var opened=false;function openGate(){if(opened)return;opened=true;var g=$("gate"
   if(navigator.vibrate)navigator.vibrate(12);
   var at=function(c,ms){setTimeout(function(){g.classList.add(c)},reduce?50:ms)};
 
-  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");$("welcome").classList.add("play");petals(18);watch()},reduce?100:2500);
+  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");$("welcome").classList.add("play");petals(18);watch()},reduce?100:6480);
   setInterval(function(){if(!document.hidden)petals(4)},13000)}
 $("gate").addEventListener("click",openGate);$("gate").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openGate()}});
 
