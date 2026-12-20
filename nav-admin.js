@@ -60,6 +60,7 @@ const ITEMS=[
  ["mag","📖","My Magazine","مراجعة ونشر المجلات"],
  ["mem","📸","ألبومات الذكريات","تفعيل ألبومات الضيوف"],
  ["ab","🧪","تجارب A/B","التجارب ونتايجها"],
+ ["sec","🔐","الأمان والفريق","تغيير الباسورد · حساب الميديا باير"],
  ["tools","🗂️","أدوات الإحصائيات","التصدير · الطلبات المستبعدة · الجولة · مساحة قاعدة البيانات"]];
 moreMenu.innerHTML=`<div class="nv-m">${ITEMS.map(x=>`<button type="button" data-open="${x[0]}"><i>${x[1]}</i><span><b>${x[2]}</b><small>${x[3]}</small></span><em>‹</em></button>`).join("")}</div>`;
 const back=document.createElement("button");back.type="button";back.className="nv-back";back.textContent="› رجوع للمزيد";back.onclick=()=>go("more");
@@ -78,7 +79,7 @@ function map(){const m=new Map();const put=(el,t,s)=>{if(el)m.set(el,[t,s])};
  put(cardOf("orders"),"orders","site");put($("prepCard"),"orders","prep");
  put($("rcCard"),"cust","leads");put($("cuCard"),"cust","reg");put(cardOf("users"),"cust","file");
  put($("stCard"),"stats","*");put($("slCard"),"stats","sales");
- put(cardOf("newc"),"more","codes");put(cardOf("list"),"more","allcodes");put($("magCard"),"more","mag");put($("memCard"),"more","mem");put($("abCard"),"more","ab");
+ put(cardOf("newc"),"more","codes");put(cardOf("list"),"more","allcodes");put($("magCard"),"more","mag");put($("memCard"),"more","mem");put($("abCard"),"more","ab");put($("secCard"),"more","sec");
  return m}
 /* sections inside the statistics card */
 function stSec(){const c=$("stCard");if(!c)return[];const by=id=>{const e=$(id);return e?e.closest(".st-sec"):null};
