@@ -89,7 +89,7 @@ load().then(start,fail);
 function start(spec){
   var d=F.data(raw),ctx={live:!!raw,lazy:true},pages=(spec.pages||[]).filter(function(p){return!p.hide}),M=document.getElementById("cdMain");
   if(spec.opener&&spec.opener.type==="royal"){
- if(!raw){d.groom="فاروق";d.bride="صافي";d.groomEn="Farouk";d.brideEn="Safi";d.venue="فندق دوسيت ثاني";d.addr="القاهرة الجديدة";d.time="20:00";d.date="2027-05-23"}
+ if(!raw){d.groom="فاروق";d.bride="صافي";d.groomEn="Farouk";d.brideEn="Safi";d.venue="فندق دوسيت ثاني";d.addr="القاهرة الجديدة";d.time="20:00";d.date="2027-11-23"}
  pages=pages.filter(function(p){return !p.els.some(function(e){return e.t==="w"&&((e.k==="program"&&!d.program.length)||(e.k==="rsvp"&&d.hide.includes("rsvp"))||(e.k==="countdown"&&d.hide.includes("cd")))})})
  }
  if(!pages.length)return fail();
