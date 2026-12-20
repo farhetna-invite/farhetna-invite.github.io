@@ -1556,6 +1556,12 @@ html{scroll-padding-bottom:150px}
 
 #haveCode[hidden]{display:none!important}
 </style>
+<style id="bbl-seal-label">
+body:has(#tpls .tpl[data-k="bbl"][aria-pressed="true"]) #builder details[data-k="en"] summary .t b::before{content:"حروف الختم و"}
+body:has(#tpls .tpl[data-k="bbl"][aria-pressed="true"]) #builder label[for="mono"]{font-size:0!important}
+body:has(#tpls .tpl[data-k="bbl"][aria-pressed="true"]) #builder label[for="mono"]::before{content:"حروف الختم بالعربي أو الإنجليزي (اختياري) · زي ع و ع أو A & A · سيبيها فاضية للبجعة";font-size:15px;line-height:1.7}
+body:has(#tpls .tpl[data-k="bbl"][aria-pressed="true"]) #builder #mono{unicode-bidi:plaintext}
+</style>
 </head>
 <body><script>/* load pictures only when needed, then quietly fetch the rest once the page is ready */
 (function(){var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{rootMargin:"900px 0px"}):null;
