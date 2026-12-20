@@ -341,7 +341,7 @@ body.open.switched .hn{animation:none!important}
 <button class="ctl" id="lg" type="button" title="اللغة / Language">ع</button>
 <button class="ctl off" id="mu" type="button" aria-label="Music"><svg class="bars" viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="5" width="2" height="11" rx="1"/><rect x="7.5" y="3" width="2" height="13" rx="1"/><rect x="12" y="6" width="2" height="10" rx="1"/><rect x="16" y="8" width="2" height="8" rx="1"/></svg></button>
 <div class="flag" id="demoFlag">تجربة</div>
-<audio id="bgm" loop preload="none" src="../music-box.mp3"></audio>
+<audio id="bgm" loop preload="none" src="blush-swan.mp3"></audio>
 
 <!-- 1 · the sealed card -->
 <div id="gate" role="button" tabindex="0" aria-label="Open the invitation">
@@ -634,9 +634,9 @@ var io=("IntersectionObserver"in window)?new IntersectionObserver(function(es){e
 function watch(){document.querySelectorAll(".rv:not(.in)").forEach(function(e){if(io)io.observe(e);else e.classList.add("in")})}
 
 /* ---------- music (the romantic piano by default) ---------- */
-var au=$("bgm");if(D.music==="none"){au.removeAttribute("src");$("mu").hidden=true}else if(D.music)au.src=D.music;
+var au=$("bgm");if(D.music==="none"){au.removeAttribute("src");$("mu").hidden=true}else if(D.music)au.src=D.music;else au.preload="auto";
 var playing=false;function setMu(on){playing=on;$("mu").classList.toggle("off",!on);
-  if(on){au.volume=0;var p=au.play();if(p&&p.catch)p.catch(function(){playing=false;$("mu").classList.add("off")});var v=0,f=setInterval(function(){v+=.02;au.volume=Math.min(.5,v);if(v>=.5)clearInterval(f)},160)}else au.pause()}
+  if(on){au.volume=D.music?0:.73;var p=au.play();if(p&&p.catch)p.catch(function(){playing=false;$("mu").classList.add("off")});if(D.music){var v=0,f=setInterval(function(){v+=.02;au.volume=Math.min(.5,v);if(v>=.5)clearInterval(f)},160)}}else au.pause()}
 $("mu").onclick=function(){setMu(!playing)};
 
 $("lg").onclick=function(){if(opened)document.body.classList.add("switched");lang=lang==="en"?"ar":"en";render();document.querySelectorAll("main .rv").forEach(function(e){e.classList.add("in")})};
