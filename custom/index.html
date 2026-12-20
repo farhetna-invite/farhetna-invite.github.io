@@ -53,8 +53,18 @@ main.t-slide .pg.after{transform:translateX(-100%)}main.t-slide .pg.before{trans
 #cdErr{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#f6ece1;color:#6d1f2f;text-align:center;padding:20px;z-index:80;font-size:1.1rem}
 </style>
 <script src="../inv-data.js?v=8"></script>
-<script src="engine.js?v=1"></script>
-</head>
+<script src="engine.js?v=rl1"></script>
+<style>
+#cdOp.royal .h{transition:transform 3.2s cubic-bezier(.46,.05,.28,1);inset:0;background:var(--oc) var(--oi) center/100% 100% no-repeat}
+#cdOp.royal .h b{display:none}#cdOp.royal .h1{clip-path:polygon(0 0,100% 0,50% 50.3%);--dy:-55%}
+#cdOp.royal .h2{clip-path:polygon(0 100%,100% 100%,50% 49.7%);--dy:55%}
+#cdOp.royal .h3{clip-path:polygon(0 0,0 100%,50.3% 50%);--dx:-55%}
+#cdOp.royal .h4{clip-path:polygon(100% 0,100% 100%,49.7% 50%);--dx:55%}
+#cdOp.royal .h5{clip-path:ellipse(16% 9%);--dy:-65%}
+#cdOp.royal .h:not(.h5){mask-image:radial-gradient(ellipse 15% 8.5%,transparent 99%,black)}
+#cdOp.go.royal .h{transform:translate(var(--dx,0%),var(--dy,0%))}
+#cdOp.royal #cdTap{background:#fff9eedb;bottom:25%;margin:auto;width:max-content;max-width:90%;padding:6px 18px;border-radius:32px;text-shadow:none}
+</style></head>
 <body>
 <div id="cdLoad"><i></i><span>بنجهّز الدعوة…</span></div>
 <div id="cdErr">💌<br>الدعوة مش متاحة دلوقتي</div>
@@ -78,7 +88,11 @@ load().then(start,fail);
 
 function start(spec){
   var d=F.data(raw),ctx={live:!!raw,lazy:true},pages=(spec.pages||[]).filter(function(p){return!p.hide}),M=document.getElementById("cdMain");
-  if(!pages.length)return fail();
+  if(spec.opener&&spec.opener.type==="royal"){
+ if(!raw){d.groom="فاروق";d.bride="صافي";d.groomEn="Farouk";d.brideEn="Safi";d.venue="فندق دوسيت ثاني";d.addr="القاهرة الجديدة";d.time="20:00";d.date="2027-05-23"}
+ pages=pages.filter(function(p){return !p.els.some(function(e){return e.t==="w"&&((e.k==="program"&&!d.program.length)||(e.k==="rsvp"&&d.hide.includes("rsvp"))||(e.k==="countdown"&&d.hide.includes("cd")))})})
+ }
+ if(!pages.length)return fail();
   var tr=spec.tr||"scroll";M.className=tr==="scroll"?"scroll":"stack t-"+tr;M.style.setProperty("--tsp",(+spec.tsp||.8)+"s");
   M.innerHTML=pages.map(function(p,i){return'<section class="pg cd-wait" data-i="'+i+'">'+F.pageHtml(p,spec,d,{live:ctx.live,lazy:i>1})+'</section>'}).join("");
   var secs=[].slice.call(M.children),cur=-1;
@@ -117,7 +131,7 @@ function start(spec){
   setTimeout(function(){var c=document.getElementById("fhCredit");if(c){c.classList.add("cd-cr");secs[secs.length-1].appendChild(c)}},300);
   /* opener */
   var op=spec.opener||{},ty=op.type||"none";
-  function reveal(){show(0);document.querySelectorAll("#cdOp,#cdVid").forEach(function(x){setTimeout(function(){x.remove()},1600)})}
+  function reveal(){show(0);document.querySelectorAll("#cdOp,#cdVid").forEach(function(x){setTimeout(function(){x.remove()},ty==="royal"?3550:1600)})}
   var imgs=[F.safeUrl(op.img),F.safeUrl(op.seal),pages[0].bgv?"":F.safeUrl(pages[0].bg)].filter(Boolean);
   Promise.race([Promise.all(imgs.map(function(u){return new Promise(function(r){var i=new Image();i.onload=i.onerror=r;i.src=u})})),new Promise(function(r){setTimeout(r,4000)})]).then(function(){
     var L=document.getElementById("cdLoad");L.style.opacity=0;setTimeout(function(){L.remove()},500);
@@ -128,7 +142,7 @@ function start(spec){
     var sealTxt=op.sealTxt!=null?F.tok(op.sealTxt,d):F.tok("{g1}&{b1}",d);
     var seal=ty==="none"||ty==="video"||op.noSeal?"":(op.seal?'<div id="cdSeal" class="img"><img src="'+F.esc(F.safeUrl(op.seal))+'" alt=""></div>':'<div id="cdSeal">'+F.esc(sealTxt)+'</div>');
     o.innerHTML='<div class="h h1"><b></b></div><div class="h h2"><b></b></div>'+seal+'<div id="cdTap">'+F.esc(F.tok(op.hint||"اضغطي لفتح الدعوة 🤍",d))+'</div>';
-    document.body.appendChild(o);
+    if(ty==="royal")o.insertAdjacentHTML("afterbegin",'<div class="h h3"></div><div class="h h4"></div><div class="h h5"></div>');document.body.appendChild(o);
     o.addEventListener("click",function go(){o.removeEventListener("click",go);
       if(ty==="video"&&F.safeUrl(op.video)){var w=document.createElement("div");w.id="cdVid";w.innerHTML='<video playsinline preload="auto"></video><button type="button">تخطي ›</button>';document.body.appendChild(w);
         var v=w.querySelector("video");v.src=F.safeUrl(op.video);v.muted=!op.vsound;w.style.display="block";

@@ -29,7 +29,7 @@ function dt(d){var m=String(d.date||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)
   return new Date(+m[1],+m[2]-1,+m[3],+t[1],+t[2])}
 function tok(s,d){var x=dt(d);
   var h=x?x.getHours():19,mi=x?("0"+x.getMinutes()).slice(-2):"00",h12=(h%12)||12;
-  var map={groom:d.groom,bride:d.bride,groomEn:d.groomEn||d.groom,brideEn:d.brideEn||d.bride,
+  var map={monthAr:x?MON[x.getMonth()]:"",groom:d.groom,bride:d.bride,groomEn:d.groomEn||d.groom,brideEn:d.brideEn||d.bride,
     g1:(d.groomEn||d.groom||"").charAt(0),b1:(d.brideEn||d.bride||"").charAt(0),
     names:d.groomFirst?(d.groom+" & "+d.bride):(d.bride+" & "+d.groom),namesEn:d.groomFirst?((d.groomEn||d.groom)+" & "+(d.brideEn||d.bride)):((d.brideEn||d.bride)+" & "+(d.groomEn||d.groom)),
     date:x?ar(DAY[x.getDay()]+" "+x.getDate()+" "+MON[x.getMonth()]+" "+x.getFullYear()):"",
@@ -46,11 +46,14 @@ function emptyTok(s,d){var m=String(s||"").trim().match(/^\{([a-zA-Z]+)\}$/);ret
 /* ---------- ready effects ---------- */
 var ANIMS=[["none","بدون"],["fade","ظهور"],["up","طلوع لفوق"],["down","نزول"],["left","من اليمين"],["right","من الشمال"],["zoom","تكبير"],["zoomout","تصغير"],["blur","وضوح تدريجي"],["flip","قلب"],["spin","لفّة"],["drop","سقوط"],["type","كتابة حرف حرف"]];
 var LOOPS=[["none","ثابت"],["float","طفو"],["pulse","نبض"],["sway","تمايل"],["shine","لمعة"],["rotate","دوران مستمر"]];
-var OPENERS=[["none","بدون"],["envelope","ظرف يتفتح"],["doors","باب يتفتح"],["curtain","ستارة"],["fade","تلاشي"],["seal","ختم بس"],["video","فيديو افتتاحي"]];
+var OPENERS=[["royal","ظرف رباعي"],["none","بدون"],["envelope","ظرف يتفتح"],["doors","باب يتفتح"],["curtain","ستارة"],["fade","تلاشي"],["seal","ختم بس"],["video","فيديو افتتاحي"]];
 var TRANS=[["scroll","سحب لفوق"],["fade","تلاشي"],["zoom","تكبير"],["slide","انزلاق جانبي"]];
 var WIDGETS=[["countdown","⏳ العد التنازلي"],["calendar","📅 إضافة للتقويم"],["map","📍 اللوكيشن"],["rsvp","💌 تأكيد الحضور"],["dress","👗 الدريس كود"],["program","🕰️ برنامج اليوم"],["gallery","🖼️ معرض الصور"],["photo","📷 صورة العروسين"],["music","🎵 زر الموسيقى"],["whatsapp","💬 واتساب"],["gift","🎁 الهدايا"]];
 
 var CSS=`
+@font-face{font-family:RoyalNaskh;src:url(/custom/royal/ar.ttf)}
+.cd-bg[src="/custom/royal/9.webp"]{object-fit:fill}
+
 .cd-page{position:relative;width:100%;height:100%;overflow:hidden;background:#f6ece1;container-type:size}
 .cd-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cd-ov{position:absolute;inset:0;pointer-events:none}
@@ -94,6 +97,18 @@ function fontStack(f){return f?("'"+String(f).replace(/'/g,"")+"',"):""}
 /* ---------- one element ---------- */
 function widget(el,d,ctx){var k=el.k,h="",st=el.wb?' style="--wb:'+esc(el.wb)+'"':"";var lab=el.txt?esc(tok(el.txt,d)):"";
   if(d.hide.indexOf(k)>=0&&ctx.live)return null;
+  if(k==="royalMark"){
+    var a=String(d.groom||"").trim().charAt(0),b=String(d.bride||"").trim().charAt(0);
+    if(a==="ف"&&b==="ص"&&d.groomFirst)return '<img class="cd-img" src="/custom/royal/fs.svg" alt="ف و ص">';
+    return '<div style="font-size:21cqw;line-height:1.2">'+esc(d.groomFirst?a:b)+'<br><span style="margin-inline-start:13cqw">'+esc(d.groomFirst?b:a)+'</span></div>'}
+  if(k==="royalCal"){
+    var x=dt(d);if(!x)return "";
+    var n=new Date(x.getFullYear(),x.getMonth()+1,0).getDate(),off=new Date(x.getFullYear(),x.getMonth(),1).getDay();
+    var cells="SMTWTFS".split("").map(function(y){return "<b>"+y+"</b>"}).join("");
+    for(var i=1-off;i<=n;i++)cells+='<span style="'+(i===x.getDate()?'background:#681f36;color:white;border-radius:100%':'')+'">'+(i>0?i:"")+'</span>';
+    return '<div dir="ltr" style="display:grid;grid-template-columns:repeat(7,1fr);font:3.9cqw/1.58 Georgia">'+cells+'</div>'}
+  var pos=["swans","hotel","tableArt","coupleArt"].indexOf(k);
+  if(pos>=0)return '<div style="aspect-ratio:1;clip-path:inset(1%);background:url(/custom/royal/ink.webp) '+(pos%2*100)+'% '+(pos>1?100:0)+'%/200% 200%"></div>';
   if(k==="countdown"){if(d.hide.indexOf("cd")>=0&&ctx.live)return null;var en_=el.lang==="en";
     h='<div class="cd-cd"'+st+' data-cd>'+[["d",en_?"Days":"يوم"],["h",en_?"Hours":"ساعة"],["m",en_?"Minutes":"دقيقة"],["s",en_?"Seconds":"ثانية"]].map(function(x){return'<div><b data-u="'+x[0]+'">0</b><small>'+x[1]+'</small></div>'}).join("")+'</div>';
     if(lab)h='<div style="text-align:center;margin-bottom:.4em">'+lab+'</div>'+h;return h}

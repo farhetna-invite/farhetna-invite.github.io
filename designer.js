@@ -34,6 +34,11 @@ function drawList(){$("dl").innerHTML=LIST.length?LIST.map(d=>`<div class="dz"><
 $("dl").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=b.dataset.id,a=b.dataset.a;
   if(a==="edit")openDesign(id);else if(a==="copy")copyDesign(id);
   else if(a==="del"){const d=LIST.find(x=>x.id===id);if(!confirm("تحذفي «"+(d.name||"")+"»؟"+(d.invites?"\nالدعوات اللي اتعملت بيه هتفضل شغالة.":"")))return;try{await rpc("admin_cd_archive",{p_id:id});toast("اتحذف");loadList()}catch(x){alert("ماتحذفش")}}};
+$("royalNew").onclick=async()=>{try{
+const r=await fetch("/custom/royal/design.json");if(!r.ok)throw Error();
+const spec=await r.json();spec.pages.forEach(p=>{p.id=uid();p.els.forEach(e=>e.id=uid())});
+CUR={id:null,name:"Royal Lace",category:"wedding",status:"draft",tpl:false,spec};startEd()
+}catch(e){alert("تعذر فتح مسودة الدانتيل")}};
 $("newBtn").onclick=()=>{CUR={id:null,name:"تصميم جديد",category:"wedding",status:"draft",tpl:false,spec:starter()};startEd()};
 $("copyBtn").onclick=()=>{const c=$("cpList");if(!c.hidden){c.hidden=true;return}c.hidden=false;
   const l=LIST.slice().sort((a,b)=>(b.tpl?1:0)-(a.tpl?1:0));
