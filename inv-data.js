@@ -127,6 +127,10 @@ window.farhetnaData=function(key){
       venue:o.venue||"",venueEn:o.venueEn||"",addr:o.addr||"",addrEn:o.addrEn||"",map:o.map||"",intro:o.intro||"",kind:o.kind||"",
       bism:o.bism!=="off",music:mu||null,slug:String(o._slug||"").toLowerCase()};}
   if(key==="vlt"){
+    /* English invitation: chosen in the studio, or both names typed in English */
+    var ven=o.invLang==="en"; /* only when chosen, so invitations already sent never change */
+    if(ven){var vo={};for(var vk in o)vo[vk]=o[vk];vo.groom=o.groomEn||o.groom;vo.bride=o.brideEn||o.bride;if(o.venueEn)vo.venue=o.venueEn;if(!o.kind)vo.kind="Wedding";if(!String(o.heroLabel||"").trim())vo.heroLabel="Our Wedding Day";
+      if(!o.intro&&!o.pGroom&&!o.pBride)vo.intro="We joyfully invite you to celebrate our wedding with us";o=vo}
     /* "الأستاذ محمود والسيدة هالة" → father / mother lines; a new line, "/" or "،" also splits */
     var pp=function(v){var t=String(v||"").trim();if(!t)return["",""];var q=t.split(/\s*[\n\/،,]\s*|\s+و(?=\s*(?:السيد|الأستاذ|الحاج|المهندس|الدكتور|اللواء|المستشار|أ\.|م\.|د\.))/).filter(Boolean);return[q[0]||"",q.slice(1).join(" و")]}; /* Velvet Letter: every section follows what the couple filled; empty ones hide */
     var vh=(o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:(album[0]||"");
@@ -137,7 +141,7 @@ window.farhetnaData=function(key){
       groomFather:pp(o.pGroom)[0],groomMother:pp(o.pGroom)[1],brideFather:pp(o.pBride)[0],brideMother:pp(o.pBride)[1],
       lead:(o.pGroom||o.pBride)?lead:(o.intro||("يسعدنا دعوتكم لمشاركتنا "+kind)),
       hall:o.venue||"",addr:o.addr||"",map:o.map||"",hallPhoto:"",photo:vh,album:album.length?album:(vh?[vh]:[]),
-      program:prog.map(function(p){return{at:p[0],t:p[1]}}),showProgram:prog.length>0,
+      lang:ven?"en":"ar",program:prog.map(function(p){return{at:p[0],t:p[1]}}),showProgram:prog.length>0,
       dressNote:o.dressNote||"",dressColors:(o.dress||[]).filter(function(c){return/^#[0-9a-f]{3,8}$/i.test(c)}),showDress:!!(o.dressNote||(o.dress||[]).length),
       giftNote:gu?"حضوركم هو أجمل هدية لنا، ولمن يحب أن يشاركنا فرحتنا بهدية":g,giftUrl:gu,showGift:!!g,
       music:mu||"",slug:String(o._slug||"").toLowerCase()};}
