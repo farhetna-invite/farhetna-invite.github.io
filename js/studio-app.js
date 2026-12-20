@@ -326,7 +326,8 @@ function drawBuilder(){{const w=$("hlWrap");if(w)w.hidden=state.tpl!=="vlt"}
 }
 
 /* ---------------- data ---------------- */
-const HIDE_KEYS=["cd","map","rsvp","extra","fx"];
+const OL_KEYS=["olDress","olProg","olCd","olMap","olRsvp"];
+const HIDE_KEYS=[...OL_KEYS,"cd","map","rsvp","extra","fx"];
 const FIELDS=["bism","groom","bride","kind","intro","date","time","venue","addr","map","wa","program","dressNote","notes","gift","mono","poem","closing","story","pBride","pGroom","brideEn","groomEn","venueEn","dressEn","witnesses","band","ipay","ipayName","ipayLink","dressLadies","dressGents","heroLabel"];
 /* ---- garden art helpers ---- */
 function gFlower(x,y,r,c){let s="";for(let k=0;k<6;k++){const a=k*60*Math.PI/180;s+=`<ellipse cx="${(x+Math.cos(a)*r*.55).toFixed(1)}" cy="${(y+Math.sin(a)*r*.55).toFixed(1)}" rx="${r*.55}" ry="${r*.42}" transform="rotate(${k*60} ${(x+Math.cos(a)*r*.55).toFixed(1)} ${(y+Math.sin(a)*r*.55).toFixed(1)})" fill="${c}" opacity=".92"/>`;}
@@ -361,7 +362,7 @@ let gArtDone=false;
 const COR="sa/0b58d57b93.webp";document.querySelectorAll("[data-cor]").forEach(i=>{i.loading="lazy";i.src=COR});
 const HERO="sa/f947b8e06b.webp",ROSE="sa/3ca57caa79.webp";
 const DRESS=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0","#7a1c2e","#1f2c4d","#d4af5f","#1d1b1c"];
-function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());o.hide=HIDE_KEYS.filter(k=>!$("h_"+k).checked);o.surprise=$("surp").checked;o.invLang=$("invLang").value;if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length))o.look=state.look;return o;}
+function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;o.invLang=$("invLang").value;if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length))o.look=state.look;return o;}
 function fill(o){FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
 function save(){try{const o=collect();o.photos={hero:/^http/.test(PH.hero||"")?PH.hero:null,album:PH.album.filter(u=>/^http/.test(u))};localStorage.setItem("da3wati2",JSON.stringify(o))}catch(e){}}
 FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"){il.value="en";save()}},0);$("bism").addEventListener("change",save);
@@ -912,6 +913,13 @@ function olTears(){document.querySelectorAll("#olv .ol-tear").forEach(e=>e.remov
     if(pr&&!pr.classList.contains("ol-sec"))add(sec,"top",f);if(nx&&!nx.classList.contains("ol-sec"))add(sec,"bot",f);});}
 const DRESSN={"#9db39b":"sage","#e8b4b8":"blush","#c3b1e1":"lavender","#a7c7e7":"sky blue","#f5c9a8":"peach","#f3e5c0":"champagne","#7a1c2e":"burgundy","#1f2c4d":"navy","#d4af5f":"gold","#1d1b1c":"black"};
 function olBrush(c){return `<svg viewBox="0 0 150 34" aria-hidden="true"><path d="M6 20 C20 8,40 6,70 9 S120 6,144 13 C146 18,140 24,128 25 S80 30,50 28 S12 30,6 24Z" fill="${c}"/><path d="M14 14 C40 10,90 10,138 14" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/><path d="M20 24 C60 26,100 24,132 21" stroke="rgba(0,0,0,.08)" stroke-width="2" fill="none"/></svg>`;}
+function oliveVisibility(o){
+  const hide=o.hide||[];
+  for(const [key,id] of [["olDress","olDcSec"],["olProg","olProgSec"],["olCd","olCdSec"],["olRsvp","olRsvpSec"]]){
+    $(id).style.display=hide.includes(key)||(key==="olRsvp"&&!/\d/.test(o.wa||""))?"none":"";
+  }
+  $("olMap").parentElement.style.display=hide.includes("olMap")?"none":"";
+}
 function renderOlv(o){
   const target=cairoTime(o.date,o.time),tz={timeZone:"Africa/Cairo"};
   function fullName(main,en){
@@ -948,7 +956,7 @@ function renderOlv(o){
   $("olDcTx").textContent=(o.dressEn||"").trim()||(o.dressNote||"").trim()||"We would be delighted if you support the palette of our day";
   const cols=(o.dress&&o.dress.length?o.dress.map(c=>[c,DRESSN[c]||""]):[["#4f5638","olive"],["#c9c0a0","sand"],["#efe8d8","cream"]]);
   $("olSw").innerHTML="";cols.forEach(([c,n],k)=>{const d=document.createElement("div");d.className="s";d.innerHTML=olBrush(c);d.querySelector("svg").style.transitionDelay=(.5+k*.35)+"s";const sp=document.createElement("span");sp.textContent=n;d.appendChild(sp);$("olSw").appendChild(d);});
-  const wa=(o.wa||"").replace(/\D/g,"");$("olRsvpSec").style.display=wa?"":"none";
+  const wa=(o.wa||"").replace(/\D/g,"");oliveVisibility(o);
   document.querySelectorAll(".ol-opt button").forEach(b=>b.setAttribute("aria-pressed","false"));$("olErr").textContent="";
   $("olSend").onclick=()=>{const nm=$("olName").value.trim(),sel=document.querySelector('.ol-opt button[aria-pressed="true"]');
     if(!nm){$("olErr").textContent="Please write your name · اكتب اسمك";return;}if(!sel){$("olErr").textContent="Please choose · اختار ردك";return;}
@@ -1804,12 +1812,12 @@ steps.s3.appendChild(el("div","wz-note",'<svg viewBox="0 0 24 24"><path d="M12 3
 const s3=el("div","wz-grp");steps.s3.appendChild(s3);
 const aTxt=acc("txt","كلمة الدعوة","مكتوبة حسب المناسبة · تقدري تعدّليها","auto");put(IN(aTxt),"intro","poem","closing",$("sgaExtra"));
 const mus=$("tracks").closest("section");const aMus=acc("mus","المزيكا","مزيكا التصميم أو أغنيتك انتي","auto");[...mus.children].filter(c=>c.tagName!=="H2").forEach(c=>IN(aMus).appendChild(c));
-const aDress=acc("dress","الدريس كود","ألوان اللبس اللي تحبيها لضيوفك","rec");put(IN(aDress),B.querySelector('#dressPick').previousElementSibling,$("dressPick"),"dressNote",$("azlExtra"),"dressEn");
-const aProg=acc("prog","برنامج الفرح","المواعيد والفقرات بالترتيب","op");put(IN(aProg),"program",$("iltExtra"));
-const aRsvp=acc("rsvp","تأكيد الحضور","الردود بتوصلك على واتساب","rec");put(IN(aRsvp),"wa",$("h_rsvp").closest("label"),$("h_extra").closest("label"));
+const aDress=acc("dress","الدريس كود","ألوان اللبس اللي تحبيها لضيوفك","rec");put(IN(aDress),$("h_olDress").closest("label"),B.querySelector('#dressPick').previousElementSibling,$("dressPick"),"dressNote",$("azlExtra"),"dressEn");
+const aProg=acc("prog","برنامج الفرح","المواعيد والفقرات بالترتيب","op");put(IN(aProg),$("h_olProg").closest("label"),"program",$("iltExtra"));
+const aRsvp=acc("rsvp","تأكيد الحضور","الردود بتوصلك على واتساب","rec");put(IN(aRsvp),$("h_olRsvp").closest("label"),"wa",$("h_rsvp").closest("label"),$("h_extra").closest("label"));
 const bab=$("babBox");const aPh=acc("ph","صوركم وقصتكم","صوركم بتظهر جوه الدعوة","op");[...bab.children].filter(c=>c.tagName!=="H2"&&!/Extra$/.test(c.id)).forEach(c=>IN(aPh).appendChild(c));
 const aGift=acc("gift","الهدايا","ملاحظة أو إنستاباي للهدايا","op");put(IN(aGift),"gift",$("tsnExtra"));
-const aSet=acc("set","ملاحظات وإعدادات العرض","ملاحظات للضيوف، العد التنازلي، الخريطة","op");put(IN(aSet),"notes",$("h_cd").closest("label"),$("h_map").closest("label"),$("fxSw"));
+const aSet=acc("set","ملاحظات وإعدادات العرض","ملاحظات للضيوف، العد التنازلي، الخريطة","op");put(IN(aSet),$("h_olMap").closest("label"),$("h_olCd").closest("label"),"notes",$("h_cd").closest("label"),$("h_map").closest("label"),$("fxSw"));
 [aTxt,aMus,aDress,aRsvp,aProg,aPh,aGift,aSet].forEach(a=>s3.appendChild(a));
 ["dressNote","map","wa","gift","venueEn","mono","program","notes","story","dressEn"].forEach(id=>tagReq(id,false));
 
@@ -1835,8 +1843,9 @@ function vis(){const tp=state.tpl;["groom","date","time","venue","addr"].forEach
   H(enAcc,!en&&!mOn);H(enNames,!en);H(venEnAcc,!en);take("dressEn").forEach(n=>H(n,!en));
   const et=en?"الأسامي بالإنجليزي":"حروف الختم بالإنجليزي",es=en?"بتظهر لما الضيف يختار English":"زي K&S · بتتكتب على الختم";if(enAcc.querySelector(".t b").textContent!==et){enAcc.querySelector(".t b").textContent=et;enAcc.querySelector(".t small").textContent=es}
   H(aPh,bab.hidden);
-  H(aDress,!["dressPick","dressNote","dressLadies","dressEn"].some(i=>{const e=$(i);return e&&!e.hidden&&!e.closest("[hidden]")}));
-  [...aSet.querySelectorAll(".sw2"),...aRsvp.querySelectorAll(".sw2")].forEach(l=>H(l,$("secBox").hidden));H($("fxSw"),tp!=="enp");
+  ["olDress","olProg"].forEach(k=>H($("h_"+k).closest("label"),tp!=="olv"));
+  H(aDress,tp!=="olv"&&!["dressPick","dressNote","dressLadies","dressEn"].some(i=>{const e=$(i);return e&&!e.hidden&&!e.closest("[hidden]")}));
+  [...aSet.querySelectorAll(".sw2"),...aRsvp.querySelectorAll(".sw2")].forEach(l=>H(l,l.querySelector("input[id^=h_ol]")?tp!=="olv":$("secBox").hidden));H($("fxSw"),tp!=="enp");
   const lb=$("lBride")&&$("lBride").textContent||"",bo=/اختياري/.test(lb)?"1":"";if($("bride").dataset.opt!==bo)$("bride").dataset.opt=bo;
   const tn=(TPL[tp]&&TPL[tp].name)||"";$("wzTn").textContent=tn;
   let src="";if(SIG[tp])src=SIG[tp].th;else{const t=document.querySelector('#tpls .tpl[aria-pressed="true"]');const im=t&&t.querySelector("image");if(im)src=im.getAttribute("data-lz")||im.getAttribute("href");else if(t&&t.querySelector("svg"))src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(t.querySelector("svg")))}

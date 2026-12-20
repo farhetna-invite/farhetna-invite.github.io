@@ -1459,7 +1459,7 @@ body.inviting .stbar{display:none}
 </style>
 <script src="geo.js" defer></script>
 <script src="live-edit.js?v=7" defer></script>
-<script src="js/studio-app.js?v=11olv" defer></script>
+<script src="js/studio-app.js?v=12olv" defer></script>
 
 <script src="fa.js" defer></script>
 <script src="stats.js?v=4" defer></script>
@@ -1744,6 +1744,11 @@ if(/[#&?]s=[a-z0-9-]+/i.test(location.hash+location.search)){document.write('<st
   <section class="card" id="secBox" hidden>
     <details><summary class="secsum">⚙️ إظهار أو إخفاء أقسام <small>(اختياري)</small></summary>
     <p class="note" style="margin:8px 0 4px">كل الأقسام ظاهرة. اقفلي اللي مش محتاجاه بس.</p>
+    <label class="sw2" hidden><input type="checkbox" id="h_olDress" checked><span>إظهار الدريس كود</span></label>
+    <label class="sw2" hidden><input type="checkbox" id="h_olProg" checked><span>إظهار برنامج الفرح</span></label>
+    <label class="sw2" hidden><input type="checkbox" id="h_olCd" checked><span>إظهار العد التنازلي وحفظ الموعد</span></label>
+    <label class="sw2" hidden><input type="checkbox" id="h_olMap" checked><span>إظهار زر الخريطة</span></label>
+    <label class="sw2" hidden><input type="checkbox" id="h_olRsvp" checked><span>إظهار تأكيد الحضور عند إضافة رقم واتساب</span></label>
     <label class="sw2"><input type="checkbox" id="h_cd" checked><span>العدّ التنازلي</span></label>
     <label class="sw2"><input type="checkbox" id="h_map" checked><span>الخريطة جوه كروت المناسبات</span></label>
     <label class="sw2" id="fxSw" hidden><input type="checkbox" id="h_fx" checked><span>النجوم واللمعات وبتلات الورد فوق الصورة</span></label>
