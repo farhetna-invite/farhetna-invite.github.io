@@ -200,7 +200,12 @@ async function shrinkImage(f,maxSide){const bmp=await new Promise((res,rej)=>{co
   let w=bmp.naturalWidth,h=bmp.naturalHeight;const k=Math.min(1,maxSide/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
   const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(bmp,0,0,w,h);
   let b=await blobOf(c,"image/webp",.84);if(b&&b.type==="image/webp")return{b,ext:"webp",ct:"image/webp",w,h};
-  const alpha=/png|webp|gif/i.test(f.type);b=await blobOf(c,alpha?"image/png":"image/jpeg",.85);return{b,ext:alpha?"png":"jpg",ct:alpha?"image/png":"image/jpeg",w,h}}
+  /* the iPhone cannot make WebP: a picture with no see-through parts becomes JPEG (~10× smaller); only truly transparent layers stay PNG */
+  let alpha=false;if(/png|webp|gif/i.test(f.type)){try{const t=document.createElement("canvas"),tw=Math.min(256,w),th=Math.max(1,Math.round(h*tw/w));t.width=tw;t.height=th;const tx=t.getContext("2d");tx.drawImage(bmp,0,0,tw,th);
+    const px=tx.getImageData(0,0,tw,th).data;for(let i=3;i<px.length;i+=4){if(px[i]<250){alpha=true;break}}}catch(e){alpha=true}}
+  if(alpha){const lim=Math.min(maxSide,1400),k2=Math.min(1,lim/Math.max(w,h));if(k2<1){const c2=document.createElement("canvas");c2.width=Math.round(w*k2);c2.height=Math.round(h*k2);c2.getContext("2d").drawImage(bmp,0,0,c2.width,c2.height);b=await blobOf(c2,"image/png");return{b,ext:"png",ct:"image/png",w:c2.width,h:c2.height}}
+    b=await blobOf(c,"image/png");return{b,ext:"png",ct:"image/png",w,h}}
+  b=await blobOf(c,"image/jpeg",.88);return{b,ext:"jpg",ct:"image/jpeg",w,h}}
 async function shrinkVideo(f,maxSide,kbps,onP){
   if(f.size<6e6&&/mp4|quicktime/.test(f.type))return{b:f,ct:f.type==="video/quicktime"?"video/mp4":f.type,ext:"mp4"};
   const mt=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4;codecs=avc1","video/mp4"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
@@ -224,9 +229,9 @@ async function vid(f){if(f.size>200e6){alert("الفيديو كبير أوي. ق
     busy("بنرفع الفيديو…");const u=await upload("songs",o);busy();return{u}}catch(e){busy();alert("الفيديو ماترفعش، جربي تاني");return null}}
 async function addMedia(f,isV){const r=isV?await vid(f):await img(f,1400);if(!r)return;addEl({id:uid(),t:"img",src:r.u,v:isV||undefined,x:50,y:50,w:isV?70:(r.w&&r.h&&r.h>r.w*1.6?30:50),anim:"fade",sp:.9,dl:0})}
 async function upFor(k,f){const s=S(),pg=PG(),el=EL(),o=s.opener||(s.opener={});let r;
-  if(k==="bg"){r=await img(f,1800);if(!r)return;snap();pg.bg=r.u;delete pg.bgv}
+  if(k==="bg"){r=await img(f,2400);if(!r)return;snap();pg.bg=r.u;delete pg.bgv}
   else if(k==="bgv"){r=await vid(f);if(!r)return;snap();pg.bg=r.u;pg.bgv=true}
-  else if(k==="oimg"){r=await img(f,1800);if(!r)return;snap();o.img=r.u}
+  else if(k==="oimg"){r=await img(f,2400);if(!r)return;snap();o.img=r.u}
   else if(k==="oseal"){r=await img(f,700);if(!r)return;snap();o.seal=r.u}
   else if(k==="ovid"){r=await vid(f);if(!r)return;snap();o.video=r.u}
   else if(k==="rep"&&el){r=el.v?await vid(f):await img(f,1400);if(!r)return;snap();el.src=r.u}
