@@ -270,11 +270,18 @@ TRACKS.forEach(t=>{
   if(pb)pb.onclick=()=>{ if(Music.playing===t.id){Music.stop();}else{Music.play(t.id);} drawBuilder(); };
   $("tracks").appendChild(d);
 });
+/* the chosen song stays on this phone (not uploaded yet), so leaving and coming back keeps it */
+function songDb(){return new Promise((res,rej)=>{try{const q=indexedDB.open("farhetna_song",1);q.onupgradeneeded=()=>q.result.createObjectStore("s");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}})}
+function songKeep(f){songDb().then(db=>{const t=db.transaction("s","readwrite");t.objectStore("s").put({b:f,n:f.name||"",ty:f.type||""},"cur")}).catch(()=>{})}
+function songBack(){if(state.music!=="custom"||customUrl)return;
+  songDb().then(db=>new Promise(res=>{const q=db.transaction("s").objectStore("s").get("cur");q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})).then(v=>{
+    if(!v||!v.b||customUrl||edit.code||state.music!=="custom")return;let f=v.b;try{if(!(f instanceof File))f=new File([f],v.n||"song.mp3",{type:v.ty||f.type||""})}catch(e){}
+    customFile=f;customUrl=URL.createObjectURL(f);$("upName").textContent="✔ "+(v.n||"أغنيتك");try{drawBuilder()}catch(e){}}).catch(()=>{})}
 $("audioFile").onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   /* no "accept" filter: iPhone greys out audio files saved without an extension, so the file is checked here instead */
   const u=URL.createObjectURL(f),a=new Audio();a.preload="metadata";
-  a.onloadedmetadata=()=>{if(customUrl)URL.revokeObjectURL(customUrl);customUrl=u;customFile=f;edit.songUrl=null;$("upName").textContent="✔ "+f.name;};
+  a.onloadedmetadata=()=>{if(customUrl&&/^blob:/.test(customUrl))URL.revokeObjectURL(customUrl);customUrl=u;customFile=f;edit.songUrl=null;$("upName").textContent="✔ "+f.name;songKeep(f);};
   a.onerror=()=>{URL.revokeObjectURL(u);e.target.value="";$("upName").textContent="الملف ده مش أغنية أو مش بيشتغل، جربي ملف mp3 أو m4a";};
   a.src=u;
 };
@@ -1693,7 +1700,7 @@ if(!data&&sm){
     catch(e){ld.innerHTML="💌<div>الدعوة دي مش موجودة</div><small>اتأكد من اللينك أو كلّم صاحب الدعوة</small>";}})();
 }
 else if(data){showInvite(data,false);}
-else{try{const s=JSON.parse(localStorage.getItem("da3wati2")||"null");if(s)fill(s);}catch(e){}{const pm=location.hash.match(/[#&]p=([A-Za-z0-9_-]+)/);if(pm){try{fill(dec(pm[1]));save();history.replaceState(null,"",location.pathname+location.hash.replace(/[#&]p=[A-Za-z0-9_-]+/,"").replace(/^&/,"#"));}catch(e){}}}const tm=location.hash.match(/[#&]t=([a-z]+)/);if(tm&&TPL[tm[1]]){state.tpl=tm[1];state.pal=0;if(SIG[tm[1]])state.music="design";}
+else{try{const s=JSON.parse(localStorage.getItem("da3wati2")||"null");if(s)fill(s);}catch(e){}setTimeout(songBack,0);{const pm=location.hash.match(/[#&]p=([A-Za-z0-9_-]+)/);if(pm){try{fill(dec(pm[1]));save();history.replaceState(null,"",location.pathname+location.hash.replace(/[#&]p=[A-Za-z0-9_-]+/,"").replace(/^&/,"#"));}catch(e){}}}const tm=location.hash.match(/[#&]t=([a-z]+)/);if(tm&&TPL[tm[1]]){state.tpl=tm[1];state.pal=0;if(SIG[tm[1]])state.music="design";}
   if(/[#&]bd\b/.test(location.hash)&&!isBd(state.tpl)){state.tpl="bdy";state.pal=0;state.music="design";}
   if(/[#&]rb\b/.test(location.hash)){const w=/[#&]rb=him/.test(location.hash)?"rbm":/[#&]rb=her/.test(location.hash)?"rbw":(isRb(state.tpl)?state.tpl:"rbw");if(w!==state.tpl){state.tpl=w;state.pal=0;state.music="design";}}
   if(/[#&]sb\b/.test(location.hash)){const w=/[#&]sb=boy/.test(location.hash)?"sbb":/[#&]sb=girl/.test(location.hash)?"sbg":/[#&]sb=story/.test(location.hash)?"ssg":(isSb(state.tpl)?state.tpl:"sbg");if(w!==state.tpl){state.tpl=w;state.pal=0;state.music="design";}}if(HIDDEN_TPL.includes(state.tpl)){state.tpl="brd";state.pal=0;}drawBuilder();
