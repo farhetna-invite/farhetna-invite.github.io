@@ -14,15 +14,15 @@ var SAMPLE={groom:"أحمد",bride:"مريم",groomEn:"Ahmed",brideEn:"Mariam",d
   addr:"القاهرة",map:"",intro:"يسعدنا دعوتكم لمشاركتنا فرحتنا",notes:"",gift:"",dressNote:"",dress:["#e8d8c4","#6d1f2f"],program:[["19:00","استقبال الضيوف"],["20:00","الزفة"],["21:00","العشاء"]],
   album:[],hero:"",kind:"حفل زفاف",story:"",closing:"في انتظاركم لتكتمل فرحتنا 🤍",wa:"",hide:[]};
 function sampleDate(){var d=new Date(Date.now()+86400000*95);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
-function data(raw){
-  var o=raw||{},S=SAMPLE,real=!!raw;function g(k){return real?(o[k]||""):S[k]}
+function data(raw,spec){
+  var o=raw||{},real=!!raw,S=SAMPLE;if(!real&&spec&&spec.sample){S=Object.assign({},SAMPLE);for(var sk in spec.sample)if(spec.sample[sk])S[sk]=spec.sample[sk]}function g(k){return real?(o[k]||""):S[k]}
   var prog=[];try{prog=real&&window.farhetnaData?((window.farhetnaData("cst")||{}).program||[]):S.program}catch(e){}
   var album=real?((o.photos&&o.photos.album)||[]).filter(function(u){return/^https:/.test(u)}):[];
   var hero=real&&o.photos&&/^https:/.test(o.photos.hero||"")?o.photos.hero:"";
   return{real:real,groom:g("groom"),bride:g("bride"),groomEn:g("groomEn"),brideEn:g("brideEn"),date:real?(o.date||""):sampleDate(),time:(real?o.time:S.time)||"19:00",
     venue:g("venue"),venueEn:g("venueEn"),addr:g("addr"),map:g("map"),intro:g("intro"),notes:g("notes"),gift:g("gift"),story:g("story"),closing:g("closing"),
     dressNote:g("dressNote"),dress:(real?(o.dress||[]):S.dress).filter(function(c){return/^#[0-9a-f]{3,8}$/i.test(c)}),program:prog,album:album,hero:hero,
-    kind:g("kind")||"حفل زفاف",wa:real?(o.wa||""):"",hide:real?(o.hide||[]):[],groomFirst:real?o.order!=="bride":true}}
+    kind:g("kind")||"حفل زفاف",wa:real?(o.wa||""):(S.wa||""),hide:real?(o.hide||[]):[],groomFirst:real?o.order!=="bride":true}}
 var MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 var MONE=["January","February","March","April","May","June","July","August","September","October","November","December"],DAYE=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function dt(d){var m=String(d.date||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return null;var t=en(d.time||"19:00").match(/(\d{1,2}):(\d{2})/)||[0,19,0];
@@ -66,8 +66,8 @@ var CSS=`
 .cd-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;border-radius:999px;padding:.6em 1.2em;border:1.5px solid currentColor;background:var(--wb,transparent);color:inherit;font:inherit;cursor:pointer;text-decoration:none;width:100%;box-sizing:border-box}
 .cd-cd{display:flex;gap:3%;justify-content:center;direction:ltr}.cd-cd div{flex:1;border:1px solid currentColor;border-radius:.6em;padding:.4em 0;text-align:center;background:var(--wb,transparent)}.cd-cd b{display:block;font-size:1.5em;line-height:1.1}.cd-cd small{font-size:.6em;opacity:.85}
 .cd-dress{display:flex;gap:.5em;justify-content:center;flex-wrap:wrap}.cd-dress i{width:1.6em;height:1.6em;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.cd-gal{display:flex;gap:3%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.cd-gal::-webkit-scrollbar{display:none}
-.cd-gal>*{flex:0 0 78%;aspect-ratio:3/4;object-fit:cover;border-radius:.6em;scroll-snap-align:center;background:rgba(0,0,0,.08)}
+.cd-gal{display:flex;align-items:center;gap:3%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.cd-gal::-webkit-scrollbar{display:none}
+.cd-gal>*{flex:0 0 var(--gw,78%);width:var(--gw,78%);height:auto;min-width:0;aspect-ratio:var(--ga,3/4);object-fit:var(--gf,cover);max-height:70vh;border-radius:.6em;scroll-snap-align:center;background:rgba(0,0,0,.08)}
 .cd-photo{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--rad,0);display:block}
 .cd-prog{display:grid;grid-template-columns:max-content 1fr;column-gap:1.2em}
 .cd-prog>div{display:contents}
@@ -126,8 +126,8 @@ function widget(el,d,ctx){var k=el.k,h="",st=el.wb?' style="--wb:'+esc(el.wb)+'"
   if(k==="program"){if(ctx.live&&!d.program.length)return null;return(lab?'<div style="text-align:center;margin-bottom:.4em">'+lab+'</div>':"")+'<div class="cd-prog">'+d.program.map(function(p){var t=p[0]?ar(((+p[0].slice(0,2)%12)||12)+":"+p[0].slice(3))+(+p[0].slice(0,2)<12?" ص":" م"):"";return'<div><b>'+esc(t)+'</b><span>'+esc(p[1])+'</span></div>'}).join("")+'</div>'}
   if(k==="gift"){if(!d.gift&&ctx.live)return null;return'<div style="text-align:center">'+(lab?lab+"<br>":"")+esc(d.gift||"🎁 ملاحظة الهدايا")+'</div>'}
   if(k==="photo"){var u=safeUrl(d.hero||el.src);if(!u)return ctx.live?null:'<div class="cd-photo" style="display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.1)">📷</div>';return'<img class="cd-photo" style="--rad:'+(+el.rad||0)+'%" src="'+esc(u)+'" alt="" loading="lazy">'}
-  if(k==="gallery"){var items=(el.media||[]).concat(d.album.map(function(u){return{src:u}}));if(!items.length)return ctx.live?null:'<div class="cd-gal"><div></div><div></div></div>';
-    return(lab?'<div style="text-align:center;margin-bottom:.4em">'+lab+'</div>':"")+'<div class="cd-gal">'+items.map(function(m){var u=safeUrl(m.src);if(!u)return"";return/\.(mp4|mov|webm)(\?|$)/i.test(u)||m.v?'<video src="'+esc(u)+'" playsinline muted loop controls preload="metadata"></video>':'<img src="'+esc(u)+'" alt="" loading="lazy">'}).join("")+'</div>'}
+  if(k==="gallery"){var items=(el.media||[]).concat(d.album.length?d.album.map(function(u){return{src:u}}):(d.real?[]:(el.demo||[])));if(!items.length)return ctx.live?null:'<div class="cd-gal"><div></div><div></div></div>';
+    return(lab?'<div style="text-align:center;margin-bottom:.4em">'+lab+'</div>':"")+'<div class="cd-gal" style="--gw:'+(+el.gw||78)+'%;--ga:'+esc(el.ga||"3/4")+';--gf:'+(el.gf==="contain"?"contain":"cover")+'">'+items.map(function(m){var u=safeUrl(m.src);if(!u)return"";return/\.(mp4|mov|webm)(\?|$)/i.test(u)||m.v?'<video src="'+esc(u)+'" playsinline muted loop controls preload="metadata"></video>':'<img src="'+esc(u)+'" alt="" loading="lazy">'}).join("")+'</div>'}
   return null}
 function elHtml(el,d,ctx){
   if(el.hide&&!ctx.editor)return"";
@@ -158,7 +158,10 @@ function cal(d,spec){var x=dt(d);if(!x)return;var e=new Date(x.getTime()+4*36000
   if(/iPhone|iPad|Macintosh/.test(navigator.userAgent)){var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Farhetna//Invite//EN","BEGIN:VEVENT","UID:"+z(x)+"-"+Math.random().toString(36).slice(2)+"@farhetna","DTSTAMP:"+z(new Date()),"DTSTART:"+z(x),"DTEND:"+z(e),"SUMMARY:"+title,"LOCATION:"+loc,"END:VEVENT","END:VCALENDAR"].join("\r\n");
     location.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);return}
   window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+z(x)+"/"+z(e)+"&location="+encodeURIComponent(loc),"_blank")}
-function mapGo(d){var u=d.map&&/^https:/.test(d.map)?d.map:"https://maps.google.com/?q="+encodeURIComponent([d.venue,d.addr].filter(Boolean).join(" "));window.open(u,"_blank")}
+/* opened by a real link click: works inside the preview frame and on iPhone (window.open there gave an empty page) */
+function out(u){var a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+function mapGo(d){var u=d.map&&/^https:/.test(d.map)?d.map:"https://maps.google.com/?q="+encodeURIComponent([d.venue,d.addr].filter(Boolean).join(" "));out(u)}
+function waGo(d,spec){var w=String(d.wa||"").replace(/\D/g,"");if(/^0/.test(w))w="2"+w;if(!w)return false;var m=spec&&spec.waMsg?tok(spec.waMsg,d):"";out("https://wa.me/"+w+(m?"?text="+encodeURIComponent(m):""));return true}
 function rsvp(root,d,ctx){var m=document.createElement("div");m.className="cd-rsvp";
   m.innerHTML='<div class="cd-rs"><b>💌 تأكيد الحضور</b><input id="cdRn" placeholder="اسمك" autocomplete="name"><input id="cdRc" inputmode="numeric" placeholder="عدد الأفراد (اختياري)"><textarea id="cdRm" rows="2" placeholder="رسالة للعروسين (اختياري)"></textarea><div class="cd-rb"><button type="button" data-y="1">✅ هحضر إن شاء الله</button><button type="button" data-y="0">مش هقدر أحضر</button></div><button type="button" class="cd-rx">إلغاء</button><p class="cd-rt"></p></div>';
   root.appendChild(m);
@@ -173,7 +176,7 @@ function tickers(root,d){var x=dt(d),els=root.querySelectorAll("[data-cd]");if(!
   t();return setInterval(t,1000)}
 
 window.FHCD={ar:ar,esc:esc,tok:tok,data:data,FIELDS:FIELDS,ANIMS:ANIMS,LOOPS:LOOPS,OPENERS:OPENERS,TRANS:TRANS,WIDGETS:WIDGETS,addCss:addCss,
-  pageHtml:pageHtml,elHtml:elHtml,cal:cal,mapGo:mapGo,rsvp:rsvp,tickers:tickers,safeUrl:safeUrl,
+  pageHtml:pageHtml,elHtml:elHtml,cal:cal,mapGo:mapGo,waGo:waGo,out:out,rsvp:rsvp,tickers:tickers,safeUrl:safeUrl,
   FONTS:["Cairo","Tajawal","Amiri","Aref Ruqaa","El Messiri","Reem Kufi","Lateef","Noto Naskh Arabic","Playfair Display","Cormorant Garamond","Cinzel","Bellefair","Josefin Sans","Dancing Script","Pinyon Script"],
   uid:function(){return Math.random().toString(36).slice(2,9)}};
 })();

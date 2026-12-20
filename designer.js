@@ -63,13 +63,13 @@ function startEd(){$("list").hidden=true;$("ed").hidden=false;P=0;SEL=null;TAB="
 addEventListener("popstate",()=>{if(!$("ed").hidden)leave()});
 function leave(){if(DIRTY&&!confirm("فيه تعديلات ماتحفظتش. تخرجي من غير حفظ؟\n(هي متسجلة على الموبايل ده لو رجعتي)")){history.pushState({ed:1},"");return}$("ed").hidden=true;$("list").hidden=false;loadList()}
 $("back").onclick=()=>history.back();
-const SAMPLE=F.data(null);
+let SAMPLE=F.data(null);
 function size(){const w=$("cvw"),r=w.getBoundingClientRect(),H=Math.max(200,r.height-16),Wd=Math.min(r.width-16,H*390/844);const cv=$("cv");cv.style.width=Wd+"px";cv.style.height=(Wd*844/390)+"px"}
 addEventListener("resize",()=>{if(!$("ed").hidden){size()}});
 function draw(){$("edName").textContent=CUR.name||"تصميم";drawPages();drawCanvas();drawTabs();drawPanel()}
 function drawPages(){$("pgs").innerHTML=S().pages.map((p,i)=>`<button class="${i===P?"on":""}${p.hide?" off":""}" data-p="${i}">${F.ar(i+1)}</button>`).join("")+'<button data-p="add" title="صفحة جديدة">＋</button>'}
 $("pgs").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;if(b.dataset.p==="add"){snap();S().pages.splice(P+1,0,blankPage());P++;SEL=null;TAB="page";changed();draw();return}P=+b.dataset.p;SEL=null;if(TAB==="el")TAB="add";draw()};
-function drawCanvas(){size();const cv=$("cv");cv.innerHTML=F.pageHtml(PG(),S(),SAMPLE,{editor:true});F.tickers(cv,SAMPLE);
+function drawCanvas(){size();SAMPLE=F.data(null,S());const cv=$("cv");cv.innerHTML=F.pageHtml(PG(),S(),SAMPLE,{editor:true});F.tickers(cv,SAMPLE);
   cv.querySelectorAll("video").forEach(v=>{v.muted=true;v.setAttribute("playsinline","");const p=v.play();if(p&&p.catch)p.catch(()=>{})});mark()}
 function mark(){$("cv").querySelectorAll(".cd-el").forEach(n=>n.classList.toggle("sel",n.dataset.eid===SEL))}
 
@@ -97,7 +97,8 @@ const TABS=[["add","➕ إضافة"],["el","✏️ العنصر"],["page","📄 
 function drawTabs(){$("tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===TAB?"on":""}"${t[0]==="el"&&!EL()?" disabled style='opacity:.4'":""}>${t[1]}</button>`).join("")}
 $("tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(!b||b.disabled)return;const sh=$("sheet");if(b.dataset.t===TAB){sh.classList.toggle("min");size();return}sh.classList.remove("min");TAB=b.dataset.t;setTimeout(size,0);drawTabs();drawPanel();$("pan").scrollTop=0};
 const opt=(arr,v)=>arr.map(a=>`<option value="${E(a[0])}"${String(a[0])===String(v)?" selected":""}>${E(a[1])}</option>`).join("");
-const rng=(k,lab,v,min,max,st)=>`<div class="row"><label>${lab}</label><input type="range" data-k="${k}" min="${min}" max="${max}" step="${st||1}" value="${v}"></div>`;
+const rv=(k,v)=>{v=+v;return /^(sp|dl|tsp)$/.test(k)?v.toFixed(1)+" ث":Math.abs(v)<2&&v%1?v.toFixed(2):String(Math.round(v*10)/10)};
+const rng=(k,lab,v,min,max,st)=>`<div class="row"><label>${lab}</label><input type="range" data-k="${k}" min="${min}" max="${max}" step="${st||1}" value="${v}"><b class="rv" style="min-width:3.2em;text-align:center;font-size:.8rem;color:#6d1f2f">${rv(k,v)}</b></div>`;
 const col=(k,lab,v)=>`<div class="row"><label>${lab}</label><input type="color" data-k="${k}" value="${/^#[0-9a-f]{6}$/i.test(v||"")?v:"#ffffff"}"></div>`;
 const chk=(k,lab,v)=>`<div class="row"><label style="min-width:0;flex:1">${lab}</label><input type="checkbox" data-k="${k}"${v?" checked":""} style="width:22px;height:22px;accent-color:#6d1f2f"></div>`;
 const up=(k,lab,acc)=>`<button type="button" class="add" data-up="${k}" data-acc="${acc}" style="width:100%;margin:4px 0">${lab}</button>`;
@@ -111,7 +112,7 @@ function drawPanel(){const p=$("pan"),el=EL(),pg=PG(),s=S();let h="";
   else if(TAB==="el"&&el){const isT=el.t==="text",isW=el.t==="w",isI=el.t==="img";
     if(isT)h+=`<textarea data-k="txt" rows="2">${E(el.txt)}</textarea><div class="chips">${F.FIELDS.slice(0,12).map(f=>`<button data-ins="${f[0]}">+ ${f[1]}</button>`).join("")}</div>`;
     if(isW)h+=`<div class="tip">${E((F.WIDGETS.find(w=>w[0]===el.k)||[])[1]||"")} · بتاخد بياناتها من العروسة تلقائيًا</div><div class="row"><label>العنوان</label><input data-k="txt" value="${E(el.txt||"")}" placeholder="(اختياري)"></div>`+(el.k==="countdown"?`<div class="row"><label>اللغة</label><select data-k="lang">${opt([["","عربي"],["en","English"]],el.lang||"")}</select></div>`:"")+col("wb","لون الخلفية",el.wb||"#ffffff")+`<div class="row"><button class="add" data-k0="wb" style="flex:1">خلفية شفافة</button></div>`;
-    if(isW&&el.k==="gallery")h+=up("gal","＋ صور/فيديوهات للمعرض (غير صور العروسة)","image/*,video/*")+((el.media||[]).length?`<div class="tip">${F.ar(el.media.length)} ملف · <a href="#" data-clr="media">مسح</a></div>`:"");
+    if(isW&&el.k==="gallery")h+=up("gdemo","＋ صور تجريبية (بتظهر في المعاينة، وصور العروسة بتحل مكانها)","image/*,video/*")+((el.demo||[]).length?`<div class="tip">${F.ar(el.demo.length)} صورة تجريبية · <a href="#" data-clr="demo">مسح</a></div>`:"")+up("gal","＋ صور/فيديوهات ثابتة (بتفضل مع صور العروسة)","image/*,video/*")+((el.media||[]).length?`<div class="tip">${F.ar(el.media.length)} ملف · <a href="#" data-clr="media">مسح</a></div>`:"")+`<div class="row"><label>شكل الصورة</label><select data-k="ga">${opt([["3/4","طولي ٣:٤"],["4/5","طولي ٤:٥"],["1/1","مربع"],["4/3","عرضي ٤:٣"],["16/9","عرضي ١٦:٩"]],el.ga||"3/4")}</select></div><div class="row"><label>العرض جوه الإطار</label><select data-k="gf">${opt([["cover","تملا الإطار"],["contain","الصورة كلها من غير قص"]],el.gf||"cover")}</select></div>`+rng("gw","عرض كل صورة %",el.gw||78,40,100);
     if(isI)h+=up("rep","🔁 تغيير الصورة",el.v?"video/*":"image/*")+rng("rad","استدارة",el.rad||0,0,50);
     if(isT||isW)h+=fontSel("font",el.font,"خط الدعوة")+rng("size","الحجم",el.size||5,1,30,.2)+col("color","اللون",el.color||s.theme.ink||"#000000");
     if(isT)h+=`<div class="chips"><button data-tg="bold" class="${el.bold?"on":""}">B عريض</button><button data-tg="italic" class="${el.italic?"on":""}"><i>I</i></button><button data-tg="shadow" class="${el.shadow?"on":""}">ظل</button>${["right","center","left"].map(a=>`<button data-al="${a}" class="${(el.align||"center")===a?"on":""}">${{right:"يمين",center:"وسط",left:"شمال"}[a]}</button>`).join("")}</div>`+rng("lh","تباعد السطور",el.lh||1.35,.8,2.4,.05)+rng("ls","تباعد الحروف",el.ls||0,-.05,.5,.01);
@@ -130,8 +131,10 @@ function drawPanel(){const p=$("pan"),el=EL(),pg=PG(),s=S();let h="";
       `<div class="h">افتتاح الدعوة</div><div class="row"><label>الشكل</label><select data-k="otype">${opt(F.OPENERS,o.type||"none")}</select></div>`;
     if(o.type==="video")h+=up("ovid","🎬 "+(o.video?"تغيير":"رفع")+" فيديو الافتتاح","video/*")+chk("vsound","تشغيل صوت الفيديو (الموسيقى تبدأ بعده)",o.vsound)+`<div class="tip">بعد ما الفيديو يخلص بيدخل على الدعوة لوحده، وفيه زرار «تخطي».</div>`;
     if(o.type&&o.type!=="none")h+=up("oimg","🖼️ "+(o.img?"تغيير":"رفع")+" صورة "+(o.type==="video"?"قبل التشغيل":"الظرف/الباب/الغلاف"),"image/*")+(o.img?`<div class="row"><button class="add" data-do="noimg" style="flex:1">شيلي الصورة (لون بس)</button></div>`:"")+col("ocolor","اللون",o.color||"#6d1f2f")+
-      (o.type!=="video"?up("oseal","🔴 "+(o.seal?"تغيير":"رفع")+" صورة الختم (PNG)","image/*")+(o.seal?`<div class="row"><button class="add" data-do="noseal" style="flex:1">ختم بالحروف بدل الصورة</button></div>`:`<div class="row"><label>حروف الختم</label><input data-k="sealTxt" value="${E(o.sealTxt==null?"{g1}&{b1}":o.sealTxt)}"></div>`)+rng("ss","حجم الختم",o.ss||30,10,70)+chk("noSeal","من غير ختم",o.noSeal):"")+
-      `<div class="row"><label>جملة الضغط</label><input data-k="hint" value="${E(o.hint||"")}"></div>`+col("otc","لون الجملة",o.tc||"#ffffff");
+      (o.type!=="video"?up("oseal","🔴 "+(o.seal?"تغيير":"رفع")+" صورة الختم (PNG)","image/*")+(o.seal?`<div class="row"><button class="add" data-do="noseal" style="flex:1">ختم بالحروف بدل الصورة</button></div>`+chk("sealOn","حروف العروسين فوق صورة الختم",o.sealOn):chk("plain","الحروف على الغلاف من غير دايرة الختم",o.plain))+`<div class="row"><label>الحروف</label><input data-k="sealTxt" value="${E(o.sealTxt==null?"{g1}&{b1}":o.sealTxt)}"></div>`+fontSel("sf",o.sf,"الخط الأصلي")+col("sc","لون الحروف",o.sc||"#f5e6c8")+rng("sz","حجم الحروف %",o.sz||30,8,80)+rng("sx","الحروف يمين/شمال",o.sx||0,-100,100)+rng("sy","الحروف فوق/تحت",o.sy||0,-100,100)+chk("eng","تأثير حفر على الختم",o.eng)+rng("ss","حجم الختم",o.ss||30,10,70)+chk("noSeal","من غير ختم",o.noSeal):"")+
+      `<div class="row"><label>جملة الضغط</label><input data-k="hint" value="${E(o.hint||"")}"></div>`+col("otc","لون الجملة",o.tc||"#ffffff")+fontSel("hf",o.hf,"الخط الأصلي")+rng("hz","حجم الجملة",o.hz||15,10,40)+rng("hy","مكان الجملة من فوق %",o.hy==null||o.hy===""?78:o.hy,2,96)+
+      `<div class="h">بيانات المعاينة (للتجربة بس)</div><div class="tip">بتظهر في المحرر والمعاينة بس. في دعوة العروسة بتتبدل ببياناتها تلقائيًا. استخدمي {names} و{g1} في الكلام عشان الأسامي والختم يمشوا مع بعض.</div>`+[["groom","العريس","أحمد"],["bride","العروسة","مريم"],["groomEn","Groom EN","Ahmed"],["brideEn","Bride EN","Mariam"],["map","لينك لوكيشن تجريبي","https://maps.app.goo.gl/..."],["wa","رقم واتساب تجريبي","01xxxxxxxxx"]].map(x=>`<div class="row"><label>${x[1]}</label><input data-k="smp_${x[0]}" value="${E((s.sample||{})[x[0]]||"")}" placeholder="${x[2]}" dir="auto"></div>`).join("")+
+      `<div class="row"><label>رسالة الواتساب</label><input data-k="waMsg" value="${E(s.waMsg||"")}" placeholder="أهلا، بخصوص دعوة {names}…"></div>`;
     h+=`<div class="h">الانتقال بين الصفحات</div><div class="row"><label>الطريقة</label><select data-k="tr">${opt(F.TRANS,s.tr||"scroll")}</select></div>`+rng("tsp","سرعة الانتقال",s.tsp||.8,.3,2,.1);
     h+=`<div class="h">الموسيقى</div><div class="row"><select data-k="music">${opt(TRACKS.concat(s.music&&!/^track:|^$/.test(s.music)?[[s.music,"🎵 أغنية مرفوعة"]]:[]),s.music||"")}</select></div>`+up("mus","🎵 رفع أغنية (MP3 / M4A / WAV)","")+chk("muBtn","زرار الموسيقى ظاهر",s.muBtn!==false)+`<div class="tip">لو العروسة اختارت أغنية في الاستوديو، أغنيتها هي اللي بتشتغل.</div>`}
   else if(TAB==="pub"&&CUR.inv){h=`<div class="tip" style="margin-top:0">✏️ بتعدلي <b>دعوة ${E(CUR.inv)}</b> بس. التصميم الأصلي ودعوات باقي العميلات مش هيتغيروا، وبيانات الدعوة والدفع وتأكيدات الحضور زي ما هي.</div>
@@ -145,22 +148,26 @@ function drawPanel(){const p=$("pan"),el=EL(),pg=PG(),s=S();let h="";
     if(id&&CUR.status!=="draft")h+=`<div class="h">اللينكات (بعد الحفظ)</div><div class="tip">لينك للعميلة تعمل دعوتها وتدفع بنفسها:</div><div class="lnk">${SITE}studio.html#cd=${id}</div><button class="add" data-copy="${SITE}studio.html#cd=${id}" style="width:100%">📋 نسخ لينك العميلة</button>
       <button class="add" data-do="prep" style="width:100%;margin-top:6px">✨ تجهيز دعوة لعميلة بالتصميم ده</button>`;
     else if(CUR.status!=="draft")h+=`<div class="tip">احفظي الأول عشان يطلع اللينك.</div>`
+    if(id&&CUR.status==="public")h+=`<div class="h">🏠 كتالوج صفحة التصميمات</div><div id="catBox"><div class="tip">بنحمّل…</div></div>`;
+    else if(id)h+=`<div class="tip">🏠 عشان يظهر في كتالوج صفحة التصميمات: اختاري «عام» واحفظي.</div>`;
+    if(id&&CUR.status==="public")setTimeout(catDraw,0);
     if(id)h+=`<div class="h">الدعوات اللي اتعملت بالتصميم ده</div><div id="invL" class="tip">بنحمّل…</div>`;
     if(id)setTimeout(async()=>{const l=$("invL");if(!l)return;try{const r=await rpc("admin_cd_invites",{p_id:id});
       l.outerHTML=r.length?`<div class="tip">أي تعديل على التصميم بيوصل للدعوات الجديدة بس، إلا لو اخترتي غير كده وقت الحفظ.</div>`+r.map(x=>`<div class="row" style="border-bottom:1px solid #f3e9e4;padding-bottom:6px"><span style="flex:1;font-size:.85rem"><b>${E(x.names||x.slug)}</b><br><small style="color:#8a6b6f">${E(x.slug)}${x.own?" · متعدلة لوحدها":""}</small></span><button class="add" data-inv="${E(x.slug)}">✏️ الدعوة دي بس</button></div>`).join(""):`<div class="tip">لسه مفيش دعوات بالتصميم ده.</div>`}catch(e){l.textContent="مقدرتش أحمّل الدعوات"}},0)}
   p.innerHTML=h;const fc=p.querySelector('[data-add="field"]');if(fc)fc.onclick=()=>{$("fieldChips").hidden=!$("fieldChips").hidden}}
 
 /* panel events */
-$("pan").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,e.target,true)});
+$("pan").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.type==="range"){const o=e.target.nextElementSibling;if(o&&o.classList.contains("rv"))o.textContent=rv(k,e.target.value)}setVal(k,e.target,true)});
 $("pan").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,e.target,false)});
 let lastSnapK="",lastSnapT=0;
 function setVal(k,inp,live){const v=inp.type==="checkbox"?inp.checked:inp.value,el=EL(),pg=PG(),s=S(),o=s.opener||(s.opener={});
   if(!(lastSnapK===k&&Date.now()-lastSnapT<1500))snap();lastSnapK=k;lastSnapT=Date.now();
-  const num=["size","w","x","y","r","op","sp","dl","lh","ls","rad"];
+  const num=["size","w","x","y","r","op","sp","dl","lh","ls","rad","gw"];
   if(TAB==="el"&&el){if(k==="hide")el.hide=v;else el[k]=num.includes(k)?+v:v}
   else if(TAB==="page"){if(k==="phide")pg.hide=v;else pg[k]=k==="ov"?+v:v}
   else if(TAB==="inv"){if(k==="name"){CUR.name=v;$("edName").textContent=v}else if(k==="category")CUR.category=v;else if(k==="tbg")s.theme.bg=v;else if(k==="tink")s.theme.ink=v;else if(k==="tfont")s.theme.font=v;
-    else if(k==="otype"){o.type=v;drawPanel()}else if(k==="ocolor")o.color=v;else if(k==="otc")o.tc=v;else if(k==="ss")o.ss=+v;else if(["vsound","noSeal","sealTxt","hint"].includes(k))o[k]=v;
+    else if(k==="otype"){o.type=v;drawPanel()}else if(k==="ocolor")o.color=v;else if(k==="otc")o.tc=v;else if(k==="ss")o.ss=+v;else if(["vsound","noSeal","sealTxt","hint","sealOn","plain","sf","sc","eng","hf"].includes(k))o[k]=v;else if(["sz","sx","sy","hz","hy"].includes(k))o[k]=+v;
+    else if(k.indexOf("smp_")===0){s.sample=s.sample||{};const sk=k.slice(4);if(v.trim())s.sample[sk]=v.trim();else delete s.sample[sk];drawCanvas()}else if(k==="waMsg")s.waMsg=v;
     else if(k==="tr")s.tr=v;else if(k==="tsp")s.tsp=+v;else if(k==="music")s.music=v;else if(k==="muBtn")s.muBtn=v}
   else if(TAB==="pub"&&k==="tpl")CUR.tpl=v;
   changed();if(TAB!=="pub"&&TAB!=="inv"||["tbg","tink","tfont"].includes(k))drawCanvas();if(!live&&TAB==="page")drawPages()}
@@ -172,11 +179,12 @@ $("pan").addEventListener("click",async e=>{const t=e.target,el=EL(),pg=PG(),s=S
   if(b=t.closest("[data-tg]")){snap();el[b.dataset.tg]=!el[b.dataset.tg];changed();drawCanvas();drawPanel();return}
   if(b=t.closest("[data-al]")){snap();el.align=b.dataset.al;changed();drawCanvas();drawPanel();return}
   if(b=t.closest("[data-k0]")){snap();delete el[b.dataset.k0];changed();drawCanvas();drawPanel();return}
-  if(b=t.closest("[data-clr]")){e.preventDefault();snap();el.media=[];changed();drawCanvas();drawPanel();return}
+  if(b=t.closest("[data-clr]")){e.preventDefault();snap();el[b.dataset.clr==="demo"?"demo":"media"]=[];changed();drawCanvas();drawPanel();return}
   if(b=t.closest("[data-z]")){snap();const z=b.dataset.z,els=pg.els,zs=els.map(x=>+x.z||1);if(z==="up")el.z=Math.max(...zs)+1;else if(z==="down"){el.z=Math.max(0,Math.min(...zs)-1)}else{el.x=50;el.y=50}changed();drawCanvas();drawPanel();return}
   if(b=t.closest("[data-inv]")){openInvite(b.dataset.inv);return}
   if(b=t.closest("[data-st]")){CUR.status=b.dataset.st;changed();drawPanel();return}
   if(b=t.closest("[data-copy]")){try{await navigator.clipboard.writeText(b.dataset.copy);toast("✅ اتنسخ")}catch(x){prompt("انسخي اللينك:",b.dataset.copy)}return}
+  if(b=t.closest("[data-cat]")){const a=b.dataset.cat;if(CAT)Object.assign(CAT,catVals());if(a==="up")pick("image/*",async f=>{const r=await img(f,1440);if(r){CAT.img=r.u;catDraw()}});else if(a==="auto")catAuto();else catSave(a==="on");return}
   if(b=t.closest("[data-up]")){const k=b.dataset.up;pick(b.dataset.acc,f=>upFor(k,f));return}
   if(b=t.closest("[data-do]")){const d=b.dataset.do;
     if(d==="dup"){snap();const c=clone(el);c.id=uid();c.y=Math.min(110,(+c.y||50)+6);pg.els.push(c);SEL=c.id;changed();drawCanvas();drawPanel()}
@@ -235,6 +243,7 @@ async function upFor(k,f){const s=S(),pg=PG(),el=EL(),o=s.opener||(s.opener={});
   else if(k==="oseal"){r=await img(f,700);if(!r)return;snap();o.seal=r.u}
   else if(k==="ovid"){r=await vid(f);if(!r)return;snap();o.video=r.u}
   else if(k==="rep"&&el){r=el.v?await vid(f):await img(f,1400);if(!r)return;snap();el.src=r.u}
+  else if(k==="gdemo"&&el){const isV=/^video/.test(f.type);r=isV?await vid(f):await img(f,1400);if(!r)return;snap();(el.demo=el.demo||[]).push({src:r.u,v:isV||undefined})}
   else if(k==="gal"&&el){const isV=/^video/.test(f.type);r=isV?await vid(f):await img(f,1400);if(!r)return;snap();(el.media=el.media||[]).push({src:r.u,v:isV||undefined})}
   else if(k==="mus"){/* no accept filter: on the iPhone "audio/*" opens the video library instead of Files */
     const ext=(f.name.split(".").pop()||"").toLowerCase(),AU={mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",wav:"audio/wav"};
@@ -242,6 +251,35 @@ async function upFor(k,f){const s=S(),pg=PG(),el=EL(),o=s.opener||(s.opener={});
     if(f.size>20e6){alert("الأغنية أكبر من ٢٠ ميجا");return}busy("بنرفع الأغنية…");try{const u=await upload("songs",{b:f,ct:AU[ext],ext:ext});busy();snap();s.music=u}catch(e){busy();alert("الأغنية ماترفعتش");return}}
   changed();drawCanvas();drawPanel()}
 
+/* ---------------- catalog card (designs.html) ---------------- */
+let CAT=null;
+async function catDraw(){const box=$("catBox");if(!box)return;if(!CAT||CAT._id!==CUR.id){try{CAT=Object.assign({},await rpc("admin_cd_cat_get",{p_id:CUR.id})||{},{_id:CUR.id})}catch(e){box.innerHTML='<div class="tip">مقدرتش أحمّل بيانات الكتالوج</div>';return}}
+  const c=CAT;box.innerHTML=`<div class="row"><label style="min-width:0;flex:1">${c.on?"✅ ظاهر في الكتالوج":"⛔ مش ظاهر في الكتالوج"}</label></div>
+  <div class="row"><label>الاسم</label><input id="cTitle" value="${E(c.title||CUR.name||"")}"></div>
+  <div class="row"><label>السعر (جنيه)</label><input id="cPrice" type="number" inputmode="numeric" value="${c.price||""}" placeholder="مثلا ٣٥٠"></div>
+  <div class="row"><label>وصف قصير</label><input id="cDesc" value="${E(c.desc||"")}" placeholder="ظرف نبيتي بختم دهبي…"></div>
+  <div class="row"><label>الترتيب</label><input id="cOrd" type="number" value="${c.ord==null||c.ord===999?"":c.ord}" placeholder="١ = أول واحد"></div>
+  <div class="row"><label style="min-width:0;flex:1">علامة «جديد»</label><input type="checkbox" id="cNew"${c.new?" checked":""} style="width:22px;height:22px;accent-color:#6d1f2f"></div>
+  <div class="h">صورة العرض</div>${c.img?`<img src="${E(c.img)}" alt="" style="display:block;width:38%;margin:4px auto;border-radius:16px;border:5px solid #222">`:'<div class="tip">لسه مفيش صورة، هتتاخد صورة الغلاف.</div>'}
+  <div class="grid2"><button class="add" data-cat="up">📷 رفع صورة</button><button class="add" data-cat="auto">✨ اعمليها تلقائي</button></div>
+  <div class="grid2" style="margin-top:8px"><button class="ib p" data-cat="on" style="padding:12px">${c.on?"💾 حفظ التعديلات":"🚀 نشر في الكتالوج"}</button>${c.on?'<button class="ib" data-cat="off" style="padding:12px">إلغاء النشر</button>':""}</div>
+  ${c.on?`<div class="tip">«شاهدي التصميم» بيفتح المعاينة، و«اختاري التصميم ده» بيفتح استوديو العميلة والدفع. <a href="${SITE}designs.html" target="_blank">افتحي الكتالوج</a></div>`:""}`}
+function catVals(){return{title:$("cTitle").value.trim(),price:$("cPrice").value,desc:$("cDesc").value.trim(),ord:$("cOrd").value,new:$("cNew").checked,img:CAT.img||""}}
+/* a 1:2 phone screen from the cover (or the first page) with the couple's letters, like the other cards */
+async function catAuto(){const s=S(),o=s.opener||{},pg=(s.pages||[]).find(p=>!p.hide)||{};const W=720,H=1440,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const load=u=>new Promise(r=>{if(!u)return r(null);const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+  const cover=(i)=>{const sc=Math.max(W/i.width,H/i.height),w=i.width*sc,h=i.height*sc;x.drawImage(i,(W-w)/2,(H-h)/2,w,h)};
+  x.fillStyle=o.img?(o.color||"#6d1f2f"):(pg.bgc||s.theme.bg||"#f7efe4");x.fillRect(0,0,W,H);
+  const bg=await load(o.img||(!pg.bgv&&pg.bg));if(bg)cover(bg);
+  if(o.type&&o.type!=="none"&&!o.noSeal){const sz=W*(+o.ss||30)/100*1.4,cx=W/2,cy=H/2,txt=F.tok(o.sealTxt==null?"{g1}&{b1}":o.sealTxt,SAMPLE);
+    const si=await load(o.seal);if(si)x.drawImage(si,cx-sz/2,cy-sz/2,sz,sz);else if(!o.plain){const g=x.createRadialGradient(cx-sz*.15,cy-sz*.2,4,cx,cy,sz/2);g.addColorStop(0,"#a8323f");g.addColorStop(1,"#6b1420");x.fillStyle=g;x.beginPath();x.arc(cx,cy,sz/2,0,7);x.fill()}
+    if(txt&&(!si||o.sealOn)){try{await document.fonts.load("700 40px '"+(o.sf||"Aref Ruqaa")+"'")}catch(e){}x.fillStyle=o.sc||"#f5e6c8";x.textAlign="center";x.textBaseline="middle";x.font="700 "+Math.round(sz*(+o.sz||30)/100)+"px '"+(o.sf||"Aref Ruqaa")+"',serif";x.fillText(txt,cx+sz*(+o.sx||0)/100,cy+sz*(+o.sy||0)/100)}}
+  let b=null;try{b=await new Promise(r=>c.toBlob(r,"image/webp",.86))}catch(e){alert("الصورة ماتعملتش: صورة الغلاف مش متاحة للرسم");return}
+  let ct="image/webp",ext="webp";if(!b||b.type!=="image/webp"){b=await new Promise(r=>c.toBlob(r,"image/jpeg",.88));ct="image/jpeg";ext="jpg"}
+  busy("بنرفع صورة العرض…");try{CAT.img=await upload("photos",{b,ct,ext});busy();catDraw()}catch(e){busy();alert("الصورة ماترفعتش")}}
+async function catSave(on){const v=Object.assign(catVals(),{on});if(on&&!(+v.price>0)){alert("اكتبي سعر التصميم");$("cPrice").focus();return}
+  busy("بنحفظ…");try{const r=await rpc("admin_cd_cat_save",{p_id:CUR.id,p_cat:v});CAT=Object.assign(r||{},{_id:CUR.id});busy();toast(on?"✅ ظاهر في الكتالوج":"اتشال من الكتالوج");catDraw()}
+  catch(e){busy();alert("ماتحفظش: "+(e.message||"جربي تاني"))}}
 /* ---------------- save / preview ---------------- */
 function thumbOf(){const s=S(),o=s.opener||{};if(o.img)return o.img;const p=s.pages.find(p=>p.bg&&!p.bgv);return p?p.bg:""}
 function askApply(n){return new Promise(res=>{const d=document.createElement("div");d.id="busy";

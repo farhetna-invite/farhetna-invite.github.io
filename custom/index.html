@@ -37,7 +37,9 @@ main.t-slide .pg.after{transform:translateX(-100%)}main.t-slide .pg.before{trans
 #cdOp.go{background:transparent!important;pointer-events:none}
 #cdSeal{position:absolute;left:50%;top:50%;width:var(--ss,30vmin);aspect-ratio:1;transform:translate(-50%,-50%);transition:transform .7s,opacity .7s;z-index:3;display:flex;align-items:center;justify-content:center;border-radius:50%;
   font:700 calc(var(--ss,30vmin)*.3)/1 'Aref Ruqaa','Pinyon Script',serif;color:#f5e6c8;background:radial-gradient(circle at 35% 30%,#a8323f,#6b1420 70%);box-shadow:0 6px 18px rgba(0,0,0,.35);animation:sl 2.2s ease-in-out infinite}
-#cdSeal img{width:100%;height:100%;object-fit:contain;border-radius:0}#cdSeal.img{background:none;box-shadow:none}
+#cdSeal img{width:100%;height:100%;object-fit:contain;border-radius:0}#cdSeal.img{background:none;box-shadow:none}#cdSeal.plain{background:none;box-shadow:none}
+#cdSeal .sl{position:relative;z-index:1;display:block;white-space:nowrap;line-height:1}#cdSeal.img .sl{position:absolute}
+#cdSeal .sl.eng{color:rgba(60,20,10,.55)!important;text-shadow:0 1px 0 rgba(255,240,210,.55),0 -1px 1px rgba(0,0,0,.45);mix-blend-mode:multiply}
 @keyframes sl{50%{transform:translate(-50%,-50%) scale(1.06)}}
 #cdOp.go #cdSeal{animation:none;transform:translate(-50%,-50%) scale(1.8) rotate(25deg);opacity:0}
 #cdTap{position:absolute;left:0;right:0;bottom:calc(16% + env(safe-area-inset-bottom));text-align:center;z-index:3;color:var(--ot,#fff);font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.5);transition:opacity .4s}
@@ -53,7 +55,7 @@ main.t-slide .pg.after{transform:translateX(-100%)}main.t-slide .pg.before{trans
 #cdErr{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#f6ece1;color:#6d1f2f;text-align:center;padding:20px;z-index:80;font-size:1.1rem}
 </style>
 <script src="../inv-data.js?v=8"></script>
-<script src="engine.js?v=rl1p"></script>
+<script src="engine.js?v=rl1q"></script>
 <style>
 #cdOp.royal .h{transition:transform 3.2s cubic-bezier(.46,.05,.28,1);inset:0;background:var(--oc) var(--oi) center/100% 100% no-repeat}
 #cdOp.royal .h b{display:none}#cdOp.royal .h1{clip-path:polygon(0 0,100% 0,50% 50.3%);--dy:-55%}
@@ -87,9 +89,9 @@ function load(){
 load().then(start,fail);
 
 function start(spec){
-  var d=F.data(raw),ctx={live:!!raw,lazy:true},pages=(spec.pages||[]).filter(function(p){return!p.hide}),M=document.getElementById("cdMain");
+  var d=F.data(raw,spec),ctx={live:!!raw,lazy:true},pages=(spec.pages||[]).filter(function(p){return!p.hide}),M=document.getElementById("cdMain");
   if(spec.opener&&spec.opener.type==="royal"){
- if(!raw){d.groom="فاروق";d.bride="صافي";d.groomEn="Farouk";d.brideEn="Safi";d.venue="فندق دوسيت ثاني";d.addr="القاهرة الجديدة";d.time="20:00";d.date="2027-11-23"}
+ if(!raw&&!(spec.sample&&spec.sample.groom)){d.groom="فاروق";d.bride="صافي";d.groomEn="Farouk";d.brideEn="Safi";d.venue="فندق دوسيت ثاني";d.addr="القاهرة الجديدة";d.time="20:00";d.date="2027-11-23"}
  pages=pages.filter(function(p){return !p.els.some(function(e){return e.t==="w"&&((e.k==="program"&&!d.program.length)||(e.k==="rsvp"&&d.hide.includes("rsvp"))||(e.k==="countdown"&&d.hide.includes("cd")))})})
  }
  if(!pages.length)return fail();
@@ -118,7 +120,7 @@ function start(spec){
   /* actions */
   M.addEventListener("click",function(e){var b=e.target.closest("[data-act]");if(!b)return;var a=b.dataset.act;
     if(a==="cal")F.cal(d,spec);else if(a==="map")F.mapGo(d);else if(a==="rsvp")F.rsvp(document.body,d,ctx);else if(a==="music")toggle();
-    else if(a==="wa"){var w=String(d.wa).replace(/\D/g,"");if(/^0/.test(w))w="2"+w;if(w)location.href="https://wa.me/"+w}});
+    else if(a==="wa"){if(!F.waGo(d,spec)&&!raw)alert("اكتبي رقم واتساب تجريبي في المحرر («بيانات المعاينة») عشان تجربي الزرار")}});
   /* music: the bride's choice from the studio wins, else the design's own */
   var mu=null,mus="";try{var fd=raw&&window.farhetnaData?window.farhetnaData("cst"):null;if(fd&&fd.music)mus=fd.music}catch(e){}
   if(!mus)mus=spec.music&&spec.music.indexOf("track:")===0?"../music-"+spec.music.slice(6)+".mp3":F.safeUrl(spec.music);
@@ -140,8 +142,12 @@ function start(spec){
     o.style.setProperty("--oc",op.color||"#6d1f2f");o.style.setProperty("--ot",op.tc||"#fff");if(op.img)o.style.setProperty("--oi","url('"+F.safeUrl(op.img)+"')");
     if(op.ss)o.style.setProperty("--ss",(+op.ss)+"vmin");
     var sealTxt=op.sealTxt!=null?F.tok(op.sealTxt,d):F.tok("{g1}&{b1}",d);
-    var seal=ty==="none"||ty==="video"||op.noSeal?"":(op.seal?'<div id="cdSeal" class="img"><img src="'+F.esc(F.safeUrl(op.seal))+'" alt=""></div>':'<div id="cdSeal">'+F.esc(sealTxt)+'</div>');
-    o.innerHTML='<div class="h h1"><b></b></div><div class="h h2"><b></b></div>'+seal+'<div id="cdTap">'+F.esc(F.tok(op.hint||"اضغطي لفتح الدعوة 🤍",d))+'</div>';
+    /* the couple's letters: on the round seal, on an uploaded seal picture, or straight on the cover (no circle) */
+    var ls="";if(op.sf)ls+="font-family:'"+F.esc(op.sf)+"',serif;";if(op.sc)ls+="color:"+F.esc(op.sc)+";";if(op.sz)ls+="font-size:calc(var(--ss,30vmin)*"+(+op.sz/100)+");";if(op.sx||op.sy)ls+="transform:translate("+(+op.sx||0)+"%,"+(+op.sy||0)+"%);";
+    var lt=sealTxt?'<b class="sl'+(op.eng?" eng":"")+'" style="'+ls+'">'+F.esc(sealTxt)+'</b>':"";
+    var seal=ty==="none"||ty==="video"||op.noSeal?"":(op.seal?'<div id="cdSeal" class="img"><img src="'+F.esc(F.safeUrl(op.seal))+'" alt="">'+(op.sealOn?lt:"")+'</div>':'<div id="cdSeal"'+(op.plain?' class="plain"':"")+'>'+lt+'</div>');
+    var hs="";if(op.hy!=null&&op.hy!=="")hs+="bottom:auto;top:"+(+op.hy)+"%;";if(op.hz)hs+="font-size:"+(+op.hz)+"px;";if(op.hf)hs+="font-family:'"+F.esc(op.hf)+"',sans-serif;";
+    o.innerHTML='<div class="h h1"><b></b></div><div class="h h2"><b></b></div>'+seal+'<div id="cdTap" style="'+hs+'">'+F.esc(F.tok(op.hint||"اضغطي لفتح الدعوة 🤍",d))+'</div>';
     if(ty==="royal")o.insertAdjacentHTML("afterbegin",'<div class="h h3"></div><div class="h h4"></div><div class="h h5"></div>');document.body.appendChild(o);
     o.addEventListener("click",function go(){o.removeEventListener("click",go);
       if(ty==="video"&&F.safeUrl(op.video)){var w=document.createElement("div");w.id="cdVid";w.innerHTML='<video playsinline preload="auto"></video><button type="button">تخطي ›</button>';document.body.appendChild(w);

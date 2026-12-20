@@ -184,7 +184,7 @@ const SB_TPL=["sbg","sbb","ssg","ssb"];const isSb=k=>SB_TPL.includes(k);const RB
 Object.keys(SIG).forEach(k=>TPL[k]={name:SIG[k].name,opener:"ext",pals:SIG_PALS[k]});
 /* designs made in the dashboard studio (folder custom/, key "x"+6): registered like a Signature design so the order, edit, preview and payment paths stay the same */
 const CD_RE=/^x[a-z0-9]{6}$/;
-function cdReg(k,info){if(!CD_RE.test(k||""))return false;info=info||{};const o=SIG[k]||{};SIG[k]={dir:"custom",name:info.name||o.name||"تصميم خاص",th:info.thumb||o.th||"",cd:1};
+function cdReg(k,info){if(!CD_RE.test(k||""))return false;info=info||{};const o=SIG[k]||{};SIG[k]={dir:"custom",name:info.name||o.name||"تصميم خاص",th:info.thumb||o.th||"",cd:1,price:o.price};
   TPL[k]={name:SIG[k].name,opener:"ext",pals:SIG_PALS.vlt};if(info.category==="birthday"&&!BD_TPL.includes(k)){BD_TPL.push(k);KID_TPL.push(k)}if(!CFG.premium.includes(k))CFG.premium.push(k);return true}
 const SIG_ALBUM=["vlt","yqt","olg","bbl","ilr","bhy","bgd","sgm","ilt","tsn","azl","gdc","sga","bsw"];
 const HIDDEN_TPL=["classic","modern","islamic","floral"];let state={tpl:"brd",pal:0,music:"box"};
@@ -256,6 +256,7 @@ function mkTpl(k,first){
   const url="https://fjoyqftndulavcjcxaya.supabase.co/rest/v1/rpc/",key="sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui";
   const rpc=(f,b)=>fetch(url+f,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(r=>r.ok?r.json():null).catch(()=>null);
   const m=location.hash.match(/[#&]cd=(x[a-z0-9]{6})/);
+  rpc("list_catalog_designs").then(l=>{(l||[]).forEach(x=>{if(x.price){cdReg(x.id,{name:x.name,thumb:x.img});SIG[x.id].price=x.price}});try{drawBuilder()}catch(e){}});
   rpc("list_custom_designs").then(l=>{(l||[]).slice().reverse().forEach(x=>{if(document.querySelector('.tpl[data-k="'+x.id+'"]'))return;cdReg(x.id,x);mkTpl(x.id,true)});
     if(CD_RE.test(state.tpl)&&!document.querySelector('.tpl[data-k="'+state.tpl+'"]')){rpc("custom_design_info",{p_id:state.tpl}).then(x=>{if(x){cdReg(x.id,x);mkTpl(x.id,true);drawBuilder()}})}
     if(m)rpc("custom_design_info",{p_id:m[1]}).then(x=>{if(!x)return;cdReg(x.id,x);let b=document.querySelector('.tpl[data-k="'+x.id+'"]');if(!b)b=mkTpl(x.id,true);
@@ -1279,7 +1280,8 @@ function setMode(code){useCode=code;$("orderBox").hidden=code;$("codeBox").hidde
 $("haveCode").onclick=()=>setMode(true);$("noCode").onclick=()=>setMode(false);
 /* outside Egypt: the abroad price (charged in EGP) */
 if(window.FG&&FG.abroad){CFG.price=FG.label("basic");CFG.pricePremium=FG.label("premium");}
-function priceOf(o){if(o.tpl==="ssg"||o.tpl==="ssb")return window.FG&&FG.abroad?FG.label("sebouStory"):"١٩٩ جنيه";if(isRb(o.tpl))return window.FG&&FG.abroad?FG.label("milestone"):"٢٤٩ جنيه";if(isKid(o.tpl))return window.FG&&FG.abroad?FG.label("birthday"):"١٤٩ جنيه";return CFG.premium.includes(o.tpl)?CFG.pricePremium:CFG.price;}
+function priceOf(o){if(o.tpl==="ssg"||o.tpl==="ssb")return window.FG&&FG.abroad?FG.label("sebouStory"):"١٩٩ جنيه";if(isRb(o.tpl))return window.FG&&FG.abroad?FG.label("milestone"):"٢٤٩ جنيه";if(isKid(o.tpl))return window.FG&&FG.abroad?FG.label("birthday"):"١٤٩ جنيه";const cp=SIG[o.tpl]&&SIG[o.tpl].price;if(cp&&!(window.FG&&FG.abroad))return String(cp).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])+" جنيه";/* a catalog design shows the price set for it in the admin */
+  return CFG.premium.includes(o.tpl)?CFG.pricePremium:CFG.price;}
 $("linkBtn").onclick=()=>{const o=collect();
   if(!o.groom||(!o.bride&&!/اختياري/.test(($("lBride")||{}).textContent||""))){toast("اكتبي اسم العريس والعروسة الأول");return;}
   if(!o.date){toast("اختاري تاريخ المناسبة الأول 📅");$("date").scrollIntoView({behavior:"smooth",block:"center"});return;}
