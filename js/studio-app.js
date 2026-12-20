@@ -665,7 +665,7 @@ function shrinkPhoto(f,m){return new Promise((res,rej)=>{const r=new FileReader(
   c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.8));};im.src=r.result;};r.readAsDataURL(f);});}
 $("bHeroIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("bHeroTxt").textContent="بتتجهز…";try{PH.hero=await shrinkPhoto(f,1400);}catch(err){toast("الصورة دي مش شغالة، جربي واحدة تانية");}drawPhotos();e.target.value="";};
 $("bAlbIn").onchange=async e=>{const fs=[...e.target.files].slice(0,4-PH.album.length);if(!fs.length){toast("الألبوم بياخد ٤ صور بس");return;}
-  $("bAlbTxt").textContent="بتتجهز…";for(const f of fs){try{PH.album.push(await shrinkPhoto(f,1100));}catch(err){}}drawPhotos();e.target.value="";};
+  $("bAlbTxt").textContent="بتتجهز…";let failed=0;for(const f of fs){try{PH.album.push(await shrinkPhoto(f,1100));}catch(err){failed++}}drawPhotos();if(failed)toast("تعذّر تجهيز "+failed+" من الصور. جرّبي رفعها بصيغة JPG");e.target.value="";};
 async function uploadPhotos(slug){
   const up=async(u,i)=>{if(!u||/^http/.test(u))return u;const b=await (await fetch(u)).blob();const path=`${slug}/${Date.now()}-${i}.jpg`;
     const r=await SB.storage.from("photos").upload(path,b,{contentType:"image/jpeg",upsert:false});if(r.error)throw new Error("photo");return SB.storage.from("photos").getPublicUrl(path).data.publicUrl;};
@@ -914,10 +914,19 @@ const DRESSN={"#9db39b":"sage","#e8b4b8":"blush","#c3b1e1":"lavender","#a7c7e7":
 function olBrush(c){return `<svg viewBox="0 0 150 34" aria-hidden="true"><path d="M6 20 C20 8,40 6,70 9 S120 6,144 13 C146 18,140 24,128 25 S80 30,50 28 S12 30,6 24Z" fill="${c}"/><path d="M14 14 C40 10,90 10,138 14" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/><path d="M20 24 C60 26,100 24,132 21" stroke="rgba(0,0,0,.08)" stroke-width="2" fill="none"/></svg>`;}
 function renderOlv(o){
   const target=cairoTime(o.date,o.time),tz={timeZone:"Africa/Cairo"};
-  const B=(o.brideEn||"").trim()||o.bride||"",G=(o.groomEn||"").trim()||o.groom||"";
+  function fullName(main,en){
+    main=(main||"").trim(); en=(en||"").trim();
+    return main.split(/\s+/).length>en.split(/\s+/).length?main:en||main;
+  }
+  const B=fullName(o.bride,o.brideEn),G=fullName(o.groom,o.groomEn);
   const dd=target.toLocaleDateString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",...tz}).replace(/\//g," · ");
   ["olCtx","olCtx2"].forEach(id=>{const r=$(id);r.querySelector('[data-k="b"]').textContent=B;r.querySelector('[data-k="g"]').textContent=G;r.querySelector('[data-k="d"]').textContent=dd;
-    r.querySelectorAll(".ol-scr[data-k]").forEach(e=>e.style.fontSize=(Math.max(B.length,G.length)>9?2.2:2.8)+"rem");});
+    r.querySelectorAll(".ol-scr[data-k]").forEach(e=>{
+      const ar=/[\u0600-\u06ff]/.test(e.textContent);
+      e.dir="auto";e.style.fontFamily=ar?"Amiri,serif":"";
+      e.style.lineHeight=ar?"1.3":"";
+      e.style.fontSize=ar?"min(2rem,7vw,"+(100/Math.max(1,e.textContent.length))+"vw)":(Math.max(B.length,G.length)>9?2.2:2.8)+"rem";
+    });});
   $("olIntro").textContent="We are delighted to share with you the most important day of our lives. It would mean the world to us to celebrate it surrounded by the people we love.";
   $("olIntroAr").textContent=(o.intro||"").trim()||"يسعدنا أن نشارككم أجمل أيام عمرنا، ووجودكم معانا هو اللي هيكمّل فرحتنا";
   $("olMn").textContent=target.toLocaleDateString("en-US",{month:"long",year:"numeric",...tz}).toUpperCase();
@@ -945,7 +954,15 @@ function renderOlv(o){
     if(!nm){$("olErr").textContent="Please write your name · اكتب اسمك";return;}if(!sel){$("olErr").textContent="Please choose · اختار ردك";return;}
     let t=sel.dataset.v==="yes"?`Hello 🤍 أنا ${nm}، بأكد حضوري فرح ${B} & ${G} إن شاء الله`:`Hello 🤍 أنا ${nm}، للأسف مش هقدر أحضر فرح ${B} & ${G}، ألف مبروك`;
     const m=$("olMsg").value.trim();if(m)t+="\n\n"+m;window.open(`https://wa.me/${wa}?text=`+encodeURIComponent(t),"_blank");$("olErr").textContent="WhatsApp opened ♡ اضغط إرسال هناك";};
-  $("olEnd").style.backgroundImage=`url("${user[0]||OA.p1}")`;$("olSign").textContent=`${B} & ${G}`;
+  let fourth=$("olP4");
+  if(!fourth&&user.length>4){
+    const wrap=document.createElement("div");wrap.className="ol-ph";wrap.dataset.px="";wrap.style.height="72vh";
+    fourth=document.createElement("div");fourth.id="olP4";fourth.className="im";wrap.appendChild(fourth);$("olRsvpSec").before(wrap);
+  }
+  if(fourth){fourth.parentNode.style.display=user.length>4?"":"none";fourth.style.backgroundImage=user.length>4?`url("${user[3]}")`:"";}
+  $("olEnd").style.backgroundImage=`url("${user[4]||user[3]||user[0]||OA.p1}")`;
+  const sign=$("olSign");sign.textContent=`${B} & ${G}`;sign.dir="auto";
+  sign.style.fontSize=sign.textContent.length>17?"min(2rem,6vw)":"";
   clearInterval(oTimer);const tick=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));$("olD").textContent=Math.floor(s/86400);s%=86400;$("olH").textContent=String(Math.floor(s/3600)).padStart(2,"0");s%=3600;$("olM").textContent=String(Math.floor(s/60)).padStart(2,"0");$("olS").textContent=String(s%60).padStart(2,"0");};
   tick();oTimer=setInterval(tick,1000);
   olTears();document.querySelectorAll("#olv .ol-sec,#olVenIm").forEach(p=>p.classList.remove("in"));$("opOlv").classList.remove("ol-in");
