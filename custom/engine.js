@@ -66,10 +66,15 @@ var CSS=`
 .cd-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;border-radius:999px;padding:.6em 1.2em;border:1.5px solid currentColor;background:var(--wb,transparent);color:inherit;font:inherit;cursor:pointer;text-decoration:none;width:100%;box-sizing:border-box}
 .cd-cd{display:flex;gap:3%;justify-content:center;direction:ltr}.cd-cd div{flex:1;border:1px solid currentColor;border-radius:.6em;padding:.4em 0;text-align:center;background:var(--wb,transparent)}.cd-cd b{display:block;font-size:1.5em;line-height:1.1}.cd-cd small{font-size:.6em;opacity:.85}
 .cd-dress{display:flex;gap:.5em;justify-content:center;flex-wrap:wrap}.cd-dress i{width:1.6em;height:1.6em;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.cd-prog div{display:flex;gap:.8em;justify-content:center;padding:.25em 0;border-bottom:1px dashed currentColor}.cd-prog div:last-child{border:0}.cd-prog b{min-width:3.4em}
 .cd-gal{display:flex;gap:3%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.cd-gal::-webkit-scrollbar{display:none}
 .cd-gal>*{flex:0 0 78%;aspect-ratio:3/4;object-fit:cover;border-radius:.6em;scroll-snap-align:center;background:rgba(0,0,0,.08)}
 .cd-photo{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--rad,0);display:block}
+.cd-prog{display:grid;grid-template-columns:max-content 1fr;column-gap:1.2em}
+.cd-prog>div{display:contents}
+.cd-prog b,.cd-prog span{padding:.45em 0;border-bottom:1px dashed currentColor;border-bottom-color:color-mix(in srgb,currentColor 45%,transparent)}
+.cd-prog b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd-prog span{text-align:left;overflow-wrap:anywhere}
+.cd-prog>div:last-child b,.cd-prog>div:last-child span{border-bottom:0}
 .cd-hide{display:none!important}
 @keyframes cdfade{from{opacity:0}}
 @keyframes cdup{from{opacity:0;transform:translateY(30%)}}
