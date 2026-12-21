@@ -79,12 +79,15 @@ function stageRect(){const s=$("cv").querySelector(".cd-stage");return s.getBoun
 $("cv").addEventListener("pointerdown",e=>{const n=e.target.closest(".cd-el");ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptr.size===1){if(!n){SEL=null;mark();if(TAB==="el"){TAB="add";drawTabs();drawPanel()}return}
     if(SEL!==n.dataset.eid){SEL=n.dataset.eid;TAB="el";mark();drawTabs();drawPanel()}
-    const el=EL();if(!el)return;try{$("cv").setPointerCapture(e.pointerId)}catch(x){}const r=stageRect();G={m:"drag",el:el,n:n,r:r,sx:e.clientX,sy:e.clientY,x0:el.x,y0:el.y,snapped:0}}
+    const el=EL();if(!el||el.lock)return;try{$("cv").setPointerCapture(e.pointerId)}catch(x){}const r=stageRect();
+    const mates=el.g?(PG().els||[]).filter(x=>x.g===el.g&&x.id!==el.id&&!x.lock).map(x=>({el:x,x0:+x.x||50,y0:+x.y||50,n:$("cv").querySelector('.cd-el[data-eid="'+x.id+'"]')})):[];
+    G={m:"drag",el:el,n:n,r:r,sx:e.clientX,sy:e.clientY,x0:el.x,y0:el.y,snapped:0,mates:mates}}
   else if(ptr.size===2&&EL()){const el=EL(),[a,b]=[...ptr.values()];G={m:"pinch",el:el,n:$("cv").querySelector('.cd-el[data-eid="'+el.id+'"]'),d0:Math.hypot(b.x-a.x,b.y-a.y),a0:Math.atan2(b.y-a.y,b.x-a.x),w0:+el.w||60,s0:+el.size||5,r0:+el.r||0}}});
 $("cv").addEventListener("pointermove",e=>{if(!ptr.has(e.pointerId)||!G)return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(G.m==="drag"){if(!G.snapped){G.snapped=1;snap()}let x=G.x0+(e.clientX-G.sx)/G.r.width*100,y=G.y0+(e.clientY-G.sy)/G.r.height*100;
     guides(Math.abs(x-50)<1.5,Math.abs(y-50)<1.2);if(Math.abs(x-50)<1.5)x=50;if(Math.abs(y-50)<1.2)y=50;
-    G.el.x=Math.round(Math.max(-20,Math.min(120,x))*10)/10;G.el.y=Math.round(Math.max(-20,Math.min(120,y))*10)/10;G.n.style.left=G.el.x+"%";G.n.style.top=G.el.y+"%"}
+    G.el.x=Math.round(Math.max(-20,Math.min(120,x))*10)/10;G.el.y=Math.round(Math.max(-20,Math.min(120,y))*10)/10;G.n.style.left=G.el.x+"%";G.n.style.top=G.el.y+"%";
+    /* the rest of the group moves with it */(G.mates||[]).forEach(m=>{m.el.x=Math.round((m.x0+G.el.x-G.x0)*10)/10;m.el.y=Math.round((m.y0+G.el.y-G.y0)*10)/10;if(m.n){m.n.style.left=m.el.x+"%";m.n.style.top=m.el.y+"%"}})}
   else if(G.m==="pinch"&&ptr.size>=2){if(!G.snapped){G.snapped=1;snap()}const[a,b]=[...ptr.values()],k=Math.hypot(b.x-a.x,b.y-a.y)/G.d0;let r=G.r0+(Math.atan2(b.y-a.y,b.x-a.x)-G.a0)*180/Math.PI;
     r=Math.round(r);if(Math.abs(r%90)<4)r=Math.round(r/90)*90;G.el.w=Math.round(Math.max(4,Math.min(160,G.w0*k))*10)/10;G.el.size=Math.round(Math.max(1,Math.min(40,G.s0*k))*10)/10;G.el.r=r;
     if(G.n){G.n.style.width=G.el.w+"%";G.n.style.setProperty("--r",r+"deg");const i=G.n.querySelector(".in");if(i)i.style.fontSize=G.el.size+"cqw"}}},{passive:true});
@@ -93,7 +96,7 @@ $("cv").addEventListener("pointerup",end);$("cv").addEventListener("pointercance
 function guides(v,h){const cv=$("cv");cv.querySelectorAll(".guide").forEach(g=>g.remove());if(v)cv.insertAdjacentHTML("beforeend",'<div class="guide" style="left:50%;top:0;bottom:0;width:1px"></div>');if(h)cv.insertAdjacentHTML("beforeend",'<div class="guide" style="top:50%;left:0;right:0;height:1px"></div>')}
 
 /* ---------------- panels ---------------- */
-const TABS=[["add","➕ إضافة"],["el","✏️ العنصر"],["page","📄 الصفحة"],["inv","💌 الدعوة"],["pub","🚀 نشر"]];
+const TABS=[["add","➕ إضافة"],["el","✏️ العنصر"],["lay","🧱 طبقات"],["page","📄 الصفحة"],["inv","💌 الدعوة"],["pub","🚀 نشر"]];
 function drawTabs(){$("tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===TAB?"on":""}"${t[0]==="el"&&!EL()?" disabled style='opacity:.4'":""}>${t[1]}</button>`).join("")}
 $("tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(!b||b.disabled)return;const sh=$("sheet");if(b.dataset.t===TAB){sh.classList.toggle("min");size();return}sh.classList.remove("min");TAB=b.dataset.t;setTimeout(size,0);drawTabs();drawPanel();$("pan").scrollTop=0};
 const opt=(arr,v)=>arr.map(a=>`<option value="${E(a[0])}"${String(a[0])===String(v)?" selected":""}>${E(a[1])}</option>`).join("");
@@ -104,7 +107,7 @@ const chk=(k,lab,v)=>`<div class="row"><label style="min-width:0;flex:1">${lab}<
 const up=(k,lab,acc)=>`<button type="button" class="add" data-up="${k}" data-acc="${acc}" style="width:100%;margin:4px 0">${lab}</button>`;
 const fontSel=(k,v,def)=>`<div class="row"><label>الخط</label><select data-k="${k}">${def?'<option value="">'+def+'</option>':""}${F.FONTS.map(f=>`<option value="${f}"${f===v?" selected":""} style="font-family:'${f}'">${f}</option>`).join("")}</select></div>`;
 function drawPanel(){const p=$("pan"),el=EL(),pg=PG(),s=S();let h="";
-  if(TAB==="add"){h=`<div class="h" style="margin-top:0">نص</div><div class="grid2"><button data-add="text">🔤 نص جديد</button><button data-add="field">👰 من بيانات العروسين</button></div>
+  if(TAB==="add"){const LIB=libGet();h=(LIB.length?`<div class="h" style="margin-top:0">📚 من المكتبة</div><div class="grid2">${LIB.map((l,i)=>`<button data-libadd="${i}">${E(l.n)}</button>`).join("")}</div><div class="tip"><a href="#" data-libdel="1">إدارة المكتبة</a></div>`:"")+`<div class="h"${LIB.length?"":' style="margin-top:0"'}>نص</div><div class="grid2"><button data-add="text">🔤 نص جديد</button><button data-add="field">👰 من بيانات العروسين</button></div>
     <div class="chips" id="fieldChips" hidden>${F.FIELDS.map(f=>`<button data-fld="${f[0]}">${f[1]}</button>`).join("")}</div>
     <div class="h">صور وعناصر</div><div class="grid2"><button data-add="img">🖼️ صورة / PNG شفافة</button><button data-add="vid">🎬 فيديو صغير</button></div>
     <div class="h">خصائص تفاعلية</div><div class="chips">${F.WIDGETS.map(w=>`<button data-w="${w[0]}">${w[1]}</button>`).join("")}</div>
@@ -128,6 +131,18 @@ function drawPanel(){const p=$("pan"),el=EL(),pg=PG(),s=S();let h="";
         `<div class="tip">💡 جربيها في «▶ معاينة». المحرر بيعرض كل العناصر عشان تعدّلي براحتك.</div>`}
     h+=chk("hide","إخفاء العنصر ده (من غير ما يتمسح)",el.hide);
     h+=`<div class="grid2" style="margin-top:8px"><button data-do="dup">📄 تكرار</button><button data-do="del" class="danger">🗑 حذف</button></div>`}
+  else if(TAB==="lay"){const els=(pg.els||[]).slice().sort((a,b)=>(+b.z||1)-(+a.z||1)),mx=Math.max(4,...els.map(x=>(+x.dl||0)+(+x.sp||.9)+.2));
+    const nm=x=>x.t==="text"?String(x.txt||"").replace(/\s+/g," ").slice(0,16)||"نص":x.t==="img"?(x.v?"🎬 فيديو":"🖼️ صورة"):("🧩 "+(((F.WIDGETS.find(w=>w[0]===x.k)||[])[1])||x.k));
+    const ib='style="border:1px solid #ead9d2;background:#fff;border-radius:9px;padding:5px 7px;font-size:.8rem;min-width:30px"';
+    h=`<div class="h" style="margin-top:0">الطبقات (اللي فوق في القايمة فوق في الصفحة)</div>`+(els.length?els.map((x,i)=>{const on=x.id===SEL,gc=x.g?"hsl("+(parseInt(String(x.g).slice(-4),36)%360)+",55%,45%)":"";
+      return `<div data-ly="${E(x.id)}" style="border:1.5px solid ${on?"#6d1f2f":"#f0e4dd"};border-radius:12px;padding:6px 8px;margin:6px 0;background:${on?"#fbf3f0":"#fff"}">
+        <div style="display:flex;align-items:center;gap:4px"><input type="checkbox" data-lpick="${E(x.id)}" style="width:20px;height:20px;accent-color:#6d1f2f"><b data-lsel="${E(x.id)}" style="flex:1;font-size:.85rem;opacity:${x.hide?.45:1};overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${x.g?`<span style="color:${gc}">🔗</span> `:""}${E(nm(x))}</b>
+        <button ${ib} data-lz="up" data-id="${E(x.id)}"${i===0?" disabled":""}>⬆</button><button ${ib} data-lz="down" data-id="${E(x.id)}"${i===els.length-1?" disabled":""}>⬇</button><button ${ib} data-lt="hide" data-id="${E(x.id)}">${x.hide?"🙈":"👁"}</button><button ${ib} data-lt="lock" data-id="${E(x.id)}">${x.lock?"🔒":"🔓"}</button><button ${ib} data-lt="dup" data-id="${E(x.id)}">📄</button></div>
+        <div style="display:flex;align-items:center;gap:4px;margin-top:5px;font-size:.75rem;color:#7d6468"><span style="min-width:40px">⏱ ${(+x.dl||0).toFixed(1)}ث</span>
+          <div style="flex:1;height:12px;background:#f4ebe7;border-radius:6px;position:relative"><i style="position:absolute;top:0;bottom:0;right:${((+x.dl||0)/mx*100).toFixed(1)}%;width:${(Math.max(.15,x.anim&&x.anim!=="none"?(+x.sp||.9):.15)/mx*100).toFixed(1)}%;background:${x.hold?"#c9a96e":"#6d1f2f"};border-radius:6px"></i></div>
+          <button ${ib} data-lsh="-1" data-id="${E(x.id)}">−</button><button ${ib} data-lsh="1" data-id="${E(x.id)}">＋</button></div></div>`}).join(""):'<div class="tip">مفيش عناصر في الصفحة دي</div>')+
+      `<div class="tip">⏱ الخط ده هو وقت ظهور كل عنصر. − و＋ بيقدّموا أو يأخّروا ظهوره ربع ثانية. الدهبي = بيستنى ضغطة. السرعة ونوع الحركة من «✏️ العنصر».</div>
+      <div class="h">اللي متعلم عليهم ☑</div><div class="grid2"><button data-lg="group">🔗 تجميع</button><button data-lg="ungroup">✂️ فك التجميع</button><button data-lg="seq">🎬 يظهروا ورا بعض</button><button data-lg="lib">📚 حفظ في المكتبة</button></div>`}
   else if(TAB==="page"){h=`<div class="h" style="margin-top:0">خلفية الصفحة ${F.ar(P+1)}</div><div class="grid2"><button data-up="bg" data-acc="image/*">🖼️ صورة خلفية</button><button data-up="bgv" data-acc="video/*">🎬 فيديو خلفية</button></div>`+
       (pg.bg?`<div class="row"><span class="tip" style="flex:1;margin:0">${pg.bgv?"فيديو":"صورة"} ✓</span><button class="add" data-do="nobg">شيلي الخلفية</button></div>`:"")+col("bgc","لون الخلفية",pg.bgc||s.theme.bg)+col("ovc","لون التظليل",pg.ovc||"#000000")+rng("ov","تظليل فوق الخلفية",pg.ov||0,0,.8,.05)+
       `<div class="h">✨ مؤثرات على الصفحة</div><div class="row"><label>المؤثر</label><select data-k="fx">${opt([["none","بدون"],["petals","ورد بيقع"],["hearts","قلوب"],["spark","لمعان"],["snow","ثلج"],["img","صورة من عندي (PNG)"]],pg.fx||"none")}</select></div>`+
@@ -180,7 +195,25 @@ function setVal(k,inp,live){const v=inp.type==="checkbox"?inp.checked:inp.value,
     else if(k==="tr")s.tr=v;else if(k==="tsp")s.tsp=+v;else if(k==="music")s.music=v;else if(k==="muBtn")s.muBtn=v}
   else if(TAB==="pub"&&k==="tpl")CUR.tpl=v;
   changed();if(TAB!=="pub"&&TAB!=="inv"||["tbg","tink","tfont"].includes(k))drawCanvas();if(!live&&TAB==="page")drawPages()}
+/* saved pieces (a gift box with its message, a seal that reveals the date…) reused in any design on this phone */
+function libGet(){try{return JSON.parse(localStorage.getItem("cd_lib")||"[]")}catch(e){return[]}}
+function libPut(a){try{localStorage.setItem("cd_lib",JSON.stringify(a));return true}catch(e){alert("المكتبة مليانة، امسحي حاجة منها");return false}}
 $("pan").addEventListener("click",async e=>{const t=e.target,el=EL(),pg=PG(),s=S();let b;
+  if(b=t.closest("[data-libadd]")){const it=libGet()[+b.dataset.libadd];if(!it)return;snap();const map={},g=it.els.length>1?uid():null,z=Math.max(1,...(pg.els||[]).map(x=>+x.z||1));
+    const add=it.els.map((x,i)=>{const c=clone(x);map[x.id]=c.id=uid();c.z=z+1+i;if(g)c.g=g;else delete c.g;return c});add.forEach(c=>{if(c.tapShow)c.tapShow=c.tapShow.map(id=>map[id]).filter(Boolean)});
+    pg.els=(pg.els||[]).concat(add);SEL=add[0].id;TAB="lay";changed();draw();toast("✅ اتضاف");return}
+  if(b=t.closest("[data-libdel]")){e.preventDefault();const L=libGet();const n=prompt("اكتبي رقم اللي عايزة تمسحيه:\n"+L.map((l,i)=>(i+1)+". "+l.n).join("\n"));const i=+n-1;if(L[i]&&confirm("تمسحي «"+L[i].n+"» من المكتبة؟")){L.splice(i,1);libPut(L);drawPanel()}return}
+  if(TAB==="lay"){const byId=id=>(pg.els||[]).find(x=>x.id===id),picked=()=>[...$("pan").querySelectorAll("[data-lpick]:checked")].map(i=>byId(i.dataset.lpick)).filter(Boolean);
+    if(b=t.closest("[data-lsel]")){SEL=b.dataset.lsel;mark();drawPanel();return}
+    if(b=t.closest("[data-lz]")){const els=(pg.els||[]).slice().sort((a,c)=>(+c.z||1)-(+a.z||1));els.forEach((x,i)=>x.z=els.length-i);const i=els.findIndex(x=>x.id===b.dataset.id),j=b.dataset.lz==="up"?i-1:i+1;if(j<0||j>=els.length)return;snap();const tz=els[i].z;els[i].z=els[j].z;els[j].z=tz;changed();drawCanvas();drawPanel();return}
+    if(b=t.closest("[data-lt]")){const x=byId(b.dataset.id);if(!x)return;snap();const a=b.dataset.lt;if(a==="hide")x.hide=!x.hide;else if(a==="lock")x.lock=!x.lock;else{const c=clone(x);c.id=uid();c.y=Math.min(110,(+c.y||50)+6);c.z=Math.max(1,...pg.els.map(q=>+q.z||1))+1;pg.els.push(c);SEL=c.id}changed();drawCanvas();drawPanel();return}
+    if(b=t.closest("[data-lsh]")){const x=byId(b.dataset.id);if(!x)return;snap();x.dl=Math.max(0,Math.round(((+x.dl||0)+(+b.dataset.lsh)*.25)*100)/100);changed();drawPanel();return}
+    if(b=t.closest("[data-lg]")){const a=b.dataset.lg,P2=picked();if(!P2.length){toast("علّمي ☑ على العناصر الأول");return}
+      if(a==="lib"){const n=prompt("اسم للحاجة دي في المكتبة (زي: صندوق هدية):");if(!n)return;const ids=new Set(P2.map(x=>x.id));const els2=P2.map(x=>{const c=clone(x);if(c.tapShow)c.tapShow=c.tapShow.filter(id=>ids.has(id));return c});const L=libGet();L.push({n:n.slice(0,30),els:els2});if(libPut(L))toast("✅ اتحفظت في المكتبة، هتلاقيها في «➕ إضافة»");return}
+      snap();if(a==="group"){if(P2.length<2){toast("علّمي عنصرين أو أكتر");return}const g=uid();P2.forEach(x=>x.g=g);toast("🔗 اتجمعوا، اسحبي أي واحد فيهم يتحركوا مع بعض")}
+      else if(a==="ungroup")P2.forEach(x=>delete x.g);
+      else if(a==="seq"){P2.sort((x,y)=>(+x.y||50)-(+y.y||50));let t0=Math.min(...P2.map(x=>+x.dl||0));P2.forEach(x=>{if(!x.anim||x.anim==="none")x.anim="up";x.dl=Math.round(t0*100)/100;t0+=(+x.sp||.9)*.6});toast("🎬 هيظهروا واحد ورا التاني")}
+      changed();drawCanvas();drawPanel();return}}
   if(b=t.closest("[data-add]")){const a=b.dataset.add;if(a==="field")return;if(a==="text")addEl(T("اكتبي هنا",50,{size:6}));else if(a==="img")pick("image/*",f=>addMedia(f,false));else if(a==="vid")pick("video/*",f=>addMedia(f,true));return}
   if(b=t.closest("[data-fld]")){addEl(T("{"+b.dataset.fld+"}",50,{size:6}));return}
   if(b=t.closest("[data-w]")){addEl(W(b.dataset.w,50,b.dataset.w==="gallery"||b.dataset.w==="photo"?{w:84}:{}));return}
