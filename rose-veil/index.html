@@ -61,6 +61,7 @@ html[lang=ar] .fam{font:400 5.6cqw var(--ruq);font-style:normal}
 html[lang=ar] .intro{font-size:4.1cqw;line-height:1.9}
 .names{margin:4cqw -8cqw 0;font:400 15cqw/1.25 var(--scr);color:var(--ol2);white-space:nowrap}
 .names .amp{font-size:.6em;color:var(--rose);margin:0 .1em}
+.amq{display:inline-block;margin:0 .28em}.nmq{display:inline-block}
 html[lang=ar] .names{font:400 13cqw/1.5 var(--ruq)}
 .getting{font:italic 500 5.8cqw var(--en);color:#854955}
 html[lang=ar] .getting{font:400 5.6cqw var(--ruq);font-style:normal}
@@ -441,6 +442,7 @@ function render(){
   var cols=(D.dress||[]).filter(function(c){return/^#[0-9a-f]{6}$/i.test(c)}).map(function(c){return c.toLowerCase()});
   F.palNames=cols.map(function(c){return(DN[c]||["",""])[en?1:0]}).filter(Boolean).join(en?" · ":" · ");
   document.querySelectorAll("[data-f]").forEach(function(e){var k=e.getAttribute("data-f");if(k!=="namesHtml")e.textContent=F[k]==null?"":F[k]});
+  document.querySelectorAll('[data-f="names"]').forEach(function(el){el.textContent="";[G,en?"&":"و",B].forEach(function(x,i){var s=document.createElement("span");s.className=i===1?"amq":"nmq";s.textContent=x;el.appendChild(s)})});
   var nh=document.querySelector('[data-f="namesHtml"]');nh.textContent="";
   [G,en?"&":"و",B].forEach(function(x,i){var s=document.createElement("span");if(i===1)s.className="amp";s.textContent=i===1?" "+x+" ":x;nh.appendChild(s)});
   requestAnimationFrame(function(){document.querySelectorAll('[data-f="names"],[data-f="namesHtml"]').forEach(function(el){el.style.fontSize="";var fs=parseFloat(getComputedStyle(el).fontSize);
