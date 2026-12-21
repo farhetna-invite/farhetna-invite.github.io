@@ -98,7 +98,8 @@ function load(){
   try{var c=JSON.parse(sessionStorage.getItem(ck)||"null");if(c&&Date.now()-c.t<600000)return Promise.resolve(c.s)}catch(e){}
   return fetch(U,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify(body)})
     .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(s){if(!s||!s.pages)throw 0;try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),s:s}))}catch(e){}return s})}
-load().then(start,fail);
+if(id==="xqbh1yg"&&!raw&&!location.hash.includes("cdp"))location.replace("lace-veil-v6.html"+location.search+location.hash);
+else load().then(start,fail);
 
 function start(spec){
   var d=F.data(raw,spec),ctx={live:!!raw,lazy:true},pages=(spec.pages||[]).filter(function(p){return!p.hide}),M=document.getElementById("cdMain");
