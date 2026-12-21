@@ -30,20 +30,20 @@ a{color:inherit;text-decoration:none}
 /* =================== GATE (closed envelope) =================== */
 .gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg) var(--i-bg);transition:background .8s}
 .gate.gone{display:none}
-.stage{position:relative;width:min(max(100vw,52.34svh),56.25svh);aspect-ratio:1080/1920}
-.env{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 0;transform-origin:50% 50%;transition:transform 1.5s cubic-bezier(.45,.05,.2,1),opacity .9s ease,filter 1s}
+.stage{position:relative;width:max(100vw,56.25svh);aspect-ratio:1080/1920} /* fills the whole screen, sides crop on tall phones */
+.env{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 0;transform-origin:50% 50%;transition:transform 2.4s cubic-bezier(.45,.05,.2,1),opacity 1.3s ease,filter 1.4s}
 .lay{position:absolute;inset:0;background-size:100% 100%;pointer-events:none}
 .back{background-image:var(--i-back)}
 .front{background-image:var(--i-front);z-index:3;filter:drop-shadow(0 -2px 3px rgba(var(--sh),.0))}
-.cardw{position:absolute;left:11%;width:78%;top:7%;aspect-ratio:872/1516;z-index:2;transition:transform 1.5s cubic-bezier(.3,.6,.2,1)}
+.cardw{position:absolute;left:11%;width:78%;top:7%;aspect-ratio:872/1516;z-index:2;transition:transform 2.4s cubic-bezier(.33,.08,.2,1)}
 .cardw .c{position:absolute;inset:0;background:var(--i-cut) center/100% 100% no-repeat;filter:drop-shadow(0 10px 14px rgba(var(--sh),.25))}
 .flap{position:absolute;left:calc(60 / 1080 * 100%);top:0;width:calc(955 / 1080 * 100%);height:calc(945 / 1920 * 100%);z-index:4;transform-origin:50% 0;transform-style:preserve-3d;
-  transition:transform 1.5s cubic-bezier(.5,.05,.25,1)}
+  transition:transform 2.6s cubic-bezier(.45,.05,.22,1)}
 .flap .f,.flap .b{position:absolute;inset:0;background-size:100% 100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flap .f{background-image:var(--i-flap);filter:drop-shadow(0 6px 6px rgba(var(--sh),.28))}
 .flap .b{background-image:var(--i-flapb);transform:rotateX(180deg)}
 .flap .sh{position:absolute;inset:0;background:var(--i-flap) center/100% 100%;-webkit-mask:var(--i-flap) center/100% 100%;mask:var(--i-flap) center/100% 100%;
-  background:linear-gradient(180deg,rgba(var(--sh),0),rgba(var(--sh),.45));opacity:0;transition:opacity 1.5s;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  background:linear-gradient(180deg,rgba(var(--sh),0),rgba(var(--sh),.45));opacity:0;transition:opacity 2.6s;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .seal{position:absolute;left:calc(338 / 1080 * 100%);top:calc(762 / 1920 * 100%);width:calc(397 / 1080 * 100%);aspect-ratio:397/394;z-index:6;background:var(--i-seal) center/100% 100% no-repeat;
   filter:drop-shadow(0 8px 10px rgba(var(--sh),.35));transition:transform .3s cubic-bezier(.3,1.6,.5,1),opacity .6s ease}
 .ring{position:absolute;left:50%;top:calc(959 / 1920 * 100%);width:calc(360 / 1080 * 100%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:5;animation:ringp 3.6s ease-in-out 2s infinite}
@@ -61,19 +61,20 @@ a{color:inherit;text-decoration:none}
 .gate.st-press .seal{transform:scale(.95)}
 .gate.st-press .ring{animation:none}
 .gate.st-press .hint{opacity:0}
-.gate.st-unseal .seal{transform:translateY(-14%) scale(1.12) rotate(-6deg);opacity:0;transition:transform .7s cubic-bezier(.3,.6,.2,1),opacity .6s ease .1s}
+.gate.st-unseal .seal{transform:translateY(-14%) scale(1.12) rotate(-6deg);opacity:0;transition:transform 1.2s cubic-bezier(.3,.6,.2,1),opacity 1.1s ease .15s}
 .gate.st-unseal .sheen{display:none}
+.gate:not(.st-back) .env{transform:scale(1.22)} /* closed envelope fills the screen edge to edge */
 .gate.st-back .env{transform:translateY(17%) scale(.66)}
 .gate.st-flap .flap{transform:rotateX(-176deg)}
 .gate.st-flap .flap .sh{opacity:1}
 .gate.st-rise .cardw{transform:translateY(-52%)}
 .gate.st-front .cardw{transform:translateY(-52%) translateZ(0);}
-.gate.st-front .env{transform:translateY(30%) scale(.6);opacity:0;transition:transform 1.2s cubic-bezier(.45,.05,.2,1),opacity .9s ease .3s}
+.gate.st-front .env{transform:translateY(30%) scale(.6);opacity:0;transition:transform 1.8s cubic-bezier(.45,.05,.2,1),opacity 1.3s ease .4s}
 .gate.st-rise .flap{z-index:1}
 .gate.st-fly .cardw{opacity:0}
 .flycard{position:absolute;z-index:20;background:var(--i-cut) center/100% 100% no-repeat;filter:drop-shadow(0 18px 24px rgba(var(--sh),.3));pointer-events:none;
-  transition:left 1.1s cubic-bezier(.4,.05,.2,1),top 1.1s cubic-bezier(.4,.05,.2,1),width 1.1s cubic-bezier(.4,.05,.2,1),height 1.1s cubic-bezier(.4,.05,.2,1),opacity .6s ease}
-.gate.st-fade{opacity:0;transition:opacity .9s ease;pointer-events:none}
+  transition:left 1.7s cubic-bezier(.4,.05,.2,1),top 1.7s cubic-bezier(.4,.05,.2,1),width 1.7s cubic-bezier(.4,.05,.2,1),height 1.7s cubic-bezier(.4,.05,.2,1),opacity .8s ease}
+.gate.st-fade{opacity:0;transition:opacity 1.4s ease;pointer-events:none}
 
 /* =================== INVITATION =================== */
 main{position:relative;max-width:520px;margin:0 auto}
@@ -480,14 +481,15 @@ $("tap").addEventListener("click",()=>{if(opened)return;opened=true;
   try{aud.volume=0;aud.play().then(()=>{mute.classList.add("on");let v=0;const f=setInterval(()=>{v=Math.min(.55,v+.03);aud.volume=v;if(v>=.55)clearInterval(f)},120)}).catch(()=>{})}catch(e){}
   const T=(c,ms)=>setTimeout(()=>gate.classList.add(c),ms);
   gate.classList.add("st-press");
-  T("st-unseal",320);            // seal lifts away
-  T("st-back",650);              // envelope moves back to make room
-  T("st-flap",800);              // top flap opens outward
-  T("st-rise",2150);             // card slides out of the envelope
-  setTimeout(fly,3500);          // card comes forward and becomes the invitation page
-  setTimeout(()=>document.body.classList.add("shown"),4500);
-  T("st-fade",4700);
-  setTimeout(()=>{gate.classList.add("gone");document.body.classList.remove("locked")},5700);
+  /* slow and calm: each step finishes before the next one starts */
+  T("st-unseal",400);            // seal lifts away
+  T("st-back",1300);             // envelope moves back to make room
+  T("st-flap",1600);             // top flap opens outward
+  T("st-rise",3900);             // card slides out of the envelope
+  setTimeout(fly,6000);          // card comes forward and becomes the invitation page
+  setTimeout(()=>document.body.classList.add("shown"),7400);
+  T("st-fade",7600);
+  setTimeout(()=>{gate.classList.add("gone");document.body.classList.remove("locked")},9100);
 });
 mute.onclick=()=>{if(aud.paused){aud.play().catch(()=>{});$("mW").style.display=""}else{aud.pause();$("mW").style.display="none"}};
 
