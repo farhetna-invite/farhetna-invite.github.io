@@ -132,7 +132,7 @@ const SIG={rlc:{dir:"royal-lace",name:"Royal Lace",th:"custom/royal/f.webp"},bbl
   pgt:{dir:"palace-gate",name:"Palace Gate",th:"palace-gate/thumb.webp"},
   snd:{dir:"sunset-doors",name:"Sunset Doors",th:"sunset-doors/thumb.webp"},
   swp:{dir:"swan-palace",name:"Swan Palace",th:"swan-palace/thumb.webp"},
-  rvl:{dir:"rose-veil",name:"Rose Veil",th:"rose-veil/thumb.webp"},
+  rvl:{dir:"rose-veil",name:"Rose Veil",th:"rose-veil/4287.webp?v=6"},
   sgp:{dir:"sage-peony",name:"Sage & Peony",th:"home-t-sage.webp"},
   sgm:{dir:"sage-meadow",name:"Sage Meadow",th:"home-t-meadow.webp"},
   ilt:{dir:"ivory-lantern",name:"Ivory Lantern",th:"home-t-lantern.webp"},
@@ -371,7 +371,7 @@ let gArtDone=false;
 const COR="sa/0b58d57b93.webp";document.querySelectorAll("[data-cor]").forEach(i=>{i.loading="lazy";i.src=COR});
 const HERO="sa/f947b8e06b.webp",ROSE="sa/3ca57caa79.webp";
 const DRESS=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0","#7a1c2e","#1f2c4d","#d4af5f","#1d1b1c"];
-function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;o.invLang=$("invLang").value;if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length))o.look=state.look;return o;}
+function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;o.invLang=$("invLang").value;if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length))o.look=state.look;return o;}
 function fill(o){FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
 function save(){try{const o=collect();o.photos={hero:/^http/.test(PH.hero||"")?PH.hero:null,album:PH.album.filter(u=>/^http/.test(u))};localStorage.setItem("da3wati2",JSON.stringify(o))}catch(e){}}
 FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"){il.value="en";save()}},0);$("bism").addEventListener("change",save);
@@ -1161,9 +1161,9 @@ function sigOpen(o,fromBuilder){
   if(fromBuilder){try{sessionStorage.setItem("farhetna_preview",JSON.stringify(d))}catch(e){toast("الصور كبيرة على المعاينة، جربي صور أقل");return}
     let ov=$("sigView");if(!ov){ov=document.createElement("div");ov.id="sigView";ov.innerHTML='<iframe title="معاينة الدعوة" allow="autoplay"></iframe><button type="button" class="sigBack">→ رجوع للتعديل</button>';document.body.appendChild(ov);
       ov.querySelector(".sigBack").onclick=()=>{document.body.classList.remove("fl-editing");ov.classList.remove("on");ov.querySelector("iframe").src="about:blank";document.body.style.overflow=""};}
-    ov.querySelector("iframe").src=SIG[o.tpl].dir+"/index.html#k=preview";ov.classList.add("on");document.body.style.overflow="hidden";return;}
+    ov.querySelector("iframe").src=(o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html?v=7":SIG[o.tpl].dir+"/index.html")+"#k=preview";ov.classList.add("on");document.body.style.overflow="hidden";return;}
   const j=JSON.stringify(d),b=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  location.replace(SIG[o.tpl].dir+"/index.html?t="+Math.floor(Date.now()/60000)+"#d="+b);
+  location.replace((o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html":SIG[o.tpl].dir+"/index.html")+"?t="+Math.floor(Date.now()/60000)+"#d="+b);
 }
 /* ===== المحرر المباشر: العروسة تدوس على أي كلام في الدعوة وتغيّره (كلام/خط/لون/حجم) ===== */
 const LK={t:{},s:{}},LKF={};let lkEd=null,lkRun=null;
@@ -1354,7 +1354,7 @@ $("saveBtn").onclick=async()=>{
       for(let t=0;t<2&&r.error&&/fetch|network|load failed|timeout|aborted/i.test((r.error.message||"")+" "+(r.error.details||""));t++){await new Promise(z=>setTimeout(z,2500));r=await SB.rpc("create_order",Object.assign({p_name:$("nameIn").value.trim()},args));if(r.error&&/slug_taken/.test(r.error.message||"")){try{sessionStorage.setItem("farhetna_try",slug)}catch(x){}}}
       if(r.error&&(r.error.code==="PGRST202"||/function|p_name/i.test(r.error.message||"")))r=await SB.rpc("create_order",args); // older database without the name field
       if(r.error)throw r.error;
-      edit.code=r.data.code;edit.slug=r.data.slug;receiptData=null;
+      edit.laceVersion=state.tpl==="xqbh1yg"?6:null;edit.code=r.data.code;edit.slug=r.data.slug;receiptData=null;
       showDone(r.data.slug,r.data.code,r.data.order);px("Lead",evData(o),{eventID:"lead-"+r.data.slug,once:"lead:"+r.data.slug});if(window.farhetnaNewAttempt)farhetnaNewAttempt();
     }else{
       const chk=await SB.rpc("check_code",{p_code:code,p_slug:slug});
@@ -1365,7 +1365,7 @@ $("saveBtn").onclick=async()=>{
       await uploadSong(finalSlug);await uploadPhotos(finalSlug);
       const sv=await SB.rpc("save_invite",{p_code:code,p_slug:finalSlug,p_data:payload(collect())});
       if(sv.error)throw sv.error;
-      edit.code=code;edit.slug=sv.data;
+      edit.laceVersion=state.tpl==="xqbh1yg"?6:null;edit.code=code;edit.slug=sv.data;
       showDone(sv.data,code,null);
     }
     $("linkBtn").textContent="حفظ التعديلات 💾";try{updNote()}catch(e){}
@@ -1387,7 +1387,7 @@ const AKEY=(()=>{try{return sessionStorage.getItem("fp")||""}catch(e){return""}}
 const NO_COUNT=(()=>{try{return !!AKEY||localStorage.getItem("farhetna_staff")==="1"}catch(e){return !!AKEY}})();
 const ARN=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function prepPing(kind){if(NO_COUNT||!PREP.tok||!SB)return;try{SB.rpc("prep_event",{p_token:PREP.tok,p_kind:kind}).then(()=>{},()=>{})}catch(e){}}
-function prepLoad(d){fill(d);edit.src=null;edit.songUrl=d.songUrl||null;if(edit.songUrl){try{customUrl=edit.songUrl;$("upName").textContent="✔ الأغنية محفوظة"}catch(e){}}drawBuilder();}
+function prepLoad(d){edit.laceVersion=d.laceVersion;fill(d);edit.src=null;edit.songUrl=d.songUrl||null;if(edit.songUrl){try{customUrl=edit.songUrl;$("upName").textContent="✔ الأغنية محفوظة"}catch(e){}}drawBuilder();}
 function prepBox(html){let b=$("prepMsg");if(!b){b=document.createElement("div");b.id="prepMsg";
   b.style.cssText="position:fixed;inset:0;z-index:90;background:rgba(40,12,18,.55);display:flex;align-items:center;justify-content:center;padding:20px";document.body.appendChild(b)}
   b.innerHTML='<div style="background:#fffaf4;border-radius:22px;padding:26px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);font-size:16px;line-height:1.8;color:#3d2228">'+html+'</div>';return b}
@@ -1433,7 +1433,7 @@ async function prepSubmit(){
     const r=await SB.rpc("create_prep_order",{p_token:PREP.tok,p_ver:PREP.firstVer===null?PREP.ver:PREP.firstVer,p_name:$("nameIn").value.trim(),
       p_slug:slug,p_receipt:receiptData,p_phone:$("phoneIn").value.trim(),p_src:src||null});
     if(r.error)throw r.error;
-    edit.code=r.data.code;edit.slug=r.data.slug;receiptData=null;PREP.state="ordered";prepFab();
+    edit.laceVersion=state.tpl==="xqbh1yg"?6:null;edit.code=r.data.code;edit.slug=r.data.slug;receiptData=null;PREP.state="ordered";prepFab();
     showDone(r.data.slug,r.data.code,r.data.order);
     if(r.data.price_changed){const pn=$("pendNote");pn.textContent="⏳ وصلنا طلبك. السعر كان اتحدث لـ "+ARN(r.data.price)+" جنيه وإنتي بتدفعي، فهنراجع المبلغ اللي وصلنا ونكلمك لو فيه فرق.";}
     const o=collect();px("Lead",Object.assign(evData(o),{value:PREP.price}),{eventID:"lead-"+r.data.slug,once:"lead:"+r.data.slug});if(window.farhetnaNewAttempt)farhetnaNewAttempt();
@@ -1577,7 +1577,7 @@ async function loadCode(raw){
   try{const r=await SB.rpc("load_by_code",{p_code:code});if(r.error)throw r.error;
     if(!r.data){const c=await SB.rpc("check_code",{p_code:code,p_slug:null});
       err.textContent=(c.data==="bad_code")?MSG.bad_code:"الكود ده لسه ما اتفعّلش. اعملي دعوتك واضغطي «شاركي الدعوة» واكتبيه هناك";return;}
-    const d=r.data.data||{};fill(d);edit.src=d._src||null;edit.code=code;edit.slug=r.data.slug;edit.songUrl=d.songUrl||null;$("gpBox").hidden=false;$("gpBtn").hidden=$("gpWrap").hidden=!["ivy","sgm"].includes(d.tpl);$("vcBtn").hidden=$("vcWrap").hidden=d.tpl!=="sgm";["gpWrap","rsWrap","vcWrap"].forEach(id=>{$(id).innerHTML="";delete $(id).dataset.open;});
+    const d=r.data.data||{};edit.laceVersion=d.laceVersion;fill(d);edit.src=d._src||null;edit.code=code;edit.slug=r.data.slug;edit.songUrl=d.songUrl||null;$("gpBox").hidden=false;$("gpBtn").hidden=$("gpWrap").hidden=!["ivy","sgm"].includes(d.tpl);$("vcBtn").hidden=$("vcWrap").hidden=d.tpl!=="sgm";["gpWrap","rsWrap","vcWrap"].forEach(id=>{$(id).innerHTML="";delete $(id).dataset.open;});
     if(edit.songUrl){customUrl=edit.songUrl;$("upName").textContent="✔ أغنيتك محفوظة";}
     drawBuilder();closeM("editMdl");toast("اتفتحت دعوتك، عدّلي واضغطي «حفظ التعديلات» 💌");
     $("linkBtn").textContent="حفظ التعديلات 💾";try{updNote()}catch(e){}

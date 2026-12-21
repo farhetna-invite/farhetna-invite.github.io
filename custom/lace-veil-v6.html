@@ -74,8 +74,8 @@ function sampleDate(){var d=new Date(Date.now()+86400000*95);return d.getFullYea
 function data(raw,spec){
   var o=raw||{},real=!!raw,S=SAMPLE;if(!real&&spec&&spec.sample){S=Object.assign({},SAMPLE);for(var sk in spec.sample)if(spec.sample[sk])S[sk]=spec.sample[sk]}function g(k){return real?(o[k]||""):S[k]}
   var prog=[];try{prog=real&&window.farhetnaData?((window.farhetnaData("cst")||{}).program||[]):S.program}catch(e){}
-  var album=real?((o.photos&&o.photos.album)||[]).filter(function(u){return/^https:/.test(u)}):[];
-  var hero=real&&o.photos&&/^https:/.test(o.photos.hero||"")?o.photos.hero:"";
+  var album=real?((o.photos&&o.photos.album)||[]).filter(function(u){return/^(https:|data:image\/(jpeg|webp|png);base64,)/.test(u)}):[];
+  var hero=real&&o.photos&&/^(https:|data:image\/(jpeg|webp|png);base64,)/.test(o.photos.hero||"")?o.photos.hero:"";
   return{real:real,groom:g("groom"),bride:g("bride"),groomEn:g("groomEn"),brideEn:g("brideEn"),date:real?(o.date||""):sampleDate(),time:(real?o.time:S.time)||"19:00",
     venue:g("venue"),venueEn:g("venueEn"),addr:g("addr"),map:g("map"),intro:g("intro"),notes:g("notes"),gift:g("gift"),story:g("story"),closing:g("closing"),
     dressNote:g("dressNote"),dress:(real?(o.dress||[]):S.dress).filter(function(c){return/^#[0-9a-f]{3,8}$/i.test(c)}),program:prog,album:album,hero:hero,
@@ -86,7 +86,7 @@ function dt(d){var m=String(d.date||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)
   return new Date(+m[1],+m[2]-1,+m[3],+t[1],+t[2])}
 function tok(s,d){var x=dt(d);
   var h=x?x.getHours():19,mi=x?("0"+x.getMinutes()).slice(-2):"00",h12=(h%12)||12;
-  var map={monthAr:x?MON[x.getMonth()]:"",groom:d.groom,bride:d.bride,groomEn:d.groomEn||d.groom,brideEn:d.brideEn||d.bride,
+  var map={bism:d.bism,monthAr:x?MON[x.getMonth()]:"",groom:d.groom,bride:d.bride,groomEn:d.groomEn||d.groom,brideEn:d.brideEn||d.bride,
     g1:(d.groomEn||d.groom||"").charAt(0),b1:(d.brideEn||d.bride||"").charAt(0),
     names:d.groomFirst?(d.groom+" & "+d.bride):(d.bride+" & "+d.groom),namesEn:d.groomFirst?((d.groomEn||d.groom)+" & "+(d.brideEn||d.bride)):((d.brideEn||d.bride)+" & "+(d.groomEn||d.groom)),
     date:x?ar(DAY[x.getDay()]+" "+x.getDate()+" "+MON[x.getMonth()]+" "+x.getFullYear()):"",
@@ -185,7 +185,7 @@ function widget(el,d,ctx){var k=el.k,h="",st=el.wb?' style="--wb:'+esc(el.wb)+'"
   if(k==="dress"){if(ctx.live&&!d.dress.length&&!d.dressNote)return null;return(lab?'<div style="text-align:center;margin-bottom:.4em">'+lab+'</div>':"")+'<div class="cd-dress">'+d.dress.map(function(c){return'<i style="background:'+esc(c)+'"></i>'}).join("")+'</div>'+(d.dressNote?'<div style="text-align:center;margin-top:.4em;font-size:.85em">'+esc(d.dressNote)+'</div>':"")}
   if(k==="program"){if(ctx.live&&!d.program.length)return null;return(lab?'<div style="text-align:center;margin-bottom:.4em">'+lab+'</div>':"")+'<div class="cd-prog">'+d.program.map(function(p){var t=p[0]?ar(((+p[0].slice(0,2)%12)||12)+":"+p[0].slice(3))+(+p[0].slice(0,2)<12?" ص":" م"):"";return'<div><b>'+esc(t)+'</b><span>'+esc(p[1])+'</span></div>'}).join("")+'</div>'}
   if(k==="gift"){if(!d.gift&&ctx.live)return null;return'<div style="text-align:center">'+(lab?lab+"<br>":"")+esc(d.gift||"🎁 ملاحظة الهدايا")+'</div>'}
-  if(k==="photo"){var u=safeUrl(d.hero||el.src);if(!u)return ctx.live?null:'<div class="cd-photo" style="display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.1)">📷</div>';return'<img class="cd-photo" style="--rad:'+(+el.rad||0)+'%" src="'+esc(u)+'" alt="" loading="lazy">'}
+  if(k==="photo"){var u=safeUrl(el.src||d.hero);if(!u)return ctx.live?null:'<div class="cd-photo" style="display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.1)">📷</div>';return'<img class="cd-photo" style="--rad:'+(+el.rad||0)+'%" src="'+esc(u)+'" alt="" loading="lazy">'}
   if(k==="gallery"){var items=(el.media||[]).concat(d.album.length?d.album.map(function(u){return{src:u}}):(d.real?[]:(el.demo||[])));if(!items.length)return ctx.live?null:'<div class="cd-gal"><div></div><div></div></div>';
     return(lab?'<div style="text-align:center;margin-bottom:.4em">'+lab+'</div>':"")+'<div class="cd-gal" style="--gw:'+(+el.gw||78)+'%;--ga:'+esc(el.ga||"3/4")+';--gf:'+(el.gf==="contain"?"contain":"cover")+'">'+items.map(function(m){var u=safeUrl(m.src);if(!u)return"";return/\.(mp4|mov|webm)(\?|$)/i.test(u)||m.v?'<video src="'+esc(u)+'" playsinline muted loop controls preload="metadata"></video>':'<img src="'+esc(u)+'" alt="" loading="lazy">'}).join("")+'</div>'}
   return null}
@@ -412,11 +412,11 @@ window.FHCD={ar:ar,esc:esc,tok:tok,data:data,FIELDS:FIELDS,ANIMS:ANIMS,LOOPS:LOO
 #cdOp.royal .bk{background:radial-gradient(ellipse at 50% 92%,#eddaec77,#88522f75)}
 .ribbon:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#fffbffe0 50%,transparent);opacity:.33}
 #cdOp.go .ribbon:after{opacity:.95;transition:opacity 1.5s}
-</style><style>#cdOp.royal .h2{background-size:109% 112%;background-position:center bottom;clip-path:polygon(0 100%,100% 100%,100% 91%,50% 52.7%,0 91%)}#cdOp.royal .h2:before{display:none}</style><style>.cd-stage .cd-cd div{border:none!important;background:none!important}.cd-stage .cd-cd b{font:1.65em 'Cormorant Garamond',serif}.cd-prog{grid-template-columns:43% 57%;gap:0}.cd-prog>div b,.cd-prog>div span{border:0;padding:1.15em;text-align:right}.cd-prog>div b{position:relative;text-align:left;border-left:1px solid #b08b82}.cd-prog b:after{content:'';position:absolute;left:-.24em;top:46%;width:.45em;height:.45em;background:#925867;transform:rotate(45deg)}.cd-prog b:before{content:'✧';position:absolute;right:-.6em;font-size:1.35em;top:23%}.cd-prog>div:nth-child(2) b:before{content:'♫'}.cd-prog>div:nth-child(3) b:before{content:'♨'}.pg:nth-child(3) .cd-stage:before,.pg:nth-child(3) .cd-stage:after{content:'';position:absolute;left:9%;right:9%;height:7%;top:22%;border:1px solid #ffe6d3;border-bottom:0;border-radius:50% 50% 0 0;opacity:.68}.pg:nth-child(3) .cd-stage:after{top:72%;transform:rotate(180deg)}</style></head>
+</style><style>#cdOp.royal .h2{background-size:109% 112%;background-position:center bottom;clip-path:polygon(0 100%,100% 100%,100% 91%,50% 52.7%,0 91%)}#cdOp.royal .h2:before{display:none}</style><style>.cd-stage .cd-cd div{border:none!important;background:none!important}.cd-stage .cd-cd b{font:1.65em 'Cormorant Garamond',serif}.cd-prog{grid-template-columns:43% 57%;gap:0}.cd-prog>div b,.cd-prog>div span{border:0;padding:1.15em;text-align:right}.cd-prog>div b{position:relative;text-align:left;border-left:1px solid #b08b82}.cd-prog b:after{content:'';position:absolute;left:-.24em;top:46%;width:.45em;height:.45em;background:#925867;transform:rotate(45deg)}.cd-prog b:before{content:'✧';position:absolute;right:-.6em;font-size:1.35em;top:23%}.cd-prog>div:nth-child(2) b:before{content:'♫'}.cd-prog>div:nth-child(3) b:before{content:'♨'}.pg:nth-child(3) .cd-stage:before,.pg:nth-child(3) .cd-stage:after{content:'';position:absolute;left:9%;right:9%;height:7%;top:22%;border:1px solid #ffe6d3;border-bottom:0;border-radius:50% 50% 0 0;opacity:.68}.pg:nth-child(3) .cd-stage:after{top:72%;transform:rotate(180deg)}</style><style>.cd-stage .cd-photo{object-fit:contain}</style></head>
 <body>
 <div id="cdLoad"><i></i><span>بنجهّز الدعوة…</span></div>
 <div id="cdErr">💌<br>الدعوة مش متاحة دلوقتي</div>
-<main id="cdMain"></main>
+<main id="cdMain"></main><script src="../inv-data.js?v=8"></script>
 <script>
 (function(){
 "use strict";
@@ -436,12 +436,39 @@ function start(spec){
  if(!raw&&!(spec.sample&&spec.sample.groom)){d.groom="محمد";d.bride="مي";d.groomEn="Mohamed";d.brideEn="Mai";d.venue="فندق دوسيت ثاني";d.addr="القاهرة الجديدة";d.time="20:00";d.date="2027-11-23"}
  pages=pages.filter(function(p){return !p.els.some(function(e){return e.t==="w"&&((e.k==="program"&&!d.program.length)||(e.k==="rsvp"&&d.hide.includes("rsvp"))||(e.k==="countdown"&&d.hide.includes("cd")))})})
  }
- if(!pages.length)return fail();
+ if(raw){
+ const [first,intro,count,program,venue,dress,gift,last]=spec.pages;
+ const visible=p=>pages.includes(p), hide=k=>d.hide.includes(k);
+ if(!d.intro)d.intro=spec.sample.intro;
+ if(!d.closing)d.closing=spec.sample.closing;
+ if(d.groomFirst){first.els[2].txt="{groomEn}";first.els[4].txt="{brideEn}";spec.opener.sealTxt="{g1} & {b1}"}
+ for(let i of [2,4]){
+   let el=first.els[i],name=F.tok(el.txt,d);
+   if(/[ء-ي]/.test(name)){el.font="Noto Naskh Arabic";el.size=8;el.dir="rtl"}
+   el.size=Math.min(el.size,115/Math.max(1,name.length))
+ }
+ d.bism=raw.bism;if(raw.bism)first.els[1].txt="{bism}";
+ if(!d.date)pages=pages.filter(p=>p!==count);
+ if(hide("map"))venue.els=venue.els.filter(e=>e.k!=="map");
+ if(!d.venue&&!d.addr&&!d.map)pages=pages.filter(p=>p!==venue);
+ if(!d.gift)pages=pages.filter(p=>p!==gift);
+ if(!d.dress.length&&!d.dressNote)pages=pages.filter(p=>p!==dress);
+ if(!visible(last)){last.els=last.els.filter(e=>e.k!=="rsvp");pages.push(last)}
+ if(!d.wa)last.els=last.els.filter(e=>e.k!=="whatsapp");
+ const images=[d.hero,...d.album].filter(Boolean);
+ if(images.length){
+   let cards=images.map((src,i)=>({id:"memory"+i,bgc:"#fff7f5",els:[{...intro.els[2],y:10},{t:"w",k:"photo",id:"pic"+i,src,x:50,y:49,w:77,ga:"3/4",gf:"contain",rad:10},{...intro.els[2],y:90}]}));
+   pages.splice(pages.indexOf(intro)+1,0,...cards)
+ }
+}
+if(!pages.length)return fail();
   var tr=spec.tr||"scroll";M.className=tr==="scroll"?"scroll":"stack t-"+tr;M.style.setProperty("--tsp",(+spec.tsp||.8)+"s");
   M.innerHTML=pages.map(function(p,i){return'<section class="pg cd-wait" data-i="'+i+'">'+F.pageHtml(p,spec,d,{live:ctx.live,lazy:i>1})+'</section>'}).join("");
   var secs=[].slice.call(M.children),cur=-1;
   secs.forEach(function(s,i){s.querySelectorAll("video").forEach(function(v){v.setAttribute("playsinline","");v.muted=true;if(i>1)v.preload="metadata"})});
-  F.tickers(M,d);F.interact(M,function(){show(cur+1)});F.scrollFx(M);
+  M.querySelectorAll(".cd-prog").forEach(n=>{if(n.childElementCount>4){n.style.maxHeight="43svh";n.style.overflowY="auto"}});
+ M.querySelectorAll(".cd-stage [data-eid]").forEach(n=>{if(!n.querySelector("img,button,canvas,video")&&n.textContent.length>80){n.style.maxHeight="24svh";n.style.overflowY="auto"}});
+ F.tickers(M,d);F.interact(M,function(){show(cur+1)});F.scrollFx(M);
   /* dots + hint */
   if(pages.length>1){var dots=document.createElement("div");dots.id="cdDots";dots.innerHTML=pages.map(function(){return"<i></i>"}).join("");document.body.appendChild(dots);
     var hint=document.createElement("div");hint.id="cdHint";hint.textContent=tr==="slide"?"اسحبي للجنب ‹":"اسحبي لفوق ︿";document.body.appendChild(hint)}
