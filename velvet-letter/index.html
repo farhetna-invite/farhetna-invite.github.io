@@ -276,32 +276,36 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
 .done.pv #again{display:block}
 </style>
 <style>
-#vCover{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:941/1672;container-type:inline-size;pointer-events:none;z-index:5;visibility:hidden}
-#vCover img{width:100%;height:100%;display:block}
-#vCover.ready{visibility:visible}
-body:has(#vCover.ready) #hint{display:none}
-.s1 #vCover.ready{opacity:0;visibility:hidden;transition:opacity .7s ease .15s,visibility 0s .85s}
+#vCover,#vPocket{display:none}
+#env.waitCover{visibility:hidden}
+#env.velvet :is(#base,#baseL,#left,#leftL,#right,#rightL,#bottom,#bottomL,#top,#topL,#seal,#emblem){display:none}
+#env.velvet #vCover,#env.velvet #vPocket{display:block;position:absolute;inset:0 auto auto 0;width:941px;height:1672px}
+#vCover{clip-path:polygon(0 0,100% 0,100% 13%,65.5% 39%,67% 42%,68.8% 45%,68% 48%,65% 50%,63% 53%,59% 54%,50% 56.4%,45% 56%,39% 55%,34% 53%,32% 50%,29.5% 47%,29.5% 44%,32% 41%,33% 38%,0 13%);container-type:inline-size}
+#vCover img{width:100%;height:100%}
+#vPocket{clip-path:polygon(0 12%,50% 47%,100% 12%,100% 100%,0 100%);background:#310005 url(img/velvet-cover.webp) center 520px/100% auto no-repeat}
+.vFabric{position:absolute;inset:0;background:url(img/velvet-cover.webp) center/cover;-webkit-mask-image:radial-gradient(circle at 49% 45%,transparent 198px,black 260px);mask-image:radial-gradient(circle at 49% 45%,transparent 198px,black 260px)}
+#vPocket:after{content:"";position:absolute;inset:75% 0 0;background:linear-gradient(transparent,#230004 32%,#1b0003);opacity:0;transition:opacity .4s}
+.s1 #vPocket:after,#env.english #vPocket:after{opacity:1}
+body:has(#env.waitCover) #hint,body:has(#env.velvet:not(.english)) #hint{display:none}
 #vMark:not(:empty){position:absolute;left:49.1%;top:44.95%;width:27.8%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 45% 60%,#50090b,#390306 70%,#290002);display:grid;place-items:center;color:#ffdb91;font:700 10cqw/1 Aref,serif;text-shadow:0 1px 1px #b46920,0 2px 4px #160000}
-#vCover.en img{mask-image:linear-gradient(black 76%,transparent 82%);-webkit-mask-image:linear-gradient(black 76%,transparent 82%)}
-#vCover.en{background:#210004}
-#vCover.en:after{content:"Tap the seal";position:absolute;bottom:11%;left:0;width:100%;text-align:center;font:5cqw Cormorant,serif;color:#ffe9cc}
 </style></head>
 <body>
 <div id="scene">
   <div id="cam">
-    <div id="vCover" aria-hidden="true"><img src="img/velvet-cover.webp" alt=""><span id="vMark"></span></div>
-  <div id="env" aria-hidden="true">
+  <div id="env" class="waitCover" aria-hidden="true">
     <div id="inside" class="lay"></div>
     <div id="fshade" class="lay"></div>
     <img id="base" src="img/base_w.webp" alt=""><img id="baseL" class="lit" src="img/base_l.webp" alt="">
     <img id="left" src="img/left_w.webp" alt=""><img id="leftL" class="lit" src="img/left_l.webp" alt="">
     <img id="right" src="img/right_w.webp" alt=""><img id="rightL" class="lit" src="img/right_l.webp" alt="">
     <img id="bottom" src="img/bottom2_w.webp" alt=""><img id="bottomL" class="lit" src="img/bottom2_l.webp" alt="">
+    <div id="vPocket" class="lay"><div class="vFabric"></div></div>
     <div id="sun" class="lay"></div>
     <img id="glint" src="img3/glint3.webp" alt="">
     <div id="under" class="lay"></div>
     <div id="haze" class="lay"></div>
     <div id="topWrap" class="lay">
+      <div id="vCover"><img src="img/velvet-cover.webp" alt=""><span id="vMark"></span></div>
       <img id="top" src="img/top_w.webp" alt=""><img id="topL" class="lit" src="img/top_l.webp" alt="">
       <img id="seal" src="img/seal.webp" alt="">
       <img id="emblem" src="img/emblem.webp" alt="">
@@ -480,9 +484,9 @@ var EN=D.lang==="en";
  var cover=$("vCover"),img=cover.firstElementChild;
  var letters=[D.groom,D.bride].map(function(name){return (String(name||"").match(/[a-zA-Z\u0621-\u063a\u0641-\u064a]/)||[""])[0].toUpperCase()});
  if(letters.join("")!=="أه")$("vMark").textContent=letters.join(" ");
- if(EN)cover.classList.add("en");
- function ready(){if(img.naturalWidth){cover.classList.add("ready");$("tap").setAttribute("aria-label",EN?"Tap the seal":"المسي الختم")}}
- img.addEventListener("load",ready);ready();
+ if(EN){$("env").classList.add("english");$("hint").textContent="Tap the seal"}
+ function ready(){if(!img.complete)return;$("env").classList.remove("waitCover");if(img.naturalWidth){$("env").classList.add("velvet");$("tap").setAttribute("aria-label",EN?"Tap the seal":"المسي الختم")}}
+ img.addEventListener("load",ready);img.addEventListener("error",ready);ready();
 })();
 if(EN){document.documentElement.lang="en";var TR={"معلومات الحفل":"The Celebration","أهل العريس":"The Groom's Family","أهل العروس":"The Bride's Family","العريس":"The Groom","العروس":"The Bride","ألبوم الزفاف":"Our Album","معلومات حفل الاستقبال":"The Reception","ستقام حفلة الاستقبال في:":"The reception will be held on:","استقبال الضيوف":"Guests arrive","انتهاء الحفل":"Ends","العد التنازلي":"Counting down","أيام":"Days","ساعات":"Hours","دقائق":"Minutes","ثواني":"Seconds","أضف إلى التقويم":"Add to calendar","أكّد حضورك":"RSVP","مكان حفل الاستقبال":"The Venue","افتح في خرائط جوجل":"Open in Google Maps","قواعد اللباس":"Dress Code","ملابس الحفل":"Dress code","برنامج اليوم":"The Programme","سجل التهاني":"Wishes","إرسال التهنئة":"Send your wish","عرض المزيد":"Show more","صندوق الهدية":"Gift","اضغط للفتح":"Tap to open","قدّم هديتك":"Send a gift","تأكيد الحضور":"RSVP","هحضر بإذن الله 🤍":"I'll be there 🤍","معتذر":"Can't make it","عدد الأفراد:":"Guests:","إرسال":"Send","إغلاق":"Close","اضغط لفتح الدعوة":"Tap to open the invitation","أدخل اسمك*":"Your name*","اكتب تهنئتك*":"Your wish*","اسمك":"Your name"};
   var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nd;while(nd=tw.nextNode()){var k=nd.nodeValue.trim();if(TR[k])nd.nodeValue=nd.nodeValue.replace(k,TR[k])}
