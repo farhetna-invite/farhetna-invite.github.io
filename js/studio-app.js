@@ -1407,7 +1407,7 @@ $("saveBtn").onclick=async()=>{
     err.textContent=m==="photo"?"الصور ماترفعتش، جربي تاني أو صور أقل":m==="song"?("الأغنية ماترفعتش 😕 جربي تاني، ولو فضلت كده ابعتيلنا صورة الرسالة دي على واتساب"+(e.detail?" ("+e.detail+")":"")):m.includes("bad_receipt")?"صورة التحويل مش واضحة، جربي سكرين شوت تاني":errOf(e);}
   finally{btn.disabled=false;btn.textContent=old;}
 };
-$("copyVc").onclick=async()=>{try{await navigator.clipboard.writeText(CFG.vcash);$("copyVc").textContent="اتنسخ ✅";setTimeout(()=>$("copyVc").textContent="نسخ",1500);}catch(e){toast("اضغطي مطوّل على الرقم وانسخيه");}};
+if($("copyVc"))$("copyVc").onclick=async()=>{try{await navigator.clipboard.writeText(CFG.vcash);$("copyVc").textContent="اتنسخ ✅";setTimeout(()=>$("copyVc").textContent="نسخ",1500);}catch(e){toast("اضغطي مطوّل على الرقم وانسخيه");}};
 $("copyNum").onclick=async()=>{try{await navigator.clipboard.writeText(CFG.instapay);$("copyNum").textContent="اتنسخ ✅";setTimeout(()=>$("copyNum").textContent="نسخ",1500);}catch(e){toast("اضغطي مطوّل على الرقم وانسخيه");}};
 $("copyFinal").onclick=async()=>{const b=$("copyFinal");try{await navigator.clipboard.writeText($("finalLink").textContent);toast("اتنسخ اللينك ✅");b.textContent="اتنسخ ✅";setTimeout(()=>b.textContent="انسخي اللينك",1800);}catch(e){toast("اضغطي مطوّل على اللينك وانسخيه");}};
 $("viewFinal").onclick=()=>{closeM("getMdl");Music.stop();drawBuilder();showInvite(collect(),true);};
