@@ -55,7 +55,7 @@ main.t-slide .pg.after{transform:translateX(-100%)}main.t-slide .pg.before{trans
 #cdErr{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#f6ece1;color:#6d1f2f;text-align:center;padding:20px;z-index:80;font-size:1.1rem}
 </style>
 <script src="../inv-data.js?v=8"></script>
-<script src="engine.js?v=rl1t"></script>
+<script src="engine.js?v=rl1u"></script>
 <style>
 #cdOp.royal .h{transition:transform 3.2s cubic-bezier(.46,.05,.28,1);inset:0;background:var(--oc) var(--oi) center/100% 100% no-repeat}
 #cdOp.royal .h b{display:none}#cdOp.royal .h1{clip-path:polygon(0 0,100% 0,50% 50.3%);--dy:-55%}
@@ -65,6 +65,18 @@ main.t-slide .pg.after{transform:translateX(-100%)}main.t-slide .pg.before{trans
 #cdOp.royal .h5{clip-path:ellipse(16% 9%);--dy:-65%}
 #cdOp.royal .h:not(.h5){mask-image:radial-gradient(ellipse 15% 8.5%,transparent 99%,black)}
 #cdOp.go.royal .h{transform:translate(var(--dx,0%),var(--dy,0%))}
+/* gradual: the seal lifts first, then each lace wing folds open on its own, the tulle drifts outwards, then the card shows */
+#cdOp.royal.stag{perspective:1100px}
+#cdOp.royal.stag .h{transition:transform 1.8s cubic-bezier(.42,.02,.22,1),opacity 1.4s ease;backface-visibility:hidden}
+#cdOp.royal.stag .h1{transform-origin:50% 0}#cdOp.royal.stag .h2{transform-origin:50% 100%}#cdOp.royal.stag .h3{transform-origin:0 50%}#cdOp.royal.stag .h4{transform-origin:100% 50%}
+#cdOp.go.royal.stag .h5{transform:translateY(-14%) scale(1.18);opacity:0;transition:transform .9s ease,opacity .9s ease}
+#cdOp.go.royal.stag .h1{transform:rotateX(-118deg) translateY(-6%);opacity:0;transition-delay:.55s,1.25s}
+#cdOp.go.royal.stag .h2{transform:rotateX(118deg) translateY(6%);opacity:0;transition-delay:1.05s,1.75s}
+#cdOp.go.royal.stag .h3{transform:rotateY(118deg) translateX(-6%);opacity:0;transition-delay:1.55s,2.25s}
+#cdOp.go.royal.stag .h4{transform:rotateY(-118deg) translateX(6%);opacity:0;transition-delay:2.05s,2.75s}
+#cdOp .bk{position:absolute;inset:0;background:var(--oc,#f3e9df) var(--oi) center/100% 100% no-repeat;filter:blur(14px) brightness(1.08);z-index:0;transition:opacity 1s ease 2.5s}#cdOp.stag .h{z-index:2}#cdOp.go .bk{opacity:0}
+#cdOp .tl{position:absolute;inset:-20%;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.0) 0deg,rgba(255,255,255,.22) 3deg,rgba(255,255,255,0) 7deg);mask-image:radial-gradient(circle,transparent 8%,black 30%,transparent 72%);opacity:.75;transition:transform 3.2s cubic-bezier(.3,.1,.2,1) .35s,opacity 2.6s ease .9s;z-index:3}
+#cdOp.go .tl{transform:scale(1.9) rotate(8deg);opacity:0}
 #cdOp.royal #cdTap{background:#fff9eedb;bottom:25%;margin:auto;width:max-content;max-width:90%;padding:6px 18px;border-radius:32px;text-shadow:none}
 </style></head>
 <body>
@@ -140,12 +152,12 @@ function start(spec){
   setTimeout(function(){var c=document.getElementById("fhCredit");if(c){c.classList.add("cd-cr");secs[secs.length-1].appendChild(c)}},300);
   /* opener */
   var op=spec.opener||{},ty=op.type||"none";
-  function reveal(){show(0);document.querySelectorAll("#cdOp,#cdVid").forEach(function(x){setTimeout(function(){x.remove()},ty==="royal"?3550:1600)})}
+  function reveal(){if(ty==="royal"&&op.stag)setTimeout(function(){show(0)},1700);else show(0);document.querySelectorAll("#cdOp,#cdVid").forEach(function(x){setTimeout(function(){x.remove()},ty==="royal"?(op.stag?4800:3550):1600)})}
   var imgs=[F.safeUrl(op.img),F.safeUrl(op.seal),pages[0].bgv?"":F.safeUrl(pages[0].bg)].filter(Boolean);
   Promise.race([Promise.all(imgs.map(function(u){return new Promise(function(r){var i=new Image();i.onload=i.onerror=r;i.src=u})})),new Promise(function(r){setTimeout(r,4000)})]).then(function(){
     var L=document.getElementById("cdLoad");L.style.opacity=0;setTimeout(function(){L.remove()},500);
     if(ty==="none"){reveal();if(mu){var f=function(){play();removeEventListener("pointerdown",f,true);removeEventListener("touchstart",f,true)};addEventListener("pointerdown",f,true);addEventListener("touchstart",f,true)}return}
-    var o=document.createElement("div");o.id="cdOp";o.className=ty==="video"?"fade":ty;
+    var o=document.createElement("div");o.id="cdOp";o.className=(ty==="video"?"fade":ty)+(ty==="royal"&&op.stag?" stag":"");
     o.style.setProperty("--oc",op.color||"#6d1f2f");o.style.setProperty("--ot",op.tc||"#fff");if(op.img)o.style.setProperty("--oi","url('"+F.safeUrl(op.img)+"')");
     if(op.ss)o.style.setProperty("--ss",(+op.ss)+"vmin");
     var sealTxt=op.sealTxt!=null?F.tok(op.sealTxt,d):F.tok("{g1}&{b1}",d);
@@ -155,7 +167,7 @@ function start(spec){
     var seal=ty==="none"||ty==="video"||op.noSeal?"":(op.seal?'<div id="cdSeal" class="img"><img src="'+F.esc(F.safeUrl(op.seal))+'" alt="">'+(op.sealOn?lt:"")+'</div>':'<div id="cdSeal"'+(op.plain?' class="plain"':"")+'>'+lt+'</div>');
     var hs="";if(op.hy!=null&&op.hy!=="")hs+="bottom:auto;top:"+(+op.hy)+"%;";if(op.hz)hs+="font-size:"+(+op.hz)+"px;";if(op.hf)hs+="font-family:'"+F.esc(op.hf)+"',sans-serif;";
     o.innerHTML='<div class="h h1"><b></b></div><div class="h h2"><b></b></div>'+seal+'<div id="cdTap" style="'+hs+'">'+F.esc(F.tok(op.hint||"اضغطي لفتح الدعوة 🤍",d))+'</div>';
-    if(ty==="royal")o.insertAdjacentHTML("afterbegin",'<div class="h h3"></div><div class="h h4"></div><div class="h h5"></div>');document.body.appendChild(o);
+    if(ty==="royal")o.insertAdjacentHTML("afterbegin",'<div class="h h3"></div><div class="h h4"></div><div class="h h5"></div>'+(op.stag?'<i class="bk"></i><i class="tl"></i>':''));document.body.appendChild(o);
     o.addEventListener("click",function go(){o.removeEventListener("click",go);
       if(ty==="video"&&F.safeUrl(op.video)){var w=document.createElement("div");w.id="cdVid";w.innerHTML='<video playsinline preload="auto"></video><button type="button">تخطي ›</button>';document.body.appendChild(w);
         var v=w.querySelector("video");v.src=F.safeUrl(op.video);v.muted=!op.vsound;w.style.display="block";
