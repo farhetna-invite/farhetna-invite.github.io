@@ -196,10 +196,11 @@ body{background:#ead4d2;color:var(--ink)}main{background:#efd9d6;box-shadow:0 0 
 .s1 .lhs{transform:translateX(-54%) rotateY(-30deg)}.s1 .rhs{transform:translateX(54%) rotateY(30deg)}
 .coin{clip-path:ellipse(14.2% 8.35% at 49% 39.7%);transition:opacity .8s .27s,transform 1.15s;transform-origin:49% 39.7%}
 .s1 .coin{transform:scale(1.18) rotate(-8deg);opacity:0}
-.coin{filter:brightness(1.025) contrast(1.055)}
-.mon{position:absolute;top:39.7%;left:49%;transform:translate(-50%,-50%);direction:ltr;width:19cqw;height:20cqw;pointer-events:none}
+.coin{filter:contrast(1.08);background-size: max(100%,51cqh) 100%;background-position:49% center;clip-path:ellipse(max(14.2cqw,7.4cqh) 8.35% at 49% 39.7%);-webkit-mask-image:radial-gradient(ellipse max(14.2cqw,7.4cqh) 8.35% at 49% 39.7%,black 92%,transparent 100%)}
+.stage{container-type:size}
+.mon{position:absolute;top:39.7%;left:49%;transform:translate(-50%,-50%);direction:ltr;width:19cqw;height:19cqw;pointer-events:none}
 .mon svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(-.4px -.6px .35px #fff9e9) drop-shadow(.45px .65px .45px #693321)}
-.mon text{font:400 100px "Pinyon Script",cursive;fill:#a27a63;stroke:#ffe1ba;stroke-width:.45}
+.mon text{font:400 100px "Pinyon Script",cursive;fill:#ae775d;stroke:#98674e;stroke-width:1.1}
 .g-names,.tap{position:absolute;left:5%;width:90%;color:#612e38;transition:opacity .65s}
 .g-names{top:65%;transform:translateY(-10%)}.nm{font:400 10.8cqw/1.45 var(--scr);white-space:nowrap}.dt{font:500 4.25cqw/1.7 var(--en);letter-spacing:.22em;direction:ltr}
 .tap{bottom:7%;font:italic 500 4.6cqw var(--en)}
@@ -399,6 +400,9 @@ function ini(){
 function drawSeal(){
  var m=document.querySelector(".mon"),letters=ini();
  m.innerHTML='<svg viewBox="0 0 150 150" aria-hidden="true"><g></g></svg>';
+ if(letters==="YL"){
+ m.innerHTML='<svg viewBox="0 0 130 130" aria-hidden="true"><defs><path id="ylWax" d="M21 33C2 58 1 26 36 10S57 21 39 41S31 63 54 35Q79 8 87 6C75 11 56 57 35 80S-8 98 6 79Q20 60 79 74 M48 62Q64 41 91 53 M52 112C86 92 71 70 98 52C134 27 132 66 90 75 M115 108C87 144 58 96 32 111C13 124 43 129 65 104" fill="none" stroke-linecap="round" stroke-linejoin="round"/></defs><use href="#ylWax" y="1.7" stroke="#794833" stroke-width="2.8"/><use href="#ylWax" stroke="#e8c6a5" stroke-width="2.4"/><use href="#ylWax" y="-.6" stroke="#fff3dd" stroke-width=".85"/></svg>';return;
+ }
  var g=m.querySelector("g");
  Array.from(letters).forEach(function(c,i){
   var el=document.createElementNS("http://www.w3.org/2000/svg","text");

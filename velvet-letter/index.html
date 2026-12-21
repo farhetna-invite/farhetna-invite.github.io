@@ -289,6 +289,10 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
 .s1 #vPocket:after,#env.english #vPocket:after{opacity:1}
 body:has(#env.waitCover) #hint,body:has(#env.velvet:not(.english)) #hint{display:none}
 #vMark:not(:empty){position:absolute;left:49.1%;top:44.95%;width:27.8%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 45% 60%,#50090b,#390306 70%,#290002);display:grid;place-items:center;color:#ffdb91;font:700 10cqw/1 Aref,serif;text-shadow:0 1px 1px #b46920,0 2px 4px #160000}
+</style><style>
+@font-face{font-family:WaxScript;src:url(/fonts/9a3ba64fac0a.woff2) format("woff2");font-display:swap}
+#vMark svg{width:79%;height:76%;overflow:visible;direction:ltr;filter:drop-shadow(0 3px 2px #210000)}
+#vMark text{font:100px WaxScript,cursive;stroke:#ffce79;stroke-width:1.05;fill:url(#waxMetal)}
 </style></head>
 <body>
 <div id="scene">
@@ -483,7 +487,27 @@ var EN=D.lang==="en";
 (function(){
  var cover=$("vCover"),img=cover.firstElementChild;
  var letters=[D.groom,D.bride].map(function(name){return (String(name||"").match(/[a-zA-Z\u0621-\u063a\u0641-\u064a]/)||[""])[0].toUpperCase()});
- if(letters.join("")!=="أه")$("vMark").textContent=letters.join(" ");
+ var pair=String(D.mono||"").trim().match(/^([A-Za-z])\s*[&+]?\s*([A-Za-z])$/);
+ if(pair)letters=pair.slice(1).map(function(c){return c.toUpperCase()});
+ if(/^[A-Z]{2}$/.test(letters.join(""))){
+ var m=$("vMark");
+ m.innerHTML='<svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="waxMetal" x2="0" y2="1"><stop stop-color="#fff7c4"/><stop offset=".37" stop-color="#dc892b"/><stop offset=".53" stop-color="#fff2af"/><stop offset="1" stop-color="#da8121"/></linearGradient></defs><g></g></svg>';
+ var g=m.querySelector("g");
+ letters.forEach(function(c,i){
+  var el=document.createElementNS("http://www.w3.org/2000/svg","text");
+  el.textContent=c;g.appendChild(el);
+ });
+ function fitSeal(){
+  if(!g.isConnected||!letters)return;
+  Array.from(g.children).forEach(function(el,i){
+   var box=el.getBBox();
+   el.setAttribute("transform","translate("+((i?91:59)-box.x-box.width/2)+" "+((i?90:58)-box.y-box.height/2)+")");
+  });
+  var box=g.getBBox();
+  if(box.width&&box.height)m.firstChild.setAttribute("viewBox",[box.x,box.y,box.width,box.height].join(" "));
+ }
+ fitSeal();if(document.fonts)document.fonts.load('100px "WaxScript"',letters).then(fitSeal,fitSeal);
+ }else if(letters.join("")!=="أه")$("vMark").textContent=letters.join(" ");
  if(EN){$("env").classList.add("english");$("hint").textContent="Tap the seal"}
  function ready(){if(!img.complete)return;$("env").classList.remove("waitCover");if(img.naturalWidth){$("env").classList.add("velvet");$("tap").setAttribute("aria-label",EN?"Tap the seal":"المسي الختم")}}
  img.addEventListener("load",ready);img.addEventListener("error",ready);ready();
