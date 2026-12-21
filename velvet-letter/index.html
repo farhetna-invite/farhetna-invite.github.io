@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3d0c17">
 
+<link rel="preload" as="image" href="img/velvet-cover.webp">
 <title>Velvet Letter | فرحتنا</title>
 <meta property="og:title" content="دعوة · فرحتنا 💌">
 <meta property="og:description" content="Velvet Letter · فرحتنا">
@@ -274,10 +275,21 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
 #again{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:15;display:none;border:1px solid rgba(110,40,30,.35);background:rgba(255,250,240,.85);color:var(--ink);border-radius:999px;padding:8px 14px;font:italic 15px "Cormorant",Georgia,serif;cursor:pointer}
 .done.pv #again{display:block}
 </style>
-</head>
+<style>
+#vCover{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:941/1672;container-type:inline-size;pointer-events:none;z-index:5;visibility:hidden}
+#vCover img{width:100%;height:100%;display:block}
+#vCover.ready{visibility:visible}
+body:has(#vCover.ready) #hint{display:none}
+.s1 #vCover.ready{opacity:0;visibility:hidden;transition:opacity .7s ease .15s,visibility 0s .85s}
+#vMark:not(:empty){position:absolute;left:49.1%;top:44.95%;width:27.8%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 45% 60%,#50090b,#390306 70%,#290002);display:grid;place-items:center;color:#ffdb91;font:700 10cqw/1 Aref,serif;text-shadow:0 1px 1px #b46920,0 2px 4px #160000}
+#vCover.en img{mask-image:linear-gradient(black 76%,transparent 82%);-webkit-mask-image:linear-gradient(black 76%,transparent 82%)}
+#vCover.en{background:#210004}
+#vCover.en:after{content:"Tap the seal";position:absolute;bottom:11%;left:0;width:100%;text-align:center;font:5cqw Cormorant,serif;color:#ffe9cc}
+</style></head>
 <body>
 <div id="scene">
   <div id="cam">
+    <div id="vCover" aria-hidden="true"><img src="img/velvet-cover.webp" alt=""><span id="vMark"></span></div>
   <div id="env" aria-hidden="true">
     <div id="inside" class="lay"></div>
     <div id="fshade" class="lay"></div>
@@ -464,6 +476,14 @@ $("again").addEventListener("click",function(e){e.stopPropagation();T.forEach(cl
 /* ---- text ---- */
 /* English invitation: the fixed words switch to English, the couple's own text stays as they wrote it */
 var EN=D.lang==="en";
+(function(){
+ var cover=$("vCover"),img=cover.firstElementChild;
+ var letters=[D.groom,D.bride].map(function(name){return (String(name||"").match(/[a-zA-Z\u0621-\u063a\u0641-\u064a]/)||[""])[0].toUpperCase()});
+ if(letters.join("")!=="أه")$("vMark").textContent=letters.join(" ");
+ if(EN)cover.classList.add("en");
+ function ready(){if(img.naturalWidth){cover.classList.add("ready");$("tap").setAttribute("aria-label",EN?"Tap the seal":"المسي الختم")}}
+ img.addEventListener("load",ready);ready();
+})();
 if(EN){document.documentElement.lang="en";var TR={"معلومات الحفل":"The Celebration","أهل العريس":"The Groom's Family","أهل العروس":"The Bride's Family","العريس":"The Groom","العروس":"The Bride","ألبوم الزفاف":"Our Album","معلومات حفل الاستقبال":"The Reception","ستقام حفلة الاستقبال في:":"The reception will be held on:","استقبال الضيوف":"Guests arrive","انتهاء الحفل":"Ends","العد التنازلي":"Counting down","أيام":"Days","ساعات":"Hours","دقائق":"Minutes","ثواني":"Seconds","أضف إلى التقويم":"Add to calendar","أكّد حضورك":"RSVP","مكان حفل الاستقبال":"The Venue","افتح في خرائط جوجل":"Open in Google Maps","قواعد اللباس":"Dress Code","ملابس الحفل":"Dress code","برنامج اليوم":"The Programme","سجل التهاني":"Wishes","إرسال التهنئة":"Send your wish","عرض المزيد":"Show more","صندوق الهدية":"Gift","اضغط للفتح":"Tap to open","قدّم هديتك":"Send a gift","تأكيد الحضور":"RSVP","هحضر بإذن الله 🤍":"I'll be there 🤍","معتذر":"Can't make it","عدد الأفراد:":"Guests:","إرسال":"Send","إغلاق":"Close","اضغط لفتح الدعوة":"Tap to open the invitation","أدخل اسمك*":"Your name*","اكتب تهنئتك*":"Your wish*","اسمك":"Your name"};
   var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nd;while(nd=tw.nextNode()){var k=nd.nodeValue.trim();if(TR[k])nd.nodeValue=nd.nodeValue.replace(k,TR[k])}
   [].forEach.call(document.querySelectorAll("[placeholder]"),function(e){var k=e.getAttribute("placeholder");if(TR[k])e.setAttribute("placeholder",TR[k])});
