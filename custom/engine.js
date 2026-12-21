@@ -22,7 +22,7 @@ function data(raw,spec){
   return{real:real,groom:g("groom"),bride:g("bride"),groomEn:g("groomEn"),brideEn:g("brideEn"),date:real?(o.date||""):sampleDate(),time:(real?o.time:S.time)||"19:00",
     venue:g("venue"),venueEn:g("venueEn"),addr:g("addr"),map:g("map"),intro:g("intro"),notes:g("notes"),gift:g("gift"),story:g("story"),closing:g("closing"),
     dressNote:g("dressNote"),dress:(real?(o.dress||[]):S.dress).filter(function(c){return/^#[0-9a-f]{3,8}$/i.test(c)}),program:prog,album:album,hero:hero,
-    kind:g("kind")||"حفل زفاف",wa:real?(o.wa||""):(S.wa||""),hide:real?(o.hide||[]):[],groomFirst:real?o.order!=="bride":true}}
+    kind:g("kind")||"حفل زفاف",wa:real?(o.wa||""):(S.wa||""),markEn:real?!!o.markEn:/[?&]markEn=1/.test(location.search),markG:real?(o.groomEn||""):"Farouk",markB:real?(o.brideEn||""):"Safi",hide:real?(o.hide||[]):[],groomFirst:real?o.order!=="bride":true}}
 var MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 var MONE=["January","February","March","April","May","June","July","August","September","October","November","December"],DAYE=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function dt(d){var m=String(d.date||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return null;var t=en(d.time||"19:00").match(/(\d{1,2}):(\d{2})/)||[0,19,0];
@@ -118,17 +118,19 @@ function initial(s){return Array.from(s.normalize('NFC').toUpperCase()).find(x=>
 function mark(a,b){
 a=initial(a);b=initial(b);if(!a||!b)return '';
 if(custom[a+b]||custom[b+a])return custom[a+b]||custom[b+a];
-const latin=/^[A-Z]{2}$/.test(a+b),ink='#521026';
+const latin=/^[A-Z]{2}$/.test(a+b),ink='#521026',fancy=latin&&!!d.markEn;
 function shape(ch,up){
 const [w,h,d]=glyphs[ch],narrow=w/h<.48;
 let sc=Math.min((latin?172:127)/w,(latin?148:111)/h),sx=sc*(latin?1:narrow?1.24:.92),sy=sc*(latin?1:1.09);
-let x=up?136:74,y=up?78:202;
+let x=up?136:74,y=up?78:202;if(fancy){sx*=.98;sy*=.98;x=up?124:100;y=up?100:188} /* English letters overlap and interlock */
 return '<path transform="translate('+x+' '+y+') rotate('+(latin?0:-13)+') scale('+sx+' '+sy+') translate('+(-w/2)+' '+(-h/2)+')" stroke-width="'+((latin?2:3)/sc)+'" d="'+d+'"/>'
 }
-return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -7 250 294" fill="'+ink+'" stroke="#faf3e9" stroke-linejoin="round" paint-order="stroke fill">'+(latin?'':'<path stroke="none" d="M126 12C5 88 31 117 111 144C191 171 200 214 69 279C200 226 213 168 116 137C30 110 45 78 126 12"/>')+shape(a,true)+shape(b,false)+'</svg>'
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -7 250 294" fill="'+ink+'" stroke="#faf3e9" stroke-linejoin="round" paint-order="stroke fill">'+(latin&&!fancy?'':latin?'<g fill="none" stroke="#b8955e" stroke-width="1.3" opacity=".9"><ellipse cx="112" cy="144" rx="112" ry="140"/><ellipse cx="112" cy="144" rx="106" ry="134" stroke-width=".6"/></g><path fill="#b8955e" stroke="none" d="M112 -2l5 6-5 6-5-6zM112 278l5 6-5 6-5-6z"/>':'<path stroke="none" d="M126 12C5 88 31 117 111 144C191 171 200 214 69 279C200 226 213 168 116 137C30 110 45 78 126 12"/>')+shape(a,true)+shape(b,false)+'</svg>'
 }
 
-    return mark(String((d.groomFirst?d.groom:d.bride)||""),String((d.groomFirst?d.bride:d.groom)||""));
+    /* English letters when chosen (Arabic invitation, English monogram) */
+    var mg=d.markEn?(d.markG||d.groomEn||d.groom):d.groom,mb=d.markEn?(d.markB||d.brideEn||d.bride):d.bride;
+    return mark(String((d.groomFirst?mg:mb)||""),String((d.groomFirst?mb:mg)||""));
     })();
     if(art)return art.replace('<svg ','<svg aria-hidden="true" style="display:block;width:140%;height:60cqw;margin:0 -20%;pointer-events:none" ');
     var a=String(d.groom||"").trim().charAt(0),b=String(d.bride||"").trim().charAt(0);
