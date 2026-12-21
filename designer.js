@@ -129,6 +129,10 @@ function drawPanel(){const p=$("pan"),el=EL(),pg=PG(),s=S();let h="";
         chk("tapHide","يختفي بعد ما يضغطوا عليه (زي ختم أو صندوق هدية)",el.tapHide)+chk("tapGo","الضغط عليه يودّي للصفحة اللي بعدها",el.tapGo)+chk("drag","يتسحب بالصباع ويكشف اللي تحته",el.drag)+(el.drag?`<div class="tip">اختاري فوق العناصر اللي تظهر لما يتسحب بعيد.</div>`:"")+
         chk("scr","طبقة تتمسح بالصباع وتكشفه",el.scr)+(el.scr?col("scrc","لون طبقة المسح",el.scrc||"#c9a96e")+`<div class="row"><label>كلمة على الطبقة</label><input data-k="scrl" value="${E(el.scrl==null?"امسحي بصباعك ✨":el.scrl)}"></div>`:"")+
         `<div class="tip">💡 جربيها في «▶ معاينة». المحرر بيعرض كل العناصر عشان تعدّلي براحتك.</div>`}
+    { const st=el.steps||[];h+=`<div class="h">🎞️ حركات بعد الظهور</div>`+st.map((q,i)=>`<div style="border:1px solid #f0e4dd;border-radius:12px;padding:6px 8px;margin:6px 0"><div class="row"><b style="flex:1">حركة ${F.ar(i+1)}</b><button class="add" data-stdel="${i}">🗑</button></div>`+
+        rng("st_"+i+"_w","تستنى (ث)",q.w||0,0,10,.1)+rng("st_"+i+"_d","مدتها (ث)",q.d||1,.1,6,.1)+rng("st_"+i+"_x","تروح يمين/شمال %",q.x||0,-120,120)+rng("st_"+i+"_y","تروح فوق/تحت %",q.y||0,-120,120)+rng("st_"+i+"_r","تلف °",q.r||0,-720,720,5)+rng("st_"+i+"_s","حجمها",q.s==null?1:q.s,0,3,.05)+rng("st_"+i+"_o","ظهورها",q.o==null?1:q.o,0,1,.05)+`</div>`).join("")+
+        `<button class="add" data-stadd="1" style="width:100%">＋ حركة كمان</button><div class="tip">كل حركة بتبدأ من مكان اللي قبلها. المسافات من مكانه الأصلي. جربيها في «▶ معاينة».</div>`+
+        `<div class="h">السكرول</div>`+chk("sv","يظهر لما الضيف يوصله بالسكرول",el.sv)+rng("par","يتحرك مع السكرول (عمق)",el.par||0,-3,3,.5)+`<div class="tip">بيشتغل لما يكون الانتقال بين الصفحات «سكرول».</div>`}
     h+=chk("hide","إخفاء العنصر ده (من غير ما يتمسح)",el.hide);
     h+=`<div class="grid2" style="margin-top:8px"><button data-do="dup">📄 تكرار</button><button data-do="del" class="danger">🗑 حذف</button></div>`}
   else if(TAB==="lay"){const els=(pg.els||[]).slice().sort((a,b)=>(+b.z||1)-(+a.z||1)),mx=Math.max(4,...els.map(x=>(+x.dl||0)+(+x.sp||.9)+.2));
@@ -160,7 +164,7 @@ function drawPanel(){const p=$("pan"),el=EL(),pg=PG(),s=S();let h="";
       `<div class="h">بيانات المعاينة (للتجربة بس)</div><div class="tip">بتظهر في المحرر والمعاينة بس. في دعوة العروسة بتتبدل ببياناتها تلقائيًا. استخدمي {names} و{g1} في الكلام عشان الأسامي والختم يمشوا مع بعض.</div>`+[["groom","العريس","أحمد"],["bride","العروسة","مريم"],["groomEn","Groom EN","Ahmed"],["brideEn","Bride EN","Mariam"],["map","لينك لوكيشن تجريبي","https://maps.app.goo.gl/..."],["wa","رقم واتساب تجريبي","01xxxxxxxxx"]].map(x=>`<div class="row"><label>${x[1]}</label><input data-k="smp_${x[0]}" value="${E((s.sample||{})[x[0]]||"")}" placeholder="${x[2]}" dir="auto"></div>`).join("")+
       `<div class="row"><label>رسالة الواتساب</label><input data-k="waMsg" value="${E(s.waMsg||"")}" placeholder="أهلا، بخصوص دعوة {names}…"></div>`;
     h+=`<div class="h">الانتقال بين الصفحات</div><div class="row"><label>الطريقة</label><select data-k="tr">${opt(F.TRANS,s.tr||"scroll")}</select></div>`+rng("tsp","سرعة الانتقال",s.tsp||.8,.3,2,.1);
-    h+=`<div class="h">الموسيقى</div><div class="row"><select data-k="music">${opt(TRACKS.concat(s.music&&!/^track:|^$/.test(s.music)?[[s.music,"🎵 أغنية مرفوعة"]]:[]),s.music||"")}</select></div>`+up("mus","🎵 رفع أغنية (MP3 / M4A / WAV)","")+chk("muBtn","زرار الموسيقى ظاهر",s.muBtn!==false)+`<div class="tip">لو العروسة اختارت أغنية في الاستوديو، أغنيتها هي اللي بتشتغل.</div>`}
+    h+=`<div class="h">الموسيقى</div><div class="row"><select data-k="music">${opt(TRACKS.concat(s.music&&!/^track:|^$/.test(s.music)?[[s.music,"🎵 أغنية مرفوعة"]]:[]),s.music||"")}</select></div>`+up("mus","🎵 رفع أغنية (MP3 / M4A / WAV)","")+chk("muBtn","زرار الموسيقى ظاهر",s.muBtn!==false)+chk("sync","🎶 الحركات تمشي مع الأغنية (الوقت بيتحسب من أول الأغنية)",s.sync)+`<div class="tip">لو العروسة اختارت أغنية في الاستوديو، أغنيتها هي اللي بتشتغل.</div>`}
   else if(TAB==="pub"&&CUR.inv){h=`<div class="tip" style="margin-top:0">✏️ بتعدلي <b>دعوة ${E(CUR.inv)}</b> بس. التصميم الأصلي ودعوات باقي العميلات مش هيتغيروا، وبيانات الدعوة والدفع وتأكيدات الحضور زي ما هي.</div>
       <button class="ib p" data-do="save" style="width:100%;padding:12px;margin-top:8px">💾 حفظ للدعوة دي بس</button><button class="ib" data-do="pv" style="width:100%;padding:12px;margin-top:8px">▶ معاينة</button>
       <div class="lnk">${SITE}${E(CUR.inv)}</div>`+(CUR.own?`<button class="add" data-do="ireset" style="width:100%;margin-top:6px">↩️ رجّعيها لشكل التصميم الأصلي</button>`:"")}
@@ -186,13 +190,13 @@ $("pan").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;s
 let lastSnapK="",lastSnapT=0;
 function setVal(k,inp,live){const v=inp.type==="checkbox"?inp.checked:inp.value,el=EL(),pg=PG(),s=S(),o=s.opener||(s.opener={});
   if(!(lastSnapK===k&&Date.now()-lastSnapT<1500))snap();lastSnapK=k;lastSnapT=Date.now();
-  const num=["size","w","x","y","r","op","sp","dl","lh","ls","rad","gw","ax","ay","ar","as"];
-  if(TAB==="el"&&el){if(k==="hide")el.hide=v;else if(k.indexOf("tshow_")===0){const id=k.slice(6),a=(el.tapShow||[]).filter(x=>x!==id);if(v){a.push(id);const t=(pg.els||[]).find(x=>x.id===id);if(t)t.hold=true}el.tapShow=a;drawPanel()}else if(k==="afadeOff"){if(v)el.afade=false;else delete el.afade}else{el[k]=num.includes(k)?+v:v;if(k==="scr"||k==="hold"||k==="anim"||k==="drag")drawPanel()}}
+  const num=["size","w","x","y","r","op","sp","dl","lh","ls","rad","gw","ax","ay","ar","as","par"];
+  if(TAB==="el"&&el){if(k==="hide")el.hide=v;else if(k.indexOf("tshow_")===0){const id=k.slice(6),a=(el.tapShow||[]).filter(x=>x!==id);if(v){a.push(id);const t=(pg.els||[]).find(x=>x.id===id);if(t)t.hold=true}el.tapShow=a;drawPanel()}else if(/^st_\d+_[wdxyrso]$/.test(k)){const[,i,f]=k.split("_");(el.steps=el.steps||[])[+i]=Object.assign(el.steps[+i]||{},{[f]:+v})}else if(k==="afadeOff"){if(v)el.afade=false;else delete el.afade}else{el[k]=num.includes(k)?+v:v;if(k==="scr"||k==="hold"||k==="anim"||k==="drag")drawPanel()}}
   else if(TAB==="page"){if(k==="phide")pg.hide=v;else pg[k]=(k==="ov"||k==="fxn")?+v:v;if(k==="fx")drawPanel()}
   else if(TAB==="inv"){if(k==="name"){CUR.name=v;$("edName").textContent=v}else if(k==="category")CUR.category=v;else if(k==="tbg")s.theme.bg=v;else if(k==="tink")s.theme.ink=v;else if(k==="tfont")s.theme.font=v;
     else if(k==="otype"){o.type=v;drawPanel()}else if(k==="ocolor")o.color=v;else if(k==="otc")o.tc=v;else if(k==="ss")o.ss=+v;else if(["vsound","noSeal","sealTxt","hint","sealOn","plain","sf","sc","eng","hf"].includes(k))o[k]=v;else if(["sz","sx","sy","hz","hy"].includes(k))o[k]=+v;
     else if(k.indexOf("smp_")===0){s.sample=s.sample||{};const sk=k.slice(4);if(v.trim())s.sample[sk]=v.trim();else delete s.sample[sk];drawCanvas()}else if(k==="waMsg")s.waMsg=v;
-    else if(k==="tr")s.tr=v;else if(k==="tsp")s.tsp=+v;else if(k==="music")s.music=v;else if(k==="muBtn")s.muBtn=v}
+    else if(k==="tr")s.tr=v;else if(k==="tsp")s.tsp=+v;else if(k==="music")s.music=v;else if(k==="muBtn")s.muBtn=v;else if(k==="sync")s.sync=v}
   else if(TAB==="pub"&&k==="tpl")CUR.tpl=v;
   changed();if(TAB!=="pub"&&TAB!=="inv"||["tbg","tink","tfont"].includes(k))drawCanvas();if(!live&&TAB==="page")drawPages()}
 /* saved pieces (a gift box with its message, a seal that reveals the date…) reused in any design on this phone */
@@ -207,6 +211,8 @@ $("pan").addEventListener("click",async e=>{const t=e.target,el=EL(),pg=PG(),s=S
     const add=it.els.map((x,i)=>{const c=clone(x);map[x.id]=c.id=uid();c.z=z+1+i;if(g)c.g=g;else delete c.g;return c});add.forEach(c=>{if(c.tapShow)c.tapShow=c.tapShow.map(id=>map[id]).filter(Boolean)});
     pg.els=(pg.els||[]).concat(add);SEL=add[0].id;TAB="lay";changed();draw();toast("✅ اتضاف");return}
   if(b=t.closest("[data-libdel]")){e.preventDefault();const L=libGet();const n=prompt("اكتبي رقم اللي عايزة تمسحيه:\n"+L.map((l,i)=>(i+1)+". "+l.n).join("\n"));const i=+n-1;if(L[i]&&confirm("تمسحي «"+L[i].n+"» من المكتبة؟")){try{await rpc("admin_lib_delete",{p_id:L[i].id});LIBC=await rpc("admin_lib_list")||[]}catch(x){alert("مااتمسحش")}drawPanel()}return}
+  if(b=t.closest("[data-stadd]")){if(!el)return;snap();(el.steps=el.steps||[]).push({w:0,d:1,x:0,y:-10,r:0,s:1,o:1});changed();drawPanel();return}
+  if(b=t.closest("[data-stdel]")){if(!el)return;snap();el.steps.splice(+b.dataset.stdel,1);changed();drawPanel();return}
   if(TAB==="lay"){const byId=id=>(pg.els||[]).find(x=>x.id===id),picked=()=>[...$("pan").querySelectorAll("[data-lpick]:checked")].map(i=>byId(i.dataset.lpick)).filter(Boolean);
     if(b=t.closest("[data-lsel]")){SEL=b.dataset.lsel;mark();drawPanel();return}
     if(b=t.closest("[data-ledit]")){SEL=b.dataset.ledit;TAB="el";mark();drawTabs();drawPanel();$("pan").scrollTop=9999;return}

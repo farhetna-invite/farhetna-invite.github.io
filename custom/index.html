@@ -55,7 +55,7 @@ main.t-slide .pg.after{transform:translateX(-100%)}main.t-slide .pg.before{trans
 #cdErr{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#f6ece1;color:#6d1f2f;text-align:center;padding:20px;z-index:80;font-size:1.1rem}
 </style>
 <script src="../inv-data.js?v=8"></script>
-<script src="engine.js?v=rl1s"></script>
+<script src="engine.js?v=rl1t"></script>
 <style>
 #cdOp.royal .h{transition:transform 3.2s cubic-bezier(.46,.05,.28,1);inset:0;background:var(--oc) var(--oi) center/100% 100% no-repeat}
 #cdOp.royal .h b{display:none}#cdOp.royal .h1{clip-path:polygon(0 0,100% 0,50% 50.3%);--dy:-55%}
@@ -90,6 +90,9 @@ load().then(start,fail);
 
 function start(spec){
   var d=F.data(raw,spec),ctx={live:!!raw,lazy:true},pages=(spec.pages||[]).filter(function(p){return!p.hide}),M=document.getElementById("cdMain");
+  /* the bride's own choices from her edit page: effects and the scratch layer */
+  if(raw&&raw.cdFx){var anyFx=pages.some(function(p){return p.fx&&p.fx!=="none"});pages.forEach(function(p,i){if(raw.cdFx==="none")p.fx="none";else if((p.fx&&p.fx!=="none"&&p.fx!=="img")||(!anyFx&&i===0))p.fx=raw.cdFx})}
+  if(raw&&raw.cdScr==="off")pages.forEach(function(p){(p.els||[]).forEach(function(e){e.scr=false})});
   if(spec.opener&&spec.opener.type==="royal"){
  if(!raw&&!(spec.sample&&spec.sample.groom)){d.groom="فاروق";d.bride="صافي";d.groomEn="Farouk";d.brideEn="Safi";d.venue="فندق دوسيت ثاني";d.addr="القاهرة الجديدة";d.time="20:00";d.date="2027-11-23"}
  pages=pages.filter(function(p){return !p.els.some(function(e){return e.t==="w"&&((e.k==="program"&&!d.program.length)||(e.k==="rsvp"&&d.hide.includes("rsvp"))||(e.k==="countdown"&&d.hide.includes("cd")))})})
@@ -99,7 +102,7 @@ function start(spec){
   M.innerHTML=pages.map(function(p,i){return'<section class="pg cd-wait" data-i="'+i+'">'+F.pageHtml(p,spec,d,{live:ctx.live,lazy:i>1})+'</section>'}).join("");
   var secs=[].slice.call(M.children),cur=-1;
   secs.forEach(function(s,i){s.querySelectorAll("video").forEach(function(v){v.setAttribute("playsinline","");v.muted=true;if(i>1)v.preload="metadata"})});
-  F.tickers(M,d);F.interact(M,function(){show(cur+1)});
+  F.tickers(M,d);F.interact(M,function(){show(cur+1)});F.scrollFx(M);
   /* dots + hint */
   if(pages.length>1){var dots=document.createElement("div");dots.id="cdDots";dots.innerHTML=pages.map(function(){return"<i></i>"}).join("");document.body.appendChild(dots);
     var hint=document.createElement("div");hint.id="cdHint";hint.textContent=tr==="slide"?"اسحبي للجنب ‹":"اسحبي لفوق ︿";document.body.appendChild(hint)}
@@ -107,6 +110,10 @@ function start(spec){
     secs.forEach(function(s,j){s.classList.toggle("on",j===i);s.classList.toggle("before",j>i);s.classList.toggle("after",j<i);
       s.querySelectorAll("video.cd-bg,video.cd-img").forEach(function(v){if(Math.abs(j-i)<=1){if(v.preload!=="auto")v.preload="auto"}if(j===i){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})});
     secs[i].classList.remove("cd-wait");
+    /* "with the song": times count from the start of the song, not from opening this page */
+    var off=spec.sync&&typeof mu!=="undefined"&&mu&&!mu.paused?mu.currentTime:0;
+    if(off)secs[i].querySelectorAll(".cd-el>.in").forEach(function(n){var a=n.style.animationDelay;if(a)n.style.animationDelay=(parseFloat(a)-off)+"s"});
+    F.steps(secs[i],off);
     var ds=document.querySelectorAll("#cdDots i");ds.forEach(function(x,j){x.classList.toggle("on",j===i)});
     var h=document.getElementById("cdHint");if(h)h.style.display=i===secs.length-1?"none":""}
   if(tr==="scroll"){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.55)show(+e.target.dataset.i)})},{root:M,threshold:[.56]});secs.forEach(function(s){io.observe(s)})}

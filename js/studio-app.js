@@ -307,7 +307,7 @@ function applyMode(){const g=isBd(state.tpl)?"bd":isSb(state.tpl)?"sb":isRb(stat
   document.querySelectorAll(".wedOnly").forEach(e=>e.hidden=on);
   ["mono","poem","closing"].forEach(id=>{$(id).hidden=on});$("story").hidden=on&&g!=="rb";const sl=document.querySelector('label[for="story"]');if(sl){sl.hidden=on&&g!=="rb";sl.classList.toggle("wedOnly",g!=="rb");sl.textContent=g==="rb"?"كلمة من القلب ليها / ليه (اختياري)":"قصتكم (كلمتين عنكم)"}
   const pr=$("pBride")&&$("pBride").closest(".row");if(pr)pr.hidden=on&&g!=="rb";const pgw=$("pGroom")&&$("pGroom").parentElement;if(pgw)pgw.hidden=g==="rb";const pbl=document.querySelector('label[for="pBride"]');if(pbl)pbl.textContent=g==="rb"?"التوقيع – من مين؟ (زي: ولادك كريم وسلمى)":"أهل العروسة";
-  $("surpWrap").hidden=g!=="rb";$("ilWrap").hidden=!(g==="bd"||g==="sb"||g==="rb"||state.tpl==="vlt");
+  $("surpWrap").hidden=g!=="rb";
   $("bride").placeholder=X.bph;$("groom").placeholder="اكتبي "+X.gr+" هنا";$("groom").dataset.demo=X.n1||"يوسف";$("bride").dataset.demo=X.n2||"مريم";$("bride").inputMode=(g==="bd"||g==="rb")?"numeric":"text";$("program").placeholder=X.prog;
   if(on){$("kind").value=X.kind;
     const defs=[["يوسف","مريم"],["ليلى","٥"],["وتين","بنت أحمد ومنى"],["هند","٤٥"]];if(defs.some(d=>$("groom").value===d[0]&&$("bride").value===d[1])){$("groom").value=X.n1;$("bride").value=X.n2}
@@ -319,6 +319,7 @@ function updNote(){{const b=$("p7Price");if(b){const P=priceOf({tpl:state.tpl}),
   n.textContent=en?String(pr).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("جنيه","EGP")+" once · see it free before you pay":pr+" مرة واحدة · تشوفيها ببلاش قبل ما تدفعي";}
 new MutationObserver(()=>{try{updNote()}catch(e){}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 function drawBuilder(){{const w=$("hlWrap");if(w)w.hidden=state.tpl!=="vlt"}
+  {const g=isBd(state.tpl)?"bd":isSb(state.tpl)?"sb":isRb(state.tpl)?"rb":"wed";$("ilWrap").hidden=!(g==="bd"||g==="sb"||g==="rb"||state.tpl==="vlt");$("cdxWrap").hidden=!CD_RE.test(state.tpl||"")} /* per design, not only when the group changes */
   try{updNote()}catch(e){}
   document.querySelectorAll(".tpl").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===state.tpl));
   const pals=$("pals");pals.innerHTML="";
@@ -336,7 +337,7 @@ function drawBuilder(){{const w=$("hlWrap");if(w)w.hidden=state.tpl!=="vlt"}
 /* ---------------- data ---------------- */
 const OL_KEYS=["olDress","olProg","olCd","olMap","olRsvp"];
 const HIDE_KEYS=[...OL_KEYS,"cd","map","rsvp","extra","fx"];
-const FIELDS=["bism","groom","bride","kind","intro","date","time","venue","addr","map","wa","program","dressNote","notes","gift","mono","poem","closing","story","pBride","pGroom","brideEn","groomEn","venueEn","dressEn","witnesses","band","ipay","ipayName","ipayLink","dressLadies","dressGents","heroLabel"];
+const FIELDS=["bism","groom","bride","kind","intro","date","time","venue","addr","map","wa","program","dressNote","notes","gift","mono","poem","closing","story","pBride","pGroom","brideEn","groomEn","venueEn","dressEn","witnesses","band","ipay","ipayName","ipayLink","dressLadies","dressGents","cdFx","cdScr","heroLabel"];
 /* ---- garden art helpers ---- */
 function gFlower(x,y,r,c){let s="";for(let k=0;k<6;k++){const a=k*60*Math.PI/180;s+=`<ellipse cx="${(x+Math.cos(a)*r*.55).toFixed(1)}" cy="${(y+Math.sin(a)*r*.55).toFixed(1)}" rx="${r*.55}" ry="${r*.42}" transform="rotate(${k*60} ${(x+Math.cos(a)*r*.55).toFixed(1)} ${(y+Math.sin(a)*r*.55).toFixed(1)})" fill="${c}" opacity=".92"/>`;}
   return s+`<circle cx="${x}" cy="${y}" r="${r*.42}" fill="${c}" stroke="rgba(150,80,70,.25)"/><circle cx="${x}" cy="${y}" r="${r*.18}" fill="rgba(170,110,80,.5)"/>`;}
@@ -1806,7 +1807,7 @@ const kl=B.querySelector('label[for="kind"]');s1.appendChild(kl);s1.appendChild(
 const nameRow=$("groom").closest(".row");s1.appendChild(nameRow);
 const enAcc=acc("en","الأسامي بالإنجليزي","بتظهر لما الضيف يختار English","op");enAcc.querySelector(".ic").innerHTML=IC.en;
 const ivy=$("ivyBox");const enNames=$("brideEn").closest(".row");IN(enAcc).appendChild(enNames);put(IN(enAcc),"mono");
-s1.appendChild(enAcc);put(s1,$("ilWrap"),$("surpWrap"));
+s1.appendChild(enAcc);put(s1,$("ilWrap"),$("surpWrap"),$("cdxWrap"));
 
 /* ---------- step 2 ---------- */
 head("s2","الخطوة ٢ من ٤ · فاضل خطوتين على دعوتك","تفاصيل اليوم","إمتى وفين؟ عشان ضيوفك يوصلولكم بسهولة");
