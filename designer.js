@@ -119,10 +119,19 @@ function drawPanel(){const p=$("pan"),el=EL(),pg=PG(),s=S();let h="";
     h+=`<div class="h">المكان والحجم</div>`+rng("w","العرض",el.w||60,4,160,.5)+rng("x","يمين/شمال",el.x,-20,120,.5)+rng("y","فوق/تحت",el.y,-20,120,.5)+rng("r","الدوران",el.r||0,-180,180)+rng("op","الشفافية",el.op==null||el.op===""?1:el.op,.05,1,.05);
     h+=`<div class="chips"><button data-z="up">⬆ قدّام</button><button data-z="down">⬇ ورا</button><button data-z="center">⊕ في النص</button></div>`;
     h+=`<div class="h">الحركة</div><div class="row"><label>الظهور</label><select data-k="anim">${opt(F.ANIMS,el.anim||"none")}</select></div>`+rng("sp","السرعة (ث)",el.sp||.9,.2,4,.1)+rng("dl","يستنى (ث)",el.dl||0,0,6,.1)+`<div class="row"><label>بعد الظهور</label><select data-k="loop">${opt(F.LOOPS,el.loop||"none")}</select></div>`;
+    { /* ⚡ interactions: tap one element to reveal others, scratch to reveal */
+      const others=(pg.els||[]).filter(x=>x.id!==el.id),lab=x=>x.t==="text"?("«"+String(x.txt||"").replace(/\s+/g," ").slice(0,18)+"»"):x.t==="img"?(x.v?"🎬 فيديو":"🖼️ صورة"):("🧩 "+((F.WIDGETS.find(w=>w[0]===x.k)||[])[1]||x.k));
+      h+=`<div class="h">⚡ التفاعل</div>`+chk("hold","يستخبى لحد ما يضغطوا على عنصر تاني",el.hold)+
+        (others.length?`<div class="tip">لما يضغطوا على العنصر ده، يظهر:</div>`+others.map(x=>`<div class="row"><label style="min-width:0;flex:1">${E(lab(x))}${x.hold?"":" <span style=\"color:#a33\">(مش مستخبي)</span>"}</label><input type="checkbox" data-k="tshow_${E(x.id)}"${(el.tapShow||[]).includes(x.id)?" checked":""} style="width:22px;height:22px;accent-color:#6d1f2f"></div>`).join(""):"")+
+        chk("tapHide","يختفي بعد ما يضغطوا عليه (زي ختم أو صندوق هدية)",el.tapHide)+chk("tapGo","الضغط عليه يودّي للصفحة اللي بعدها",el.tapGo)+
+        chk("scr","طبقة تتمسح بالصباع وتكشفه",el.scr)+(el.scr?col("scrc","لون طبقة المسح",el.scrc||"#c9a96e")+`<div class="row"><label>كلمة على الطبقة</label><input data-k="scrl" value="${E(el.scrl==null?"امسحي بصباعك ✨":el.scrl)}"></div>`:"")+
+        `<div class="tip">💡 جربيها في «▶ معاينة». المحرر بيعرض كل العناصر عشان تعدّلي براحتك.</div>`}
     h+=chk("hide","إخفاء العنصر ده (من غير ما يتمسح)",el.hide);
     h+=`<div class="grid2" style="margin-top:8px"><button data-do="dup">📄 تكرار</button><button data-do="del" class="danger">🗑 حذف</button></div>`}
   else if(TAB==="page"){h=`<div class="h" style="margin-top:0">خلفية الصفحة ${F.ar(P+1)}</div><div class="grid2"><button data-up="bg" data-acc="image/*">🖼️ صورة خلفية</button><button data-up="bgv" data-acc="video/*">🎬 فيديو خلفية</button></div>`+
       (pg.bg?`<div class="row"><span class="tip" style="flex:1;margin:0">${pg.bgv?"فيديو":"صورة"} ✓</span><button class="add" data-do="nobg">شيلي الخلفية</button></div>`:"")+col("bgc","لون الخلفية",pg.bgc||s.theme.bg)+col("ovc","لون التظليل",pg.ovc||"#000000")+rng("ov","تظليل فوق الخلفية",pg.ov||0,0,.8,.05)+
+      `<div class="h">✨ مؤثرات على الصفحة</div><div class="row"><label>المؤثر</label><select data-k="fx">${opt([["none","بدون"],["petals","ورد بيقع"],["hearts","قلوب"],["spark","لمعان"],["snow","ثلج"],["img","صورة من عندي (PNG)"]],pg.fx||"none")}</select></div>`+
+      (pg.fx&&pg.fx!=="none"?rng("fxn","الكمية",pg.fxn||24,6,60):"")+(pg.fx==="img"?up("fximg",pg.fxImg?"✓ تغيير الصورة":"＋ ارفعي صورة PNG شفافة","image/*"):"")+
       chk("phide","إخفاء الصفحة دي من الدعوة",pg.hide)+
       `<div class="h">ترتيب الصفحات</div><div class="grid2"><button data-do="pup">→ قبلها</button><button data-do="pdown">← بعدها</button><button data-do="pdup">📄 تكرار الصفحة</button><button data-do="pdel" class="danger">🗑 حذف الصفحة</button></div>`}
   else if(TAB==="inv"){const o=s.opener||(s.opener={});
@@ -163,8 +172,8 @@ let lastSnapK="",lastSnapT=0;
 function setVal(k,inp,live){const v=inp.type==="checkbox"?inp.checked:inp.value,el=EL(),pg=PG(),s=S(),o=s.opener||(s.opener={});
   if(!(lastSnapK===k&&Date.now()-lastSnapT<1500))snap();lastSnapK=k;lastSnapT=Date.now();
   const num=["size","w","x","y","r","op","sp","dl","lh","ls","rad","gw"];
-  if(TAB==="el"&&el){if(k==="hide")el.hide=v;else el[k]=num.includes(k)?+v:v}
-  else if(TAB==="page"){if(k==="phide")pg.hide=v;else pg[k]=k==="ov"?+v:v}
+  if(TAB==="el"&&el){if(k==="hide")el.hide=v;else if(k.indexOf("tshow_")===0){const id=k.slice(6),a=(el.tapShow||[]).filter(x=>x!==id);if(v){a.push(id);const t=(pg.els||[]).find(x=>x.id===id);if(t)t.hold=true}el.tapShow=a;drawPanel()}else{el[k]=num.includes(k)?+v:v;if(k==="scr"||k==="hold")drawPanel()}}
+  else if(TAB==="page"){if(k==="phide")pg.hide=v;else pg[k]=(k==="ov"||k==="fxn")?+v:v;if(k==="fx")drawPanel()}
   else if(TAB==="inv"){if(k==="name"){CUR.name=v;$("edName").textContent=v}else if(k==="category")CUR.category=v;else if(k==="tbg")s.theme.bg=v;else if(k==="tink")s.theme.ink=v;else if(k==="tfont")s.theme.font=v;
     else if(k==="otype"){o.type=v;drawPanel()}else if(k==="ocolor")o.color=v;else if(k==="otc")o.tc=v;else if(k==="ss")o.ss=+v;else if(["vsound","noSeal","sealTxt","hint","sealOn","plain","sf","sc","eng","hf"].includes(k))o[k]=v;else if(["sz","sx","sy","hz","hy"].includes(k))o[k]=+v;
     else if(k.indexOf("smp_")===0){s.sample=s.sample||{};const sk=k.slice(4);if(v.trim())s.sample[sk]=v.trim();else delete s.sample[sk];drawCanvas()}else if(k==="waMsg")s.waMsg=v;
@@ -243,6 +252,7 @@ async function upFor(k,f){const s=S(),pg=PG(),el=EL(),o=s.opener||(s.opener={});
   else if(k==="oseal"){r=await img(f,700);if(!r)return;snap();o.seal=r.u}
   else if(k==="ovid"){r=await vid(f);if(!r)return;snap();o.video=r.u}
   else if(k==="rep"&&el){r=el.v?await vid(f):await img(f,1400);if(!r)return;snap();el.src=r.u}
+  else if(k==="fximg"){r=await img(f,400);if(!r)return;snap();PG().fx="img";PG().fxImg=r.u;drawPanel()}
   else if(k==="gdemo"&&el){const isV=/^video/.test(f.type);r=isV?await vid(f):await img(f,1400);if(!r)return;snap();(el.demo=el.demo||[]).push({src:r.u,v:isV||undefined})}
   else if(k==="gal"&&el){const isV=/^video/.test(f.type);r=isV?await vid(f):await img(f,1400);if(!r)return;snap();(el.media=el.media||[]).push({src:r.u,v:isV||undefined})}
   else if(k==="mus"){/* no accept filter: on the iPhone "audio/*" opens the video library instead of Files */
