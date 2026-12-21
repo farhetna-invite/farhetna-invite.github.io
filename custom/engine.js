@@ -131,6 +131,8 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -7 250 294" fill="'
     /* English letters when chosen (Arabic invitation, English monogram) */
     /* English letters typed in the studio's "letters" box (like M&S) are used as they are, in that order */
     var ml=(d.monoL.match(/[A-Za-z]/g)||[]);if(ml.length>=2)return "TXT:"+ml[0].toUpperCase()+ml[ml.length-1].toUpperCase();
+    /* Arabic letters typed in the same box (like م&س) are used for the Arabic interlaced monogram */
+    var ma=(d.monoL.match(/[\u0621-\u064A]/g)||[]);if(ma.length>=2)return mark(ma[0],ma[ma.length-1]);
     var mg=d.markEn?(d.markG||d.groomEn||d.groom):d.groom,mb=d.markEn?(d.markB||d.brideEn||d.bride):d.bride;
     return mark(String((d.groomFirst?mg:mb)||""),String((d.groomFirst?mb:mg)||""));
     })();
