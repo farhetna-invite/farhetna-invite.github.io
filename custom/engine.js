@@ -22,7 +22,7 @@ function data(raw,spec){
   return{real:real,groom:g("groom"),bride:g("bride"),groomEn:g("groomEn"),brideEn:g("brideEn"),date:real?(o.date||""):sampleDate(),time:(real?o.time:S.time)||"19:00",
     venue:g("venue"),venueEn:g("venueEn"),addr:g("addr"),map:g("map"),intro:g("intro"),notes:g("notes"),gift:g("gift"),story:g("story"),closing:g("closing"),
     dressNote:g("dressNote"),dress:(real?(o.dress||[]):S.dress).filter(function(c){return/^#[0-9a-f]{3,8}$/i.test(c)}),program:prog,album:album,hero:hero,
-    kind:g("kind")||"حفل زفاف",wa:real?(o.wa||""):(S.wa||""),markEn:real?!!o.markEn:/[?&]markEn=1/.test(location.search),markG:real?(o.groomEn||""):"Farouk",markB:real?(o.brideEn||""):"Safi",hide:real?(o.hide||[]):[],groomFirst:real?o.order!=="bride":true}}
+    kind:g("kind")||"حفل زفاف",wa:real?(o.wa||""):(S.wa||""),markEn:real?!!o.markEn:/[?&]markEn=1/.test(location.search),monoL:real?String(o.mono||""):"",markG:real?(o.groomEn||""):"Farouk",markB:real?(o.brideEn||""):"Safi",hide:real?(o.hide||[]):[],groomFirst:real?o.order!=="bride":true}}
 var MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 var MONE=["January","February","March","April","May","June","July","August","September","October","November","December"],DAYE=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function dt(d){var m=String(d.date||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return null;var t=en(d.time||"19:00").match(/(\d{1,2}):(\d{2})/)||[0,19,0];
@@ -129,6 +129,8 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -7 250 294" fill="'
 }
 
     /* English letters when chosen (Arabic invitation, English monogram) */
+    /* English letters typed in the studio's "letters" box (like M&S) are used as they are, in that order */
+    var ml=(d.monoL.match(/[A-Za-z]/g)||[]);if(ml.length>=2)return mark(ml[0],ml[ml.length-1]);
     var mg=d.markEn?(d.markG||d.groomEn||d.groom):d.groom,mb=d.markEn?(d.markB||d.brideEn||d.bride):d.bride;
     return mark(String((d.groomFirst?mg:mb)||""),String((d.groomFirst?mb:mg)||""));
     })();
