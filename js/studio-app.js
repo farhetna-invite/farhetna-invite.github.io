@@ -1272,7 +1272,7 @@ async function qrCard(o,link,slug){const b=$("qrCardBtn"),t0=b.textContent;b.tex
     toast("الكارت اتحمّل 🖨️ اطبعيه وحطيه على الترابيزات أو في المدخل");
   }catch(e){toast("ما قدرناش نجهّز الكارت، جرّبي تاني")}finally{b.textContent=t0;b.disabled=false}}
 function waLink(t){return `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;}
-function errOf(e){const m=(e&&(e.message||e.details||""))+"";try{if(window.farhetnaStat)farhetnaStat("err",{i:Object.keys(MSG).find(k=>m.includes(k))||"net"})}catch(_){}for(const k in MSG)if(m.includes(k))return MSG[k];return MSG.net;}
+function errOf(e){const m=(e&&(e.message||e.details||""))+"";try{if(window.farhetnaStat)farhetnaStat("err",{i:Object.keys(MSG).find(k=>m.includes(k))||("net:"+m.replace(/[^A-Za-z_ :.-]/g,"").slice(0,40))})}catch(_){}for(const k in MSG)if(m.includes(k))return MSG[k];return MSG.net;}
 function payload(o){const d=Object.assign({},o);const src=edit.src||(window.farhetnaAttribution?window.farhetnaAttribution():(window.farhetnaSource&&window.farhetnaSource()));if(src)d._src=src;if(d.music==="custom"){d.songUrl=edit.songUrl||null;if(!d.songUrl)d.music="piano";}return d;}
 let receiptData=null,useCode=false;
 function setMode(code){useCode=code;$("orderBox").hidden=code;$("codeBox").hidden=!code;
@@ -1350,6 +1350,7 @@ $("saveBtn").onclick=async()=>{
       await uploadSong(slug);await uploadPhotos(slug);
       const args={p_slug:slug,p_data:payload(collect()),p_receipt:receiptData,p_phone:$("phoneIn").value.trim(),p_price:priceOf(o)};
       let r=await SB.rpc("create_order",Object.assign({p_name:$("nameIn").value.trim()},args));
+      for(let t=0;t<2&&r.error&&/fetch|network|load failed|timeout|aborted/i.test((r.error.message||"")+" "+(r.error.details||""));t++){await new Promise(z=>setTimeout(z,2500));r=await SB.rpc("create_order",Object.assign({p_name:$("nameIn").value.trim()},args));if(r.error&&/slug_taken/.test(r.error.message||"")){try{sessionStorage.setItem("farhetna_try",slug)}catch(x){}}}
       if(r.error&&(r.error.code==="PGRST202"||/function|p_name/i.test(r.error.message||"")))r=await SB.rpc("create_order",args); // older database without the name field
       if(r.error)throw r.error;
       edit.code=r.data.code;edit.slug=r.data.slug;receiptData=null;
