@@ -422,14 +422,18 @@ body{background:#fff!important}
 #cdOp.royal.stag .h3{clip-path:polygon(0 0,50.1% 42%,50.1% 57%,0 100%);--yaw:-92deg}
 #cdOp.royal.stag .h4{clip-path:polygon(100% 0,49.9% 42%,49.9% 57%,100% 100%);--yaw:92deg}
 #cdOp.royal.stag .h1,#cdOp.royal.stag .h2{z-index:4}
-#cdOp.royal.stag.go .h3,#cdOp.royal.stag.go .h4{animation:lvDoor 3.25s .12s cubic-bezier(.42,0,.32,1) both;transition:none}
+#cdOp.royal.stag.go .h3,#cdOp.royal.stag.go .h4{animation:lvDoor 3.75s .08s cubic-bezier(.32,0,.48,1) both;transition:none}
 @keyframes lvDoor{from{transform:perspective(220vw) rotateY(0)}to{transform:perspective(220vw) rotateY(var(--yaw))}}
 #cdOp.royal.stag.go .ribbon{animation:lvPull 1.18s ease-in-out both}
 @keyframes lvPull{to{transform:translateX(-105%);opacity:0}}
-#cdOp.royal.stag.go .h1,#cdOp.royal.stag.go .h5,#cdOp.royal.stag.go #cdSeal,#cdOp.royal.stag.go .h2{animation:lvRise 2.65s 1.19s cubic-bezier(.45,0,.32,1) both;transition:none;--travel:-61svh}
-#cdOp.royal.stag.go .h2{--travel:54svh}
+#cdOp.royal.stag.go .h1,#cdOp.royal.stag.go .h5,#cdOp.royal.stag.go #cdSeal,#cdOp.royal.stag.go .h2{animation:lvRise 3.08s 1.14s cubic-bezier(.42,0,.55,1) both;transition:none;--travel:-61svh}
+#cdOp.royal.stag.go .h2{--travel:54svh;animation-delay:.28s;animation-duration:3.65s}
 @keyframes lvRise{from{transform:translateY(0)}to{transform:translateY(var(--travel))}}
-#cdOp.royal.stag.go .bk{transition:opacity 1.1s 2.6s}
+#cdOp.royal.stag.go .bk{transition:opacity 1.05s 3.08s}
+#cdOp.royal.stag .h{filter:grayscale(1) brightness(.855) sepia(.34) saturate(.93) hue-rotate(-12deg) brightness(1.07)!important}
+#cdOp.royal.stag .h5{filter:grayscale(1) brightness(.93) sepia(.17) brightness(1.025)!important}
+#cdOp.royal.stag .ribbon{filter:grayscale(1) sepia(.25) brightness(.945)}
+#cdOp.royal.stag.go .bead{animation-delay:1.26s;animation-duration:2.68s}
 </style></head>
 <body>
 <div id="cdLoad"><i></i><span>بنجهّز الدعوة…</span></div>
