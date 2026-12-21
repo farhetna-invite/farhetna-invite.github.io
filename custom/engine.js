@@ -135,7 +135,8 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -7 250 294" fill="'
     return mark(String((d.groomFirst?mg:mb)||""),String((d.groomFirst?mb:mg)||""));
     })();
     /* letters typed in the studio box: written one above the other in the design's script, like the customer asked */
-    if(art&&art.indexOf("TXT:")===0)return '<div style="font-size:21cqw;line-height:1.2">'+esc(art.charAt(4))+'<br><span style="margin-inline-start:13cqw">'+esc(art.charAt(5))+'</span></div>';
+    if(art&&art.indexOf("TXT:")===0)return '<div dir="ltr" style="font-family:\'Snell Roundhand\',\'Dancing Script\',cursive;font-weight:400;font-size:21cqw;line-height:1.2;text-align:center"><span style="margin-inline-start:12cqw">'+esc(art.charAt(4))+'</span><br><span style="margin-inline-end:12cqw">'+esc(art.charAt(5))+'</span></div>';
+    if(0)return '<div style="font-size:21cqw;line-height:1.2">'+esc(art.charAt(4))+'<br><span style="margin-inline-start:13cqw">'+esc(art.charAt(5))+'</span></div>';
     if(art)return art.replace('<svg ','<svg aria-hidden="true" style="display:block;width:140%;height:60cqw;margin:0 -20%;pointer-events:none" ');
     var a=String(d.groom||"").trim().charAt(0),b=String(d.bride||"").trim().charAt(0);
     if(a==="ف"&&b==="ص"&&d.groomFirst)return '<img class="cd-img" src="/custom/royal/fs.svg" alt="ف و ص">';
