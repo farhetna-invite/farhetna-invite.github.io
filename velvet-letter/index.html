@@ -39,7 +39,6 @@ html,body{height:100%;background:#3a0a14;overflow:hidden}
 #left,#leftL{left:0;top:41px;width:413px;height:1499px}
 #right,#rightL{left:528px;top:59px;width:413px;height:1505px}
 #bottom,#bottomL{left:0;top:677px;width:941px;height:995px}
-#glint{left:0;top:0;width:941px;height:1672px;opacity:0;mix-blend-mode:screen}
 #under{left:250px;top:860px;width:440px;height:300px;opacity:0;border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,240,205,.95),rgba(255,214,150,.55) 45%,rgba(255,190,110,0) 100%)}
 #sun{left:-200px;top:-200px;width:1341px;height:2072px;opacity:0;transform-origin:50% 53.5%;
@@ -68,7 +67,6 @@ html,body{height:100%;background:#3a0a14;overflow:hidden}
 .s1 .lit{transition:opacity 1.6s ease .15s;opacity:.65}
 .s1 #emblem{transition:opacity 1.2s ease .35s;opacity:.85}
 .s1 #under{transition:opacity 1.4s ease .3s;opacity:.85}
-.s1 #glint{transition:opacity 1.6s ease .4s;opacity:.45}
 /* 2 · the top fold lifts and tips back with the seal; light pours out softly, dust floats up */
 .s2 #base,.s2 #baseL{opacity:0}
 .s2 #inside{transition:opacity .9s ease;opacity:1}
@@ -80,7 +78,6 @@ html,body{height:100%;background:#3a0a14;overflow:hidden}
 .s2 #under{transition:opacity 1.2s ease;opacity:0}
 .s2 #sun{transition:opacity 1.6s ease .6s;opacity:.85;animation:turn 9s linear infinite}
 @keyframes turn{to{transform:rotate(14deg)}}
-.s2 #glint{transition:opacity 1.6s ease;opacity:.7}
 .s2 #leftL,.s2 #rightL,.s2 #bottomL{transition:opacity 1.6s ease;opacity:1}
 .s2 #dust{opacity:1}
 .s2 #haze{transition:opacity 1.6s ease .5s;opacity:.85}
@@ -278,6 +275,10 @@ hr.d{border:0;height:1px;background:rgba(243,228,216,.2);margin:22px 0}
 <style>
 #vCover,#vPocket{display:none}
 #env.waitCover{visibility:hidden}
+#env.velvet #under,#env.velvet #sun{display:none}
+#env.velvet #inside{background:radial-gradient(ellipse at 50% 48%,#fff3db,#e5be97 44%,#764037 83%)}
+#env.velvet #haze{opacity:.0}
+.s2 #env.velvet #haze{opacity:.28}
 #env.velvet :is(#base,#baseL,#left,#leftL,#right,#rightL,#bottom,#bottomL,#top,#topL,#seal,#emblem){display:none}
 #env.velvet #vCover,#env.velvet #vPocket{display:block;position:absolute;inset:0 auto auto 0;width:941px;height:1672px}
 #vCover{clip-path:polygon(0 0,100% 0,100% 13%,65.5% 39%,67% 42%,68.8% 45%,68% 48%,65% 50%,63% 53%,59% 54%,50% 56.4%,45% 56%,39% 55%,34% 53%,32% 50%,29.5% 47%,29.5% 44%,32% 41%,33% 38%,0 13%);container-type:inline-size}
@@ -301,7 +302,6 @@ body:has(#env.waitCover) #hint,body:has(#env.velvet:not(.english)) #hint{display
     <img id="bottom" src="img/bottom2_w.webp" alt=""><img id="bottomL" class="lit" src="img/bottom2_l.webp" alt="">
     <div id="vPocket" class="lay"><div class="vFabric"></div></div>
     <div id="sun" class="lay"></div>
-    <img id="glint" src="img3/glint3.webp" alt="">
     <div id="under" class="lay"></div>
     <div id="haze" class="lay"></div>
     <div id="topWrap" class="lay">
