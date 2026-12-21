@@ -1,0 +1,76 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Nour & Adam · Golden Harvest</title>
+<style>
+@font-face{font-family:pen;src:url(pen.woff2)}@font-face{font-family:book;src:url(book.woff2);font-weight:300 700}
+*{box-sizing:border-box}body{margin:0;background:#e9ddcb;color:#58371f;text-align:center;font:500 20px/1.4 book,serif;overflow:hidden}main,#gate{width:min(100%,55svh + 45px);margin:auto}main{background:#fff9ee;box-shadow:0 0 60px #66330024;overflow:hidden}body.open{overflow:auto}
+#gate{position:fixed;inset:0;height:100dvh;perspective:1600px;overflow:hidden;z-index:4;border:0;background:none;padding:0;border-radius:0}
+#gate{--r:max(6.95dvh,min(12.4vw,6.82svh + 5.58px));perspective:1150px;isolation:isolate}
+.leaf{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left;transition:transform 4.3s cubic-bezier(.43,.03,.32,1)}
+.right{transform-origin:right}
+.face,.seal{position:absolute;inset:0;background:url(doors.webp) center 48%/cover;clip-path:inset(0 50% 0 0)}
+.right .face{clip-path:inset(0 0 0 50%);mask-image:radial-gradient(circle at 49.4% 48%,transparent calc(var(--r) - 1px),black calc(var(--r) + 3dvh))}
+.seal{clip-path:circle(var(--r) at 49.4% 48%);transform:translateZ(1px)}
+.lining{position:absolute;inset:0 0 0 50%;background:linear-gradient(#f1d9b7,#d1ae83 12%,#e5c195 85%,#906645) center 47.6%/100% 5% no-repeat,linear-gradient(90deg,#d2b397,#edd3b6);transform:translateZ(-0.2px)}
+.edge{position:absolute;top:0;bottom:0;left:50%;width:clamp(19px,3.2svh,34px);background:linear-gradient(90deg,#fff4ce,#b9894d 7%,#76502f 14%,#c5995e 20%,#edcc95 76%,#8e6236 84%,#f3d499 94%,#694222);transform-origin:left;transform:rotateY(90deg)}
+.left .edge{background:linear-gradient(90deg,#ffecc2,#875022 8%,#51321b 17%,#8d6035 24%,#b88449 72%,#694421 85%,#d8ad68)}
+.right .edge{left:auto;right:50%;transform-origin:right;transform:rotateY(-90deg)}
+.open .left{transform:translateX(-15%) rotateY(-91deg)}
+.open .right{transform:translateX(15%) rotateY(91deg)}
+#gate:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,#fff9dd,#edcf9d 50%,#694629);transition:opacity 1.8s 1.1s}
+.open #gate:before{opacity:0}#gate:disabled{opacity:1}
+#portrait{display:block;width:100%;height:49svh;object-fit:cover;object-position:50% 35%}
+#hero{display:block;padding:0;height:auto;background-size:100% 100%}
+#hero .letter{background:url(paper.webp) center/100% 100%;padding:6svh 0 23svh}
+#hero h1{font-size:clamp(53px,8svh,88px);margin:2svh 0}
+#hero em{font-size:3.5svh}
+#hero:before{display:none}
+#change{display:inline-block;margin:23px auto;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#photo{position:absolute;width:1px;height:1px;opacity:0}
+#photo:focus+label{outline:2px solid}
+#gate span{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#49280f;background:#fffaefdb;border:1px solid #fff8e4;padding:12px 21px;border-radius:30px;transition:opacity .35s}.open #gate span{opacity:0}
+small,button,a,label{font:11px/1.6 Georgia,serif;letter-spacing:2px;text-transform:uppercase}button,a{display:inline-block;color:inherit;cursor:pointer;padding:13px 20px;border:1px solid #b8935b;border-radius:30px;text-decoration:none;background:transparent}button:hover,a:hover{background:#eddfc7}
+section{position:relative;padding:64px 8% 52px;background:linear-gradient(#fff9eeeb,#fff9eee8),url(paper.webp) center/cover}
+#hero{display:block;height:auto;padding:0}
+h1,h2,h3,p{margin:0;font-weight:500}h1,h2{font:normal clamp(60px,10.6svh,100px)/1 pen;color:#694121}h1{margin:3svh 0}h1 em{display:block;font:normal 4.3svh/1 pen;color:#b08040}h2{font-size:clamp(44px,12vw,61px);margin-bottom:24px}h3{font-size:28px}p{margin:14px auto 24px}#hero p{margin:1svh 0;font-size:clamp(16px,2.6svh,24px);letter-spacing:2px}
+#sound{position:fixed;z-index:2;top:18px;right:max(15px,50vw - 27.5svh);padding:0;width:42px;height:42px;background:#fff9eddd;font-size:18px}
+#days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 0;margin:20px auto 32px;line-height:1.8}b{background:#92602e;color:white;border-radius:50%;font-weight:500}#clock{display:flex;justify-content:space-evenly;margin:26px 0 36px;font-size:32px}#clock small{display:block;font-size:9px}
+section+section:before{content:'—  ✧  —';position:absolute;left:0;right:0;top:10px;color:#b58340}
+#place{padding-bottom:0}#place img{width:100%;display:block;margin-top:-93%}#place div{overflow:hidden;margin:20px -10% 0;pointer-events:none}
+article{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;margin:22px -5%;font-size:19px}article svg{width:34px;stroke:#986930;fill:none;stroke-width:1.1}
+input,textarea,select{font:500 19px book;width:100%;border:0;border-bottom:1px solid #c9ad84;background:transparent;color:inherit;padding:12px;margin:6px 0 15px;border-radius:0}textarea{resize:vertical}form button{background:#79502b;color:white}form button:hover{background:#5d361c}form small{display:block;margin-top:15px;text-transform:none;letter-spacing:.3px;font-size:12px}output{display:block;margin:16px 0;overflow-wrap:anywhere}footer{padding:62px 10% 100px;background:linear-gradient(#fff9ee,transparent 50%),url(paper.webp) center bottom/100% auto;min-height:600px}footer h2{font-size:48px}footer button{background:#fff9ee}#pass{margin-top:25px}#pass img{width:145px}#pass[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#gate i{transition-duration:.15s!important}}
+</style>
+<audio loop id=song src=gold.mp3 preload=auto></audio>
+<button id=gate><i class="leaf right"><i class=lining></i><i class=face></i><i class=edge></i></i><i class="leaf left"><i class=face></i><i class=edge></i><i class=seal></i></i><span>Tap the seal to open</span></button>
+<main inert>
+<button id=sound aria-label="Play music">♫</button>
+<img id=portrait src=couple.webp alt="Nour and Adam"><section id=hero><div class=letter><small>Together with our families</small><h1>Nour<em>&amp;</em>Adam</h1><small>invite you to our wedding</small><p>17 · 07 · 2027</p><small>Cairo, Egypt</small></div></section>
+<section><h2>Save the Date</h2><p>One summer evening, the people we love,<br>and a promise we get to keep.</p><div id=clock></div><h3>July 2027</h3><div id=days></div>
+<a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Nour+%26+Adam+Wedding&amp;dates=20270717T150000Z/20270717T210000Z&amp;location=Marriott+Mena+House+Cairo" target=_blank>Add to calendar</a></section>
+<section id=place><h2>The Venue</h2><h3>Marriott Mena House</h3><p>6 Pyramids Road, Giza, Egypt</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Marriott+Mena+House+Cairo" target=_blank>Get directions ↗</a><div><img alt="" src=paper.webp></div></section>
+<section><h2>Our Evening</h2><div id=agenda></div></section>
+<section><h2>Be Our Guest</h2><p>Will you join us on the dance floor?<br>Kindly reply by July 1.</p>
+<form id=reply><input id=guest required maxlength=65 pattern=".*\S.*" aria-label="Guest name" placeholder="Your full name"><select aria-label=Attendance id=attend required><option value="">Your reply</option><option value=yes>Joyfully attending</option><option value=no>Sadly unable to attend</option></select><button>Confirm reply</button><small>Preview · Replies stay on this device</small></form><output id=answer></output>
+<div id=pass hidden><small>Your seat for the evening</small><h3>Table 02</h3><img src=table.svg alt="Demo seating code for table 2"></div></section>
+<section><h2>Love Notes</h2><p>Leave us a line to read on our first morning as husband and wife.</p><form id=note><textarea rows=3 id=words required maxlength=400 placeholder="Write a wish…" aria-label="Your wish"></textarea><button>Save my note</button><small>Preview · Saved on this device</small></form><output id=wish></output></section>
+<footer><h2>Thank You</h2><p>Years from now, when we tell the story of that night, you’ll be in it.</p><h2>Nour &amp; Adam</h2><button onclick="location.reload()">Open again</button></footer><input id=photo type=file accept="image/*"><label id=change for=photo>Preview your own photo</label></main>
+<script src="../inv-data.js"></script><script>
+const $=id=>document.getElementById(id),song=$('song'),main=document.querySelector('main')
+history.scrollRestoration='manual'
+function sound(){if(song.paused)song.play().catch(()=>{});else song.pause()}
+song.onplaying=song.onpause=()=>{$('sound').textContent=song.paused?'♫':'Ⅱ';$('sound').ariaLabel=song.paused?'Play music':'Pause music'}
+$('sound').onclick=sound
+$('gate').onclick=()=>{song.volume=.75;if(song.getAttribute('src'))sound();document.body.classList.add('open');$('gate').disabled=true;main.inert=false;setTimeout(()=>$('gate').remove(),matchMedia('(prefers-reduced-motion:reduce)').matches?200:4350)}
+$('days').innerHTML=[...'SMTWTFS'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(4)+Array.from({length:31},(_,i)=>i===16?'<b>17</b>':'<span>'+(i+1)+'</span>').join('')
+function tick(){let t=Math.max(0,Math.floor(((window.__fhRaw?Date.parse(__fhRaw.date+'T'+(__fhRaw.time||'19:00')):Date.parse('2027-07-17T15:00Z'))-Date.now())/1000));$('clock').innerHTML=['Days','Hours','Minutes','Seconds'].map((x,i)=>'<div>'+String(Math.floor(t/[86400,3600,60,1][i])%[1e6,24,60,60][i]).padStart(2,'0')+'<small>'+x+'</small></div>').join('')}
+tick();setInterval(tick,1000)
+$('agenda').innerHTML=['Welcome','Our vows','Dinner','First dance','Cake cutting'].map((name,i)=>'<article><small>'+['6:00','6:30','7:30','8:30','9:30'][i]+' PM</small><svg viewBox="0 0 32 32"><path d="'+['M9 3h14l-1 9q-6 12-12 0zM16 17v11m-6 0h12M10 10h12','M18 18a7 7 0 1 1-14 0a7 7 0 1 1 14 0M28 18a7 7 0 1 1-14 0a7 7 0 1 1 14 0M17 7l4-4 4 4-4 4z','M2 25h28M4 22a12 12 0 0 1 24 0zM16 10V6m-2 0h4','M11 23V8l15-4v15M11 23a4 3 0 1 1-8 0a4 3 0 1 1 8 0M26 19a4 3 0 1 1-8 0a4 3 0 1 1 8 0','M3 27h26M5 27V16h22v11M9 16V8h14v8M16 8V3M5 20q5 6 11 0q6 6 11 0'][i]+'"/></svg>'+name+'</article>').join('')
+function render(){let yes=$('attend').value==='yes';$('answer').textContent=(yes?'See you in July, ':'We’ll miss you, ')+$('guest').value+'!';$('pass').hidden=!yes}
+$('reply').onsubmit=e=>{e.preventDefault();render();localStorage.setItem('goldreply',JSON.stringify([$('guest').value,$('attend').value]))}
+$('note').onsubmit=e=>{e.preventDefault();if(!$('words').value.trim())return;$('wish').textContent='“'+$('words').value+'”';localStorage.setItem('goldwish',$('wish').textContent);$('words').value=''}
+if(!window.__fhRaw)try{let r=JSON.parse(localStorage.getItem('goldreply'));if(r){$('guest').value=r[0];$('attend').value=r[1];render()}$('wish').textContent=localStorage.getItem('goldwish')||''}catch{}
+$('photo').onchange=async e=>{
+const file=e.target.files[0];if(!file)return
+const url=URL.createObjectURL(file),im=new Image();im.src=url
+try{await im.decode();$('portrait').src=url;window.scrollTo(0,0)}catch{alert('Please select a JPG or PNG photo.')}
+}
+</script><script src="guest.js"></script></html>
