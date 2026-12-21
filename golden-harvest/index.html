@@ -38,6 +38,7 @@ section+section:before{content:'—  ✧  —';position:absolute;left:0;right:0;
 article{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;margin:22px -5%;font-size:19px}article svg{width:34px;stroke:#986930;fill:none;stroke-width:1.1}
 input,textarea,select{font:500 19px book;width:100%;border:0;border-bottom:1px solid #c9ad84;background:transparent;color:inherit;padding:12px;margin:6px 0 15px;border-radius:0}textarea{resize:vertical}form button{background:#79502b;color:white}form button:hover{background:#5d361c}form small{display:block;margin-top:15px;text-transform:none;letter-spacing:.3px;font-size:12px}output{display:block;margin:16px 0;overflow-wrap:anywhere}footer{padding:62px 10% 100px;background:linear-gradient(#fff9ee,transparent 50%),url(paper.webp) center bottom/100% auto;min-height:600px}footer h2{font-size:48px}footer button{background:#fff9ee}#pass{margin-top:25px}#pass img{width:145px}#pass[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#gate i{transition-duration:.15s!important}}
+html:lang(ar) :is(h1,h2,h3,em,button,a,input,textarea,select,p,small,label,article,output,div){font-family:"Amiri","Geeza Pro","Times New Roman",serif;letter-spacing:0;line-height:1.45}html:lang(ar) h2{font-size:clamp(29px,8vw,44px)}html:lang(ar) small{font-size:15px}html:lang(ar) #hero h1{font-size:min(13vw,7svh)}html:lang(ar) #clock small{font-size:13px}html:lang(ar) #days small{font-size:12px}html:lang(ar) #gate span{font-size:15px}#gate{direction:ltr}#hero .letter{padding-top:8svh}#hero small{max-width:70%;margin:auto;display:block}#hero{overflow-wrap:anywhere}footer{padding-bottom:180px}
 </style>
 <audio loop id=song src=gold.mp3 preload=auto></audio>
 <button id=gate><i class="leaf right"><i class=lining></i><i class=face></i><i class=edge></i></i><i class="leaf left"><i class=face></i><i class=edge></i><i class=seal></i></i><span>Tap the seal to open</span></button>
@@ -54,17 +55,22 @@ input,textarea,select{font:500 19px book;width:100%;border:0;border-bottom:1px s
 <section><h2>Love Notes</h2><p>Leave us a line to read on our first morning as husband and wife.</p><form id=note><textarea rows=3 id=words required maxlength=400 placeholder="Write a wish…" aria-label="Your wish"></textarea><button>Save my note</button><small>Preview · Saved on this device</small></form><output id=wish></output></section>
 <footer><h2>Thank You</h2><p>Years from now, when we tell the story of that night, you’ll be in it.</p><h2>Nour &amp; Adam</h2><button onclick="location.reload()">Open again</button></footer><input id=photo type=file accept="image/*"><label id=change for=photo>Preview your own photo</label></main>
 <script src="../inv-data.js"></script><script>
+window.fhLang=(()=>{const r=window.__fhRaw,valid=l=>['ar','en'].includes(l)?l:null;
+if(r){let n=[r.bride,r.groom].join(' ');return valid(r.invLang)||(/[ء-ي]/.test(n)?'ar':/[a-z]/i.test(n)?'en':null)}
+const q=valid(new URLSearchParams(location.search).get('lang'));if(q)return q;
+try{return valid(localStorage.getItem('farhetna_lang'))}catch{return null}})()
+</script><script>
 const $=id=>document.getElementById(id),song=$('song'),main=document.querySelector('main')
 history.scrollRestoration='manual'
 function sound(){if(song.paused)song.play().catch(()=>{});else song.pause()}
-song.onplaying=song.onpause=()=>{$('sound').textContent=song.paused?'♫':'Ⅱ';$('sound').ariaLabel=song.paused?'Play music':'Pause music'}
+song.onplaying=song.onpause=()=>{$('sound').textContent=song.paused?'♫':'Ⅱ';$('sound').ariaLabel=window.fhLang==='ar'?(song.paused?'تشغيل الموسيقى':'إيقاف الموسيقى'):song.paused?'Play music':'Pause music'}
 $('sound').onclick=sound
 $('gate').onclick=()=>{song.volume=.75;if(song.getAttribute('src'))sound();document.body.classList.add('open');$('gate').disabled=true;main.inert=false;setTimeout(()=>$('gate').remove(),matchMedia('(prefers-reduced-motion:reduce)').matches?200:4350)}
 $('days').innerHTML=[...'SMTWTFS'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(4)+Array.from({length:31},(_,i)=>i===16?'<b>17</b>':'<span>'+(i+1)+'</span>').join('')
-function tick(){let t=Math.max(0,Math.floor(((window.__fhRaw?Date.parse(__fhRaw.date+'T'+(__fhRaw.time||'19:00')):Date.parse('2027-07-17T15:00Z'))-Date.now())/1000));$('clock').innerHTML=['Days','Hours','Minutes','Seconds'].map((x,i)=>'<div>'+String(Math.floor(t/[86400,3600,60,1][i])%[1e6,24,60,60][i]).padStart(2,'0')+'<small>'+x+'</small></div>').join('')}
+function tick(){let t=Math.max(0,Math.floor(((window.__fhRaw?Date.parse(__fhRaw.date+'T'+(__fhRaw.time||'19:00')):Date.parse('2027-07-17T15:00Z'))-Date.now())/1000));$('clock').innerHTML=(window.fhLang==='ar'?['يوم','ساعة','دقيقة','ثانية']:['Days','Hours','Minutes','Seconds']).map((x,i)=>'<div>'+String(Math.floor(t/[86400,3600,60,1][i])%[1e6,24,60,60][i]).padStart(2,'0')+'<small>'+x+'</small></div>').join('')}
 tick();setInterval(tick,1000)
 $('agenda').innerHTML=['Welcome','Our vows','Dinner','First dance','Cake cutting'].map((name,i)=>'<article><small>'+['6:00','6:30','7:30','8:30','9:30'][i]+' PM</small><svg viewBox="0 0 32 32"><path d="'+['M9 3h14l-1 9q-6 12-12 0zM16 17v11m-6 0h12M10 10h12','M18 18a7 7 0 1 1-14 0a7 7 0 1 1 14 0M28 18a7 7 0 1 1-14 0a7 7 0 1 1 14 0M17 7l4-4 4 4-4 4z','M2 25h28M4 22a12 12 0 0 1 24 0zM16 10V6m-2 0h4','M11 23V8l15-4v15M11 23a4 3 0 1 1-8 0a4 3 0 1 1 8 0M26 19a4 3 0 1 1-8 0a4 3 0 1 1 8 0','M3 27h26M5 27V16h22v11M9 16V8h14v8M16 8V3M5 20q5 6 11 0q6 6 11 0'][i]+'"/></svg>'+name+'</article>').join('')
-function render(){let yes=$('attend').value==='yes';$('answer').textContent=(yes?'See you in July, ':'We’ll miss you, ')+$('guest').value+'!';$('pass').hidden=!yes}
+function render(){let yes=$('attend').value==='yes';$('answer').textContent=(window.fhLang==='ar'?(yes?'ننتظرك يا ':'هنفتقدك يا '):(yes?'See you in July, ':'We’ll miss you, '))+$('guest').value+'!';$('pass').hidden=!yes}
 $('reply').onsubmit=e=>{e.preventDefault();render();localStorage.setItem('goldreply',JSON.stringify([$('guest').value,$('attend').value]))}
 $('note').onsubmit=e=>{e.preventDefault();if(!$('words').value.trim())return;$('wish').textContent='“'+$('words').value+'”';localStorage.setItem('goldwish',$('wish').textContent);$('words').value=''}
 if(!window.__fhRaw)try{let r=JSON.parse(localStorage.getItem('goldreply'));if(r){$('guest').value=r[0];$('attend').value=r[1];render()}$('wish').textContent=localStorage.getItem('goldwish')||''}catch{}
@@ -73,4 +79,4 @@ const file=e.target.files[0];if(!file)return
 const url=URL.createObjectURL(file),im=new Image();im.src=url
 try{await im.decode();$('portrait').src=url;window.scrollTo(0,0)}catch{alert('Please select a JPG or PNG photo.')}
 }
-</script><script src="guest.js"></script></html>
+</script><script src="guest.js?v=23"></script><script src="ar.js?v=23"></script></html>

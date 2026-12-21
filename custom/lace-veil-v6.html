@@ -421,7 +421,12 @@ body{background:#fff!important}
 <body>
 <div id="cdLoad"><i></i><span>بنجهّز الدعوة…</span></div>
 <div id="cdErr">💌<br>الدعوة مش متاحة دلوقتي</div>
-<main id="cdMain"></main><script src="../inv-data.js?v=8"></script>
+<main id="cdMain"></main><script src="../inv-data.js?v=8"></script><script>
+window.fhLang=(()=>{const r=window.__fhRaw,valid=l=>['ar','en'].includes(l)?l:null;
+if(r){let n=[r.bride,r.groom].join(' ');return valid(r.invLang)||(/[ء-ي]/.test(n)?'ar':/[a-z]/i.test(n)?'en':null)}
+const q=valid(new URLSearchParams(location.search).get('lang'));if(q)return q;
+try{return valid(localStorage.getItem('farhetna_lang'))}catch{return null}})()
+</script>
 <script>
 (function(){
 "use strict";
@@ -466,6 +471,17 @@ function start(spec){
    pages.splice(pages.indexOf(intro)+1,0,...cards)
  }
 }
+if(window.fhLang==='en'){
+document.documentElement.lang='en';document.documentElement.dir='ltr';
+const tr={
+'بمباركة عائلتينا':'With our families’ blessing','إلى أحبّ الناس إلينا':'To our dearest ones','موعدنا يقترب':'Counting the days','أضيفوا الموعد للتقويم':'Save the date','تفاصيل ليلتنا':'Our evening','هنا نلتقي':'The venue','الاتجاهات على الخريطة':'Get directions','أناقة المساء':'Dress code','المسي الهدية':'Tap the gift','هدية من القلب':'A gift from the heart','تأكيد الحضور':'Kindly reply','تواصلوا معنا':'Contact us','ننتظركم':'See you there','كُتب ل{monthAr} أن يكون استثنائيًّا':'A month to remember','حين تخيّلنا ليلة زفافنا، رأينا وجوهكم أولًا.':'When we pictured our wedding, we saw your faces first.','ندعوكم لتشهدوا معنا أوّل ليلةٍ من عمرٍ نختار فيه بعضنا كلّ يوم.':'Join us for the first evening of a lifetime of choosing each other.','وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً':'“And He placed between you affection and mercy.”','إضافة الموعد للتقويم':'Add to calendar','حتى نُزفّ':'Until we say I do','نعدّ الأيام، ونحلم بتلك اللحظة.':'Counting the days until we meet.','افتحوا الخريطة ↗':'View map ↗','هل نراكم بين أحبّتنا؟':'Will you be there?','كلّما قلّبنا صور زفافنا، سنبتسم مرّتين… مرّةً لأننا التقينا، ومرّةً لأنكم كنتم هنا.':'Every photograph will bring us two smiles. One for finding each other, one for having you there.'}
+d.groom=d.groomEn||d.groom;d.bride=d.brideEn||d.bride;d.venue=raw?(raw.venueEn||d.venue):'Dusit Thani';if(!raw){d.addr='New Cairo';d.venue='Al Masa Hall';d.program=[['20:00','Our entrance'],['21:00','Dinner']]}
+if(!raw?.intro)d.intro='We saved a place for you in the very first chapter of our life together.'
+if(!raw?.closing)d.closing='Our favourite part of this evening will be sharing it with you.'
+if(!raw)d.gift='Your presence is our favourite gift.'
+if(spec.opener)spec.opener.hint='Tap the seal to open'
+for(const p of pages)for(const e of p.els||[]){e.lang='en';if(e.txt){e.txt=(tr[e.txt]||e.txt).replaceAll('{date}','{dateEn}').replaceAll('{time}','{timeEn}');e.dir='ltr';if(!/Pinyon/.test(e.font||''))e.font='Georgia'}}
+}else if(window.fhLang==='ar'){d.groomEn=d.groom||d.groomEn;d.brideEn=d.bride||d.brideEn;for(const p of pages)for(const e of p.els||[])if(/^{(bride|groom)En}$/.test(e.txt)){e.font='Noto Naskh Arabic';e.size=Math.min(8,e.size)}}
 if(!pages.length)return fail();
   var tr=spec.tr||"scroll";M.className=tr==="scroll"?"scroll":"stack t-"+tr;M.style.setProperty("--tsp",(+spec.tsp||.8)+"s");
   M.innerHTML=pages.map(function(p,i){return'<section class="pg cd-wait" data-i="'+i+'">'+F.pageHtml(p,spec,d,{live:ctx.live,lazy:i>1})+'</section>'}).join("");
@@ -537,5 +553,5 @@ if(!pages.length)return fail();
   })}
 })();
 </script>
-</body>
+<script src="../lace-language.js?v=1"></script></body>
 </html>

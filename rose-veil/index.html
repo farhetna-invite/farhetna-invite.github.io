@@ -311,7 +311,12 @@ body.locked #mu{opacity:0;pointer-events:none}.flag{background:#fff6eecc;color:#
   <footer><a href="https://farhetnainvite.com/">💌 صمّمي دعوتك مع فرحتنا</a></footer>
 </main>
 
-<script src="../inv-data.js"></script>
+<script src="../inv-data.js"></script><script>
+window.fhLang=(()=>{const r=window.__fhRaw,valid=l=>['ar','en'].includes(l)?l:null;
+if(r){let n=[r.bride,r.groom].join(' ');return valid(r.invLang)||(/[ء-ي]/.test(n)?'ar':/[a-z]/i.test(n)?'en':null)}
+const q=valid(new URLSearchParams(location.search).get('lang'));if(q)return q;
+try{return valid(localStorage.getItem('farhetna_lang'))}catch{return null}})()
+</script>
 <script>
 (function(){
 "use strict";
@@ -328,7 +333,7 @@ var MODE=window.farhetnaMode||null;   // live · preview · null(demo)
 var SB={url:"https://fjoyqftndulavcjcxaya.supabase.co",key:"sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui"};
 var $=function(id){return document.getElementById(id)};
 var AD="٠١٢٣٤٥٦٧٨٩",arN=function(s){return String(s).replace(/\d/g,function(d){return AD[d]})};
-var lang=(function(){var q=location.search.match(/[?&]lang=(ar|en)/);return q?q[1]:(D.lang==="ar"?"ar":"en")})();
+var lang=window.fhLang||(function(){var q=location.search.match(/[?&]lang=(ar|en)/);return q?q[1]:(D.lang==="ar"?"ar":"en")})();
 
 var T={
 en:{kicker:"Wedding Invitation",addNote:"+ Add a note for the couple",tap:"Tap the seal to open",fam:"Together with their families",

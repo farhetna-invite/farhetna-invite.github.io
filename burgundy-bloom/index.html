@@ -438,7 +438,12 @@ html[dir=rtl] .sheet h4{font:700 16px var(--ar)}
 <div class="lb" id="lb"><button class="x" id="lbX" aria-label="close">×</button><button class="a p" id="lbP">‹</button><img id="lbI" alt=""><button class="a n" id="lbN">›</button><span class="c" id="lbC"></span></div>
 <audio id="aud" src="music.mp3" loop preload="none"></audio>
 
-<script src="../inv-data.js"></script>
+<script src="../inv-data.js"></script><script>
+window.fhLang=(()=>{const r=window.__fhRaw,valid=l=>['ar','en'].includes(l)?l:null;
+if(r){let n=[r.bride,r.groom].join(' ');return valid(r.invLang)||(/[ء-ي]/.test(n)?'ar':/[a-z]/i.test(n)?'en':null)}
+const q=valid(new URLSearchParams(location.search).get('lang'));if(q)return q;
+try{return valid(localStorage.getItem('farhetna_lang'))}catch{return null}})()
+</script>
 <script>
 /* ================= DATA (in the studio this comes from the bride's form) ================= */
 const D={
@@ -458,9 +463,9 @@ const D={
   Object.keys(x).forEach(k=>{const v=x[k];if(v===""||v==null||(Array.isArray(v)&&!v.length))return;D[k]=v});
   if(D.music){const au=document.getElementById("aud");if(D.music==="none")au.removeAttribute("src");else au.src=D.music}
   document.getElementById("demoFlag").textContent="معاينة";}catch(e){}})();
-(()=>{const q=new URLSearchParams(location.search);if(q.get("lang"))D.lang=q.get("lang")==="ar"?"ar":"en";
+(()=>{const q=new URLSearchParams(location.search);if(fhLang)D.lang=fhLang;if(window.__fhRaw&&fhLang==='ar'){D.groom=__fhRaw.groom||D.groom;D.bride=__fhRaw.bride||D.bride;D.venue=__fhRaw.venue||D.venue;D.welcome=__fhRaw.intro||"يسعدنا أن تكونوا معنا في أولى ليالينا معًا";D.thanks=__fhRaw.closing||"شكرًا لأنكم جزء من حكايتنا، وجودكم معنا هو أجمل هدية."}else if(q.get("lang"))D.lang=q.get("lang")==="ar"?"ar":"en";
   if(q.get("hide"))q.get("hide").split(",").forEach(k=>D.show[k]=false);
-  if(D.lang==="ar"&&D.groom==="Khaled")Object.assign(D,{groom:"خالد",bride:"مريم",welcome:"يسعدنا ويشرّفنا وجودكم معانا في أجمل أيامنا",venue:"فندق ريتز كارلتون النيل",city:"القاهرة",addr:"١١١٣ كورنيش النيل، وسط البلد، القاهرة",
+  if(!window.__fhRaw&&D.lang==="ar"&&D.groom==="Khaled")Object.assign(D,{groom:"خالد",bride:"مريم",welcome:"يسعدنا ويشرّفنا وجودكم معانا في أجمل أيامنا",venue:"فندق ريتز كارلتون النيل",city:"القاهرة",addr:"١١١٣ كورنيش النيل، وسط البلد، القاهرة",
     program:[["19:30","استقبال الضيوف"],["20:00","كتب الكتاب"],["21:00","دخلة العروسين"],["22:30","العشاء"],["23:30","الرقصة الأولى والتورتة"]],
     thanks:"شكرًا إنكم جزء من حكايتنا. حبكم ووجودكم بيفرق معانا جدًا… مستنيينكم نفرح سوا."})})();
 
@@ -496,7 +501,7 @@ const D={
  }
 })();
 const $=id=>document.getElementById(id),AR=D.lang==="ar";
-document.documentElement.lang=D.lang;document.documentElement.dir=AR?"rtl":"ltr";
+if(!AR&&document.getElementById("demoFlag"))document.getElementById("demoFlag").textContent="Preview · Sample details";document.documentElement.lang=D.lang;document.documentElement.dir=AR?"rtl":"ltr";
 const num=n=>AR?String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):String(n);
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tfmt=t=>{const[h,m]=String(t).split(":").map(Number);return AR?num((h%12||12)+":"+String(m||0).padStart(2,"0"))+(h<12?" ص":" م"):(h%12||12)+":"+String(m||0).padStart(2,"0")+(h<12?" AM":" PM")};

@@ -433,7 +433,12 @@ body:has(#env.waitCover) #hint,body:has(#env.velvet:not(.english)) #hint{display
 <button id="tap" aria-label="اضغط لفتح الدعوة"></button>
 <button id="again" type="button">↺ Replay</button>
 <audio id="au" src="music.mp3" preload="auto" loop playsinline></audio>
-<script src="../inv-data.js?v=share2"></script>
+<script src="../inv-data.js?v=share2"></script><script>
+window.fhLang=(()=>{const r=window.__fhRaw,valid=l=>['ar','en'].includes(l)?l:null;
+if(r){let n=[r.bride,r.groom].join(' ');return valid(r.invLang)||(/[ء-ي]/.test(n)?'ar':/[a-z]/i.test(n)?'en':null)}
+const q=valid(new URLSearchParams(location.search).get('lang'));if(q)return q;
+try{return valid(localStorage.getItem('farhetna_lang'))}catch{return null}})()
+</script>
 <script>
 {
 var D={groom:"أحمد",bride:"هبة",kind:"كتب كتاب",heroLabel:"كتب الكتاب",date:"2026-12-31",time:"19:00",timeEnd:"23:00",slug:"",
@@ -483,7 +488,7 @@ $("again").addEventListener("click",function(e){e.stopPropagation();T.forEach(cl
 
 /* ---- text ---- */
 /* English invitation: the fixed words switch to English, the couple's own text stays as they wrote it */
-var EN=D.lang==="en";
+if(fhLang)D.lang=fhLang;if(!LIVE&&fhLang==='en')Object.assign(D,{groom:'Ahmed',bride:'Heba',hall:'Golden Hall',addr:'Engineers Club',kind:'Wedding',heroLabel:'Our Wedding Day',lead:'Join us as we exchange our vows.',giftNote:'Your presence is the greatest gift.',program:D.program.map((p,i)=>({...p,t:['Welcome','Ceremony','Dinner','Celebration'][i]}))});var EN=D.lang==="en";
 (function(){
  var cover=$("vCover"),img=cover.firstElementChild;
  if(EN){$("env").classList.add("english");$("hint").classList.add("waxHint");$("hint").innerHTML='Tap the seal<svg viewBox="0 0 160 22" fill="none" stroke="#efc88a" stroke-width=".9" aria-hidden="true"><path d="M1 11H62M98 11H159M81 17Q68 16 74 7Q76 2 82 5Q89 3 89 11Q88 18 81 17Q78 19 81 22M75 9Q87 6 84 13Q80 17 78 11L82 10M72 12Q65 12 66 7Q72 7 72 12M90 12Q96 12 95 7Q90 7 90 12"/></svg>'}

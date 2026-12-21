@@ -322,7 +322,8 @@ function updNote(){{const b=$("p7Price");if(b){const P=priceOf({tpl:state.tpl}),
   n.textContent=en?String(pr).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("جنيه","EGP")+" once · see it free before you pay":pr+" مرة واحدة · تشوفيها ببلاش قبل ما تدفعي";}
 new MutationObserver(()=>{try{updNote()}catch(e){}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 function drawBuilder(){{const w=$("hlWrap");if(w)w.hidden=state.tpl!=="vlt"}
-  {const g=isBd(state.tpl)?"bd":isSb(state.tpl)?"sb":isRb(state.tpl)?"rb":"wed";$("ilWrap").hidden=!(g==="bd"||g==="sb"||g==="rb"||state.tpl==="vlt");$("cdxWrap").hidden=!CD_RE.test(state.tpl||"")} /* per design, not only when the group changes */
+  {const il=$("invLang"),auto=il.querySelector('[value="auto"]');if(auto){auto.disabled=auto.hidden=!dualLang(state.tpl);if(auto.disabled&&il.value==="auto")il.value=document.documentElement.lang==="en"?"en":"ar";if(!auto.disabled&&!il.dataset.set)il.value="auto"}}
+  {const g=isBd(state.tpl)?"bd":isSb(state.tpl)?"sb":isRb(state.tpl)?"rb":"wed";$("ilWrap").hidden=!(g==="bd"||g==="sb"||g==="rb"||["vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(state.tpl));$("cdxWrap").hidden=!CD_RE.test(state.tpl||"")} /* per design, not only when the group changes */
   try{updNote()}catch(e){}
   document.querySelectorAll(".tpl").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===state.tpl));
   const pals=$("pals");pals.innerHTML="";
@@ -374,10 +375,16 @@ let gArtDone=false;
 const COR="sa/0b58d57b93.webp";document.querySelectorAll("[data-cor]").forEach(i=>{i.loading="lazy";i.src=COR});
 const HERO="sa/f947b8e06b.webp",ROSE="sa/3ca57caa79.webp";
 const DRESS=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0","#7a1c2e","#1f2c4d","#d4af5f","#1d1b1c"];
-function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;o.invLang=$("invLang").value;if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length))o.look=state.look;return o;}
-function fill(o){FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
+function dualLang(k){return ["vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(k)}
+function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";
+if(dualLang(o.tpl)){
+o.langAuto=sel.value==="auto";const names=o.bride+" "+o.groom;
+if(o.langAuto)o.invLang=/[ء-ي]/.test(names)?"ar":/[a-z]/i.test(names)||o.brideEn&&o.groomEn?"en":document.documentElement.lang==="en"?"en":"ar";
+if(o.invLang==="en"&&o.intro.trim()===$("intro").defaultValue.trim()&&/^بكل الحب والفرح/.test(o.intro))o.intro="";
+}if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length))o.look=state.look;return o;}
+function fill(o){FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.langAuto?"auto":o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
 function save(){try{const o=collect();o.photos={hero:/^http/.test(PH.hero||"")?PH.hero:null,album:PH.album.filter(u=>/^http/.test(u))};localStorage.setItem("da3wati2",JSON.stringify(o))}catch(e){}}
-FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"){il.value="en";save()}},0);$("bism").addEventListener("change",save);
+FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"&&!dualLang(state.tpl)){il.value="en";save()}},0);$("bism").addEventListener("change",save);
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800);}
@@ -933,6 +940,17 @@ function oliveVisibility(o){
   $("olMap").parentElement.style.display=hide.includes("olMap")?"none":"";
 }
 function renderOlv(o){
+if(!o.invLang&&o.bride==="\u064a\u0627\u0633\u0645\u064a\u0646"&&o.groom==="\u0639\u0644\u064a"&&o.date==="2027-08-14"){try{const lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("farhetna_lang");if(["ar","en"].includes(lang))o={...o,invLang:lang}}catch{}}
+const arOl=o.invLang==="ar"||(o.invLang!=="en"&&/[ء-ي]/.test(o.groom+o.bride));
+for(const el of [$("olv"),$("opOlv")]){el.lang=arOl?"ar":"en";el.querySelectorAll(".ol-ar,#olIntroAr,.ol-opt small").forEach(x=>x.style.display=arOl?"":"none");el.querySelectorAll(".ol-cap:not([data-k]),h2,#olIntro").forEach(x=>x.style.display=arOl?"none":"")}
+if(arOl)o={...o,groom:o.groom||o.groomEn,bride:o.bride||o.brideEn,venue:o.venue||o.venueEn,groomEn:"",brideEn:"",venueEn:"",dressEn:""};else if(o.invLang==="en")o={...o,bride:o.brideEn||o.bride,groom:o.groomEn||o.groom};
+document.querySelector("#opOlv .ol-tap").textContent=arOl?"اضغط على الختم":"Tap the seal to open";
+document.querySelector("#olv .ol-scroll").textContent=arOl?"مرّر للأسفل ⌄":"Scroll ⌄";
+document.querySelectorAll("#olv .ol-opt button").forEach((el,i)=>el.textContent=(arOl?["سأحضر","أعتذر"]:["I'll be there","Can't make it"])[i]);
+document.querySelectorAll("#olv .wk span").forEach((el,i)=>el.textContent=(arOl?["اثن","ثلا","أرب","خمي","جمع","سبت","أحد"]:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"])[i]);
+document.querySelector("#olv .ol-quote").textContent=arOl?"قلبان، وبيت واحد، وعمر من الحب":"Two hearts, one home, and a lifetime of love.";
+document.querySelector("#olDcSec p:last-child").textContent=arOl?"نرجو تجنّب اللون الأبيض":"We kindly ask you to avoid white";
+
   const target=cairoTime(o.date,o.time),tz={timeZone:"Africa/Cairo"};
   function fullName(main,en){
     main=(main||"").trim(); en=(en||"").trim();
@@ -959,7 +977,7 @@ function renderOlv(o){
   const DEF=[["17:00","Welcome of guests","استقبال الضيوف"],["18:00","Ceremony","كتب الكتاب"],["19:30","Dinner","العشاء"],["21:00","First dance","أول رقصة"],["23:00","Farewell","الختام"]];
   $("olTl").innerHTML="";(ev.length?ev.map(e=>[e.t,e.n,""]):DEF).forEach((r,k)=>{const d=document.createElement("div");d.className="r";d.style.transitionDelay=(.4+k*.3)+"s";
     const t=document.createElement("div");t.className="t";t.textContent=r[0];const dot=document.createElement("div");dot.className="d";const e=document.createElement("div");e.className="e";
-    const b=document.createElement("b");b.textContent=r[1];e.appendChild(b);if(r[2]){const sm=document.createElement("small");sm.textContent=r[2];e.appendChild(sm);}d.append(t,dot,e);$("olTl").appendChild(d);});
+    const b=document.createElement("b");b.textContent=arOl&&r[2]?r[2]:r[1];e.appendChild(b);d.append(t,dot,e);$("olTl").appendChild(d);});
   const venue=(o.venueEn||"").trim()||o.venue||"";$("olVn").textContent=venue.split(",")[0];$("olAd").textContent=(o.venueEn||"").includes(",")?o.venueEn.split(",").slice(1).join(",").trim():[o.venue&&o.venueEn?o.venue:"",o.addr].filter(Boolean).join(" · ");
   $("olWhen").textContent=target.toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long",...tz})+" · "+enTime(o.time);
   const q=encodeURIComponent(((o.venue||"")+" "+(o.addr||"")).trim()||venue);$("olMap").href=o.map||`https://www.google.com/maps/search/?api=1&query=${q}`;
@@ -967,13 +985,14 @@ function renderOlv(o){
   $("olCal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(`Wedding of ${B} & ${G}`)+`&dates=${fmt(target)}/${fmt(new Date(target.getTime()+4*36e5))}&location=`+encodeURIComponent(venue);
   $("olDcTx").textContent=(o.dressEn||"").trim()||(o.dressNote||"").trim()||"We would be delighted if you support the palette of our day";
   const cols=(o.dress&&o.dress.length?o.dress.map(c=>[c,DRESSN[c]||""]):[["#4f5638","olive"],["#c9c0a0","sand"],["#efe8d8","cream"]]);
-  $("olSw").innerHTML="";cols.forEach(([c,n],k)=>{const d=document.createElement("div");d.className="s";d.innerHTML=olBrush(c);d.querySelector("svg").style.transitionDelay=(.5+k*.35)+"s";const sp=document.createElement("span");sp.textContent=n;d.appendChild(sp);$("olSw").appendChild(d);});
+  $("olSw").innerHTML="";cols.forEach(([c,n],k)=>{const d=document.createElement("div");d.className="s";d.innerHTML=olBrush(c);d.querySelector("svg").style.transitionDelay=(.5+k*.35)+"s";const sp=document.createElement("span");sp.textContent=arOl?"":n;d.appendChild(sp);$("olSw").appendChild(d);});
   const wa=(o.wa||"").replace(/\D/g,"");oliveVisibility(o);
   document.querySelectorAll(".ol-opt button").forEach(b=>b.setAttribute("aria-pressed","false"));$("olErr").textContent="";
   $("olSend").onclick=()=>{const nm=$("olName").value.trim(),sel=document.querySelector('.ol-opt button[aria-pressed="true"]');
     if(!nm){$("olErr").textContent="Please write your name · اكتب اسمك";return;}if(!sel){$("olErr").textContent="Please choose · اختار ردك";return;}
     let t=sel.dataset.v==="yes"?`Hello 🤍 أنا ${nm}، بأكد حضوري فرح ${B} & ${G} إن شاء الله`:`Hello 🤍 أنا ${nm}، للأسف مش هقدر أحضر فرح ${B} & ${G}، ألف مبروك`;
-    const m=$("olMsg").value.trim();if(m)t+="\n\n"+m;window.open(`https://wa.me/${wa}?text=`+encodeURIComponent(t),"_blank");$("olErr").textContent="WhatsApp opened ♡ اضغط إرسال هناك";};
+    if(!arOl)t="Hello, I’m "+nm+". "+(sel.dataset.v==="yes"?"I’ll be joining you!":"Sadly I can’t attend.")+" Congratulations, "+B+" & "+G+"!";
+    const m=$("olMsg").value.trim();if(m)t+="\n\n"+m;window.open(`https://wa.me/${wa}?text=`+encodeURIComponent(t),"_blank");$("olErr").textContent=arOl?"اضغط إرسال في واتساب":"Tap Send in WhatsApp";};
   let fourth=$("olP4");
   if(!fourth&&user.length>4){
     const wrap=document.createElement("div");wrap.className="ol-ph";wrap.dataset.px="";wrap.style.height="72vh";
@@ -985,6 +1004,14 @@ function renderOlv(o){
   sign.style.fontSize=sign.textContent.length>17?"min(2rem,6vw)":"";
   clearInterval(oTimer);const tick=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));$("olD").textContent=Math.floor(s/86400);s%=86400;$("olH").textContent=String(Math.floor(s/3600)).padStart(2,"0");s%=3600;$("olM").textContent=String(Math.floor(s/60)).padStart(2,"0");$("olS").textContent=String(s%60).padStart(2,"0");};
   tick();oTimer=setInterval(tick,1000);
+  if(arOl){
+$("olMn").textContent=target.toLocaleDateString("ar-EG",{month:"long",year:"numeric",...tz});
+$("olWhen").textContent=target.toLocaleString("ar-EG",{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit",...tz});
+$("olDcTx").textContent=o.dressNote||"يسعدنا أن تشاركونا ألوان ليلتنا";
+}else if(o.intro)$("olIntro").textContent=o.intro;
+$("olMap").textContent=arOl?"الاتجاهات على الخريطة":"View on map";$("olCal").textContent=arOl?"أضيفوا الموعد للتقويم":"Save the date";
+$("olName").placeholder=arOl?"اسمك":"Your name";$("olMsg").placeholder=arOl?"كلمة للعرسان":"A wish for us";$("olSend").textContent=arOl?"إرسال الرد":"Send reply";
+document.querySelectorAll("#olv .ol-cd small").forEach((el,i)=>el.textContent=(arOl?["يوم","ساعة","دقيقة","ثانية"]:["Days","Hours","Minutes","Seconds"])[i]);
   olTears();document.querySelectorAll("#olv .ol-sec,#olVenIm").forEach(p=>p.classList.remove("in"));$("opOlv").classList.remove("ol-in");
 }
 document.querySelectorAll(".ol-opt button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".ol-opt button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("olErr").textContent="";});
