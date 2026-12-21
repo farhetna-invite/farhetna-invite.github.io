@@ -242,7 +242,7 @@ function thumb(k){
   }[k];
   return `<svg class="thumb" viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice">${art}</svg>`;
 }
-cdReg("xqbh1yg",{name:"Lace Veil",thumb:"custom/lace-veil/cover.webp"});
+cdReg("xqbh1yg",{name:"Lace Veil",thumb:"cards/lace-veil-beige-thumb.webp"});
 ["xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
 function mkTpl(k,first){
   const b=document.createElement("button");b.className="tpl"+(isKid(k)?" bdt":"");b.dataset.k=k;if(isBd(k))b.dataset.g="bd";if(isSb(k))b.dataset.g="sb";if(isRb(k))b.dataset.g="rb";
@@ -1162,7 +1162,7 @@ function sigOpen(o,fromBuilder){
   if(fromBuilder){try{sessionStorage.setItem("farhetna_preview",JSON.stringify(d))}catch(e){toast("الصور كبيرة على المعاينة، جربي صور أقل");return}
     let ov=$("sigView");if(!ov){ov=document.createElement("div");ov.id="sigView";ov.innerHTML='<iframe title="معاينة الدعوة" allow="autoplay"></iframe><button type="button" class="sigBack">→ رجوع للتعديل</button>';document.body.appendChild(ov);
       ov.querySelector(".sigBack").onclick=()=>{document.body.classList.remove("fl-editing");ov.classList.remove("on");ov.querySelector("iframe").src="about:blank";document.body.style.overflow=""};}
-    ov.querySelector("iframe").src=(o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html?v=7":SIG[o.tpl].dir+"/index.html")+"#k=preview";ov.classList.add("on");document.body.style.overflow="hidden";return;}
+    ov.querySelector("iframe").src=(o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html?v=9":SIG[o.tpl].dir+"/index.html")+"#k=preview";ov.classList.add("on");document.body.style.overflow="hidden";return;}
   const j=JSON.stringify(d),b=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   location.replace((o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html":SIG[o.tpl].dir+"/index.html")+"?t="+Math.floor(Date.now()/60000)+"#d="+b);
 }
