@@ -130,10 +130,12 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -7 250 294" fill="'
 
     /* English letters when chosen (Arabic invitation, English monogram) */
     /* English letters typed in the studio's "letters" box (like M&S) are used as they are, in that order */
-    var ml=(d.monoL.match(/[A-Za-z]/g)||[]);if(ml.length>=2)return mark(ml[0],ml[ml.length-1]);
+    var ml=(d.monoL.match(/[A-Za-z]/g)||[]);if(ml.length>=2)return "TXT:"+ml[0].toUpperCase()+ml[ml.length-1].toUpperCase();
     var mg=d.markEn?(d.markG||d.groomEn||d.groom):d.groom,mb=d.markEn?(d.markB||d.brideEn||d.bride):d.bride;
     return mark(String((d.groomFirst?mg:mb)||""),String((d.groomFirst?mb:mg)||""));
     })();
+    /* letters typed in the studio box: written one above the other in the design's script, like the customer asked */
+    if(art&&art.indexOf("TXT:")===0)return '<div style="font-size:21cqw;line-height:1.2">'+esc(art.charAt(4))+'<br><span style="margin-inline-start:13cqw">'+esc(art.charAt(5))+'</span></div>';
     if(art)return art.replace('<svg ','<svg aria-hidden="true" style="display:block;width:140%;height:60cqw;margin:0 -20%;pointer-events:none" ');
     var a=String(d.groom||"").trim().charAt(0),b=String(d.bride||"").trim().charAt(0);
     if(a==="ف"&&b==="ص"&&d.groomFirst)return '<img class="cd-img" src="/custom/royal/fs.svg" alt="ف و ص">';
