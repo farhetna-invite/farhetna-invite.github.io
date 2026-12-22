@@ -36,7 +36,7 @@ function texts(root,cb){
     var p=n.parentNode;if(!p||SKIP[p.nodeName]||ui(p))return NodeFilter.FILTER_REJECT;
     return trim(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),n,all=[];
   while((n=w.nextNode()))all.push(n);all.forEach(cb)}
-function keyOf(n){return ORIG.has(n)?ORIG.get(n):trim(n.nodeValue)}
+function keyOf(n){return ORIG.has(n)?ORIG.get(n):(typeof ENO!=="undefined"&&ENO.has(n))?trim(ENO.get(n)):trim(n.nodeValue)}
 
 /* ---------- hiding: words, a whole section, and the studio's section switches (all designs, one place) ---------- */
 var SECSEL="section,.cd-page,[data-fl-sec]";
@@ -137,6 +137,49 @@ function addRun(root,look){
       var marks=slots.map(function(s){var m=doc.createComment("fl");par.insertBefore(m,s);return m});
       list.forEach(function(s,i){if(marks[i]&&marks[i].nextSibling!==s)par.insertBefore(s,marks[i].nextSibling)});marks.forEach(function(m){m.remove()})}}
 }
+
+/* ---------- English for any design: the design's own words from fh-en.js, the bride's own English for her sentences (look.te), dates and times ---------- */
+var ENO=new WeakMap(),ENH=new Set(),enReq=false;
+var ARF=/Aref Ruqaa|Reem Kufi|Lalezar|Marhey|Rakkas|Katibeh|Lateef|Harmattan|Mada|Tajawal|Changa/i;
+function enWords(v){var W=window.FH_EN_WORDS||[],o=v.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)});
+  W.forEach(function(w){o=o.split(w[0]).join(w[1])});o=o.replace(/(\d)\s*م\b/g,"$1 PM").replace(/(\d)\s*ص\b/g,"$1 AM").replace(/،/g,",").replace(/\s+م$/,"PM");return o}
+function onlyDate(v){var r=v.replace(/[٠-٩0-9:٫.,،·|\-–—\/\s‎]/g,"");(window.FH_EN_WORDS||[]).forEach(function(w){r=r.split(w[0]).join("")});return !r.replace(/[مص]/g,"").trim()}
+function enOf(v,look){var k=trim(v),te=look.te||{},D=window.FH_EN||{};if(te[k])return te[k];if(D[k])return D[k];
+  var nm=look.__namemap||{};if(nm[k])return nm[k];if(k==="و"||k==="&")return "&";
+  if(/[\u0600-\u06FF]/.test(k)&&onlyDate(k))return enWords(k);
+  /* the couple's initials, «ك م» / «كم&» */
+  var ks=Object.keys(nm).filter(function(a){return /[\u0600-\u06FF]/.test(a)});
+  if(ks.length>1&&k.length<=7){var bare=k.replace(/[\s&·.\-+♡♥🤍]/g,"");var ini={};ks.forEach(function(a){ini[a.charAt(0)]=(nm[a].charAt(0)||"").toUpperCase()});
+    if(bare.length===2&&ini[bare[0]]&&ini[bare[1]])return k.replace(/[\u0600-\u06FF]/g,function(c){return ini[c]||c})}
+  /* names inside a line: «كريم و مريم» */
+  var o=k,hit=false;Object.keys(nm).forEach(function(a){if(a&&o.indexOf(a)>-1){o=o.split("و"+a).join(" & "+nm[a]).split(a).join(nm[a]);hit=true}});if(hit){o=o.replace(/\sو\s/g," & ").replace(/\s+&\s+&\s+/g," & ").replace(/\s{2,}/g," ");if(!/[\u0600-\u06FF]/.test(o))return o}
+  return null}
+function langRun(root,look){
+  var en=look.__lang==="en",doc=root.ownerDocument||root,win=doc.defaultView||window;
+  if(en&&!window.FH_EN&&!enReq){enReq=true;var sc=doc.createElement("script");sc.src="/fh-en.js?v=1";sc.onload=function(){try{apply(root,look)}catch(e){}};doc.head.appendChild(sc);return}
+  texts(root,function(n){var p=n.parentNode;
+    if(!en){if(ENO.has(n)){var o=ENO.get(n);if(n.nodeValue!==o)n.nodeValue=o;ENO.delete(n)}return}
+    var cur=ENO.has(n)?ENO.get(n):n.nodeValue;if(!/[\u0600-\u06FF]/.test(cur))return;
+    var k0=keyOf(n),e=(look.te&&look.te[k0])||enOf(cur,look);if(e==null)return;if(!ENO.has(n))ENO.set(n,n.nodeValue);var lead=cur.match(/^\s*/)[0],tail=cur.match(/\s*$/)[0];if(n.nodeValue!==lead+e+tail)n.nodeValue=lead+e+tail;
+    if(p&&p.style&&!ENH.has(p)){ENH.add(p);p.dataset.flUb=p.style.unicodeBidi||"";p.style.unicodeBidi="plaintext";
+      try{var ff=win.getComputedStyle(p).fontFamily;if(ARF.test(ff.split(",")[0])){loadFont(doc,"Cormorant Garamond");p.dataset.flFf=p.style.fontFamily||"";p.style.fontFamily="'Cormorant Garamond','Playfair Display',serif"}}catch(er){}}});
+  [].forEach.call(root.querySelectorAll?root.querySelectorAll("[placeholder]"):[],function(i){if(ui(i))return;if(i.dataset.flPh==null){if(!en||!/[\u0600-\u06FF]/.test(i.placeholder))return;i.dataset.flPh=i.placeholder}
+    if(en){var e=enOf(i.dataset.flPh,look);if(e!=null)i.placeholder=e}else{i.placeholder=i.dataset.flPh;delete i.dataset.flPh}});
+  if(!en&&ENH.size){ENH.forEach(function(p){p.style.unicodeBidi=p.dataset.flUb||"";if(p.dataset.flFf!=null){p.style.fontFamily=p.dataset.flFf;delete p.dataset.flFf}delete p.dataset.flUb});ENH.clear()}
+  try{doc.documentElement.lang=en?"en":(doc.documentElement.dataset.flLang0||doc.documentElement.lang)}catch(e){}
+}
+/* the AR / EN switch for guests, on every design that has none of its own */
+function langBtn(root,look){
+  var doc=root.ownerDocument||root;if(!look.__toggle||doc.getElementById("flLang"))return;
+  var has=[].some.call(doc.querySelectorAll("button,a,[role=button]"),function(b){if(ui(b))return false;var t=trim(b.textContent);return /^(EN|AR|ع|عربي|العربية|English|E N)$/i.test(t)&&vis(b)});
+  if(has)return;
+  var b=doc.createElement("button");b.type="button";b.id="flLang";b.className="fl-ui";
+  b.style.cssText="position:fixed;z-index:2147483500;top:calc(12px + env(safe-area-inset-top));inset-inline-end:12px;right:auto;left:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,250,244,.88);color:#5a2a33;font:600 14px/1 'Cormorant Garamond',Georgia,serif;box-shadow:0 4px 14px -6px rgba(0,0,0,.4);cursor:pointer;backdrop-filter:blur(4px)";
+  function lab(){b.textContent=look.__lang==="en"?"ع":"EN";b.setAttribute("aria-label",look.__lang==="en"?"العربية":"English")}lab();
+  b.onclick=function(e){e.stopPropagation();e.preventDefault();var nx=look.__lang==="en"?"ar":"en";
+    if(look.__native){var h=location.hash.replace(/[#&]fl=(en|ar)/,"");location.hash=h+(h.indexOf("#")===0?"&":"#")+"fl="+nx;location.reload();return}
+    look.__lang=nx;try{sessionStorage.setItem("fl_lang",nx)}catch(er){}lab();apply(root,look)};
+  doc.body.appendChild(b)}
 var HID=new Set();
 function hideRun(root,look){
   var want=new Set(),touched=new Set(),h=look.h||{},hs=look.hs||[],sw=look.__hide||[];
@@ -242,6 +285,8 @@ function apply(root,look){
     if(s[k]){var h=hostOf(n,doc);STY.set(h,k);styleEl(h,s[k],doc)}
     else if(BASE.has(p)&&STY.get(p)===k){styleEl(p,null,doc);STY.delete(p)}});
   try{addRun(root,look)}catch(e){}
+  try{langRun(root,look)}catch(e){}
+  try{langBtn(root,look)}catch(e){}
   try{hideRun(root,look)}catch(e){}
 }
 /* keep applying while the design draws itself (countdowns, late text, language switch) */
