@@ -147,6 +147,9 @@ function enWords(v){var W=window.FH_EN_WORDS||[],o=v.replace(/[٠-٩]/g,function
   W.forEach(function(w){o=o.split(w[0]).join(w[1])});o=o.replace(/(\d)\s*م\b/g,"$1 PM").replace(/(\d)\s*ص\b/g,"$1 AM").replace(/،/g,",").replace(/\s+م$/,"PM");return o}
 function onlyDate(v){var r=v.replace(/[٠-٩0-9:٫.,،·|\-–—\/\s‎]/g,"");(window.FH_EN_WORDS||[]).forEach(function(w){r=r.split(w[0]).join("")});return !r.replace(/[مص]/g,"").trim()}
 function enOf(v,look){var k=trim(v),te=look.te||{},D=window.FH_EN||{};if(te[k])return te[k];if(D[k])return D[k];
+  /* the same words with an emoji or ✦ around them: «📍 اللوكيشن», «✦ اخدشوا … ✦» */
+  var m=k.match(/^([^\u0600-\u06FFA-Za-z0-9]*)([\s\S]*?[\u0600-\u06FF][\s\S]*?)([^\u0600-\u06FFA-Za-z0-9]*)$/);
+  if(m&&(m[1]||m[3])){var c=trim(m[2]),hit2=te[c]||D[c];if(hit2)return m[1]+hit2+m[3]}
   var nm=look.__namemap||{};if(nm[k])return nm[k];if(k==="و"||k==="&")return "&";
   if(/[\u0600-\u06FF]/.test(k)&&onlyDate(k))return enWords(k);
   /* the couple's initials, «ك م» / «كم&» */

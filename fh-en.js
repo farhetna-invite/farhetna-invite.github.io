@@ -94,7 +94,22 @@ window.FH_EN={
 "اكتب تهنئتك*":"Your wishes*",
 "اكتب كلمة حلوة…":"Write something sweet…",
 "رسالتكم للعروسين":"Your message for the couple",
-"الاسم بالكامل":"Full name"
+"الاسم بالكامل":"Full name",
+"يسعدنا أن تكونوا جزءًا من فرحتنا، حين تتعانق القلوب بكل حبٍ ومودة":"We'd be delighted to have you share our joy, as two hearts embrace in love and affection",
+"أهلًا بكم ومرحبًا بكم":"Welcome, and welcome again",
+"حين التقت أرواحنا عرفنا أن السعادة ليست مكانًا نصل إليه، بل رفيقًا نمشي معه العمر كله":"When our souls met, we learned that happiness isn't a place we reach, but a companion we walk with for a lifetime",
+"موعد فرحتنا":"Our wedding date",
+"اخدشوا عشان يظهر التاريخ":"Scratch to reveal the date",
+"كل ثانية بتقرّبنا من أجمل يوم في عمرنا":"Every second brings us closer to the most beautiful day of our lives",
+"أضيفي الموعد للتقويم":"Add the date to your calendar",
+"هنا… حيث يبدأ فصلنا الأجمل":"Here… where our most beautiful chapter begins",
+"اللوكيشن":"Location",
+"تفاصيل ليلةٍ لا تُنسى":"Details of an unforgettable night",
+"المسي الختم عشان يظهر برنامج اليوم":"Tap the seal to reveal the day's programme",
+"بألوانٍ هادئة تليق بليلتنا":"In soft colours worthy of our night",
+"كلمينا على واتساب":"Message us on WhatsApp",
+"اسحبي لفوق":"Swipe up",
+"اسحبوا لفوق":"Swipe up"
 };
 window.FH_EN_WORDS=[["يناير","January"],["فبراير","February"],["مارس","March"],["أبريل","April"],["إبريل","April"],["مايو","May"],["يونيو","June"],["يوليو","July"],["أغسطس","August"],["سبتمبر","September"],["أكتوبر","October"],["نوفمبر","November"],["ديسمبر","December"],
 ["السبت","Saturday"],["الأحد","Sunday"],["الاثنين","Monday"],["الإثنين","Monday"],["الثلاثاء","Tuesday"],["الأربعاء","Wednesday"],["الخميس","Thursday"],["الجمعة","Friday"],
