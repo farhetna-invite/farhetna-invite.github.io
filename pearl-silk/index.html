@@ -600,7 +600,7 @@ onEnter['s-venue']=()=>setTimeout(()=>silks[1].tease(),650);
 let ribBuilt=false;
 const ribState={L:.06,target:.06,v:0,drag:null,y0:0,L0:0,h:0,done:false,moved:false,t0:0,ms:[]};
 const stops=[.2,.43,.66,.88];
-(()=>{const wrap=$('rib');ribState.ms=D.program.map((m,i)=>{const d=document.createElement('div');d.className='ms '+(i%2?'l':'r');d.style.top=`calc(${stops[i]*100}% - 36px)`;
+(()=>{const wrap=$('rib');if(!D.program||!D.program.length){const sd=$('s-day');if(sd)sd.style.display='none'}ribState.ms=(D.program||[]).map((m,i)=>{const d=document.createElement('div');d.className='ms '+(i%2?'l':'r');d.style.top=`calc(${stops[i]*100}% - 36px)`;
   d.innerHTML=`<div class="t" dir="ltr">${m.t}</div><div class="n">${m.ar}</div><div class="e" dir="ltr">${m.en}</div>`;wrap.appendChild(d);return d})})();
 function buildRibbon(){
   const cv=$('ribCv'),r=cv.getBoundingClientRect();if(!r.height)return;const dpr=Math.min(2,devicePixelRatio||1),w=120,h=r.height;

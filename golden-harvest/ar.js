@@ -8,7 +8,7 @@ for(const [k,v] of Object.entries(m))set(k,v)
 if($('agenda'))$('agenda').parentElement.querySelector('h2').textContent='تفاصيل ليلتنا'
 $('reply').parentElement.querySelector('h2').textContent='هل تشاركوننا فرحتنا؟'
 $('reply').parentElement.querySelector('p').textContent=demo?'يسعدنا تأكيد حضوركم قبل أول يوليو':'يسعدنا تأكيد حضوركم'
-$('guest').placeholder='الاسم بالكامل';document.querySelector('textarea').placeholder='كلمة للعروسين'
+if($('guest'))$('guest').placeholder='الاسم بالكامل';if(document.querySelector('textarea'))document.querySelector('textarea').placeholder='كلمة للعروسين'
 if(demo){
 document.title='نور وآدم';document.querySelector('h1').innerHTML='نور<em>و</em>آدم';set('footer h2:last-of-type','نور وآدم');set('#hero p','١٧ · ٠٧ · ٢٠٢٧');set('#hero small:last-child','القاهرة، مصر');set('#hero small:nth-of-type(2)','ندعوكم لمشاركتنا ليلة زفافنا');set('#place h3','فندق ماريوت مينا هاوس');set('#place p','٦ طريق الأهرامات، الجيزة');set('main>section:nth-of-type(2) p','في ليلة من ليالي الصيف، نجمع أحبّتنا لنشهد معًا بداية العمر.');set('main>section:nth-of-type(2) h3','يوليو ٢٠٢٧');set('footer p','وحين نحكي حكاية تلك الليلة بعد سنين، ستكونون جزءًا منها.')
 $('note').parentElement.querySelector('h2').textContent='كلمة للعروسين';$('note').parentElement.querySelector('p').textContent='اكتبوا لنا ما نقرؤه في أول صباح لنا معًا.'
