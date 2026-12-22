@@ -430,6 +430,8 @@ body{background:#fff!important}
 #cdMain .cd-bg{filter:saturate(.9) brightness(1.02)!important}
 #cdMain .cd-bg[src*="burgundy-"]{filter:none!important}
 
+#lvLang{position:fixed;top:calc(12px + env(safe-area-inset-top));right:max(12px,calc(50vw - 28.125svh + 12px));z-index:95;min-width:54px;min-height:44px;padding:0 13px;border:1px solid #caa9ab99;border-radius:30px;background:#fffaf8f5;color:#653743;box-shadow:0 2px 9px #66333821;font:600 16px Georgia,serif;cursor:pointer}
+#lvLang:lang(ar){font:600 18px "Noto Naskh Arabic",serif}
 </style></head>
 <body>
 <div id="cdLoad"></div>
@@ -438,7 +440,9 @@ body{background:#fff!important}
 window.fhLang=(()=>{const r=window.__fhRaw,valid=l=>['ar','en'].includes(l)?l:null;
 if(r){let n=[r.bride,r.groom].join(' ');return valid(r.invLang)||(/[ء-ي]/.test(n)?'ar':/[a-z]/i.test(n)?'en':null)}
 const q=valid(new URLSearchParams(location.search).get('lang'));if(q)return q;
-try{return valid(localStorage.getItem('farhetna_lang'))}catch{return null}})();window.fhLang='en'
+try{return valid(localStorage.getItem('farhetna_lang'))}catch{return null}})();window.fhLang=new URLSearchParams(location.search).get('lang')==='ar'?'ar':'en';
+document.documentElement.lang=window.fhLang;
+document.documentElement.dir=window.fhLang==='ar'?'rtl':'ltr';
 </script>
 <script>
 (function(){
@@ -507,7 +511,7 @@ if(!raw?.closing)d.closing='Our favourite part of this evening will be sharing i
 if(!raw)d.gift='Your presence is our favourite gift.'
 if(spec.opener)spec.opener.hint='Tap the seal to open'
 for(const p of pages)for(const e of p.els||[]){e.lang='en';if(e.txt){e.txt=(tr[e.txt]||e.txt).replaceAll('{date}','{dateEn}').replaceAll('{time}','{timeEn}');e.dir='ltr';if(!/Pinyon/.test(e.font||''))e.font='Georgia'}}
-}else if(window.fhLang==='ar'){d.groomEn=d.groom||d.groomEn;d.brideEn=d.bride||d.brideEn;for(const p of pages)for(const e of p.els||[])if(/^{(bride|groom)En}$/.test(e.txt)){e.font='Noto Naskh Arabic';e.size=Math.min(8,e.size)}}
+}else if(window.fhLang==='ar'){if(!raw){d.venue='قاعة الماسة';d.addr='القاهرة الجديدة';d.program=[['20:00','دخول العروسين'],['21:00','العشاء']]}for(const p of pages)for(const e of p.els||[])if(e.txt==="&"){e.txt="و";e.font="Noto Naskh Arabic";e.dir="rtl"}d.groomEn=d.groom||d.groomEn;d.brideEn=d.bride||d.brideEn;for(const p of pages)for(const e of p.els||[])if(/^{(bride|groom)En}$/.test(e.txt)){e.font='Noto Naskh Arabic';e.size=Math.min(8,e.size)}}
 if(!pages.length)return fail();
   var tr=spec.tr||"scroll";M.className=tr==="scroll"?"scroll":"stack t-"+tr;M.style.setProperty("--tsp",(+spec.tsp||.8)+"s");
   M.innerHTML=pages.map(function(p,i){return'<section class="pg cd-wait" data-i="'+i+'">'+F.pageHtml(p,spec,d,{live:ctx.live,lazy:i>1})+'</section>'}).join("");
@@ -551,12 +555,35 @@ if(!pages.length)return fail();
   function toggle(){if(!mu)return;if(mu.paused)play();else{mu.pause();setBtn()}}
   /* credit link (added by inv-data) sits at the bottom of the last page */
   setTimeout(function(){var c=document.getElementById("fhCredit");if(c){c.classList.add("cd-cr");secs[secs.length-1].appendChild(c)}},300);
+  const langBtn=document.createElement('button'),arabic=window.fhLang==='ar';
+  langBtn.id='lvLang';langBtn.type='button';langBtn.lang=arabic?'en':'ar';
+  langBtn.textContent=arabic?'EN':'عربي';
+  langBtn.setAttribute('aria-label',arabic?'Switch to English':'عرض الدعوة بالعربية');
+  document.body.appendChild(langBtn);
+  const resumeKey='lace-switch:'+location.pathname;
+  let restore;
+  try{const saved=JSON.parse(sessionStorage.getItem(resumeKey));sessionStorage.removeItem(resumeKey);
+    if(saved&&saved.href===location.href&&Date.now()-saved.at<30000)restore=saved;
+  }catch(_){}
+  langBtn.onclick=function(){
+    const dest=new URL(location.href);dest.searchParams.set('lang',arabic?'en':'ar');
+    if(cur>=0||document.querySelector('#cdOp.go'))try{
+      sessionStorage.setItem(resumeKey,JSON.stringify({href:dest.href,at:Date.now(),page:Math.max(cur,0),time:mu&&mu.currentTime,playing:mu&&!mu.paused}));
+    }catch(_){}
+    location.replace(dest.href);
+  };
   /* opener */
   var op=spec.opener||{},ty=op.type||"none";
   function reveal(){if(ty==="royal"&&op.stag)setTimeout(function(){show(0)},NV?1840:1200);else show(0);document.querySelectorAll("#cdOp,#cdVid").forEach(function(x){setTimeout(function(){x.remove()},ty==="royal"?(op.stag?(NV?3450:4850):3550):1600)})}
   var imgs=[F.safeUrl(op.img),F.safeUrl(op.seal),pages[0].bgv?"":F.safeUrl(pages[0].bg)].filter(Boolean);
   Promise.race([Promise.all(imgs.map(function(u){return new Promise(function(r){var i=new Image();i.onload=i.onerror=r;i.src=u})})),new Promise(function(r){setTimeout(r,2500)})]).then(function(){
     var L=document.getElementById("cdLoad");L.style.opacity=0;setTimeout(function(){L.remove()},500);
+    if(restore){
+      const idx=Math.min(restore.page,secs.length-1);
+      if(mu&&restore.playing){try{mu.currentTime=restore.time||0}catch(_){}play()}
+      show(idx);if(tr==="scroll")secs[idx].scrollIntoView({behavior:"instant"});
+      return;
+    }
     if(ty==="none"){reveal();if(mu){var f=function(){play();removeEventListener("pointerdown",f,true);removeEventListener("touchstart",f,true)};addEventListener("pointerdown",f,true);addEventListener("touchstart",f,true)}return}
     var o=document.createElement("div");o.id="cdOp";o.className=(ty==="video"?"fade":ty)+(ty==="royal"&&op.stag?" stag":"");
     o.style.setProperty("--oc",op.color||"#6d1f2f");o.style.setProperty("--ot",op.tc||"#fff");if(op.img)o.style.setProperty("--oi","url('"+F.safeUrl(op.img)+"')");
