@@ -73,7 +73,7 @@ var CSS=`
 .cd-prog>div{display:contents}
 .cd-tl{position:relative;padding:.3em 0}
 .cd-tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:currentColor;opacity:.45}
-.cd-tl>div{position:relative;width:50%;box-sizing:border-box;padding:.9em 1.2em;display:flex;flex-direction:column;gap:.15em}
+.cd-tl>div{position:relative;width:50%;box-sizing:border-box;padding:.6em 1.1em;display:flex;flex-direction:column;gap:.15em}
 .cd-tl>.tl-r{margin-inline-start:0;text-align:start}
 .cd-tl>.tl-l{margin-inline-start:50%;text-align:start}
 .cd-tl>div i{position:absolute;top:.95em;width:.55em;height:.55em;border-radius:50%;background:currentColor;opacity:.8}

@@ -56,7 +56,7 @@ main.t-slide .pg.after{transform:translateX(-100%)}main.t-slide .pg.before{trans
 #cdErr{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#f6ece1;color:#6d1f2f;text-align:center;padding:20px;z-index:80;font-size:1.1rem}
 </style>
 <script src="../inv-data.js?v=8"></script>
-<script src="engine.js?v=bg2"></script>
+<script src="engine.js?v=bg3"></script>
 <style>
 #cdOp.royal .h{transition:transform 3.2s cubic-bezier(.46,.05,.28,1);inset:0;background:var(--oc) var(--oi) center/100% 100% no-repeat}
 #cdOp.royal .h b{display:none}#cdOp.royal .h1{clip-path:polygon(0 0,100% 0,50% 50.3%);--dy:-55%}
@@ -167,7 +167,7 @@ function start(spec){
     var ls="";if(op.sf)ls+="font-family:'"+F.esc(op.sf)+"',serif;";if(op.sc)ls+="color:"+F.esc(op.sc)+";";if(op.sz)ls+="font-size:calc(var(--ss,30vmin)*"+(+op.sz/100)+");";if(op.sx||op.sy)ls+="transform:translate("+(+op.sx||0)+"%,"+(+op.sy||0)+"%);";
     var lt=sealTxt?'<b class="sl'+(op.eng?" eng":"")+'" style="'+ls+'">'+F.esc(sealTxt)+'</b>':"";
     var seal=ty==="none"||ty==="video"||op.noSeal?"":(op.seal?'<div id="cdSeal" class="img"><img src="'+F.esc(F.safeUrl(op.seal))+'" alt="">'+(op.sealOn?lt:"")+'</div>':'<div id="cdSeal"'+(op.plain?' class="plain"':"")+'>'+lt+'</div>');
-    var hs="";if(op.hy!=null&&op.hy!=="")hs+="bottom:auto;top:"+(+op.hy)+"%;";if(op.hz)hs+="font-size:"+(+op.hz)+"px;";if(op.hf)hs+="font-family:'"+F.esc(op.hf)+"',sans-serif;";
+    var hs="";if(op.hy!=null&&op.hy!=="")hs+="bottom:auto;top:"+(+op.hy)+"%;";if(op.hz)hs+="font-size:"+(+op.hz)+"px;";if(op.hf)hs+="font-family:'"+F.esc(op.hf)+"',sans-serif;";if(op.hbg)hs+="background:"+F.esc(op.hbg)+";padding:6px 16px;border-radius:999px;text-shadow:none;left:0;right:0;margin:0 auto;width:max-content;max-width:86%;";
     o.innerHTML='<div class="h h1"><b></b></div><div class="h h2"><b></b></div>'+seal+'<div id="cdTap" style="'+hs+'">'+F.esc(F.tok(op.hint||"اضغطي لفتح الدعوة 🤍",d))+'</div>';
     if(ty==="royal")o.insertAdjacentHTML("afterbegin",'<div class="h h3"></div><div class="h h4"></div><div class="h h5"></div>'+(op.stag?'<i class="bk"></i><i class="tl"></i>':''));document.body.appendChild(o);
     o.addEventListener("click",function go(){o.removeEventListener("click",go);
