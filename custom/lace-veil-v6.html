@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="fonts.css">
 <style>
 html,body{margin:0;height:100%;background:#1b1214;overflow:hidden;-webkit-tap-highlight-color:transparent;font-family:Cairo,system-ui,sans-serif}
-#cdLoad{position:fixed;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:#f6ece1;color:#6d1f2f;z-index:60;font-size:1.1rem;transition:opacity .5s}
+#cdLoad{position:fixed;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:#ffffff;color:#6d1f2f;z-index:60;font-size:1.1rem;transition:opacity .5s}
 #cdLoad i{width:34px;height:34px;border:3px solid #e6d3c6;border-top-color:#6d1f2f;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 main{position:fixed;inset:0}
 main.scroll{overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:none}
@@ -419,7 +419,7 @@ body{background:#fff!important}
 #cdOp.royal{background-color:#fff!important}
 </style></head>
 <body>
-<div id="cdLoad"><i></i><span>بنجهّز الدعوة…</span></div>
+<div id="cdLoad"></div>
 <div id="cdErr">💌<br>الدعوة مش متاحة دلوقتي</div>
 <main id="cdMain"></main><script src="../inv-data.js?v=8"></script><script>
 window.fhLang=(()=>{const r=window.__fhRaw,valid=l=>['ar','en'].includes(l)?l:null;
@@ -441,7 +441,7 @@ function colStr(t){if(!COL)return t;
   t=t.replace(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g,function(x,h){if(h.length===3)h=h.replace(/./g,"$&$&");var c=colRgb(parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16));return"#"+c.map(function(v){return("0"+v.toString(16)).slice(-2)}).join("")});
   t=t.replace(/rgba\(\s*255\s*,\s*255\s*,\s*255\s*,/g,function(){var c=colRgb(255,255,255);return"rgba("+c.join(",")+","});
   return t}
-if(COL){var cst=document.createElement("style");cst.textContent="#cdOp.royal .h,.h,#cdMain img[src*=\"-"+COL+".webp\"]{filter:none!important}";document.head.appendChild(cst);document.querySelectorAll("style").forEach(function(st){st.textContent=colStr(st.textContent)});document.querySelectorAll("[style]").forEach(function(e){e.setAttribute("style",colStr(e.getAttribute("style")))});document.querySelectorAll("img[src]").forEach(function(e){var n=colStr(e.getAttribute("src"));if(n!==e.getAttribute("src"))e.src=n})}
+if(COL){var gx=function(h){var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16),y=Math.min(255,(r*.2126+g*.7152+b*.0722)*1.025),o=CMUL[COL];return"rgb("+o.map(function(v){return Math.round(y*v/255)}).join(",")+")"};var cst=document.createElement("style");cst.textContent="#cdOp.royal .h,.h,#cdMain img[src*=\"-"+COL+".webp\"]{filter:none!important}#cdOp.royal .h3:after,#cdOp.royal .h4:after{background:radial-gradient(ellipse 22% 15% at 50% 49%,"+gx("e9dad6")+" 70%,transparent),radial-gradient(ellipse 55% 54%,"+gx("f1e9e5").replace(")",",.67)").replace("rgb","rgba")+",transparent)!important}#cdLoad{background:"+gx("ffffff")+"!important}";new Image().src="/custom/lace-veil/cover-"+COL+".webp";document.head.appendChild(cst);document.querySelectorAll("style").forEach(function(st){st.textContent=colStr(st.textContent)});document.querySelectorAll("[style]").forEach(function(e){e.setAttribute("style",colStr(e.getAttribute("style")))});document.querySelectorAll("img[src]").forEach(function(e){var n=colStr(e.getAttribute("src"));if(n!==e.getAttribute("src"))e.src=n})}
 
 var q=new URLSearchParams(location.search),id=(raw&&/^x[a-z0-9]{6}$/.test(raw.tpl||"")?raw.tpl:"")||q.get("id")||"";
 function fail(){document.getElementById("cdLoad").style.display="none";document.getElementById("cdErr").style.display="flex"}
@@ -541,7 +541,7 @@ if(!pages.length)return fail();
   var op=spec.opener||{},ty=op.type||"none";
   function reveal(){if(ty==="royal"&&op.stag)setTimeout(function(){show(0)},2250);else show(0);document.querySelectorAll("#cdOp,#cdVid").forEach(function(x){setTimeout(function(){x.remove()},ty==="royal"?(op.stag?4850:3550):1600)})}
   var imgs=[F.safeUrl(op.img),F.safeUrl(op.seal),pages[0].bgv?"":F.safeUrl(pages[0].bg)].filter(Boolean);
-  Promise.race([Promise.all(imgs.map(function(u){return new Promise(function(r){var i=new Image();i.onload=i.onerror=r;i.src=u})})),new Promise(function(r){setTimeout(r,4000)})]).then(function(){
+  Promise.race([Promise.all(imgs.map(function(u){return new Promise(function(r){var i=new Image();i.onload=i.onerror=r;i.src=u})})),new Promise(function(r){setTimeout(r,2500)})]).then(function(){
     var L=document.getElementById("cdLoad");L.style.opacity=0;setTimeout(function(){L.remove()},500);
     if(ty==="none"){reveal();if(mu){var f=function(){play();removeEventListener("pointerdown",f,true);removeEventListener("touchstart",f,true)};addEventListener("pointerdown",f,true);addEventListener("touchstart",f,true)}return}
     var o=document.createElement("div");o.id="cdOp";o.className=(ty==="video"?"fade":ty)+(ty==="royal"&&op.stag?" stag":"");
