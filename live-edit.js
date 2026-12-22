@@ -187,7 +187,7 @@ function langBtn(root,look){
   doc.body.appendChild(b)}
 var HID=new Set();
 function hideRun(root,look){
-  var want=new Set(),touched=new Set(),h=look.h||{},hs=look.hs||[],sw=look.__hide||[];
+  var want=new Set(),touched=new Set(),h={},hs=look.hs||[],sw=look.__hide||[];Object.keys(look.h||{}).forEach(function(k){if(look.h[k])h[trim(k)]=1});
   function add(el,collapse){if(!el||el===root||ui(el))return;want.add(el);if(collapse){var s=secOf(el);if(s&&s!==el)touched.add(s)}}
   if(Object.keys(h).length)texts(root,function(n){if(h[keyOf(n)])add(blockOf(n),true)});
   if(hs.length)[].forEach.call(root.querySelectorAll(SECSEL),function(sec){if(hs.indexOf(secKey(sec))>-1)add(sec,false)});
