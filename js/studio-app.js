@@ -385,7 +385,7 @@ if(dualLang(o.tpl)){
 o.langAuto=sel.value==="auto";const names=o.bride+" "+o.groom;
 if(o.langAuto)o.invLang=/[ء-ي]/.test(names)?"ar":/[a-z]/i.test(names)||o.brideEn&&o.groomEn?"en":document.documentElement.lang==="en"?"en":"ar";
 if(o.invLang==="en"&&o.intro.trim()===$("intro").defaultValue.trim()&&/^بكل الحب والفرح/.test(o.intro))o.intro="";
-}if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length))o.look=state.look;return o;}
+}if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length||Object.keys(state.look.h||{}).length||(state.look.hs||[]).length))o.look=state.look;return o;}
 function fill(o){FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.langAuto?"auto":o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
 function save(){try{const o=collect();o.photos={hero:/^http/.test(PH.hero||"")?PH.hero:null,album:PH.album.filter(u=>/^http/.test(u))};localStorage.setItem("da3wati2",JSON.stringify(o))}catch(e){}}
 FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"&&!dualLang(state.tpl)){il.value="en";save()}},0);$("bism").addEventListener("change",save);
@@ -1205,7 +1205,7 @@ const LK_FIELDS=["groom","bride","groomEn","brideEn","mono","intro","venue","add
 function lookChanged(l,ch){state.look=l;if(ch&&FIELDS.includes(ch.field)&&$(ch.field)){$(ch.field).value=ch.value;try{$(ch.field).dispatchEvent(new Event("input",{bubbles:true}))}catch(e){}}
   try{save()}catch(e){}if(typeof toast==="function")toast("اتحفظ التعديل ✓");}
 function liveLook(o,fromBuilder){const L=window.FarhetnaLook;if(!L)return;const root=$("invite");
-  const src=o.look||{};LK.t=Object.assign({},src.t||{});LK.s=Object.assign({},src.s||{});LK.b=Object.assign({},src.b||{});
+  const src=o.look||{};LK.t=Object.assign({},src.t||{});LK.s=Object.assign({},src.s||{});LK.b=Object.assign({},src.b||{});LK.h=Object.assign({},src.h||{});LK.hs=(src.hs||[]).slice();try{Object.defineProperty(LK,"__hide",{value:(o.hide||[]).filter(k=>k==="cd"||k==="map"||k==="rsvp"),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__names",{value:[o.groom,o.bride,o.groomEn,o.brideEn].filter(Boolean),enumerable:false,writable:true,configurable:true})}catch(e){}
   Object.keys(LKF).forEach(k=>delete LKF[k]);LK_FIELDS.forEach(k=>{if(typeof o[k]==="string"&&o[k].trim())LKF[k]=o[k]});
   if(!lkRun)lkRun=L.watch(root,LK);else lkRun();
   if(fromBuilder){if(!lkEd)lkEd=L.editor(root,LK,{fields:LKF,upload:lookUpload,onChange:lookChanged,onMode:v=>document.body.classList.toggle("fl-editing",v)});lkEd.show(true);}else if(lkEd)lkEd.show(false);}
@@ -1396,10 +1396,13 @@ $("saveBtn").onclick=async()=>{
       const r=chk.data||"";
       if(r==="bad_code"||r==="bad_slug"||r==="slug_taken")throw new Error(r);
       const finalSlug=r.startsWith("edit:")?r.slice(5):slug;
+      /* someone saved this invitation from another phone after it was opened here: never write over it without asking */
+      if(edit.code&&edit.stamp){let now=null;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)now=st.data||null}catch(e){}
+        if(now&&now!==edit.stamp&&!confirm("في تعديلات أحدث اتحفظت لدعوتك من جهاز أو صفحة تانية بعد ما فتحتي هنا.\nلو حفظتي دلوقتي، التعديلات الأحدث دي هتتمسح.\n\nالأحسن: دوسي «إلغاء» وافتحي دعوتك تاني بالكود عشان تشوفي آخر نسخة.\nتحفظي برضه؟"))throw new Error("stale");}
       await uploadSong(finalSlug);await uploadPhotos(finalSlug);
       const sv=await SB.rpc("save_invite",{p_code:code,p_slug:finalSlug,p_data:payload(collect())});
       if(sv.error)throw sv.error;
-      edit.laceVersion=state.tpl==="xqbh1yg"?6:null;edit.code=code;edit.slug=sv.data;
+      edit.laceVersion=state.tpl==="xqbh1yg"?6:null;edit.code=code;edit.slug=sv.data;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
       showDone(sv.data,code,null);
     }
     $("linkBtn").textContent="حفظ التعديلات 💾";try{updNote()}catch(e){}
@@ -1408,7 +1411,7 @@ $("saveBtn").onclick=async()=>{
     let tried=null;try{tried=sessionStorage.getItem("farhetna_try")}catch(x){}
     if(viaOrder&&/slug_taken/.test(m+((e&&e.details)||""))&&tried===slug){err.innerHTML='غالبًا طلبك وصلنا فعلًا قبل ما النت يقطع 🤍 ماتبعتيهوش تاني باسم لينك تاني. ابعتيلنا على <a href="https://wa.me/201280067110?text='+encodeURIComponent("أهلاً فرحتنا 🤍 بعت طلب باسم اللينك "+slug+" والنت قطع، ممكن تأكدولي وصل؟")+'" target="_blank" rel="noopener">واتساب</a> ونأكدلك في دقايق.';return}
     if(viaOrder&&/fetch|network|load failed|timeout|aborted|canceling statement/i.test(m+" "+((e&&e.details)||"")))try{sessionStorage.setItem("farhetna_try",slug)}catch(x){}
-    err.textContent=m==="photo"?"الصور ماترفعتش، جربي تاني أو صور أقل":m==="song"?("الأغنية ماترفعتش 😕 جربي تاني، ولو فضلت كده ابعتيلنا صورة الرسالة دي على واتساب"+(e.detail?" ("+e.detail+")":"")):m.includes("bad_receipt")?"صورة التحويل مش واضحة، جربي سكرين شوت تاني":errOf(e);}
+    err.textContent=m==="stale"?"ماحفظناش 🤍 افتحي دعوتك تاني بالكود عشان تشوفي آخر نسخة، وبعدين عدّلي.":m==="photo"?"الصور ماترفعتش، جربي تاني أو صور أقل":m==="song"?("الأغنية ماترفعتش 😕 جربي تاني، ولو فضلت كده ابعتيلنا صورة الرسالة دي على واتساب"+(e.detail?" ("+e.detail+")":"")):m.includes("bad_receipt")?"صورة التحويل مش واضحة، جربي سكرين شوت تاني":errOf(e);}
   finally{btn.disabled=false;btn.textContent=old;}
 };
 if($("copyVc"))$("copyVc").onclick=async()=>{try{await navigator.clipboard.writeText(CFG.vcash);$("copyVc").textContent="اتنسخ ✅";setTimeout(()=>$("copyVc").textContent="نسخ",1500);}catch(e){toast("اضغطي مطوّل على الرقم وانسخيه");}};
@@ -1614,6 +1617,7 @@ async function loadCode(raw){
       err.textContent=(c.data==="bad_code")?MSG.bad_code:"الكود ده لسه ما اتفعّلش. اعملي دعوتك واضغطي «شاركي الدعوة» واكتبيه هناك";return;}
     const d=r.data.data||{};edit.laceVersion=d.laceVersion;fill(d);edit.src=d._src||null;edit.code=code;edit.slug=r.data.slug;edit.songUrl=d.songUrl||null;$("gpBox").hidden=false;$("gpBtn").hidden=$("gpWrap").hidden=!["ivy","sgm"].includes(d.tpl);$("vcBtn").hidden=$("vcWrap").hidden=d.tpl!=="sgm";["gpWrap","rsWrap","vcWrap"].forEach(id=>{$(id).innerHTML="";delete $(id).dataset.open;});
     if(edit.songUrl){customUrl=edit.songUrl;$("upName").textContent="✔ أغنيتك محفوظة";}
+    edit.stamp=null;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
     drawBuilder();closeM("editMdl");toast("اتفتحت دعوتك، عدّلي واضغطي «حفظ التعديلات» 💌");
     $("linkBtn").textContent="حفظ التعديلات 💾";try{updNote()}catch(e){}
   }catch(e){err.textContent=errOf(e);}finally{btn.disabled=false;}

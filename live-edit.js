@@ -38,6 +38,74 @@ function texts(root,cb){
   while((n=w.nextNode()))all.push(n);all.forEach(cb)}
 function keyOf(n){return ORIG.has(n)?ORIG.get(n):trim(n.nodeValue)}
 
+/* ---------- hiding: words, a whole section, and the studio's section switches (all designs, one place) ---------- */
+var SECSEL="section,.cd-page,[data-fl-sec]";
+var UNIT=/^(ثانية|ثانيه|ثواني|ثوان|ثوانى|Seconds?|Secs?|sec|دقيقة|دقيقه|دقايق|دقائق|Minutes?|Mins?|ساعة|ساعه|ساعات|Hours?|Hrs?|يوم|أيام|ايام|Days?)$/i;
+var SEC=/^(ثانية|ثانيه|ثواني|ثوان|ثوانى|Seconds?|Secs?|sec)$/i;
+var MAPKW=/(خريطة|خرائط|الخريطه|اللوكيشن|لوكيشن|\bMaps?\b|Directions|\bLocation\b)/i;
+var RSVPTX=/^(تأكيد ?الحضور|أك+ّ?د ?حضورك(م)?|أكدوا ?حضوركم|RSVP|Confirm( attendance)?|Will you attend\??)$/i;
+function vis(el){try{return el.checkVisibility?el.checkVisibility({checkOpacity:false,checkVisibilityCSS:true}):!!(el.offsetWidth||el.offsetHeight||el.getClientRects().length)}catch(e){return true}}
+function secOf(el){if(!el||!el.closest)return null;var s=el.closest(SECSEL);if(s)return s;
+  /* designs without sections: the block that sits straight under the page */
+  var e=el,doc=el.ownerDocument;while(e&&e.parentElement&&e.parentElement!==doc.body&&!/^(MAIN)$/.test(e.parentElement.nodeName)&&e.parentElement.id!=="main")e=e.parentElement;
+  return e&&e!==doc.body?e:null}
+function firstKey(el){var w=(el.ownerDocument||el).createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var p=n.parentNode;if(!p||SKIP[p.nodeName]||ui(p))continue;var k=keyOf(n);if(k)return k}return""}
+function secKey(sec){if(!sec)return"";if(sec.dataset&&sec.dataset.flSk)return sec.dataset.flSk;var k=sec.id?"#"+sec.id:"t:"+firstKey(sec);try{sec.dataset.flSk=k}catch(e){}return k}
+/* the smallest box that holds only these words (so hiding them leaves no empty line) */
+function blockOf(n){var p=n.parentNode,t=trim(n.nodeValue);if(!p)return null;
+  while(p.parentElement&&!p.matches(SECSEL)&&!p.parentElement.matches(SECSEL)&&p.parentElement!==p.ownerDocument.body&&trim(p.parentElement.textContent)===trim(p.textContent))p=p.parentElement;
+  return p}
+function rsvpEls(root){var out=[];
+  [].forEach.call(root.querySelectorAll("form,textarea,input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=color]):not([type=file])"),function(el){if(ui(el))return;
+    var r=el.closest("[id*=rsvp i],[class*=rsvp i]")||el.closest("form");
+    if(!r){r=el;for(var i=0;i<5&&r.parentElement&&!r.parentElement.matches(SECSEL);i++){r=r.parentElement;if(r.querySelector("button,[type=submit]"))break}}
+    if(out.indexOf(r)<0)out.push(r)});
+  /* the buttons that open the RSVP ("تأكيد الحضور") */
+  [].forEach.call(root.querySelectorAll("a,button,[role=button],[onclick]"),function(el){if(ui(el))return;var t=trim(el.textContent);if(t.length>30)return;
+    if(RSVPTX.test(t)||RSVPTX.test(t.replace(/\s+/g,""))||RSVPTX.test(t.replace(/[^\u0600-\u06FFa-zA-Z ]/g,"").trim()))if(out.indexOf(el)<0)out.push(el)});
+  return out.filter(function(a){return !out.some(function(b){return b!==a&&b.contains(a)})})}
+function cdEls(root){var out=[];
+  texts(root,function(n){if(!SEC.test(trim(n.nodeValue)))return;var e=n.parentNode,best=null;
+    for(var i=0;e&&i<6&&e!==root;i++,e=e.parentElement){var c=0;texts(e,function(m){if(UNIT.test(trim(m.nodeValue)))c++});if(c>=3){best=e;break}}
+    if(best&&out.indexOf(best)<0)out.push(best)});
+  return out.filter(function(a){return !out.some(function(b){return b!==a&&b.contains(a)})})}
+function mapEls(root){var out=[];
+  [].forEach.call(root.querySelectorAll("a[href],button,[role=button],[onclick],iframe[src]"),function(el){if(ui(el))return;
+    var h=(el.getAttribute("href")||el.getAttribute("src")||"")+" "+(el.getAttribute("onclick")||"");
+    var isMap=/google\.[a-z.]+\/maps|maps\.google|maps\.app\.goo\.gl|goo\.gl\/maps|waze\.com|maps\.apple/i.test(h)||(el.nodeName!=="IFRAME"&&trim(el.textContent).length<=34&&MAPKW.test(trim(el.textContent)));
+    if(isMap&&out.indexOf(el)<0)out.push(el)});return out}
+/* a map link that is also the hall's name: keep the words, drop only the link */
+function mapOnly(el){var t=trim(el.textContent);if(el.nodeName==="IFRAME")return true;
+  if(!t){var w=el.ownerDocument.defaultView;return !el.querySelector("img,picture,video")&&!/url\(/.test(w.getComputedStyle(el).backgroundImage||"")}
+  return t.length<=34&&MAPKW.test(t)}
+var UNL=new Set();
+/* after a part is hidden: a section left with only a title (or nothing) goes too, so no empty page stays */
+function emptyish(sec,names){var n=0,c=0,bad=false;texts(sec,function(t){if(bad)return;var p=t.parentNode;if(!vis(p))return;var v=trim(t.nodeValue);
+    if(names&&names.some(function(x){return x&&v.indexOf(x)>-1}))bad=true;if(p.closest("h1,h2,h3,h4,h5,h6"))return;n+=v.length;c++});
+  /* only a title, or a title and one short line, is left */
+  return !bad&&c<=1&&n<=45}
+var HID=new Set();
+function hideRun(root,look){
+  var want=new Set(),touched=new Set(),h=look.h||{},hs=look.hs||[],sw=look.__hide||[];
+  function add(el,collapse){if(!el||el===root||ui(el))return;want.add(el);if(collapse){var s=secOf(el);if(s&&s!==el)touched.add(s)}}
+  if(Object.keys(h).length)texts(root,function(n){if(h[keyOf(n)])add(blockOf(n),true)});
+  if(hs.length)[].forEach.call(root.querySelectorAll(SECSEL),function(sec){if(hs.indexOf(secKey(sec))>-1)add(sec,false)});
+  if(sw.indexOf("rsvp")>-1)rsvpEls(root).forEach(function(e){add(e,true)});
+  if(sw.indexOf("cd")>-1)cdEls(root).forEach(function(e){add(e,true)});
+  var unl=new Set();if(sw.indexOf("map")>-1)mapEls(root).forEach(function(e){if(mapOnly(e))add(e,true);else unl.add(e)});
+  UNL.forEach(function(a){if(!unl.has(a)){if(a.dataset.flHref!=null){a.setAttribute("href",a.dataset.flHref);delete a.dataset.flHref}a.style.pointerEvents=a.dataset.flPe||"";delete a.dataset.flPe;[].forEach.call(a.querySelectorAll("svg[data-fl-hd]"),function(i){i.style.display=i.dataset.flHd;delete i.dataset.flHd});UNL.delete(a)}});
+  unl.forEach(function(a){if(!UNL.has(a)){if(a.hasAttribute("href")){a.dataset.flHref=a.getAttribute("href");a.removeAttribute("href")}a.dataset.flPe=a.style.pointerEvents||"";a.style.pointerEvents="none";
+    [].forEach.call(a.querySelectorAll("svg"),function(i){i.dataset.flHd=i.style.display||"";i.style.display="none"});UNL.add(a)}});
+  /* buttons that only jump to a hidden part ("تأكيد الحضور" → #rsvp) go with it */
+  if(want.size){var doc=root.ownerDocument||root;[].forEach.call(root.querySelectorAll('a[href^="#"]'),function(a){var id=(a.getAttribute("href")||"").slice(1);if(!id)return;var t=doc.getElementById(id);
+    if(t&&[].some.call(Array.from(want),function(w){return w===t||w.contains(t)}))add(a,true)})}
+  HID.forEach(function(el){if(!want.has(el)){el.style.display=el.dataset.flHd||"";delete el.dataset.flHd;delete el.dataset.flH;HID.delete(el)}});
+  want.forEach(function(el){if(!HID.has(el)){el.dataset.flHd=el.style.display||"";el.dataset.flH="1";el.style.setProperty("display","none","important");HID.add(el)}});
+  var names=look.__names||[];
+  /* only a section on screen right now (paged designs keep the other pages hidden) */
+  touched.forEach(function(sec){if(!HID.has(sec)&&vis(sec)&&emptyish(sec,names)){sec.dataset.flHd=sec.style.display||"";sec.dataset.flH="1";sec.style.setProperty("display","none","important");HID.add(sec)}});
+}
+
 function styleEl(el,st,doc){
   if(!el||!el.style)return;
   if(!BASE.has(el))BASE.set(el,{f:el.style.fontFamily,c:el.style.color,z:el.style.fontSize,
@@ -120,6 +188,7 @@ function apply(root,look){
     var p=n.parentNode;
     if(s[k]){var h=hostOf(n,doc);STY.set(h,k);styleEl(h,s[k],doc)}
     else if(BASE.has(p)&&STY.get(p)===k){styleEl(p,null,doc);STY.delete(p)}});
+  try{hideRun(root,look)}catch(e){}
 }
 /* keep applying while the design draws itself (countdowns, late text, language switch) */
 function watch(root,look){
@@ -167,17 +236,23 @@ function editor(root,look,opts){
   '#flMove{position:fixed;z-index:2147483602;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));background:rgba(255,251,245,.97);border-radius:16px;padding:10px 12px;display:none;align-items:center;gap:10px;font-size:14px;box-shadow:0 8px 22px -10px rgba(40,10,15,.6)}'+
   '#flPan{position:fixed;z-index:2147483602;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));background:rgba(255,251,245,.97);border-radius:16px;padding:10px 12px;display:none;align-items:center;gap:8px;font-size:14px;box-shadow:0 8px 22px -10px rgba(40,10,15,.6)}#flPan.on{display:flex}#flPan span{flex:1}#flPan button{border:0;border-radius:12px;padding:10px 12px;background:#1e6b34;color:#fff;font-weight:700;font-size:14px;font-family:inherit;white-space:nowrap}'+
   '#flMove.on{display:flex}#flMove span{flex:1}#flMove button{border:0;border-radius:12px;padding:10px 16px;background:#1e6b34;color:#fff;font-weight:700;font-size:15px;font-family:inherit}'+
+  '#flSheet .hd{background:#fff;color:#6d1f2f;border:1.5px solid #e2cfc4!important;font-size:14px!important}'+
+  '#flHidL{position:fixed;z-index:2147483601;left:0;right:0;bottom:0;background:#fffaf4;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px -10px rgba(40,10,15,.5);padding:14px 14px calc(84px + env(safe-area-inset-bottom));max-height:70vh;overflow:auto;transform:translateY(105%);transition:transform .25s}#flHidL.on{transform:none}'+
+  '#flHidL h4{margin:0 0 6px;font-size:15px;color:#6d1f2f}#flHidL p{margin:0 0 10px;font-size:13px;color:#8a6b6f}#flHidL .it{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0e2da;font-size:14px}#flHidL .it span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
+  '#flHidL button{border:0;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;background:#1e6b34;color:#fff}#flHidL .full{display:block;width:100%;margin-top:10px}#flHidL .rst{background:#f3e3dd;color:#6d1f2f}#flHidL .cx{background:#eee;color:#555}'+
   '#flSheet .ok{background:#1e6b34;color:#fff}#flSheet .rs{background:#f3e3dd;color:#6d1f2f}#flSheet .cx{background:#eee;color:#555}';
   doc.head.appendChild(css);
   var btn=doc.createElement("button");btn.type="button";btn.id="flBtn";btn.className="fl-ui";btn.textContent="✏️ عدّلي على الدعوة";
-  var bar=doc.createElement("div");bar.id="flBar";bar.className="fl-ui";bar.innerHTML='<div id="flBarT">دوسي على أي كلام في الدعوة (الأسامي، الختم، الجملة…) وغيّريه ✨</div><div class="sw"><button type="button" id="flMtx" class="on">✏️ الكلام</button><button type="button" id="flMbg">🖼️ الصور والخلفيات</button></div>';
+  var bar=doc.createElement("div");bar.id="flBar";bar.className="fl-ui";bar.innerHTML='<div id="flBarT">دوسي على أي كلام في الدعوة (الأسامي، الختم، الجملة…) وغيّريه ✨</div><div class="sw"><button type="button" id="flMtx" class="on">✏️ الكلام</button><button type="button" id="flMbg">🖼️ الصور والخلفيات</button><button type="button" id="flMhd">👁️ المخفي</button></div>';
+  var hl=doc.createElement("div");hl.id="flHidL";hl.className="fl-ui";
   var sh=doc.createElement("div");sh.id="flSheet";sh.className="fl-ui";
   sh.innerHTML='<h4>✏️ عدّلي الكلام ده</h4><textarea id="flTx" dir="auto"></textarea>'+
     '<div class="lb">الخط</div><div class="row" id="flF"></div>'+
     '<div class="lb">اللون</div><div class="row" id="flC"></div>'+
     '<div class="lb">المكان</div><div class="sz"><button type="button" id="flMv" style="width:auto;padding:0 14px;font-size:15px">✥ حرّكيه بإيدك</button><button type="button" id="flMv0" style="width:auto;padding:0 12px;font-size:13px">مكانه الأصلي</button></div>'+
     '<div class="lb">الحجم</div><div class="sz"><button type="button" id="flM">−</button><b id="flZ">100%</b><button type="button" id="flP">+</button></div>'+
-    '<div class="acts"><button type="button" class="ok" id="flOk">حفظ ✓</button><button type="button" class="rs" id="flRs">رجّعيه للأصل</button><button type="button" class="cx" id="flCx">إلغاء</button></div>';
+    '<div class="acts"><button type="button" class="ok" id="flOk">حفظ ✓</button><button type="button" class="rs" id="flRs">رجّعيه للأصل</button><button type="button" class="cx" id="flCx">إلغاء</button></div>'+
+    '<div class="acts"><button type="button" class="hd" id="flHide">🙈 اخفي الجملة دي</button><button type="button" class="hd" id="flHideS">🙈 اخفي القسم كله</button></div>';
   var mv=doc.createElement("div");mv.id="flMove";mv.className="fl-ui";
   mv.innerHTML='<span>اسحبي بصباعك في أي حتة على الشاشة، والكلام هيتحرك معاكِ ✥</span><button type="button" id="flMvOk">تم ✓</button>';
   var pm=doc.createElement("div");pm.id="flPan";pm.className="fl-ui";
@@ -187,7 +262,7 @@ function editor(root,look,opts){
     '<label>📷 اختاري صورة أو فيديو<input type="file" id="flPicIn" accept="image/*,video/mp4,video/quicktime,video/webm"></label>'+
     '<button type="button" class="mvp" id="flPicMv">✥ حرّكي الصورة جوه الإطار</button>'+
     '<button type="button" class="rs" id="flPicRs">رجّعيها للأصل</button><button type="button" class="cx" id="flPicCx">إلغاء</button></div><div id="flPicErr"></div>';
-  doc.body.appendChild(btn);doc.body.appendChild(bar);doc.body.appendChild(sh);doc.body.appendChild(mv);doc.body.appendChild(pm);doc.body.appendChild(pc);
+  doc.body.appendChild(btn);doc.body.appendChild(bar);doc.body.appendChild(sh);doc.body.appendChild(mv);doc.body.appendChild(pm);doc.body.appendChild(pc);doc.body.appendChild(hl);
   var $=function(i){return doc.getElementById(i)};
   FONTS.forEach(function(f){if(f.f)loadFont(doc,f.f);var b=doc.createElement("button");b.type="button";b.className="fc";b.dataset.f=f.f;
     b.innerHTML='<span style="font-family:'+(f.f?"'"+f.f+"'":"inherit")+'">فرحتنا Ab</span><small>'+f.n+'</small>';$("flF").appendChild(b)});
@@ -315,10 +390,27 @@ function editor(root,look,opts){
     if(v!==k)look.t[k]=v;else delete look.t[k];
     if(Object.keys(clean).length)look.s[k]=clean;else delete look.s[k];
     close();emit(null)};
+  /* hide words / a whole section, see what is hidden, bring it back, or go back to the design as it came */
+  look.h=look.h||{};look.hs=look.hs||[];
+  $("flHide").onclick=function(){if(!cur)return;look.h[cur.k]=1;close();emit(null)};
+  $("flHideS").onclick=function(){if(!cur)return;var sec=secOf(cur.n.parentNode),k=secKey(sec);if(!k){$("flHide").click();return}
+    if(look.hs.indexOf(k)<0)look.hs.push(k);close();emit(null)};
+  function label(k){return k.charAt(0)==="#"?("قسم ("+k.slice(1)+")"):k.slice(0,2)==="t:"?("قسم «"+k.slice(2,40)+"»"):("«"+k.slice(0,40)+"»")}
+  function drawHid(){var items=Object.keys(look.h).map(function(k){return{t:"h",k:k}}).concat(look.hs.map(function(k){return{t:"s",k:k}}));
+    hl.innerHTML='<h4>👁️ اللي انتي مخبياه</h4><p>'+(items.length?'دوسي «رجّعيه» عشان يظهر تاني للضيوف.':'مفيش حاجة مخفية دلوقتي.')+'</p><div id="flHidI"></div>'+
+      '<button type="button" class="full rst" id="flReset">↺ رجوع لشكل التصميم الأصلي</button><button type="button" class="full cx" id="flHidX">قفل</button>';
+    var box=$("flHidI");items.forEach(function(it){var d=doc.createElement("div");d.className="it";var sp=doc.createElement("span");sp.textContent=(it.t==="s"?"🗂️ ":"✏️ ")+label(it.t==="s"?it.k:it.k);
+      var b=doc.createElement("button");b.type="button";b.textContent="رجّعيه";b.onclick=function(e){e.stopPropagation();if(it.t==="h")delete look.h[it.k];else look.hs=look.hs.filter(function(x){return x!==it.k});apply(root,look);emit(null);drawHid()};
+      d.appendChild(sp);d.appendChild(b);box.appendChild(d)});
+    $("flHidX").onclick=function(e){e.stopPropagation();hl.classList.remove("on")};
+    $("flReset").onclick=function(e){e.stopPropagation();
+      if(!win.confirm("هنرجّع شكل التصميم زي ما كان: الكلام اللي اتغير، والخطوط والألوان، والحاجات المخفية.\nبياناتك وصورك وموسيقتك هتفضل زي ما هي.\nنكمّل؟"))return;
+      look.t={};look.s={};look.h={};look.hs=[];apply(root,look);emit(null);drawHid()}}
+  $("flMhd").onclick=function(e){e.stopPropagation();close();closePic();drawHid();hl.classList.add("on")};
   function emit(ch){try{var c=JSON.parse(JSON.stringify(look));if(c.b)for(var q in c.b){if(c.b[q]&&/^blob:/.test(c.b[q].u||""))delete c.b[q]}opts.onChange&&opts.onChange(c,ch)}catch(e){}}
   if(opts.hidden)btn.style.display="none";
   return{button:btn,show:function(v){btn.style.display=v?"":"none";if(!v)setOn(false)},off:function(){setOn(false)}};
 }
 
-window.FarhetnaLook={apply:apply,watch:watch,editor:editor,fonts:FONTS};
+window.FarhetnaLook={apply:apply,watch:watch,editor:editor,fonts:FONTS,secKey:secKey,secOf:secOf};
 })();
