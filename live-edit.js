@@ -360,6 +360,7 @@ function editor(root,look,opts){
   var hl=doc.createElement("div");hl.id="flHidL";hl.className="fl-ui";
   var sh=doc.createElement("div");sh.id="flSheet";sh.className="fl-ui";
   sh.innerHTML='<h4>✏️ عدّلي الكلام ده</h4><textarea id="flTx" dir="auto"></textarea>'+
+    '<details id="flTeW"><summary class="lb" style="cursor:pointer">🌐 نفس الكلام بالإنجليزي (لو الضيف اختار English)</summary><textarea id="flTe" dir="ltr" placeholder="English (optional)"></textarea></details>'+
     '<div class="lb">الخط</div><div class="row" id="flF"></div>'+
     '<div class="lb">اللون</div><div class="row" id="flC"></div>'+
     '<div class="lb">المكان</div><div class="sz"><button type="button" id="flMv" style="width:auto;padding:0 14px;font-size:15px">✥ حرّكيه بإيدك</button><button type="button" id="flMv0" style="width:auto;padding:0 12px;font-size:13px">مكانه الأصلي</button></div>'+
@@ -410,7 +411,7 @@ function editor(root,look,opts){
     $("flTx").style.fontFamily=st.f?"'"+st.f+"',inherit":"inherit"}
   function preview(){look.__draft={k:cur.k,t:$("flTx").value.replace(/\s+/g," ").trim()||cur.k,s:st};apply(root,look)}
   function open(n){var k=keyOf(n);cur={n:n,k:k};st=Object.assign({},look.s[k]||{});
-    $("flTx").value=Object.prototype.hasOwnProperty.call(look.t,k)?look.t[k]:k;mark(n.parentNode);syncUi();sh.classList.add("on");
+    $("flTx").value=Object.prototype.hasOwnProperty.call(look.t,k)?look.t[k]:k;try{var te0=(look.te||{})[k]||"";$("flTe").value=te0;$("flTeW").open=!!te0}catch(e){}mark(n.parentNode);syncUi();sh.classList.add("on");
     setTimeout(function(){try{$("flTx").focus()}catch(e){}},260)}
   function close(){delete look.__draft;sh.classList.remove("on");mark(null);cur=null;apply(root,look)}
   /* a tap on words opens the editor; a tap anywhere else works as usual (so the invitation still opens) */
@@ -493,6 +494,7 @@ function editor(root,look,opts){
   $("flCx").onclick=close;
   $("flRs").onclick=function(){if(!cur)return;delete look.t[cur.k];delete look.s[cur.k];close();emit(null)};
   $("flOk").onclick=function(){if(!cur)return;var k=cur.k,v=$("flTx").value.replace(/\s+/g," ").trim()||k;
+    try{var ten=$("flTe").value.replace(/\s+/g," ").trim();look.te=look.te||{};if(ten)look.te[k]=ten;else delete look.te[k];if(!Object.keys(look.te).length)delete look.te}catch(e){}
     var clean={};if(st.f)clean.f=st.f;if(st.c)clean.c=st.c;if(st.z&&st.z!==1)clean.z=st.z;if(st.x)clean.x=st.x;if(st.y)clean.y=st.y;
     var field=null;for(var f in fields){if(fields[f]&&trim(fields[f])===k){field=f;break}}
     if(field&&v!==k){
@@ -550,7 +552,7 @@ function editor(root,look,opts){
     $("flHidX").onclick=function(e){e.stopPropagation();hl.classList.remove("on")};
     $("flReset").onclick=function(e){e.stopPropagation();
       if(!win.confirm("هنرجّع شكل التصميم زي ما كان: الكلام اللي اتغير، والخطوط والألوان، والحاجات المخفية، وترتيب الأقسام، والأقسام اللي ضفتيها.\nبياناتك وصورك وموسيقتك هتفضل زي ما هي.\nنكمّل؟"))return;
-      look.t={};look.s={};look.h={};look.hs=[];look.add=[];look.ord=[];apply(root,look);emit(null);drawHid()}}
+      look.t={};look.s={};look.h={};look.hs=[];look.add=[];look.ord=[];delete look.te;apply(root,look);emit(null);drawHid()}}
   $("flMhd").onclick=function(e){e.stopPropagation();close();closePic();drawHid();hl.classList.add("on")};
   function emit(ch){try{var c=JSON.parse(JSON.stringify(look));if(c.b)for(var q in c.b){if(c.b[q]&&/^blob:/.test(c.b[q].u||""))delete c.b[q]}opts.onChange&&opts.onChange(c,ch)}catch(e){}}
   if(opts.hidden)btn.style.display="none";
