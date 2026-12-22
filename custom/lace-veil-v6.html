@@ -446,7 +446,7 @@ try{return valid(localStorage.getItem('farhetna_lang'))}catch{return null}})();w
 var U="https://fjoyqftndulavcjcxaya.supabase.co/rest/v1/rpc/get_custom_design",K="sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui";
 var F=window.FHCD,raw=window.__fhRaw,mode=window.farhetnaMode;F.addCss();
 /* colour choice: white (default), rose "pk", blush "bl" — same motion and layout, only the lace and paper tone change */
-var COLQ=new URLSearchParams(location.search).get("col"),COL=(window.__fhRaw&&window.__fhRaw.cdCol)||COLQ||"";if(["pk","bl","ch","nd","bp"].indexOf(COL)<0)COL="";
+var COLQ=new URLSearchParams(location.search).get("col"),COL=(window.__fhRaw&&window.__fhRaw.cdCol)||COLQ||"";if(["pk","bl","ch","nd","bp"].indexOf(COL)<0)COL="";if(!COL)COL="bp";
 var CMUL={pk:[238,194,198],bl:[238,208,228],ch:[236,212,168],nd:[214,193,172],bp:[243,231,235]};var NV=COL==="bp"?"bp":(COL?"":"wh");
 function colRgb(r,g,b){var o=CMUL[COL],L=(r+g+b)/765,m=Math.max(0,Math.min(1,(L-.3)/.3)),c=[r,g,b].map(function(v,i){return Math.round(Math.max(0,Math.min(255,v*(1-m)+v*o[i]/255*m)))});return c}
 function colStr(t){if(!COL)return t;
