@@ -241,11 +241,19 @@ function posPic(el,to){var ov=el.__flVid,has=to&&(to.x!=null||to.y!=null),pos=ha
   el.style[t]=has?pos:el.dataset.flPos0;if(ov)ov.style.objectPosition=has?pos:"";if(!has)delete el.dataset.flPos0}
 function applyPics(root,b){
   var doc=root.ownerDocument||root,keys=Object.keys(b||{}),win=doc.defaultView||window;
-  var els=root.querySelectorAll?root.querySelectorAll("*"):[];
+  var els=root.querySelectorAll?[].slice.call(root.querySelectorAll("*")):[];
+  /* the page background itself (Palace Gate, Golden Calla) */
+  if(root.nodeType===1)els.unshift(root);if(doc.documentElement&&doc.documentElement!==root&&doc.documentElement.contains(root))els.unshift(doc.documentElement);
   for(var i=0;i<els.length;i++){var el=els[i];if(ui(el)||el.classList.contains("fl-vid"))continue;
     var k=el.dataset.flB||null;
     if(!k){if(!keys.length)continue;var p=picOf(el,doc);if(!p||!b[p.k])continue;k=p.k;el.dataset.flB=k}
-    var to=b[k];if(to&&!to.u){/* only moved inside its frame, picture unchanged */posPic(el,to);continue}if(to&&el.dataset.flBad===to.u)to=null;
+    var to=b[k];
+    /* the bride removed this picture */
+    /* a page background or a picture holding text is never hidden whole: only its picture goes */
+    var soft=el===root||el===doc.documentElement||el.nodeName==="BODY"||(el.nodeName!=="IMG"&&el.nodeName!=="VIDEO"&&/\S/.test(el.textContent||""));
+    if(to&&to.h){if(el.dataset.flPh0==null){if(soft){el.dataset.flPh0="bg:"+(el.style.backgroundImage||"");el.style.setProperty("background-image","none","important")}else{el.dataset.flPh0=el.style.display||"";el.style.setProperty("display","none","important")}}continue}
+    if(el.dataset.flPh0!=null){var o0=el.dataset.flPh0;if(o0.indexOf("bg:")===0){el.style.removeProperty("background-image");if(o0.slice(3))el.style.backgroundImage=o0.slice(3)}else el.style.display=o0;delete el.dataset.flPh0}
+    if(to&&!to.u){/* only moved inside its frame, picture unchanged */posPic(el,to);continue}if(to&&el.dataset.flBad===to.u)to=null;
     if(!to){/* back to the original */
       if(el.dataset.flOld!=null){if(el.nodeName==="IMG"||el.nodeName==="VIDEO")el.src=el.dataset.flOld;else el.style.backgroundImage=el.dataset.flOld}
       var ov=el.__flVid;if(ov){ov.remove();el.__flVid=null;el.style.visibility=el.dataset.flVis||""}
@@ -363,7 +371,7 @@ function editor(root,look,opts){
   pc.innerHTML='<h4>🖼️ غيّري الصورة أو الخلفية دي</h4><p>اختاري صورة أو فيديو قصير من موبايلك، وهيتحط مكانها.</p><div class="acts">'+
     '<label>📷 اختاري صورة أو فيديو<input type="file" id="flPicIn" accept="image/*,video/mp4,video/quicktime,video/webm"></label>'+
     '<button type="button" class="mvp" id="flPicMv">✥ حرّكي الصورة جوه الإطار</button>'+
-    '<button type="button" class="rs" id="flPicRs">رجّعيها للأصل</button><button type="button" class="cx" id="flPicCx">إلغاء</button></div><div id="flPicErr"></div>';
+    '<button type="button" class="mvp" id="flPicHd">🗑️ شيلي الصورة دي</button><button type="button" class="rs" id="flPicRs">رجّعيها للأصل</button><button type="button" class="cx" id="flPicCx">إلغاء</button></div><div id="flPicErr"></div>';
   doc.body.appendChild(btn);doc.body.appendChild(bar);doc.body.appendChild(sh);doc.body.appendChild(mv);doc.body.appendChild(pm);doc.body.appendChild(pc);doc.body.appendChild(hl);
   var $=function(i){return doc.getElementById(i)};
   FONTS.forEach(function(f){if(f.f)loadFont(doc,f.f);var b=doc.createElement("button");b.type="button";b.className="fc";b.dataset.f=f.f;
@@ -436,7 +444,7 @@ function editor(root,look,opts){
   function panSet(){var to=look.b[panning.k];if(!to)return;to.x=Math.round(panning.x*10)/10;to.y=Math.round(panning.y*10)/10;posPic(panning.el,to)}
   function panEnd(save){if(!panning)return;var to=look.b[panning.k];
     if(!save&&to){if(panning.old.x==null)delete to.x;else to.x=panning.old.x;if(panning.old.y==null)delete to.y;else to.y=panning.old.y;posPic(panning.el,to)}
-    if(to&&!to.u&&to.x==null&&to.y==null)delete look.b[panning.k];var el=panning.el;panning=null;plast=null;pm.classList.remove("on");bar.classList.add("on");doc.documentElement.style.touchAction="";doc.body.style.touchAction="";
+    if(to&&!to.u&&!to.h&&to.x==null&&to.y==null)delete look.b[panning.k];var el=panning.el;panning=null;plast=null;pm.classList.remove("on");bar.classList.add("on");doc.documentElement.style.touchAction="";doc.body.style.touchAction="";
     if(el)el.classList.remove("fl-pic");curPic=null;if(save)emit(null)}
   $("flPanOk").onclick=function(e){e.stopPropagation();panEnd(true)};
   $("flPan0").onclick=function(e){e.stopPropagation();if(!panning)return;panning.x=50;panning.y=50;panSet()};
@@ -449,6 +457,7 @@ function editor(root,look,opts){
   function pup(){plast=null}
   doc.addEventListener("touchstart",pdown,{capture:true,passive:false});doc.addEventListener("touchmove",pmove,{capture:true,passive:false});doc.addEventListener("touchend",pup,true);
   doc.addEventListener("mousedown",pdown,true);doc.addEventListener("mousemove",pmove,true);doc.addEventListener("mouseup",pup,true);
+  $("flPicHd").onclick=function(){if(!curPic)return;look.b[curPic.k]={h:true};closePic();apply(root,look);emit(null);try{drawHid&&drawHid()}catch(e){}};
   $("flPicRs").onclick=function(){if(!curPic)return;delete look.b[curPic.k];closePic();apply(root,look);emit(null)};
   $("flPicIn").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f||!curPic)return;var k=curPic.k,isV=/^video\//.test(f.type);
     if(isV&&f.size>25*1024*1024){$("flPicErr").textContent="الفيديو كبير، اختاري فيديو أقصر (أقل من ٢٥ ميجا)";return}
@@ -523,6 +532,8 @@ function editor(root,look,opts){
     function move(i,dir){var ord=keys.slice();var t=ord[i];ord[i]=ord[i+dir];ord[i+dir]=t;look.ord=ord;apply(root,look);emit(null);drawHid()}
     var hbox=$("flHidI");if(hbox)Object.keys(look.h).forEach(function(k){var d=doc.createElement("div");d.className="it";var sp=doc.createElement("span");sp.textContent="«"+k.slice(0,40)+"»";
       var b=doc.createElement("button");b.type="button";b.textContent="رجّعيه";b.onclick=function(e){e.stopPropagation();delete look.h[k];apply(root,look);emit(null);drawHid()};d.appendChild(sp);d.appendChild(b);hbox.appendChild(d)});
+    if(hbox)Object.keys(look.b||{}).forEach(function(k){if(!look.b[k]||!look.b[k].h)return;var d=doc.createElement("div");d.className="it";var im=doc.createElement("img");im.src=k;im.alt="";im.style.cssText="width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none";
+      var sp=doc.createElement("span");sp.textContent="صورة مشالة";var b=doc.createElement("button");b.type="button";b.textContent="رجّعيها";b.onclick=function(e){e.stopPropagation();delete look.b[k];apply(root,look);emit(null);drawHid()};d.appendChild(im);d.appendChild(sp);d.appendChild(b);hbox.appendChild(d)});
     var editing=null,img=null;
     function openAdd(a){editing=a||null;img=a&&a.img||null;$("flAddF").hidden=false;$("flAT").value=a?a.title||"":"";$("flAB").value=a?a.body||"":"";$("flAW").value=a?a.wa||"":"";$("flAIs").textContent=img?"✔ في صورة":"";$("flAB").focus()}
     $("flAddB").onclick=function(e){e.stopPropagation();openAdd(null)};

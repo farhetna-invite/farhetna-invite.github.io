@@ -10,6 +10,10 @@ try{
     raw=JSON.parse(decodeURIComponent(escape(atob(b))));mode="live";}
   else if(/[#&]k=preview/.test(h)){raw=JSON.parse(sessionStorage.getItem("farhetna_preview")||"null");mode=raw?"preview":null;}
 }catch(e){raw=null;mode=null}
+/* «من غير موسيقى»: no design plays its own song, and its music button goes away */
+try{if(raw&&raw.music==="none"&&!window.__fhNoMu){window.__fhNoMu=1;var MP=HTMLMediaElement.prototype,pl0=MP.play;
+  MP.play=function(){var u=this.currentSrc||this.src||"";if(this.nodeName==="AUDIO"&&/music|song|\.mp3/i.test(u)&&!/sfx|click|seal|pop|chime/i.test(u)){try{this.pause()}catch(e){}return Promise.resolve()}return pl0.apply(this,arguments)};
+  var st=document.createElement("style");st.textContent="#mute,#mu,#snd,#musicBtn,.music-btn,button#play[aria-label*=music i]{display:none!important}";(document.head||document.documentElement).appendChild(st)}}catch(e){}
 /* a guest switched the language with the AR / EN button: «…#d=…&fl=en» */
 try{var fl=(location.hash.match(/[#&]fl=(en|ar)/)||[])[1];if(raw&&fl){raw.__fl=fl;raw.invLang=fl;if(fl==="en"){if(!raw.groomEn)raw.groomEn=raw.groom;if(!raw.brideEn)raw.brideEn=raw.bride}else{raw.__arOnly=1;raw.groomEn="";raw.brideEn="";raw.venueEn=""}}}catch(e){}
 window.farhetnaMode=mode;window.__fhRaw=raw;            // "live" (guest link) · "preview" (studio) · null (public demo)
@@ -331,7 +335,7 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
   Object.defineProperty(look,"__lang",{value:lg,enumerable:false,writable:true});Object.defineProperty(look,"__native",{value:nat,enumerable:false,writable:true});Object.defineProperty(look,"__toggle",{value:!edit,enumerable:false,writable:true});Object.defineProperty(look,"__namemap",{value:nm,enumerable:false,writable:true});
   Object.defineProperty(look,"__en",{value:raw.invLang==="en"||!!(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"),enumerable:false,writable:true});Object.defineProperty(look,"__names",{value:[raw.groom,raw.bride,raw.groomEn,raw.brideEn].filter(Boolean),enumerable:false,writable:true})}catch(e){}
   /* a picture saved before its upload finished keeps a local blob: link that only works on the phone that picked it; drop it so the design's own picture shows */
-  if(look.b&&!edit){for(var bk in look.b){var bv=look.b[bk];if(!bv||(!bv.u&&bv.x==null&&bv.y==null)||/^blob:/.test(bv.u||""))delete look.b[bk]}}
+  if(look.b&&!edit){for(var bk in look.b){var bv=look.b[bk];if(!bv||(!bv.u&&!bv.h&&bv.x==null&&bv.y==null)||/^blob:/.test(bv.u||""))delete look.b[bk]}}
   var F=["groom","bride","groomEn","brideEn","mono","intro","venue","addr","venueEn","closing","poem","bism","notes","dressNote","gift","story","kind"];
   function go(){var L=window.FarhetnaLook;if(!L)return;
     L.watch(document.body,look);
