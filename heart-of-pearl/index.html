@@ -11,7 +11,7 @@ section p{margin:4cqw 0}.btn{display:inline-block;padding:3.5cqw 7cqw;background
 #dress{position:relative;margin:10cqw auto;width:80%;padding:13cqw 0 20cqw}svg.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#dress h2{font-size:9cqw}#dress .script{font-size:6.8cqw}#dress small,footer small{letter-spacing:.04em;text-transform:none;font-size:2.7cqw}.wax{position:absolute;bottom:2%;right:0;width:27%}footer{padding:15cqw 2cqw 23cqw;font-size:4.5cqw;line-height:1.6}footer .script{font-size:6.9cqw}footer .sign{font-size:10.5cqw;margin:6cqw 0}
 [hidden]{display:none!important}header div{max-width:68cqw;overflow-wrap:anywhere}header div div{opacity:1!important;animation:none!important;margin:0}html[lang=ar] main,html[lang=ar] .script,html[lang=ar] h1,html[lang=ar] small,html[lang=ar] label,html[lang=ar] .btn,html[lang=ar] #tap{font-family:Amiri,serif;letter-spacing:0;line-height:1.55}html[lang=ar] form{text-align:right}html[lang=ar] small,html[lang=ar] label{font-size:3.2cqw}footer .btn{margin-top:30px} </style>
 <body class=lock><main>
-<button id=intro aria-label="Tap to open"><video playsinline muted preload=auto poster=start.jpg src=pearl-fast.mp4></video><span id=tap>TAP TO OPEN</span></button>
+<button id=intro aria-label="Tap to open"><video playsinline muted preload=auto poster=start.jpg webkit-playsinline disablepictureinpicture src="pearl-fast.mp4?v=3"></video><span id=tap>TAP TO OPEN</span></button>
 <audio preload=none loop src=song.mp3></audio><button id=sound aria-label="Toggle music">♫</button>
 <header><div><small>The Wedding of</small><h1>Yusuf<span>&amp;</span>Amira</h1>Together with their families,<p>MONDAY, 15.02.2027</p>Rose Garden Hall<br><small>New Cairo, Egypt</small></div></header>
 <section id=timer><h2>Countdown</h2><div id=digits></div><p class=script>See you soon!</p></section>
@@ -27,8 +27,17 @@ section p{margin:4cqw 0}.btn{display:inline-block;padding:3.5cqw 7cqw;background
 <script src="../inv-data.js?v=hop1"></script><script>
 const $=s=>document.querySelector(s),v=$('video'),music=$('audio'),cover=$('#intro'),g=$('#gallery')
 let started=false,timeout
-function openCard(){clearTimeout(timeout);cover.hidden=true;v.pause();document.body.classList.remove('lock')}
-v.onended=openCard;cover.onclick=()=>{if(started){openCard();return}started=true;$('#tap').hidden=true;timeout=setTimeout(openCard,6200);v.play().catch(openCard);if(music.getAttribute('src'))music.play().catch(()=>{})}
+let watch,stamp=0,stuck=0;
+function openCard(){clearInterval(watch);clearTimeout(timeout);cover.hidden=true;v.pause();document.body.classList.remove('lock')}
+v.onended=openCard;cover.onclick=()=>{if(started){openCard();return}started=true;$('#tap').hidden=true;timeout=setTimeout(openCard,6200);if(music.getAttribute('src'))music.play().catch(()=>{});
+v.muted=true;v.defaultMuted=true;v.playsInline=true;v.onerror=openCard;
+watch=setInterval(()=>{
+ if(document.hidden)return;
+ if(v.currentTime>stamp+.02){stamp=v.currentTime;stuck=0;return}
+ if(++stuck>=5){openCard();return}
+ if(v.paused&&!v.ended)v.play().catch(openCard)
+},350);
+v.play().catch(()=>{if(v.paused)openCard()})}
 music.onplay=()=>$('#sound').textContent='♫';music.onpause=()=>$('#sound').textContent='♩̸';$('#sound').onclick=()=>music.paused?music.play():music.pause()
 function tick(){let t=Math.max(0,Math.floor((end-Date.now())/1000));$('#digits').innerHTML=(ar?['يوم','ساعة','دقيقة','ثانية']:['Days','Hours','Minutes','Seconds']).map((x,i)=>'<div>'+String(Math.floor(t/[86400,3600,60,1][i])%[100000,24,60,60][i]).padStart(2,'0')+'<small>'+x+'</small></div>').join('')}
 setInterval(tick,1000)
