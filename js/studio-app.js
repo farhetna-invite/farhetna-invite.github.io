@@ -9,7 +9,7 @@ const CFG={
   whatsapp:"201280067110",
   price:"٢٩٩ جنيه",
   pricePremium:"٢٩٩ جنيه",
-  premium:["ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
+  premium:["hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
   instapay:"01280067110",vcash:"01004017383",
   site:"https://farhetnainvite.com/",
   pixel:"" // رقم Meta Pixel (فيسبوك/إنستجرام) لما يبقى عندك
@@ -132,6 +132,7 @@ const SIG={rlc:{dir:"royal-lace",name:"Royal Lace",th:"custom/royal/f.webp"},bbl
   pgt:{dir:"palace-gate",name:"Palace Gate",th:"palace-gate/thumb.webp"},
   snd:{dir:"sunset-doors",name:"Sunset Doors",th:"sunset-doors/thumb.webp"},
   swp:{dir:"swan-palace",name:"Swan Palace",th:"swan-palace/thumb.webp"},
+  hop:{dir:"heart-of-pearl",name:"Heart of Pearl",th:"heart-of-pearl/start.jpg"},
   ghv:{dir:"golden-harvest",name:"Golden Harvest",th:"golden-harvest/thumb.webp"},
   rvl:{dir:"rose-veil",name:"Rose Veil",th:"rose-veil/4287.webp?v=6"},
   sgp:{dir:"sage-peony",name:"Sage & Peony",th:"home-t-sage.webp"},
@@ -160,6 +161,7 @@ const SIG_PALS={vlt:[P("#f6e9dc","#6d1f2f","#4a0f1c","#8a2c3f","#fbf4ea","#3a1a2
   pgt:[P("#f3e6d3","#c9a463","#8a6630","#e9d6b8","#fbf5ec","#6a4e2a","#c9a463","#8e7656")],
   snd:[P("#f3e6d6","#a07d45","#7d5b2c","#e9d6b8","#fbf5ec","#5e4a33","#a07d45","#8f7a62")],
   swp:[P("#f3e2d3","#b47a7c","#9c6466","#e8c4b8","#fbf3ea","#6e5548","#b47a7c","#9a8173")],
+  hop:[P("#ede2d1","#435466","#425265","#ac9573","#f3f1ee","#435466","#a99a83","#aea79d")],
   ghv:[P("#eed8ac","#996b32","#674520","#c79651","#fff9ee","#58371f","#ab8249","#877364")],
   rvl:[P("#f6d3ce","#7d8857","#56603a","#e8b4b8","#fbefe6","#4a4436","#c9828a","#8a7a6c")],
   sgp:[P("#f1e7d8","#8fa58a","#4f6449","#e7b3b1","#fbf7ef","#3e463a","#c98a90","#7d8577")],
@@ -188,7 +190,7 @@ Object.keys(SIG).forEach(k=>TPL[k]={name:SIG[k].name,opener:"ext",pals:SIG_PALS[
 const CD_RE=/^x[a-z0-9]{6}$/;
 function cdReg(k,info){if(!CD_RE.test(k||""))return false;info=info||{};const o=SIG[k]||{};SIG[k]={dir:"custom",name:info.name||o.name||"تصميم خاص",th:info.thumb||o.th||"",cd:1,price:o.price};
   TPL[k]={name:SIG[k].name,opener:"ext",pals:SIG_PALS.vlt};if(info.category==="birthday"&&!BD_TPL.includes(k)){BD_TPL.push(k);KID_TPL.push(k)}if(!CFG.premium.includes(k))CFG.premium.push(k);return true}
-const SIG_ALBUM=["ghv","xqbh1yg","vlt","yqt","olg","bbl","ilr","bhy","bgd","sgm","ilt","tsn","azl","gdc","sga","bsw"];
+const SIG_ALBUM=["hop","ghv","xqbh1yg","vlt","yqt","olg","bbl","ilr","bhy","bgd","sgm","ilt","tsn","azl","gdc","sga","bsw"];
 const HIDDEN_TPL=["classic","modern","islamic","floral"];let state={tpl:"brd",pal:0,music:"box"};
 let customUrl=null;
 
@@ -245,7 +247,7 @@ function thumb(k){
   return `<svg class="thumb" viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice">${art}</svg>`;
 }
 cdReg("xqbh1yg",{name:"Lace Veil",thumb:"cards/lace-veil-white-thumb.webp"});
-["ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
+["hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
 function mkTpl(k,first){
   const b=document.createElement("button");b.className="tpl"+(isKid(k)?" bdt":"");b.dataset.k=k;if(isBd(k))b.dataset.g="bd";if(isSb(k))b.dataset.g="sb";if(isRb(k))b.dataset.g="rb";
   b.innerHTML=thumb(k)+`<b>${TPL[k].name}</b>`+(CFG.premium.includes(k)?`<span class="prem">فاخر ✦</span>`:"");
