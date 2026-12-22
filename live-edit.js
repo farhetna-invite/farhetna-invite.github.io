@@ -61,7 +61,7 @@ function rsvpEls(root){var out=[];
   [].forEach.call(root.querySelectorAll("form,textarea,input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=color]):not([type=file])"),function(el){if(ui(el))return;
     var r=el.closest("[id*=rsvp i],[class*=rsvp i]")||el.closest("form");
     /* a reply form whose answer buttons sit beside it (Yaqout) */
-    if(r&&r.nodeName==="FORM"&&!r.matches("[id*=rsvp i],[class*=rsvp i]")){for(var j=0,q=r;j<3&&q.parentElement&&!q.parentElement.matches(SECSEL);j++){q=q.parentElement;if([].some.call(q.querySelectorAll("button,[role=button]"),function(b){return !r.contains(b)})){r=q;break}}}
+    if(r&&r.nodeName==="FORM"&&!r.matches("[id*=rsvp i],[class*=rsvp i]")){for(var j=0,q=r;j<3&&q.parentElement&&!q.parentElement.matches(SECSEL);j++){q=q.parentElement;if(q===root||q.nodeName==="BODY"||q.querySelector(SECSEL)||(q.textContent||"").length>500)break;if([].some.call(q.querySelectorAll("button,[role=button]"),function(b){return !r.contains(b)})){r=q;break}}}
     if(!r){r=el;for(var i=0;i<5&&r.parentElement&&!r.parentElement.matches(SECSEL);i++){r=r.parentElement;if(r.querySelector("button,[type=submit]"))break}}
     /* only an RSVP box: not the guests' photo or wishes box */
     if(!r.querySelector("input[type=radio]")&&!/حضور|هحضر|هكون معاك|الأفراد|عدد الحض|RSVP|attend|guests|Confirm/i.test(r.textContent||""))return;
