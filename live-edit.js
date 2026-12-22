@@ -106,6 +106,15 @@ function buildSec(doc,win,ref,a,names){
   if(!sec.style.paddingTop||sec.style.paddingTop==="0px"){sec.style.padding="34px 22px"}
   sec.style.textAlign=sec.style.textAlign||"center";sec.style.position="relative";
   var rh=ref&&ref.querySelector("h2,h3"),rp=ref&&ref.querySelector("p");
+  /* a block with no heading of its own (classic designs): borrow the design's headings and lines from around it */
+  if(ref&&!rh){var sc=ref.parentElement||ref;rh=[].filter.call(sc.querySelectorAll("h2,h3,h4,[class*=title i],[class*=ttl i],[class*=head i]"),function(e){return !ui(e)&&vis(e)&&trim(e.textContent).length>1&&trim(e.textContent).length<40})[0]||null;
+    if(!rp)rp=[].filter.call(sc.querySelectorAll("p"),function(e){return !ui(e)&&vis(e)&&trim(e.textContent).length>8})[0]||null;sec.style.textAlign="center";
+    if(!rh||!rp){/* else: the design's own lines, the biggest for the title and a plain one for the text */var cands=[];[].forEach.call(sc.querySelectorAll("*"),function(e){if(ui(e)||!vis(e)||/^(BUTTON|A|INPUT|TEXTAREA|LABEL|SELECT|OPTION|SCRIPT|STYLE)$/.test(e.nodeName)||e.closest("form,button,a"))return;
+        var own=[].some.call(e.childNodes,function(c){return c.nodeType===3&&trim(c.nodeValue).length>1});if(!own)return;var t=trim(e.textContent);if(t.length>120||(names||[]).some(function(n){return n&&t.indexOf(n)>-1}))return;
+        var cs=win.getComputedStyle(e),fill=cs.webkitTextFillColor||cs.color;if(/rgba\([^)]*,\s*0\)|transparent/.test(fill)||/rgba\([^)]*,\s*0\)|transparent/.test(cs.color)||parseFloat(cs.opacity)<.3)return;
+        cands.push({e:e,z:parseFloat(cs.fontSize)||0,n:t.length})});
+      if(!rh){var big=cands.filter(function(c){return c.n<40}).sort(function(x,y){return y.z-x.z})[0];if(big)rh=big.e}
+      if(!rp){var mid=cands.filter(function(c){return c.n>=12&&c.e!==rh}).sort(function(x,y){return x.z-y.z})[Math.floor(cands.length/4)]||cands.filter(function(c){return c.e!==rh})[0];if(mid)rp=mid.e}}}
   if(a.title){var h=doc.createElement("h2");h.textContent=a.title;styleOf(rh,h,win,TXK);h.style.margin="0 0 12px";h.style.opacity="1";sec.appendChild(h)}
   if(a.img){var im=doc.createElement("img");im.src=a.img;im.alt="";im.loading="lazy";im.style.cssText="display:block;margin:6px auto 12px;max-width:86%;max-height:62vh;border-radius:16px;object-fit:cover;box-shadow:0 10px 28px -14px rgba(0,0,0,.45)";sec.appendChild(im)}
   if(a.body){String(a.body).split(/\n+/).forEach(function(line){if(!trim(line))return;var p=doc.createElement("p");p.textContent=line;styleOf(rp,p,win,TXK);p.style.margin="0 auto 8px";p.style.maxWidth="34em";p.style.whiteSpace="pre-line";p.style.opacity="1";sec.appendChild(p)})}
@@ -117,9 +126,16 @@ function addRun(root,look){
   var doc=root.ownerDocument||root,win=doc.defaultView||window,adds=(look.add||[]).slice(),F=look.__fields||{},names=look.__names||[];
   /* details written in the studio that this design has no place for: shown in a section of its own, in the design's style */
   var AUTO=[["intro",""],["story",look.__en?"Our story":"حكايتنا"],["poem",""],["dressNote",look.__en?"Dress code":"اللبس"],["gift",look.__en?"Gifts":"الهدايا"],["notes",""],["closing",""]];
-  var secs=pageSecs(root);if(!secs.length&&!adds.length){ADDED.forEach(function(el){el.remove()});ADDED.clear();return}
+  var secs=pageSecs(root);
+  /* classic studio designs: #invite holds every design's page, only one is shown; work inside the one shown */
+  var classic=false;
+  if(root.id==="invite"&&doc.getElementById("details")){classic=true;var top=[].filter.call(root.children,function(c){return !ui(c)&&vis(c)&&!/opener|back/.test(c.className||"")&&trim(c.textContent).length>40});
+    top.sort(function(a,b){return b.textContent.length-a.textContent.length});var scope=top[0];
+    if(scope){var inner=pageSecs(scope).filter(vis);secs=inner.length>1?inner:[].filter.call(scope.children,function(c){return !ui(c)&&vis(c)&&trim(c.textContent).length>0&&!/^(SCRIPT|STYLE|BUTTON|A)$/.test(c.nodeName)})}else secs=[]}
+  if(!secs.length&&!adds.length){ADDED.forEach(function(el){el.remove()});ADDED.clear();return}
   function nz(x){return String(x||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[^\u0600-\u06FFa-zA-Z0-9]/g,"").toLowerCase()}
-  if(secs.length){var shown=nz(visText(root));
+  /* classic studio designs already have a place for every studio detail: only the bride's own sections there */
+  if(secs.length&&!classic){var shown=nz(visText(root));
     AUTO.forEach(function(f){var v=trim(F[f[0]]||"");if(!v||(look.h&&look.h["auto:"+f[0]]))return;var probe=nz(v).slice(0,12);
       var ex=ADDED.get("auto-"+f[0]);if(ex&&ex.isConnected){adds.push({id:"auto-"+f[0],title:f[1],body:F[f[0]],auto:1});return}
       if(shown.indexOf(probe)>-1)return;adds.push({id:"auto-"+f[0],title:f[1],body:F[f[0]],auto:1})})}
@@ -129,7 +145,14 @@ function addRun(root,look){
     var ref=refSec(secs,names);if(!ref&&!secs.length)return;el=buildSec(doc,win,ref,a,names);el.dataset.flSig=sig;
     var anchor=null;if(a.after){secs.forEach(function(s){if(secKey(s)===a.after)anchor=s})}
     if(!anchor){/* before the last section (usually the closing / RSVP) */anchor=secs.length>1?secs[secs.length-2]:secs[secs.length-1]}
-    if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(el,anchor.nextSibling)}else root.appendChild(el);
+    var absA=false;try{absA=classic&&anchor&&/absolute|fixed/.test(win.getComputedStyle(anchor).position)}catch(e){}
+    if(absA&&anchor.parentElement){/* the pages: siblings shaped like the biggest one; use the one before the last page, inside its words */
+      var kids=[].slice.call(anchor.parentElement.children).filter(function(c){return !ui(c)&&!c.hasAttribute("data-fl-add")});var big=kids.slice().sort(function(x,y){return y.textContent.length-x.textContent.length})[0];
+      var c1=big&&(big.className||"").split(/\s+/)[0];var pages=c1?kids.filter(function(c){return (" "+c.className+" ").indexOf(" "+c1+" ")>-1}):[];
+      if(pages.length>1){var pg=pages[pages.length-2];var inner=[].slice.call(pg.querySelectorAll("div")).filter(function(d){return trim(d.textContent).length>0&&!d.querySelector("div div")}).sort(function(x,y){return y.textContent.length-x.textContent.length})[0];
+        anchor=(inner&&inner.parentElement)||pg}}
+    if(absA){/* page-turning designs (Swan): the words go inside that page, not on top of the pages; they fade with their page */el.className="";el.style.removeProperty("opacity");el.style.removeProperty("visibility");el.style.removeProperty("transform");el.style.setProperty("padding","14px 10px","important");el.style.textAlign="center";el.style.width="100%";el.style.boxSizing="border-box";el.style.alignSelf="stretch";[].forEach.call(el.children,function(x){x.style.textAlign="center";x.style.marginLeft="auto";x.style.marginRight="auto"});el.style.background="none";anchor.appendChild(el)}
+    else if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(el,anchor.nextSibling)}else root.appendChild(el);
     ADDED.set(a.id,el)});
   ADDED.forEach(function(el,id){if(!keep.has(id)){el.remove();ADDED.delete(id)}});
   /* the order the bride picked (only sections that sit side by side under the same parent move) */
