@@ -31,6 +31,17 @@ main.t-slide .pg.after{transform:translateX(-100%)}main.t-slide .pg.before{trans
 #cdOp.doors .h1,#cdOp.curtain .h1{inset:0 0 0 50%}#cdOp.doors .h1 b,#cdOp.curtain .h1 b{top:0;right:0;left:auto}
 #cdOp.doors .h2,#cdOp.curtain .h2{inset:0 50% 0 0}#cdOp.doors .h2 b,#cdOp.curtain .h2 b{top:0;left:0;bottom:auto}
 #cdOp.envelope .h1{transform-origin:top}#cdOp.doors .h1{transform-origin:right}#cdOp.doors .h2{transform-origin:left}
+#cdOp.thick{perspective:1300px;perspective-origin:50% 40%}
+#cdOp.thick .h{overflow:visible;transform-style:preserve-3d;background-repeat:no-repeat;top:-1%;bottom:-1%}
+#cdOp.thick .h1{width:50.5%;left:auto;right:0}#cdOp.thick .h2{width:50.5%;right:auto;left:0}
+#cdOp.thick .h b{display:none}
+#cdOp.thick .h1:after,#cdOp.thick .h2:after{content:"";position:absolute;top:0;bottom:0;width:44px;background:linear-gradient(90deg,#9e928a,#8d8079 50%,#7f736c)}
+#cdOp.thick .h1:after{left:-44px;transform-origin:right;transform:rotateY(-90deg)}
+#cdOp.thick .h2:after{right:-44px;transform-origin:left;transform:rotateY(90deg)}
+#cdOp.thick .h1:before,#cdOp.thick .h2:before{content:"";position:absolute;top:0;bottom:0;width:22px;z-index:2}
+#cdOp.thick .h1:before{left:0;background:linear-gradient(90deg,rgba(120,105,98,.55),rgba(120,105,98,0))}
+#cdOp.thick .h2:before{right:0;background:linear-gradient(270deg,rgba(120,105,98,.55),rgba(120,105,98,0))}
+#cdOp.go.thick .h1{transform:rotateY(-100deg)}#cdOp.go.thick .h2{transform:rotateY(100deg)}
 #cdOp.go.envelope .h1{transform:translateY(-102%) rotateX(35deg)}#cdOp.go.envelope .h2{transform:translateY(102%)}
 #cdOp.go.doors .h1{transform:rotateY(-105deg)}#cdOp.go.doors .h2{transform:rotateY(105deg)}
 #cdOp.go.curtain .h1{transform:translateX(100%) scaleX(.3)}#cdOp.go.curtain .h2{transform:translateX(-100%) scaleX(.3)}
@@ -56,7 +67,7 @@ main.t-slide .pg.after{transform:translateX(-100%)}main.t-slide .pg.before{trans
 #cdErr{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#f6ece1;color:#6d1f2f;text-align:center;padding:20px;z-index:80;font-size:1.1rem}
 </style>
 <script src="../inv-data.js?v=8"></script>
-<script src="engine.js?v=bg5"></script>
+<script src="engine.js?v=bg6"></script>
 <style>
 #cdOp.royal .h{transition:transform 3.2s cubic-bezier(.46,.05,.28,1);inset:0;background:var(--oc) var(--oi) center/100% 100% no-repeat}
 #cdOp.royal .h b{display:none}#cdOp.royal .h1{clip-path:polygon(0 0,100% 0,50% 50.3%);--dy:-55%}
@@ -169,6 +180,11 @@ function start(spec){
     var seal=ty==="none"||ty==="video"||op.noSeal?"":(op.seal?'<div id="cdSeal" class="img"><img src="'+F.esc(F.safeUrl(op.seal))+'" alt="">'+(op.sealOn?lt:"")+'</div>':'<div id="cdSeal"'+(op.plain?' class="plain"':"")+'>'+lt+'</div>');
     var hs="";if(op.hy!=null&&op.hy!=="")hs+="bottom:auto;top:"+(+op.hy)+"%;";if(op.hz)hs+="font-size:"+(+op.hz)+"px;";if(op.hf)hs+="font-family:'"+F.esc(op.hf)+"',sans-serif;";if(op.hbg)hs+="background:"+F.esc(op.hbg)+";padding:6px 16px;border-radius:999px;text-shadow:none;left:0;right:0;margin:0 auto;width:max-content;max-width:86%;";
     o.innerHTML='<div class="h h1"><b></b></div><div class="h h2"><b></b></div>'+seal+'<div id="cdTap" style="'+hs+'">'+F.esc(F.tok(op.hint||"اضغطي لفتح الدعوة 🤍",d))+'</div>';
+    /* thick doors: two heavy panels with a visible edge, opening inward (opener.thick) */
+    if(ty==="doors"&&op.thick&&op.img){o.classList.add("thick");var iw0=+op.iw||1080,ih0=+op.ih||1920;
+      var fitD=function(){var W=innerWidth,H=innerHeight,k=Math.max(W/iw0,H/ih0),iw=iw0*k,ih=ih0*k,ox=(W-iw)/2,oy=(H-ih)/2;
+        [].forEach.call(o.querySelectorAll(".h1,.h2"),function(h){h.style.backgroundImage="url('"+F.safeUrl(op.img)+"')";h.style.backgroundSize=iw+"px "+ih+"px";h.style.backgroundPosition=(h.classList.contains("h1")?(ox-W/2):ox)+"px "+oy+"px"})};
+      fitD();addEventListener("resize",fitD)}
     if(ty==="royal")o.insertAdjacentHTML("afterbegin",'<div class="h h3"></div><div class="h h4"></div><div class="h h5"></div>'+(op.stag?'<i class="bk"></i><i class="tl"></i>':''));document.body.appendChild(o);
     o.addEventListener("click",function go(){o.removeEventListener("click",go);
       if(ty==="video"&&F.safeUrl(op.video)){var w=document.createElement("div");w.id="cdVid";w.innerHTML='<video playsinline preload="auto"></video><button type="button">تخطي ›</button>';document.body.appendChild(w);
