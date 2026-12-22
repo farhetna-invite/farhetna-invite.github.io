@@ -198,7 +198,7 @@ function langRun(root,look){
 }
 /* the AR / EN switch for guests, on every design that has none of its own */
 function langBtn(root,look){
-  var doc=root.ownerDocument||root;if(!look.__toggle||doc.getElementById("flLang"))return;
+  var doc=root.ownerDocument||root;if(!look.__toggle)return;var ex=doc.getElementById("flLang");if(ex){placeLang(doc,ex);return}
   var has=[].some.call(doc.querySelectorAll("button,a,[role=button]"),function(b){if(ui(b))return false;var t=trim(b.textContent);return /^(EN|AR|ع|عربي|العربية|English|E N)$/i.test(t)&&vis(b)});
   if(has)return;
   var b=doc.createElement("button");b.type="button";b.id="flLang";b.className="fl-ui";
@@ -207,7 +207,13 @@ function langBtn(root,look){
   b.onclick=function(e){e.stopPropagation();e.preventDefault();var nx=look.__lang==="en"?"ar":"en";
     if(look.__native){var h=location.hash.replace(/[#&]fl=(en|ar)/,"");location.hash=h+(h.indexOf("#")===0?"&":"#")+"fl="+nx;location.reload();return}
     look.__lang=nx;try{sessionStorage.setItem("fl_lang",nx)}catch(er){}lab();apply(root,look)};
-  doc.body.appendChild(b)}
+  doc.body.appendChild(b);placeLang(doc,b)}
+/* the switch sits in a free corner: never over the design's music or skip button */
+function placeLang(doc,b){var win=doc.defaultView||window,W=win.innerWidth;
+  var spots=[["12px",null,"left"],["12px",null,"right"],["62px",null,"left"],["62px",null,"right"],["112px",null,"left"]];
+  var btns=[].filter.call(doc.querySelectorAll("button,a,[role=button]"),function(e){if(e===b||ui(e))return false;try{if(!e.checkVisibility())return false}catch(x){}var q=e.getBoundingClientRect();return q.width>3&&q.width<300&&q.top<200});
+  for(var i=0;i<spots.length;i++){var sp=spots[i],top=parseFloat(sp[0]),x=sp[2]==="left"?12:W-54,clash=btns.some(function(e){var q=e.getBoundingClientRect();return q.left<x+42+6&&q.right>x-6&&q.top<top+42+6&&q.bottom>top-6});
+    if(!clash){b.style.top="calc("+sp[0]+" + env(safe-area-inset-top))";b.style.left=sp[2]==="left"?"12px":"auto";b.style.right=sp[2]==="right"?"12px":"auto";b.style.insetInlineEnd="auto";return}}}
 var HID=new Set();
 function hideRun(root,look){
   var want=new Set(),touched=new Set(),h={},hs=look.hs||[],sw=look.__hide||[];Object.keys(look.h||{}).forEach(function(k){if(look.h[k])h[trim(k)]=1});
