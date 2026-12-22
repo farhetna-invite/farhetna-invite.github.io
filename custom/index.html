@@ -180,7 +180,7 @@ function start(spec){
     /* thick doors: two heavy panels with a visible edge, opening inward (opener.thick) */
     if(ty==="doors"&&op.thick&&op.img){o.classList.add("thick");var iw0=+op.iw||1080,ih0=+op.ih||1920;
       var fitD=function(){var W=innerWidth,H=innerHeight*1.08,k=Math.max(W/iw0,H/ih0),iw=iw0*k,ih=ih0*k,ox=(W-iw)/2,oy=(H-ih)/2;
-        [].forEach.call(o.querySelectorAll(".h1,.h2"),function(h){h.style.backgroundImage="url('"+F.safeUrl(op.img)+"')";h.style.backgroundSize=iw+"px "+ih+"px";h.style.backgroundPosition=(h.classList.contains("h1")?(ox-W/2):ox)+"px "+oy+"px"})};
+        [].forEach.call(o.querySelectorAll(".h1,.h2"),function(h){h.style.backgroundImage="url('"+F.safeUrl(op.img)+"')";h.style.backgroundSize=iw+"px "+ih+"px";h.style.backgroundPosition=(h.classList.contains("h1")?(ox-W*.495):ox)+"px "+oy+"px"})};
       fitD();addEventListener("resize",fitD)}
     if(ty==="royal")o.insertAdjacentHTML("afterbegin",'<div class="h h3"></div><div class="h h4"></div><div class="h h5"></div>'+(op.stag?'<i class="bk"></i><i class="tl"></i>':''));document.body.appendChild(o);
     o.addEventListener("click",function go(){o.removeEventListener("click",go);
