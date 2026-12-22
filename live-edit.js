@@ -53,12 +53,16 @@ function firstKey(el){var w=(el.ownerDocument||el).createTreeWalker(el,NodeFilte
 function secKey(sec){if(!sec)return"";if(sec.dataset&&sec.dataset.flSk)return sec.dataset.flSk;var k=sec.id?"#"+sec.id:"t:"+firstKey(sec);try{sec.dataset.flSk=k}catch(e){}return k}
 /* the smallest box that holds only these words (so hiding them leaves no empty line) */
 function blockOf(n){var p=n.parentNode,t=trim(n.nodeValue);if(!p)return null;
+  /* other words share this line: hide just these words, never their neighbours */
+  if(trim(p.textContent)!==t)return hostOf(n,p.ownerDocument);
   while(p.parentElement&&!p.matches(SECSEL)&&!p.parentElement.matches(SECSEL)&&p.parentElement!==p.ownerDocument.body&&trim(p.parentElement.textContent)===trim(p.textContent))p=p.parentElement;
   return p}
 function rsvpEls(root){var out=[];
   [].forEach.call(root.querySelectorAll("form,textarea,input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=color]):not([type=file])"),function(el){if(ui(el))return;
     var r=el.closest("[id*=rsvp i],[class*=rsvp i]")||el.closest("form");
     if(!r){r=el;for(var i=0;i<5&&r.parentElement&&!r.parentElement.matches(SECSEL);i++){r=r.parentElement;if(r.querySelector("button,[type=submit]"))break}}
+    /* only an RSVP box: not the guests' photo or wishes box */
+    if(!r.querySelector("input[type=radio]")&&!/حضور|هحضر|هكون معاك|الأفراد|عدد الحض|RSVP|attend|guests|Confirm/i.test(r.textContent||""))return;
     if(out.indexOf(r)<0)out.push(r)});
   /* the buttons that open the RSVP ("تأكيد الحضور") */
   [].forEach.call(root.querySelectorAll("a,button,[role=button],[onclick]"),function(el){if(ui(el))return;var t=trim(el.textContent);if(t.length>30)return;
