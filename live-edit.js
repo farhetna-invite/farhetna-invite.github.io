@@ -60,6 +60,8 @@ function blockOf(n){var p=n.parentNode,t=trim(n.nodeValue);if(!p)return null;
 function rsvpEls(root){var out=[];
   [].forEach.call(root.querySelectorAll("form,textarea,input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=color]):not([type=file])"),function(el){if(ui(el))return;
     var r=el.closest("[id*=rsvp i],[class*=rsvp i]")||el.closest("form");
+    /* a reply form whose answer buttons sit beside it (Yaqout) */
+    if(r&&r.nodeName==="FORM"&&!r.matches("[id*=rsvp i],[class*=rsvp i]")){for(var j=0,q=r;j<3&&q.parentElement&&!q.parentElement.matches(SECSEL);j++){q=q.parentElement;if([].some.call(q.querySelectorAll("button,[role=button]"),function(b){return !r.contains(b)})){r=q;break}}}
     if(!r){r=el;for(var i=0;i<5&&r.parentElement&&!r.parentElement.matches(SECSEL);i++){r=r.parentElement;if(r.querySelector("button,[type=submit]"))break}}
     /* only an RSVP box: not the guests' photo or wishes box */
     if(!r.querySelector("input[type=radio]")&&!/حضور|هحضر|هكون معاك|الأفراد|عدد الحض|RSVP|attend|guests|Confirm/i.test(r.textContent||""))return;
@@ -193,7 +195,8 @@ function hideRun(root,look){
   unl.forEach(function(a){if(!UNL.has(a)){if(a.hasAttribute("href")){a.dataset.flHref=a.getAttribute("href");a.removeAttribute("href")}a.dataset.flPe=a.style.pointerEvents||"";a.style.pointerEvents="none";
     [].forEach.call(a.querySelectorAll("svg"),function(i){i.dataset.flHd=i.style.display||"";i.style.display="none"});UNL.add(a)}});
   /* buttons that only jump to a hidden part ("تأكيد الحضور" → #rsvp) go with it */
-  if(want.size){var doc=root.ownerDocument||root;[].forEach.call(root.querySelectorAll('a[href^="#"]'),function(a){var id=(a.getAttribute("href")||"").slice(1);if(!id)return;var t=doc.getElementById(id);
+  if(want.size){var doc=root.ownerDocument||root;[].forEach.call(root.querySelectorAll('a[href^="#"],[data-s],[data-go],[data-sec],[data-target]'),function(a){if(ui(a))return;var id=(a.getAttribute("href")||"").replace(/^#/,"")||a.getAttribute("data-s")||a.getAttribute("data-go")||a.getAttribute("data-sec")||(a.getAttribute("data-target")||"").replace(/^#/,"");if(!id||/[^\w-]/.test(id))return;
+    if(id==="rsvp"&&sw.indexOf("rsvp")>-1){add(a,true);return}var t=doc.getElementById(id);
     if(t&&[].some.call(Array.from(want),function(w){return w===t||w.contains(t)}))add(a,true)})}
   HID.forEach(function(el){if(!want.has(el)){el.style.display=el.dataset.flHd||"";delete el.dataset.flHd;delete el.dataset.flH;HID.delete(el)}});
   want.forEach(function(el){if(!HID.has(el)){el.dataset.flHd=el.style.display||"";el.dataset.flH="1";el.style.setProperty("display","none","important");HID.add(el)}});
