@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="preload" href="start.jpg" as="image" fetchpriority="high"><link rel="preload" as="script" href="../inv-data.js?v=hop1"><link rel="preload" href="pearl-fast.mp4" as="fetch" crossorigin="anonymous"><title>Yusuf & Amira · 15.02.2027</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="preload" href="start.jpg" as="image" fetchpriority="high"><link rel="preload" as="script" href="../inv-data.js?v=hop1"><link rel="preload" href="pearl-original.mp4" as="fetch" crossorigin="anonymous"><title>Yusuf & Amira · 15.02.2027</title>
 <style>
 @font-face{font-family:pen;src:url(pen.woff2)}@font-face{font-family:book;src:url(book.woff2)}
 *{box-sizing:border-box}body{background:#e9e5df;margin:0;color:#425265;text-align:center}body.lock{overflow:hidden}main{background:#f3f1ee;max-width:540px;margin:auto;overflow:hidden;container-type:inline-size;font-family:book,serif}
@@ -27,7 +27,7 @@ section p{margin:4cqw 0}.btn{display:inline-block;padding:3.5cqw 7cqw;background
 <script src="../inv-data.js?v=hop1"></script><script>
 const $=s=>document.querySelector(s),v=$('video'),music=$('audio'),cover=$('#intro'),g=$('#gallery')
 let started=false,finished=false,retry,source,watch,waiting=false
-const file='pearl-fast.mp4'
+const file='pearl-original.mp4'
 function openCard(){if(finished)return;finished=true;clearInterval(watch);cover.hidden=true;v.pause();document.body.classList.remove('lock');if(source)URL.revokeObjectURL(source)}
 function playIntro(){if(finished)return;waiting=false;v.muted=true;v.playsInline=true;v.play().catch(()=>{if(!finished&&v.paused){waiting=true;$('#tap').hidden=false;$('#tap').textContent=ar?'المسي للمتابعة':'TAP TO CONTINUE'}})}
 function attach(url){if(finished)return;v.src=url;v.load();if(started)playIntro()}
@@ -35,7 +35,7 @@ const loader=new AbortController(),limit=setTimeout(()=>loader.abort(),8000)
 fetch(file,{signal:loader.signal}).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>{if(!finished){source=URL.createObjectURL(b);attach(source)}}).catch(()=>attach(file)).finally(()=>clearTimeout(limit))
 v.onended=openCard;v.onerror=()=>{if(!retry){retry=true;attach(file)}else if(started)openCard()}
 cover.onclick=()=>{
- if(started){if(waiting){$('#tap').hidden=true;playIntro()}else openCard();return}
+ if(started){if(waiting){$('#tap').hidden=true;playIntro()}return}
  started=true
  if(music.getAttribute('src'))music.play().catch(()=>{})
  if(v.error){openCard();return}
@@ -45,7 +45,7 @@ cover.onclick=()=>{
  if(v.currentTime>last){last=v.currentTime;stalled=0;return}
  if(v.ended){openCard();return}
  if(v.paused)playIntro()
- if(++stalled>12)openCard()
+ if(++stalled>12){waiting=true;stalled=0;v.pause();$("#tap").hidden=false;$("#tap").textContent=ar?"المسي للمتابعة":"TAP TO RESUME"}
  },400)
 }
 v.onplaying=()=>{$('#tap').hidden=true}
