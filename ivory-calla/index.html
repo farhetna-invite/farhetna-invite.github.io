@@ -53,7 +53,7 @@ let choice='';const options=document.querySelectorAll('form div button')
 options.forEach(b=>b.onclick=()=>{choice=b.textContent;options.forEach(x=>x.setAttribute('aria-pressed',x===b))})
 $('form').onsubmit=e=>{e.preventDefault();$('output').textContent=choice?'Preview only · No reply was sent.':'Please select your response.'}
 ;if(!window.__fhRaw)$('iframe').src=$('iframe').dataset.src;(()=>{
-const d=window.__fhRaw;if(!d)return;
+const d=window.__fhRaw;if(!d){const a=document.createElement('a');a.href='../studio.html?v=32ica#t=ica';a.className='btn';a.textContent='Choose this design';$('footer').append(a);return}
 const data=farhetnaData('rvl'),secs=document.querySelectorAll('section'),hide=k=>(d.hide||[]).includes(k),gm=d.groom||d.groomEn||'',br=d.bride||d.brideEn||'',names=(d.groomFirst?[gm,br]:[br,gm]).filter(Boolean),title=names.join(' & '),mono=names.map(s=>Array.from(s.trim())[0]).join('&'),venue=d.venue||d.venueEn||'',ar=/[ء-ي]/.test(title)
 function add(el,tag,s){const x=document.createElement(tag);x.textContent=s||'';el.append(x);return x}
 document.title=title;document.querySelectorAll('.wax span').forEach(e=>e.textContent=mono)
