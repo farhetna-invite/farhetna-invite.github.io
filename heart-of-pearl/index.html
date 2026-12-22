@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="preload" href="start.jpg" as="image" fetchpriority="high"><link rel="preload" as="script" href="../inv-data.js?v=hop1"><title>Yusuf & Amira · 15.02.2027</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="preload" href="start.jpg" as="image" fetchpriority="high"><link rel="preload" as="script" href="../inv-data.js?v=hop1"><link rel=preload as=image href="pearl-frames.webp"><title>Yusuf & Amira · 15.02.2027</title>
 <style>
 @font-face{font-family:pen;src:url(pen.woff2)}@font-face{font-family:book;src:url(book.woff2)}
 *{box-sizing:border-box}body{background:#e9e5df;margin:0;color:#425265;text-align:center}body.lock{overflow:hidden}main{background:#f3f1ee;max-width:540px;margin:auto;overflow:hidden;container-type:inline-size;font-family:book,serif}
@@ -11,7 +11,7 @@ section p{margin:4cqw 0}.btn{display:inline-block;padding:3.5cqw 7cqw;background
 #dress{position:relative;margin:10cqw auto;width:80%;padding:13cqw 0 20cqw}svg.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#dress h2{font-size:9cqw}#dress .script{font-size:6.8cqw}#dress small,footer small{letter-spacing:.04em;text-transform:none;font-size:2.7cqw}.wax{position:absolute;bottom:2%;right:0;width:27%}footer{padding:15cqw 2cqw 23cqw;font-size:4.5cqw;line-height:1.6}footer .script{font-size:6.9cqw}footer .sign{font-size:10.5cqw;margin:6cqw 0}
 [hidden]{display:none!important}header div{max-width:68cqw;overflow-wrap:anywhere}header div div{opacity:1!important;animation:none!important;margin:0}html[lang=ar] main,html[lang=ar] .script,html[lang=ar] h1,html[lang=ar] small,html[lang=ar] label,html[lang=ar] .btn,html[lang=ar] #tap{font-family:Amiri,serif;letter-spacing:0;line-height:1.55}html[lang=ar] form{text-align:right}html[lang=ar] small,html[lang=ar] label{font-size:3.2cqw}footer .btn{margin-top:30px} </style>
 <body class=lock><main>
-<button id=intro aria-label="Tap to open"><video playsinline muted preload=auto poster=start.jpg webkit-playsinline disablepictureinpicture src="pearl-fast.mp4?v=3"></video><span id=tap>TAP TO OPEN</span></button>
+<button id=intro aria-label="Tap to open"><canvas id="petals" width="352" height="616" style="display:block;width:100%;height:100%;background:url(start.jpg) center/100% 100%"></canvas><span id=tap>TAP TO OPEN</span></button>
 <audio preload=none loop src=song.mp3></audio><button id=sound aria-label="Toggle music">♫</button>
 <header><div><small>The Wedding of</small><h1>Yusuf<span>&amp;</span>Amira</h1>Together with their families,<p>MONDAY, 15.02.2027</p>Rose Garden Hall<br><small>New Cairo, Egypt</small></div></header>
 <section id=timer><h2>Countdown</h2><div id=digits></div><p class=script>See you soon!</p></section>
@@ -25,19 +25,31 @@ section p{margin:4cqw 0}.btn{display:inline-block;padding:3.5cqw 7cqw;background
 <section id=dress><svg class=frame viewBox="0 0 400 680" preserveAspectRatio=none fill=none stroke="#5d6468"><path id=outline d="M5 75Q30 75 30 48H86C145 -15 255 -15 314 48H370Q370 75 395 75V605Q370 605 370 632H314C255 695 145 695 86 632H30Q30 605 5 605Z"/><use href="#outline" transform="translate(10 11) scale(.95 .968)"/></svg><h2>Dress<br>Code</h2><p class=script>Formal Attire</p><img loading=lazy decoding=async src=attire.jpg width="29%" alt="Tuxedo and burgundy gown"><div>───── ⟡ ─────</div><h3>Avoided Colors</h3><small>Kindly avoid wearing the following colors</small><br>Beige · Silver · Gold<img class=wax src=seal.jpg alt=""></section>
 <footer><img loading=lazy decoding=async src=seal.jpg width="30%" alt=""><p class=script>With hearts full of love and joy,</p>we invite you to witness<br>the beginning of our forever.<p><i>Your presence would make<br>our day even more special.</i></p><small>With all our love,</small><div class="script sign">Yusuf <span style="font:4cqw book">&amp;</span> Amira</div><small>15.02.2027<br>At 6:00 PM</small></footer></main>
 <script src="../inv-data.js?v=hop1"></script><script>
-const $=s=>document.querySelector(s),v=$('video'),music=$('audio'),cover=$('#intro'),g=$('#gallery')
-let started=false,timeout
-let watch,stamp=0,stuck=0;
-function openCard(){clearInterval(watch);clearTimeout(timeout);cover.hidden=true;v.pause();document.body.classList.remove('lock')}
-v.onended=openCard;cover.onclick=()=>{if(started){openCard();return}started=true;$('#tap').hidden=true;timeout=setTimeout(openCard,6200);if(music.getAttribute('src'))music.play().catch(()=>{});
-v.muted=true;v.defaultMuted=true;v.playsInline=true;v.onerror=openCard;
-watch=setInterval(()=>{
- if(document.hidden)return;
- if(v.currentTime>stamp+.02){stamp=v.currentTime;stuck=0;return}
- if(++stuck>=5){openCard();return}
- if(v.paused&&!v.ended)v.play().catch(openCard)
-},350);
-v.play().catch(()=>{if(v.paused)openCard()})}
+const $=s=>document.querySelector(s),canvas=$('#petals'),music=$('audio'),cover=$('#intro'),g=$('#gallery')
+let started=false,timeout,raf,ready=false;
+const sheet=new Image(),ctx=canvas.getContext('2d');
+sheet.onload=()=>{ready=true};sheet.src='pearl-frames.webp';
+function openCard(){clearTimeout(timeout);cancelAnimationFrame(raf);cover.hidden=true;document.body.classList.remove('lock');sheet.removeAttribute('src')}
+cover.onclick=()=>{
+ if(started){openCard();return}
+ started=true;$('#tap').hidden=true;
+ const tap=performance.now();let start,last=-1;
+ timeout=setTimeout(openCard,4200);
+ if(music.getAttribute('src'))music.play().catch(()=>{});
+ function draw(now){
+ if(cover.hidden)return;
+ if(!ready||!ctx){
+ if(now-tap>450){cover.style.transition='transform .6s ease,opacity .55s';cover.style.transform='translateY(-20%)';cover.style.opacity='0';setTimeout(openCard,580);return}
+ raf=requestAnimationFrame(draw);return}
+ start??=now;
+ const t=now-start;
+ const i=Math.floor(t<1320?t/55:t<1760?24+(t-1320)/22:44+(t-1760)/56);
+ if(i>=72){openCard();return}
+ if(i!==last){try{ctx.drawImage(sheet,(i%8)*352,Math.floor(i/8)*616,352,616,0,0,352,616)}catch{openCard();return}last=i}
+ raf=requestAnimationFrame(draw)
+ }
+ raf=requestAnimationFrame(draw)
+}
 music.onplay=()=>$('#sound').textContent='♫';music.onpause=()=>$('#sound').textContent='♩̸';$('#sound').onclick=()=>music.paused?music.play():music.pause()
 function tick(){let t=Math.max(0,Math.floor((end-Date.now())/1000));$('#digits').innerHTML=(ar?['يوم','ساعة','دقيقة','ثانية']:['Days','Hours','Minutes','Seconds']).map((x,i)=>'<div>'+String(Math.floor(t/[86400,3600,60,1][i])%[100000,24,60,60][i]).padStart(2,'0')+'<small>'+x+'</small></div>').join('')}
 setInterval(tick,1000)
