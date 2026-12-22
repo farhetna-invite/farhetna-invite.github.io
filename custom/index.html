@@ -25,6 +25,7 @@ main.t-slide .pg.after{transform:translateX(-100%)}main.t-slide .pg.before{trans
 /* opener */
 #cdOp{position:fixed;inset:0;z-index:40;overflow:hidden;cursor:pointer;perspective:1400px}
 #cdOp .h{position:absolute;overflow:hidden;transition:transform 1.5s cubic-bezier(.6,.05,.3,1),opacity 1.5s}
+#cdOp[style*="--od"] .h{transition-duration:var(--od);transition-timing-function:cubic-bezier(.45,.05,.25,1)}
 #cdOp .h b{position:absolute;width:100vw;height:100vh;height:100svh;background:var(--oc,#6d1f2f) var(--oi,none) center/cover no-repeat}
 #cdOp .h1{inset:0 0 50% 0}#cdOp .h1 b{top:0;left:0}#cdOp .h2{inset:50% 0 0 0}#cdOp .h2 b{bottom:0;left:0}
 #cdOp.doors .h1,#cdOp.curtain .h1{inset:0 0 0 50%}#cdOp.doors .h1 b,#cdOp.curtain .h1 b{top:0;right:0;left:auto}
@@ -153,13 +154,13 @@ function start(spec){
   setTimeout(function(){var c=document.getElementById("fhCredit");if(c){c.classList.add("cd-cr");secs[secs.length-1].appendChild(c)}},300);
   /* opener */
   var op=spec.opener||{},ty=op.type||"none";
-  function reveal(){if(ty==="royal"&&op.stag)setTimeout(function(){show(0)},1700);else show(0);document.querySelectorAll("#cdOp,#cdVid").forEach(function(x){setTimeout(function(){x.remove()},ty==="royal"?(op.stag?4800:3550):1600)})}
+  function reveal(){var od=ty!=="royal"&&+op.dur>0?Math.min(8,+op.dur):0;if(ty==="royal"&&op.stag)setTimeout(function(){show(0)},1700);else if(od)setTimeout(function(){show(0)},od*450);else show(0);document.querySelectorAll("#cdOp,#cdVid").forEach(function(x){setTimeout(function(){x.remove()},ty==="royal"?(op.stag?4800:3550):(od?od*1000+300:1600))})}
   var imgs=[F.safeUrl(op.img),F.safeUrl(op.seal),pages[0].bgv?"":F.safeUrl(pages[0].bg)].filter(Boolean);
   Promise.race([Promise.all(imgs.map(function(u){return new Promise(function(r){var i=new Image();i.onload=i.onerror=r;i.src=u})})),new Promise(function(r){setTimeout(r,4000)})]).then(function(){
     var L=document.getElementById("cdLoad");L.style.opacity=0;setTimeout(function(){L.remove()},500);
     if(ty==="none"){reveal();if(mu){var f=function(){play();removeEventListener("pointerdown",f,true);removeEventListener("touchstart",f,true)};addEventListener("pointerdown",f,true);addEventListener("touchstart",f,true)}return}
     var o=document.createElement("div");o.id="cdOp";o.className=(ty==="video"?"fade":ty)+(ty==="royal"&&op.stag?" stag":"");
-    o.style.setProperty("--oc",op.color||"#6d1f2f");o.style.setProperty("--ot",op.tc||"#fff");if(op.img)o.style.setProperty("--oi","url('"+F.safeUrl(op.img)+"')");
+    o.style.setProperty("--oc",op.color||"#6d1f2f");if(ty!=="royal"&&+op.dur>0)o.style.setProperty("--od",Math.min(8,+op.dur)+"s");o.style.setProperty("--ot",op.tc||"#fff");if(op.img)o.style.setProperty("--oi","url('"+F.safeUrl(op.img)+"')");
     if(op.ss)o.style.setProperty("--ss",(+op.ss)+"vmin");
     var sealTxt=op.sealTxt!=null?F.tok(op.sealTxt,d):F.tok("{g1}&{b1}",d);
     /* the couple's letters: on the round seal, on an uploaded seal picture, or straight on the cover (no circle) */
