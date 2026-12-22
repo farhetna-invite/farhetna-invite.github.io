@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Khaled & Hoda · 15 February 2027</title>
+<style>
+@font-face{font-family:book;src:url(book.woff2)}@font-face{font-family:pen;src:url(pen.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#d6cbb7;color:#64451f;text-align:center;font-family:book,serif}body.closed{overflow:hidden}main{margin:auto;max-width:540px;container-type:inline-size;background:linear-gradient(#f1ecdf,#e4dac9);overflow:hidden}
+button,a,input,textarea{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:0}button{background:none;padding:0}
+#gate{position:fixed;inset:0;margin:auto;width:min(540px,100vw);height:100dvh;z-index:10;container-type:inline-size;overflow:hidden}
+.panel{position:absolute;inset:0 50% 0 0;background:url(doors.jpg) left center/200% 100%;box-shadow:0 0 5cqw #54321466;transition:transform 1.32s .47s cubic-bezier(.64,.02,.3,1)}
+.panel.right{inset:0 0 0 50%;background-position:right center}
+.wax{display:grid;place-items:center;aspect-ratio:1;width:20cqw;background:url(seal.jpg) center/111% 111%;border-radius:50%;box-shadow:0 1cqw 2cqw #4c361f78;margin:auto}
+.wax span{width:71%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(ellipse at 68% 72%,#cabb9f,#a99779 72%,#776047);color:#fff2ce;text-shadow:0.25cqw .34cqw .4cqw #4b3315,-.1cqw -.12cqw #fffbef;font:5.3cqw pen}
+#gate .wax{position:absolute;inset:0;transition:opacity .38s,transform .45s}
+.go .wax{opacity:0;transform:scale(1.13)}.go .panel{transform:translateX(-104%)}.go .right{transform:translateX(104%)}
+header{height:100svh;position:relative;background:#eaddc7}header:before,header:after{content:"";position:absolute;inset:0;background:url(hero.jpg) center/100% 100%}header:before{clip-path:inset(0 0 37.8%)}header:after{clip-path:inset(72% 0 0)}
+header .names{position:absolute;top:62.2%;height:9.8%;width:100%;display:flex;align-items:center;justify-content:center;gap:2cqw;background:linear-gradient(90deg,#ddceb7,#ede1ce 16%,#efe5d4 52%,#e8ddca 85%,#e0d3bd)}
+.names,h2{font:normal 12cqw/1.18 pen,cursive;margin:0;color:#906420}header .names{font-size:min(12cqw,8svh)}.names i{font:5cqw book}
+#sound{position:fixed;z-index:4;bottom:22px;right:max(15px,50vw - 250px);width:43px;height:43px;border-radius:50%;background:#f7f3e9;border:1px solid #a18650;box-shadow:0 4px 14px #5c421842;font:14px Georgia}
+article{margin:0 3cqw;border-inline:3px double #b2996a80;padding-top:9cqw;font-size:4.2cqw}
+section,footer{padding:13cqw 5cqw 0}section:after,footer:after,#count:before{display:block;content:'';width:58cqw;height:11cqw;background:url(line.jpg) center/contain no-repeat;mix-blend-mode:multiply;margin:12cqw auto 0}#count:before{margin:0 auto 3cqw;width:35cqw;transform:rotate(180deg)}
+small,label,.btn{display:block;font:600 2.4cqw/1.6 book;letter-spacing:.26em;text-transform:uppercase}h2{font-size:10.5cqw;margin:2cqw 0 8cqw}
+#clock{display:flex;justify-content:space-between;margin:7cqw 0}#clock div{width:22%;background:#faf7ef99;border:1px solid #b99e6b;outline:1px solid #c2ad86;outline-offset:-1.35cqw;padding:2.5cqw 0;font-size:8.6cqw;line-height:1.2;font-weight:600;font-variant-numeric:lining-nums}#clock small{font-size:2cqw;letter-spacing:.12em}
+.btn{width:fit-content;padding:3cqw 6cqw;margin:5cqw auto;background:#fbf9f0aa;border:1px solid #ab925c;letter-spacing:.18em;font-size:2.7cqw}
+.family{display:flex;align-items:center;justify-content:space-between;margin:7cqw -3cqw;font-size:4.9cqw}.family small{font-size:2.05cqw;letter-spacing:.16em;margin:5cqw 0 2cqw}.family strong{font:600 6.6cqw book;color:#a57831}.family i{font:8cqw pen}
+p{font-style:italic;line-height:1.45}ol{list-style:none;padding:0;text-align:left;margin-left:3cqw}li{position:relative;display:flex;gap:4cqw;align-items:center;margin-bottom:6cqw;font-size:5cqw}li small{letter-spacing:.09em;font-size:2.65cqw}li svg{width:14cqw;height:14cqw;padding:4cqw;box-sizing:border-box;border:1px solid #b29a6f;border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.4;background:#faf6eb88}li+li:before{content:'';position:absolute;height:6cqw;top:-6cqw;left:7cqw;border-left:1px solid #ba9e65}
+.gallery{position:relative}#photos{display:flex;gap:10cqw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -8cqw;padding:1cqw 14cqw 5cqw}#photos img{width:72cqw;height:89cqw;object-fit:cover;scroll-snap-align:center;flex:none;border:1.6cqw solid #fffdf6;box-shadow:0 2cqw 6cqw #593d2040}.arrow{position:absolute;top:45%;border:1px solid #b39a67;background:#fffcf4ec;border-radius:100%;width:9cqw;height:9cqw;font-size:6cqw}.prev{left:-6cqw}.next{right:-6cqw}#dots span{display:inline-block;height:1.6cqw;width:1.6cqw;background:#cebb96;border-radius:3cqw;margin:0 .9cqw}#dots .on{width:5cqw;background:#957135}
+iframe{width:100%;height:65cqw;border:1px solid #a48753;margin-top:5cqw}.gold{background:linear-gradient(115deg,#b19255,#836129);color:white;box-shadow:0 2cqw 4cqw #66492336}form{text-align:left}label{margin:5cqw 0 1cqw;letter-spacing:.19em}input,textarea,form div button{width:100%;padding:3cqw;border:1px solid #c2ac87;background:#ffffff9c}form div{display:flex;gap:2cqw}form div button{font:600 2.45cqw book;letter-spacing:.1em;text-transform:uppercase;padding:3cqw 0}form div button[aria-pressed=true]{background:#92703d;color:#fff}form .gold{width:100%}footer{padding:18cqw 1cqw}footer .names{font-size:12cqw;margin:2cqw 0}footer .wax{width:22cqw}footer p{margin-bottom:0}footer small{font-size:3cqw}footer:after{width:39cqw;margin-top:5cqw}
+header{background:url(hero.jpg) center/100% 100%}header:before,header:after{display:none}header .names{left:10%;width:80%;top:61.5%;height:11%;padding-top:1%;background:linear-gradient(90deg,#e7dac4,#ecdfca 40%,#eaddc7);mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent),linear-gradient(transparent,black 9%,black 92%,transparent);mask-composite:intersect}header{margin-bottom:-5svh;clip-path:inset(0 0 5%)}.wax span{font-size:4.35cqw}#gate .panel.right:after{content:"";position:absolute;top:5%;right:20%;width:22%;height:15%;background:linear-gradient(100deg,#ccc0b3,#d4cabd);mask-image:radial-gradient(ellipse,black 30%,transparent 72%)} [hidden]{display:none!important}header.personal{background:#ebdfcb}header.personal:before{clip-path:inset(0 0 45.5%)}header.personal:after{clip-path:inset(91% 0 0)}header.personal .names{top:54.5%;height:36.5%;flex-direction:column;mask:none;background:none;overflow-wrap:anywhere}.photo{position:absolute;left:32%;top:22%;width:35.5%;height:27%;border-radius:50%;overflow:hidden;background:#ecdfca;display:grid;place-items:center;font:8cqw pen}.photo img{width:100%;height:100%;position:absolute;object-fit:cover;filter:grayscale(1)}.family>div{max-width:46%;overflow-wrap:anywhere}footer .names{overflow-wrap:anywhere}</style><script src="../inv-data.js?v=ica"></script><body class=closed><main>
+<button id=gate aria-label="Open Khaled and Hoda’s invitation"><span class=panel></span><span class="panel right"></span><span class=wax><span>K&amp;H</span></span></button>
+<audio src=song.mp3 loop preload=auto></audio><button id=sound aria-label="Toggle music">♫</button>
+<header><div class=names>Khaled <i>♡</i> Hoda</div></header>
+<article>
+<section id=count><small>Counting down</small><h2>To Our Forever</h2><div id=clock></div><a class=btn href=wedding.ics download>▣　Add to Calendar</a></section>
+<section><small>With the blessing of our families</small><div class=family><div><small>Father of the Groom</small>Father’s Name<small>The Groom</small><strong>Khaled</strong></div><i>&amp;</i><div><small>Father of the Bride</small>Father’s Name<small>The Bride</small><strong>Hoda</strong></div></div><p>request the pleasure of your company<br>at the wedding of their children</p></section>
+<section><small>The Celebration</small><h2>Wedding Day</h2><ol>
+<li><svg viewBox="0 0 24 24"><path d="M3 3l7 1-1 7q-4 4-6-1zM6 12l-1 8m-3 0 7 1M14 4l7-1-1 7q-2 5-5 1zM17 12l1 8m-3 1 7-1"/></svg><div>6:00 PM<small>Guests Arrival</small></div></li>
+<li><svg viewBox="0 0 24 24"><circle cx="8" cy="14" r="6"/><circle cx="16" cy="14" r="6"/><path d="M4 4l4-2 4 2-4 4zM13 4l3-2 4 2-4 4z"/></svg><div>7:00 PM<small>The Couple’s Entrance</small></div></li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="4"/><path d="M2 2v20M22 2v20"/></svg><div>8:00 PM<small>Dinner</small></div></li></ol></section>
+<section><small>Our Moments</small><h2>Captured Love</h2><div class=gallery><div id=photos><img src=a.jpg alt="Wedding portrait"><img src=b.jpg alt="Under the trees"><img src=c.jpg alt="By the sea"></div><button class="arrow prev" aria-label="Previous photo">‹</button><button class="arrow next" aria-label="Next photo">›</button></div><div id=dots></div></section>
+<section><small>The Venue</small><h2 style="margin-bottom:2cqw">Rose Garden Hall</h2><small>New Cairo, Egypt</small><iframe title="New Cairo" loading=lazy data-src="https://maps.google.com/maps?q=New+Cairo+Egypt&amp;z=11&amp;output=embed"></iframe><a class="btn gold" href="https://maps.google.com/?q=Rose+Garden+Hall+New+Cairo+Egypt" target=_blank rel=noopener>⚲　Open in Google Maps</a></section>
+<section><small>Kindly Respond</small><h2 style="margin-bottom:1cqw">Will You Join Us?</h2><p>Your presence would make our day complete.</p><form><label for=guest>Your Name</label><input id=guest placeholder="Full name" required><label>Will you attend?</label><div><button type=button>Joyfully Accepts</button><button type=button>Regretfully Declines</button></div><label for=note>A note for the couple (optional)</label><textarea id=note rows=4 placeholder="Your wishes…"></textarea><button class="btn gold">Send RSVP</button><output></output></form></section>
+<footer><div class=wax><span>K&amp;H</span></div><p>With all our love,</p><div class=names>Khaled &amp; Hoda</div><small>15 · 02 · 2027</small></footer>
+</article></main>
+<script>
+const $=s=>document.querySelector(s),audio=$('audio'),gate=$('#gate'),g=$('#photos')
+function play(){audio.paused?audio.play().catch(()=>{}):audio.pause()}
+audio.onplay=()=>$('#sound').textContent='Ⅱ';audio.onpause=()=>$('#sound').textContent='♫';$('#sound').onclick=play
+gate.onclick=()=>{gate.onclick=null;gate.classList.add('go');play();setTimeout(()=>{gate.remove();document.body.classList.remove('closed')},1820)}
+let when=Date.parse('2027-02-15T18:00:00+02:00');function tick(){let t=Math.max(0,Math.floor((when-Date.now())/1000));$('#clock').innerHTML=['Days','Hours','Minutes','Seconds'].map((v,i)=>'<div>'+String(Math.floor(t/[86400,3600,60,1][i])%[100000,24,60,60][i]).padStart(2,'0')+'<small>'+v+'</small></div>').join('')}
+tick();setInterval(tick,1000)
+function index(){return Math.round(g.scrollLeft/(g.clientWidth*.82))}
+function move(n){g.scrollTo({left:((index()+n+g.children.length)%g.children.length)*g.clientWidth*.82,behavior:'smooth'})}
+$('.prev').onclick=()=>move(-1);$('.next').onclick=()=>move(1);g.onscroll=()=>$('#dots').innerHTML=Array.from(g.children.keys?.()||Array.from(g.children,(_,i)=>i)).map(i=>'<span class="'+(index()===i?'on':'')+'"></span>').join('');g.onscroll()
+let choice='';const options=document.querySelectorAll('form div button')
+options.forEach(b=>b.onclick=()=>{choice=b.textContent;options.forEach(x=>x.setAttribute('aria-pressed',x===b))})
+$('form').onsubmit=e=>{e.preventDefault();$('output').textContent=choice?'Preview only · No reply was sent.':'Please select your response.'}
+;if(!window.__fhRaw)$('iframe').src=$('iframe').dataset.src;(()=>{
+const d=window.__fhRaw;if(!d)return;
+const data=farhetnaData('rvl'),secs=document.querySelectorAll('section'),hide=k=>(d.hide||[]).includes(k),gm=d.groom||d.groomEn||'',br=d.bride||d.brideEn||'',names=(d.groomFirst?[gm,br]:[br,gm]).filter(Boolean),title=names.join(' & '),mono=names.map(s=>Array.from(s.trim())[0]).join('&'),venue=d.venue||d.venueEn||'',ar=/[ء-ي]/.test(title)
+function add(el,tag,s){const x=document.createElement(tag);x.textContent=s||'';el.append(x);return x}
+document.title=title;document.querySelectorAll('.wax span').forEach(e=>e.textContent=mono)
+const header=$('header');header.classList.add('personal')
+const img=add(header,'div',mono);img.className='photo'
+const photo=u=>/^(https:\/\/|data:image\/|blob:)/i.test(u)
+if(photo(d.photos?.hero)){let pic=new Image();pic.onload=()=>img.replaceChildren(pic);pic.src=d.photos.hero}
+const box=$('header .names');box.replaceChildren()
+add(box,'small',/خطوب/.test(d.kind)?'You are invited to celebrate our engagement':'You are invited to celebrate our wedding')
+let name=add(box,'div',title);name.style.cssText='font: '+Math.min(ar?8:11,142/Math.max(1,title.length))+'cqw '+(ar?'serif':'pen')+';line-height:1.4'
+const wall=new Date(d.date+'T'+data.time+'Z'),valid=isFinite(+wall),day=valid?wall.toLocaleDateString('en-GB',{year:'numeric',day:'numeric',month:'long',timeZone:'UTC'}):''
+if(valid){
+const offset=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'Africa/Cairo'}).format(new Date(d.date+'T12:00:00Z'))-12
+when=+wall-offset*3600000;tick()
+add(box,'small',day+' · '+wall.toLocaleTimeString('en-US',{timeZone:'UTC',hour:'numeric',minute:'2-digit'}))
+const stamp=t=>new Date(t).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',safe=s=>String(s).replace(/[\\,;\r\n]/g,' ')
+$('#count a').href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Farhetna//Ivory Calla//EN','BEGIN:VEVENT','UID:'+when+'@farhetnainvite.com','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(when),'SUMMARY:'+safe(title),'LOCATION:'+safe(venue),'END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}))
+}
+secs[0].hidden=!valid||hide('cd')
+if(!hide('venue'))add(box,'small',venue)
+let family=$('.family');family.replaceChildren()
+for(let [parent,n,who] of [[d.pGroom,gm,'Groom'],[d.pBride,br,'Bride']]){if(family.childElementCount)add(family,'i','&');let col=add(family,'div');if(parent){add(col,'small','Father of the '+who);add(col,'div',parent)}add(col,'small','The '+who);add(col,'strong',n)}
+if(d.intro)$('.family+p').textContent=d.intro
+secs[1].hidden=hide('family')
+let ol=$('ol'),icons=[...ol.querySelectorAll('svg')];ol.replaceChildren()
+data.program.forEach(([t,s],i)=>{const li=add(ol,'li');li.append(icons[i%3].cloneNode(true));add(add(li,'div',t),'small',s)})
+secs[2].hidden=!ol.children.length||hide('program')
+g.replaceChildren();for(let u of (d.photos?.album||[]).filter(photo)){let pic=new Image();pic.src=u;g.append(pic)}
+secs[3].hidden=!g.children.length||hide('extra')||hide('album')
+document.querySelectorAll('.arrow,#dots').forEach(x=>x.hidden=g.children.length<2);g.onscroll()
+let loc=secs[4];loc.hidden=hide('venue')||!(venue||d.addr||d.map);loc.querySelector('h2').textContent=venue;loc.querySelector('h2+small').textContent=d.addr||''
+const link=loc.querySelector('a'),frame=loc.querySelector('iframe')
+frame.removeAttribute('data-src');if(venue||d.addr)frame.src='https://maps.google.com/maps?q='+encodeURIComponent([venue,d.addr].filter(Boolean).join(' '))+'&output=embed';else frame.remove()
+if(/^https?:\/\//i.test(d.map))link.href=d.map;else link.hidden=true
+secs[5].hidden=hide('rsvp')
+$('footer .names').textContent=title;$('footer small').textContent=day;$('footer p').textContent=d.closing||'With all our love,'
+if(d.notes)add($('footer'),'p',d.notes)
+if(data.music==='none'){audio.removeAttribute('src');$('#sound').hidden=true}else if(/^(https:|data:audio|blob:|\.\.\/|\/)/.test(data.music))audio.src=data.music
+if(window.farhetnaMode==='live'&&d._slug)$('form').onsubmit=async e=>{e.preventDefault();const name=$('#guest').value.trim(),o=$('output'),btn=$('form .gold')
+if(!name||!choice){o.textContent='Please enter your name and select a response.';return}
+btn.disabled=true;try{if(!await farhetnaSaveRsvp({name,yes:choice===options[0].textContent,count:1,msg:$('#note').value}))throw Error();o.textContent='Thank you. Your reply has been saved.'}catch{btn.disabled=false;o.textContent='Please try again.'}}
+})()
+</script></body></html>
