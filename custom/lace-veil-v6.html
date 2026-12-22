@@ -442,7 +442,7 @@ var COLQ=new URLSearchParams(location.search).get("col"),COL=(window.__fhRaw&&wi
 var CMUL={pk:[240,203,205],bl:[240,219,234],ch:[236,219,186],nd:[209,197,184]};
 function colRgb(r,g,b){var o=CMUL[COL],L=(r+g+b)/765,m=Math.max(0,Math.min(1,(L-.3)/.3)),c=[r,g,b].map(function(v,i){return Math.round(Math.max(0,Math.min(255,v*(1-m)+v*o[i]/255*m)))});return c}
 function colStr(t){if(!COL)return t;
-  t=t.replace(/\/custom\/lace-veil\/(cover|frame|lacearch|pearls|arch|table|car|gift|swans|couple)\.webp/g,"/custom/lace-veil/$1-"+COL+".webp");
+  t=t.replace(/\/custom\/lace-veil\/(cover|frame|lacearch|pearls|arch|table|car|gift|swans|couple)\.webp/g,"/custom/lace-veil/$1-"+COL+".webp");if(COL==="ch"||COL==="nd")t=t.replace(/\/custom\/lace-veil\/(bow|burgundy)\.webp/g,"/custom/lace-veil/$1-"+COL+".webp");
   t=t.replace(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b/g,function(x,h){if(h.length<6)h=h.replace(/./g,"$&$&");var al=h.length===8?h.slice(6):"";var c=colRgb(parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16));return"#"+c.map(function(v){return("0"+v.toString(16)).slice(-2)}).join("")+al});
   t=t.replace(/rgba\(\s*255\s*,\s*255\s*,\s*255\s*,/g,function(){var c=colRgb(255,255,255);return"rgba("+c.join(",")+","});
   return t}
