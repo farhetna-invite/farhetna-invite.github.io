@@ -34,7 +34,7 @@ function tok(s,d){var x=dt(d);
     names:d.groomFirst?(d.groom+" & "+d.bride):(d.bride+" & "+d.groom),namesEn:d.groomFirst?((d.groomEn||d.groom)+" & "+(d.brideEn||d.bride)):((d.brideEn||d.bride)+" & "+(d.groomEn||d.groom)),
     date:x?ar(DAY[x.getDay()]+" "+x.getDate()+" "+MON[x.getMonth()]+" "+x.getFullYear()):"",
     dateEn:x?DAYE[x.getDay()]+", "+MONE[x.getMonth()]+" "+x.getDate()+", "+x.getFullYear():"",
-    dateNum:x?ar(x.getDate()+" / "+(x.getMonth()+1)+" / "+x.getFullYear()):"",dateDot:x?ar(("0"+x.getDate()).slice(-2)+" · "+("0"+(x.getMonth()+1)).slice(-2)+" · "+x.getFullYear()):"",dateNumEn:x?(x.getDate()+" . "+(x.getMonth()+1)+" . "+x.getFullYear()):"",
+    dateNum:x?ar(x.getDate()+" / "+(x.getMonth()+1)+" / "+x.getFullYear()):"",dateDot:x?ar(x.getDate()+" "+MON[x.getMonth()]+" "+x.getFullYear()):"",dateNumEn:x?(x.getDate()+" . "+(x.getMonth()+1)+" . "+x.getFullYear()):"",
     day:x?ar(DAY[x.getDay()]):"",dayEn:x?DAYE[x.getDay()]:"",
     time:ar(h12+":"+mi)+(h<12?" صباحًا":" مساءً"),timeEn:h12+":"+mi+(h<12?" AM":" PM"),
     venue:d.venue,venueEn:d.venueEn||d.venue,addr:d.addr,intro:d.intro,notes:d.notes,gift:d.gift,story:d.story,closing:d.closing,kind:d.kind,dressNote:d.dressNote};
