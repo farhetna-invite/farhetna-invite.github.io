@@ -320,10 +320,10 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
 (function(){
   var raw=window.__fhRaw,mode=window.farhetnaMode;if(!raw)return;
   var inFrame=false;try{inFrame=window.top!==window.self}catch(e){inFrame=true}
-  var edit=mode==="preview"&&inFrame,sw=(raw.hide||[]).filter(function(k){return k==="cd"||k==="map"||k==="rsvp"});if(!raw.look&&!edit&&!sw.length)return;
+  var edit=mode==="preview"&&inFrame,sw=(raw.hide||[]).filter(function(k){return k==="cd"||k==="map"||k==="rsvp"});var AF=["intro","story","poem","dressNote","gift","notes","closing"],fl={};AF.forEach(function(k){if(typeof raw[k]==="string"&&raw[k].trim())fl[k]=raw[k]});if(!raw.look&&!edit&&!sw.length&&!Object.keys(fl).length)return;
   var look=raw.look&&typeof raw.look==="object"?raw.look:{t:{},s:{}};
   /* the studio switches (countdown / map / RSVP) and the couple's names, used by the shared hiding in live-edit.js */
-  try{Object.defineProperty(look,"__hide",{value:sw,enumerable:false,writable:true});Object.defineProperty(look,"__names",{value:[raw.groom,raw.bride,raw.groomEn,raw.brideEn].filter(Boolean),enumerable:false,writable:true})}catch(e){}
+  try{Object.defineProperty(look,"__hide",{value:sw,enumerable:false,writable:true});Object.defineProperty(look,"__fields",{value:fl,enumerable:false,writable:true});Object.defineProperty(look,"__en",{value:raw.invLang==="en"||!!(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"),enumerable:false,writable:true});Object.defineProperty(look,"__names",{value:[raw.groom,raw.bride,raw.groomEn,raw.brideEn].filter(Boolean),enumerable:false,writable:true})}catch(e){}
   /* a picture saved before its upload finished keeps a local blob: link that only works on the phone that picked it; drop it so the design's own picture shows */
   if(look.b&&!edit){for(var bk in look.b){var bv=look.b[bk];if(!bv||(!bv.u&&bv.x==null&&bv.y==null)||/^blob:/.test(bv.u||""))delete look.b[bk]}}
   var F=["groom","bride","groomEn","brideEn","mono","intro","venue","addr","venueEn","closing","poem","bism","notes","dressNote","gift","story","kind"];
