@@ -323,7 +323,7 @@ function updNote(){{const b=$("p7Price");if(b){const P=priceOf({tpl:state.tpl}),
 new MutationObserver(()=>{try{updNote()}catch(e){}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 function drawBuilder(){{const w=$("hlWrap");if(w)w.hidden=state.tpl!=="vlt"}
   {const il=$("invLang"),auto=il.querySelector('[value="auto"]');if(auto){auto.disabled=auto.hidden=!dualLang(state.tpl);if(auto.disabled&&il.value==="auto")il.value=document.documentElement.lang==="en"?"en":"ar";if(!auto.disabled&&!il.dataset.set)il.value="auto"}}
-  {const g=isBd(state.tpl)?"bd":isSb(state.tpl)?"sb":isRb(state.tpl)?"rb":"wed";$("ilWrap").hidden=!(g==="bd"||g==="sb"||g==="rb"||["vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(state.tpl));$("cdxWrap").hidden=!CD_RE.test(state.tpl||"")} /* per design, not only when the group changes */
+  {const g=isBd(state.tpl)?"bd":isSb(state.tpl)?"sb":isRb(state.tpl)?"rb":"wed";$("ilWrap").hidden=!(g==="bd"||g==="sb"||g==="rb"||["vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(state.tpl));$("cdxWrap").hidden=!CD_RE.test(state.tpl||"");$("colWrap").hidden=state.tpl!=="xqbh1yg"} /* per design, not only when the group changes */
   try{updNote()}catch(e){}
   document.querySelectorAll(".tpl").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===state.tpl));
   const pals=$("pals");pals.innerHTML="";
@@ -341,7 +341,7 @@ function drawBuilder(){{const w=$("hlWrap");if(w)w.hidden=state.tpl!=="vlt"}
 /* ---------------- data ---------------- */
 const OL_KEYS=["olDress","olProg","olCd","olMap","olRsvp"];
 const HIDE_KEYS=[...OL_KEYS,"cd","map","rsvp","extra","fx"];
-const FIELDS=["bism","groom","bride","kind","intro","date","time","venue","addr","map","wa","program","dressNote","notes","gift","mono","poem","closing","story","pBride","pGroom","brideEn","groomEn","venueEn","dressEn","witnesses","band","ipay","ipayName","ipayLink","dressLadies","dressGents","cdFx","cdScr","heroLabel"];
+const FIELDS=["bism","groom","bride","kind","intro","date","time","venue","addr","map","wa","program","dressNote","notes","gift","mono","poem","closing","story","pBride","pGroom","brideEn","groomEn","venueEn","dressEn","witnesses","band","ipay","ipayName","ipayLink","dressLadies","dressGents","cdFx","cdScr","cdCol","heroLabel"];
 /* ---- garden art helpers ---- */
 function gFlower(x,y,r,c){let s="";for(let k=0;k<6;k++){const a=k*60*Math.PI/180;s+=`<ellipse cx="${(x+Math.cos(a)*r*.55).toFixed(1)}" cy="${(y+Math.sin(a)*r*.55).toFixed(1)}" rx="${r*.55}" ry="${r*.42}" transform="rotate(${k*60} ${(x+Math.cos(a)*r*.55).toFixed(1)} ${(y+Math.sin(a)*r*.55).toFixed(1)})" fill="${c}" opacity=".92"/>`;}
   return s+`<circle cx="${x}" cy="${y}" r="${r*.42}" fill="${c}" stroke="rgba(150,80,70,.25)"/><circle cx="${x}" cy="${y}" r="${r*.18}" fill="rgba(170,110,80,.5)"/>`;}
@@ -1838,7 +1838,7 @@ const kl=B.querySelector('label[for="kind"]');s1.appendChild(kl);s1.appendChild(
 const nameRow=$("groom").closest(".row");s1.appendChild(nameRow);
 const enAcc=acc("en","الأسامي بالإنجليزي","بتظهر لما الضيف يختار English","op");enAcc.querySelector(".ic").innerHTML=IC.en;
 const ivy=$("ivyBox");const enNames=$("brideEn").closest(".row");IN(enAcc).appendChild(enNames);put(IN(enAcc),"mono");
-s1.appendChild(enAcc);put(s1,$("ilWrap"),$("surpWrap"),$("cdxWrap"));
+s1.appendChild(enAcc);put(s1,$("ilWrap"),$("surpWrap"),$("colWrap"),$("cdxWrap"));
 
 /* ---------- step 2 ---------- */
 head("s2","الخطوة ٢ من ٤ · فاضل خطوتين على دعوتك","تفاصيل اليوم","إمتى وفين؟ عشان ضيوفك يوصلولكم بسهولة");
