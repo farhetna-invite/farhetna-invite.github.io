@@ -209,10 +209,29 @@ async function load(){
     const c=document.createElement("td");c.className="c";c.textContent=x.code;
     const n=document.createElement("td");n.textContent=x.note||"—";
     const s=document.createElement("td");
-    if(x.slug){const a=document.createElement("a");a.className="l";a.href=SITE+x.slug;a.target="_blank";a.textContent=x.slug;s.appendChild(a);}
+    if(x.slug){const a=document.createElement("a");a.className="l";a.href=SITE+x.slug;a.target="_blank";a.textContent=x.slug;s.appendChild(a);
+      const vb=document.createElement("button");vb.type="button";vb.textContent="🕘 النسخ";vb.title="النسخ السابقة من الدعوة";vb.style.cssText="margin-inline-start:8px;border:1px solid #d9c3b7;background:#fff;border-radius:10px;padding:3px 8px;font:inherit;font-size:12px;cursor:pointer";vb.onclick=()=>openVersions(x.slug);s.appendChild(vb);}
     else{const t=document.createElement("span");t.className="tag free";t.textContent="لسه ما اتفعّلش";s.appendChild(t);}
     tr.append(c,n,s);tb.appendChild(tr);
   });
+}
+/* earlier versions of an invitation: every save keeps the one before it (last 30) */
+async function openVersions(slug){
+  let m=document.getElementById("verMdl");if(!m){m=document.createElement("div");m.id="verMdl";m.style.cssText="position:fixed;inset:0;background:rgba(30,10,15,.45);z-index:70;display:flex;align-items:flex-end;justify-content:center";document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.remove()}}
+  m.innerHTML='<div style="background:#fffaf4;width:100%;max-width:560px;max-height:80vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px"><b style="font-size:16px;color:#6d1f2f">🕘 النسخ السابقة · '+slug+'</b><p style="font-size:13px;color:#8a6b6f;margin:6px 0 10px">كل مرة الدعوة بتتحفظ، النسخة اللي قبلها بتتشال هنا (آخر 30). الاسترجاع بيرجّع النسخة دي، والنسخة الحالية بتتحفظ هنا برضه فتقدري ترجعيلها.</p><div id="verList">بيحمّل…</div><button type="button" id="verX" style="margin-top:12px;width:100%;border:0;border-radius:12px;padding:11px;background:#eee;font:inherit;cursor:pointer">قفل</button></div>';
+  document.getElementById("verX").onclick=()=>m.remove();
+  const box=document.getElementById("verList");
+  const r=await SB.rpc("admin_invite_versions",{p_pass:PASS,p_slug:slug});
+  if(r.error){box.textContent=/function|not find|schema/i.test(r.error.message||"")?"الخاصية دي لسه مش متفعّلة على قاعدة البيانات.":"ماقدرناش نجيب النسخ: "+(r.error.message||"");return}
+  const list=r.data||[];if(!list.length){box.textContent="مفيش نسخ سابقة لسه للدعوة دي.";return}
+  box.innerHTML="";list.forEach((v,i)=>{const d=document.createElement("div");d.style.cssText="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f0e2da;font-size:14px";
+    const t=document.createElement("span");t.style.flex="1";const when=new Date(v.saved_at).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"});
+    t.textContent=when+" · "+(v.names||"")+(v.venue?" · "+v.venue:"")+(v.hidden?" · "+v.hidden+" قسم مخفي":"");
+    const b=document.createElement("button");b.type="button";b.textContent="استرجاع";b.style.cssText="border:0;border-radius:10px;padding:7px 12px;background:#1e6b34;color:#fff;font:inherit;font-weight:700;cursor:pointer";
+    b.onclick=async()=>{if(!confirm("هنرجّع الدعوة للنسخة دي ("+when+").\nالنسخة الحالية هتتحفظ في القايمة دي، فتقدري ترجعيلها.\nنكمّل؟"))return;b.disabled=true;
+      const x=await SB.rpc("admin_invite_restore",{p_pass:PASS,p_id:v.id});if(x.error){alert("ماقدرناش نسترجع: "+(x.error.message||""));b.disabled=false;return}
+      toast("✅ الدعوة رجعت للنسخة دي");openVersions(slug)};
+    d.append(t,b);box.appendChild(d)});
 }
 let USERS=[];
 async function loadUsers(){
