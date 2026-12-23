@@ -256,7 +256,7 @@ function mkTpl(k,first){
   const b=document.createElement("button");b.className="tpl"+(isKid(k)?" bdt":"");b.dataset.k=k;if(isBd(k))b.dataset.g="bd";if(isSb(k))b.dataset.g="sb";if(isRb(k))b.dataset.g="rb";
   b.innerHTML=thumb(k)+`<b>${TPL[k].name}</b>`+(CFG.premium.includes(k)?`<span class="prem">فاخر ✦</span>`:"");
   b.onclick=()=>{const was=!!SIG[state.tpl];state.tpl=k;px("ViewContent",evData({tpl:k}),{once:"vc:"+k});if(k==="swp"&&$("kind").value==="حفل زفاف")$("kind").value="حفل خطوبة";state.pal=0;if(SIG[k]&&!was)state.music="design";if(!SIG[k]&&state.music==="design")state.music="box";drawBuilder();save();};
-  if(first&&$("tpls").firstChild)$("tpls").insertBefore(b,$("tpls").firstChild);else $("tpls").appendChild(b);
+  const grid=$("tpls");if(k==="mbx")grid.prepend(b);else if(first)grid.insertBefore(b,grid.firstElementChild?.dataset.k==="mbx"?grid.firstElementChild.nextSibling:grid.firstChild);else grid.appendChild(b);
   if(SIG[k]&&SIG[k].cd){const im=b.querySelector("image");if(im&&SIG[k].th)im.setAttribute("href",SIG[k].th)}
   return b;
 }
@@ -382,14 +382,14 @@ const COR="sa/0b58d57b93.webp";document.querySelectorAll("[data-cor]").forEach(i
 const HERO="sa/f947b8e06b.webp",ROSE="sa/3ca57caa79.webp";
 const DRESS=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0","#7a1c2e","#1f2c4d","#d4af5f","#1d1b1c"];
 function dualLang(k){return ["vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(k)}
-function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";if(state.sepN!=null)o.sepN=state.sepN;if(state.sepS!=null)o.sepS=state.sepS;o.edv=1;
+function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};if(state.tpl==="mbx")o.photos={hero:null,album:[],box:lid?{...lid}:null};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";if(state.sepN!=null)o.sepN=state.sepN;if(state.sepS!=null)o.sepS=state.sepS;o.edv=1;
 if(dualLang(o.tpl)){
 o.langAuto=sel.value==="auto";const names=o.bride+" "+o.groom;
 if(o.langAuto)o.invLang=/[ء-ي]/.test(names)?"ar":/[a-z]/i.test(names)||o.brideEn&&o.groomEn?"en":document.documentElement.lang==="en"?"en":"ar";
 if(o.invLang==="en"&&o.intro.trim()===$("intro").defaultValue.trim()&&/^بكل الحب والفرح/.test(o.intro))o.intro="";
 }if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length||Object.keys(state.look.h||{}).length||(state.look.hs||[]).length||(state.look.add||[]).length||Object.keys(state.look.te||{}).length||(state.look.af||[]).length||(state.look.ord||[]).length))o.look=state.look;return o;}
-function fill(o){state.sepN=o.sepN!=null?o.sepN:null;state.sepS=o.sepS!=null?o.sepS:null;try{window.__fhSepSync&&__fhSepSync()}catch(e){}FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.langAuto?"auto":o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
-function save(){try{const o=collect();o.photos={hero:/^http/.test(PH.hero||"")?PH.hero:null,album:PH.album.filter(u=>/^http/.test(u))};localStorage.setItem("da3wati2",JSON.stringify(o))}catch(e){}}
+function fill(o){setLid(o.tpl==="mbx"?o.photos?.box:null);state.sepN=o.sepN!=null?o.sepN:null;state.sepS=o.sepS!=null?o.sepS:null;try{window.__fhSepSync&&__fhSepSync()}catch(e){}FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.langAuto?"auto":o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
+function save(){try{const o=collect();if(o.tpl==="mbx"){if(!/^https:/.test(o.photos.box?.src||""))o.photos.box=null}else o.photos={hero:/^http/.test(PH.hero||"")?PH.hero:null,album:PH.album.filter(u=>/^http/.test(u))};localStorage.setItem("da3wati2",JSON.stringify(o))}catch(e){}}
 FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"&&!dualLang(state.tpl)){il.value="en";save()}},0);$("bism").addEventListener("change",save);
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
@@ -682,6 +682,8 @@ $("opRoyal").addEventListener("click",function(){if(this.classList.contains("s1"
 
 /* ---------- bab template (photos + door) ---------- */
 const PH={hero:null,album:[]};
+let lid=null,lidJob=null,lidRefresh=()=>{};
+function setLid(value){lid=value||null;lidRefresh()}
 function drawPhotos(){
   if(PH.hero){$("bHeroPrev").src=PH.hero;$("bHeroPrev").hidden=false;$("bHeroTxt").textContent="✔ اضغطي لو عايزة تغيّريها";}else{$("bHeroPrev").hidden=true;$("bHeroTxt").textContent="📷 اختاري صورة لكم";}
   const g=$("bAlbPrev");g.innerHTML="";PH.album.forEach((u,i)=>{const d=document.createElement("div");d.style.backgroundImage=`url("${u}")`;const x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","امسحي");x.onclick=e=>{e.preventDefault();PH.album.splice(i,1);drawPhotos();};d.appendChild(x);g.appendChild(d);});
@@ -695,6 +697,7 @@ $("bAlbIn").onchange=async e=>{const fs=[...e.target.files].slice(0,4-PH.album.l
 async function uploadPhotos(slug){
   const up=async(u,i)=>{if(!u||/^http/.test(u))return u;const b=await (await fetch(u)).blob();const path=`${slug}/${Date.now()}-${i}.jpg`;
     const r=await SB.storage.from("photos").upload(path,b,{contentType:"image/jpeg",upsert:false});if(r.error)throw new Error("photo");return SB.storage.from("photos").getPublicUrl(path).data.publicUrl;};
+  if(state.tpl==="mbx"){if(lidJob)await lidJob;let photo=lid;if(photo){const url=await up(photo.src,0);if(photo!==lid)throw Error("photo changed");photo.src=url;lidRefresh()}return}
   if(!["bab","fyk","ivy","swn","olv","gld","lav","brd"].concat(SIG_ALBUM,KID_TPL).includes(state.tpl))return;
   PH.hero=await up(PH.hero,0);for(let i=0;i<PH.album.length;i++)PH.album[i]=await up(PH.album[i],i+1);}
 function babGarland(el){let s="";
@@ -1239,6 +1242,7 @@ async function saveEditsNow(){
     /* read it back: what guests will get must be what she sees */
     const g=await SB.rpc("get_invite",{p_slug:edit.slug});if(g.error||!g.data)throw new Error("verify");
     const pick=o=>{const l=(o&&o.look)||{};return JSON.stringify({t:l.t||{},s:l.s||{},h:l.h||{},hs:l.hs||[],add:(l.add||[]).length,b:Object.keys(l.b||{}).length,venue:o&&o.venue,music:o&&o.music})};
+    if(data.tpl==="mbx"&&["src","x","y","zoom"].some(k=>g.data.photos?.box?.[k]!==data.photos?.box?.[k]))throw Error("verify");
     if(pick(g.data)!==pick(data))throw new Error("verify");
     try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
     window.__fhDirty=false;try{toast("تم حفظ تعديلاتك بنجاح 🤍")}catch(e){}
@@ -1904,9 +1908,17 @@ const aDress=acc("dress","الدريس كود","ألوان اللبس اللي �
 const aProg=acc("prog","برنامج الفرح","المواعيد والفقرات بالترتيب","op");put(IN(aProg),$("h_olProg").closest("label"),"program",$("iltExtra"));
 const aRsvp=acc("rsvp","تأكيد الحضور","الردود بتوصلك على واتساب","rec");put(IN(aRsvp),$("h_olRsvp").closest("label"),"wa",$("h_rsvp").closest("label"),$("h_extra").closest("label"));
 const bab=$("babBox");const aPh=acc("ph","صوركم وقصتكم","صوركم بتظهر جوه الدعوة","op");[...bab.children].filter(c=>c.tagName!=="H2"&&!/Extra$/.test(c.id)).forEach(c=>IN(aPh).appendChild(c));
+const lidPanel=acc("lid","صورتكم على غطاء العلبة","صورة ثابتة في إطار دهبي مع نفس الرقصة","op");
+document.body.appendChild(lidPanel);lidPanel.querySelector(".ic").textContent="♡";
+IN(lidPanel).innerHTML='<label class="phup"><input type="file" accept="image/*" id="lidFile" hidden><span id="lidLabel">اختاري صورتكم</span></label><div id="lidControls" hidden><div style="width:210px;max-width:95%;aspect-ratio:3/2;border-radius:50%;overflow:hidden;margin:12px auto;border:4px double #b18950"><img id="lidSample" alt="معاينة صورتكم" style="display:block;width:100%;height:100%;object-fit:cover"></div><div id="lidSliders"></div><button type="button" id="lidRemove" style="display:block;background:none;border:0;color:#852b39;padding:10px;margin:auto">إزالة الصورة</button></div><small>الصورة هتظهر لكل شخص معاه لينك الدعوة. احفظي التعديلات بعد ما تخلصي.</small>';
+for(const [key,name] of [["x","يمين وشمال"],["y","فوق وتحت"],["zoom","تكبير"]]){
+const label=document.createElement("label"),range=document.createElement("input");label.textContent=name;range.type="range";range.dir="ltr";range.min=key==="zoom"?100:0;range.max=key==="zoom"?200:100;range.id="lid"+key;range.style.width="100%";range.oninput=()=>{if(lid){lid[key]=+range.value;lidRefresh()}};label.append(range);$("lidSliders").append(label)}
+lidRefresh=()=>{let im=$("lidSample");$("lidControls").hidden=!lid;$("lidLabel").textContent=lid?"تغيير الصورة":"اختاري صورتكم";if(!lid){im.removeAttribute("src");return}if(im.getAttribute("src")!==lid.src)im.src=lid.src;let pos=lid.x+"% "+lid.y+"%";im.style.objectPosition=im.style.transformOrigin=pos;im.style.transform="scale("+lid.zoom/100+")";for(let k of ["x","y","zoom"])$("lid"+k).value=lid[k]};lidRefresh();
+$("lidFile").onchange=async e=>{let input=e.target,file=input.files[0];if(!file)return;input.value="";input.disabled=true;$("lidLabel").textContent="بنجهز الصورة…";let job=shrinkPhoto(file,1200).then(src=>{if(lidJob===job)setLid({src,x:50,y:50,zoom:100})});lidJob=job;try{await job}catch(e){toast("الصورة ما اتفتحتش، جربي صورة تانية")}finally{input.disabled=false;lidJob=null;lidRefresh()}};
+$("lidRemove").onclick=()=>{if(!lidJob)setLid(null)};
 const aGift=acc("gift","الهدايا","ملاحظة أو إنستاباي للهدايا","op");put(IN(aGift),"gift",$("tsnExtra"));
 const aSet=acc("set","ملاحظات وإعدادات العرض","ملاحظات للضيوف، العد التنازلي، الخريطة","op");put(IN(aSet),$("h_olMap").closest("label"),$("h_olCd").closest("label"),"notes",$("h_cd").closest("label"),$("h_map").closest("label"),$("fxSw"));
-[aTxt,aMus,aDress,aRsvp,aProg,aPh,aGift,aSet].forEach(a=>s3.appendChild(a));
+[lidPanel,aTxt,aMus,aDress,aRsvp,aProg,aPh,aGift,aSet].forEach(a=>s3.appendChild(a));
 ["dressNote","map","wa","gift","venueEn","mono","program","notes","story","dressEn"].forEach(id=>tagReq(id,false));
 
 /* ---------- step 4 ---------- */
@@ -1930,7 +1942,7 @@ function vis(){const tp=state.tpl;["groom","date","time","venue","addr"].forEach
   const en=!ivy.hidden,mOn=!$("mono").hidden;
   H(enAcc,!en&&!mOn);H(enNames,!en);H(venEnAcc,!en);take("dressEn").forEach(n=>H(n,!en));
   const et=en?"الأسامي بالإنجليزي":"حروف الختم بالإنجليزي",es=en?"بتظهر لما الضيف يختار English":"زي K&S · بتتكتب على الختم";if(enAcc.querySelector(".t b").textContent!==et){enAcc.querySelector(".t b").textContent=et;enAcc.querySelector(".t small").textContent=es}
-  H(aPh,bab.hidden);
+  H(aPh,bab.hidden);H(lidPanel,tp!=="mbx");
   ["olDress","olProg"].forEach(k=>H($("h_"+k).closest("label"),tp!=="olv"));
   H(aDress,tp!=="olv"&&!["dressPick","dressNote","dressLadies","dressEn"].some(i=>{const e=$(i);return e&&!e.hidden&&!e.closest("[hidden]")}));
   [...aSet.querySelectorAll(".sw2"),...aRsvp.querySelectorAll(".sw2")].forEach(l=>H(l,l.querySelector("input[id^=h_ol]")?tp!=="olv":$("secBox").hidden));H($("fxSw"),tp!=="enp");
