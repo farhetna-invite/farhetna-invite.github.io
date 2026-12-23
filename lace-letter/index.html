@@ -98,6 +98,27 @@ html[lang=ar] #story section:first-child small{font-size:3.8cqw}
 #story section:first-child .date{font-size:3.5cqw}
 main.couture #cue{left:27%;bottom:11%}
 #back{display:none!important}
+/* Keep the same photographed couture letter through every section. */
+#story section.show{padding:17cqh 31% 17cqh 16%;font-size:4.55cqw;line-height:1.35;scrollbar-width:none}
+#story section.show::-webkit-scrollbar{display:none}
+#story section:not(:first-child) h2{font-size:8.6cqw;line-height:1.19;margin:1.8cqh 0}
+html[lang=ar] #story section:not(:first-child) h2{font-size:7.2cqw;line-height:1.4}
+#story section:not(:first-child) small{font-size:2.7cqw;letter-spacing:.11em}
+html[lang=ar] #story section:not(:first-child) small{font-size:3.5cqw;letter-spacing:normal}
+#story .ar{font-size:4.4cqw;line-height:1.6}
+html[lang=en] #story .ar{font-size:4.4cqw;line-height:1.4}
+#story .cal{width:100%;font-size:3.85cqw;line-height:1.65}
+#story #count{font-size:4.1cqw;letter-spacing:0;white-space:nowrap}
+#story .event{width:100%;font-size:3.9cqw;gap:1.5cqw}
+#story .event i{white-space:nowrap}
+#story .pill{padding:1cqh 3.2cqw;font-size:3.9cqw}
+#story .flowers{gap:2cqw;margin:2cqh 0}
+#story .flowers span{width:8.3cqw}
+#story input{width:100%;font-size:max(16px,4cqw)}
+#story #reply{font-size:3.9cqw}
+#story .divider{margin:1.3cqh 0}
+main.couture #prev{left:29%;width:24%;top:10.5%!important}
+#story .photos{max-height:44cqh}
 </style>
 <body>
 <button type="button" id="lg" title="اللغة / Language">ع</button>
@@ -200,7 +221,7 @@ $('music').onclick=()=>song.paused?play():song.pause();
 song.onplaying=()=>$('music').textContent='♫';song.onpause=()=>$('music').textContent='♪̸';
 let page=0,until=0,origin=null;
 function showPage(n){
- page=n;card.classList.toggle('couture',scenes[n]===allPages[0]);
+ page=n;card.classList.add('couture');
  scenes.forEach((el,i)=>{el.inert=i!==n;el.classList.toggle('show',i===n);el.setAttribute('aria-hidden',String(i!==n))});
  $('cue').hidden=n===scenes.length-1;$('prev').hidden=n===0;
 }
