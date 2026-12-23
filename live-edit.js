@@ -228,7 +228,7 @@ function placeLang(doc,b){var win=doc.defaultView||window,W=win.innerWidth;
 var SEPO=new WeakMap(),SEPH=new Set(),SEPR=/^\s*(و|&|＆|♥|♡|❤|❤️|\+|and)\s*$/i,SEPIN="(?:\\s*(?:و|&|＆|♥|♡|❤️|❤|\\+)\\s*|\\s+and\\s+|\\s+)";
 function sepFmt(v,en){if(v==="")return " ";if(v==="و"&&en)v="&";return " "+v+" "}
 function esc(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
-function sepRun(root,look){var sp=look.__sep||{},N=(look.__names||[]).filter(function(x){return x&&trim(x)}).map(trim);
+function sepRun(root,look){var doc0=root.ownerDocument||root,sp=look.__sep||{},N=(look.__names||[]).filter(function(x){return x&&trim(x)}).map(trim);
   var en=look.__lang==="en"||look.__en===true&&look.__lang!=="ar";
   var on=(sp.n!=null&&sp.n!=="d")||(sp.s!=null&&sp.s!=="d");
   /* back to the design's own joiner */
@@ -251,7 +251,9 @@ function sepRun(root,look){var sp=look.__sep||{},N=(look.__names||[]).filter(fun
       var isNames=!isSeal&&N.some(function(x){return a.indexOf(x)>-1||a===x})&&N.some(function(x){return c.indexOf(x)>-1||c===x});
       var want=isSeal?sp.s:isNames?sp.n:null;if(want==null||want==="d")return;
       var p=n.parentNode,only=p&&p.nodeType===1&&trim(p.textContent)===t&&!ui(p);
-      if(want===""){if(only){if(p.dataset.flSd==null)p.dataset.flSd=p.style.display||"";p.style.setProperty("display","none","important");SEPH.add(p)}else set(n," ")}
+      /* no joiner: on one line the names keep a space between them; names stacked on their own lines just lose the joiner's line */
+      if(want===""){var inl=false;try{var dsp=(doc0.defaultView||window).getComputedStyle(p).display;inl=/^inline/.test(dsp)&&!/flex|grid/.test((doc0.defaultView||window).getComputedStyle(p.parentElement).display)}catch(e){inl=true}
+        if(only&&!inl){if(p.dataset.flSd==null)p.dataset.flSd=p.style.display||"";p.style.setProperty("display","none","important");SEPH.add(p)}else set(n,"\u00a0")}
       else{if(only&&SEPH.has(p)){p.style.display=p.dataset.flSd||"";delete p.dataset.flSd;SEPH.delete(p)}var sym=(want==="و"&&en)?"&":want;set(n,v.replace(t,sym))}}
   })}
 var HID=new Set();

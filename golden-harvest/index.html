@@ -54,7 +54,7 @@ html:lang(ar) :is(h1,h2,h3,em,button,a,input,textarea,select,p,small,label,artic
 <div id=pass hidden><small>Your seat for the evening</small><h3>Table 02</h3><img src=table.svg alt="Demo seating code for table 2"></div></section>
 <section><h2>Love Notes</h2><p>Leave us a line to read on our first morning as husband and wife.</p><form id=note><textarea rows=3 id=words required maxlength=400 placeholder="Write a wish…" aria-label="Your wish"></textarea><button>Save my note</button><small>Preview · Saved on this device</small></form><output id=wish></output></section>
 <footer><h2>Thank You</h2><p>Years from now, when we tell the story of that night, you’ll be in it.</p><h2>Nour &amp; Adam</h2><button onclick="location.reload()">Open again</button></footer><input id=photo type=file accept="image/*"><label id=change for=photo>Preview your own photo</label></main>
-<script src="../inv-data.js?v=ed7"></script><script>
+<script src="../inv-data.js?v=ed8"></script><script>
 window.fhLang=(()=>{const r=window.__fhRaw,valid=l=>['ar','en'].includes(l)?l:null;
 if(r){let n=[r.bride,r.groom].join(' ');return valid(r.invLang)||(/[ء-ي]/.test(n)?'ar':/[a-z]/i.test(n)?'en':null)}
 const q=valid(new URLSearchParams(location.search).get('lang'));if(q)return q;
