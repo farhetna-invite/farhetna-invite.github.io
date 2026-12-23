@@ -302,6 +302,19 @@ html[lang=ar] #welcome .names,html[lang=ar] #smPhoto .nm{font-family:var(--ruq)}
 #smPhoto .lbl .nm{font-size:min(9.5vw,44px);line-height:1.15}
 html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
 #smPhoto .lbl .dt{margin-top:6px;letter-spacing:.18em;font-size:14px;color:var(--sage)}
+
+/* venue: a window onto the moonlit hills, the moon seal at its sill */
+#place .arch{background:rgba(252,249,240,.92);border:1px solid rgba(193,160,96,.55);box-shadow:0 0 0 5px rgba(252,249,240,.6),0 0 0 6px rgba(193,160,96,.35),0 18px 40px -18px rgba(60,70,50,.35);border-radius:150px 150px 18px 18px;padding:0 22px 26px;overflow:visible;max-width:300px}
+#place .sky{position:relative;height:190px;margin:0 -22px 46px;border-radius:150px 150px 0 0;background:url(img/sm-sky.webp) center bottom/cover;box-shadow:inset 0 -1px 0 rgba(193,160,96,.5)}
+#place .sky .seal{position:absolute;left:50%;bottom:-38px;width:76px;height:76px;transform:translateX(-50%);filter:drop-shadow(0 6px 8px rgba(70,60,30,.3))}
+#place .vn{font-family:var(--scr);font-size:34px;color:var(--ink)}html[lang=ar] #place .vn{font-family:var(--ruq);font-size:30px}
+#place .btn.fill{background:transparent;color:#7a6431;border:1px solid #c1a060;box-shadow:none}
+#place .arch::before,#place .arch::after{display:none!important}
+/* colours: each one pressed as a wax seal with the moon */
+#dress .dots{gap:14px 18px;max-width:340px}
+#dress .dot{width:78px;height:78px;background:var(--c)!important;box-shadow:0 7px 14px -4px rgba(60,55,40,.35),inset 0 0 0 4px rgba(255,255,255,.12)!important;border-radius:47% 53% 50% 50%/52% 48% 52% 48%}
+#dress .dot::before{content:"";position:absolute;inset:0;background:url(img/sm-seal.png) center/112% no-repeat;filter:grayscale(1) contrast(1.5);mix-blend-mode:soft-light;opacity:1}
+#dress .dot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.45),transparent 42%)}
 </style>
 </head>
 <body class="locked">
@@ -379,7 +392,7 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
     <h2 class="rv" data-t="venueTitle"></h2>
     <svg class="orn rv d1" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width=".9"><path d="M8 7h40M72 7h40"/><path d="M60 2c3 3 3 7 0 10-3-3-3-7 0-10zM50 7c4-3 7-3 10 0-3 3-6 3-10 0zm20 0c-4-3-7-3-10 0 3 3 6 3 10 0z" fill="currentColor" fill-opacity=".25"/></svg>
     <div class="arch rv d2">
-      <img class="pin" src="img/pin.webp" alt="" loading="lazy">
+      <div class="sky" aria-hidden="true"><img class="seal" src="img/sm-seal.png" alt=""></div>
       <div class="vn" data-f="venue"></div>
       <div class="va" data-f="addr"></div>
       <a class="btn fill" id="mapBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22zm0-9.5a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></svg><span data-t="map"></span></a>
@@ -546,7 +559,7 @@ function render(){
   $("program").classList.toggle("hide",!tl.children.length);
   /* dress code: satin swatches */
   var dots=$("dots");dots.innerHTML="";cols.forEach(function(c){var e=document.createElement("div");e.className="dot";
-    e.style.background="linear-gradient(118deg,"+shade(c,-.08)+" 0%,"+shade(c,.42)+" 17%,"+c+" 31%,"+shade(c,-.14)+" 44%,"+shade(c,.3)+" 60%,"+c+" 74%,"+shade(c,-.1)+" 88%,"+shade(c,.25)+" 100%)";dots.appendChild(e)});
+    e.style.background="linear-gradient(118deg,"+shade(c,-.08)+" 0%,"+shade(c,.42)+" 17%,"+c+" 31%,"+shade(c,-.14)+" 44%,"+shade(c,.3)+" 60%,"+c+" 74%,"+shade(c,-.1)+" 88%,"+shade(c,.25)+" 100%)";e.style.setProperty("--c",c);dots.appendChild(e)});
   var allPastel=cols.length&&cols.every(function(c){return PASTEL.indexOf(c)>-1});$("palT").textContent=allPastel?t("pastel"):t("colours");
   $("dress").classList.toggle("hide",!cols.length&&!D.dressNote);
   $("place").classList.toggle("hide",!D.venue&&!D.addr&&!D.venueEn);
