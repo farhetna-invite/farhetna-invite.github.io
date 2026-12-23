@@ -302,10 +302,13 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
 #smEnv .vPocket{clip-path:url(#velvetPocket)}
 #smEnv .vWhole{pointer-events:none}
 #smEnv .vTop:after{content:"";position:absolute;left:36%;top:53%;width:27%;height:15.5%;border-radius:50%;background:linear-gradient(120deg,transparent 30%,#fff8d7b3 50%,transparent 70%) 100% 0/300% 100%;opacity:0}
-#smEnv .vMark{display:none;position:absolute;left:35%;top:19.6%;width:32%;height:16%;background:var(--velvet) 53% 1.1%/312.5% 880%;clip-path:polygon(5% 31%,16% 4%,76% 3%,99% 39%,96% 79%,80% 96%,34% 98%,21% 88%,3% 65%)}
-#smEnv .vInitials{display:none;position:absolute;top:27.8%;left:51%;transform:translate(-50%,-50%);color:#f6db9e;text-shadow:0 1px 2px #422800;white-space:nowrap;font:400 min(10cqw,5.7cqh)/1.2 var(--scr)}
-html[lang=ar] #smEnv .vInitials{font-family:var(--ruq)}
-#smEnv.personal .vMark,#smEnv.personal .vInitials{display:block}
+#smEnv.personal{--velvet:url(img/sage-personal.webp)}
+#smEnv .vInitials{display:none;position:absolute;top:27.3%;left:51.8%;width:30%;height:14%;transform:translate(-50%,-50%);color:#ffe39f;isolation:isolate;direction:ltr;pointer-events:none;filter:drop-shadow(0 1px 1px #593408)}
+#smEnv.personal .vInitials{display:block}
+#smEnv .vInitials i{position:absolute;top:3%;left:34%;transform:translateX(-50%);font:400 min(15cqw,8.3cqh)/1.1 var(--scr);text-shadow:0 -.6px #fff9de,0 .7px #9b6224}
+#smEnv .vInitials i+i{left:65%;top:29%}
+#smEnv .vInitials.arabic i{font:400 min(10cqw,5.8cqh)/1.4 var(--ruq);left:71%}
+#smEnv .vInitials.arabic i+i{left:30%}
 #smEnv .smTap{bottom:calc(8% + env(safe-area-inset-bottom));animation-delay:.35s}
 #smEnv .smTap span{color:#fffbe9;background:#27301c6b;text-shadow:0 1px 3px #20230e;padding:8px 18px;border:1px solid #fff3cb66}
 #gate.s1 .vWhole{visibility:hidden}
@@ -327,7 +330,7 @@ html[lang=ar] #smEnv .vInitials{font-family:var(--ruq)}
 
 <!-- 1 · Envelope -->
 <div id="gate" role="button" tabindex="0" aria-label="Open the invitation">
-  <div id="smEnv"><svg width="0" height="0" aria-hidden="true"><defs><clipPath id="velvetTop" clipPathUnits="objectBoundingBox"><path d="M0 .302 Q.006 .361 .079 .397 L.386 .574 Q.38 .586 .368 .598 Q.352 .617 .385 .638 Q.38 .658 .436 .671 Q.488 .699 .547 .672 Q.611 .664 .611 .637 Q.645 .612 .624 .593 L.62 .576 L.919 .398 Q.992 .358 1 .3 V0 H0Z"/></clipPath><clipPath id="velvetPocket" clipPathUnits="objectBoundingBox"><path d="M0 .302 Q.006 .361 .079 .397 L.386 .574 Q.38 .586 .368 .598 Q.352 .617 .385 .638 Q.38 .658 .436 .671 Q.488 .699 .547 .672 Q.611 .664 .611 .637 Q.645 .612 .624 .593 L.62 .576 L.919 .398 Q.992 .358 1 .3 V1 H0Z"/></clipPath></defs></svg><div class="vPocket"></div><div class="vTop"><div class="vMark"></div><span class="vInitials" data-f="ini"></span></div><div class="vWhole"><div class="vMark"></div><span class="vInitials" data-f="ini"></span></div><div class="smTap"><span data-t="tap"></span></div></div>
+  <div id="smEnv"><svg width="0" height="0" aria-hidden="true"><defs><clipPath id="velvetTop" clipPathUnits="objectBoundingBox"><path d="M0 .302 Q.006 .361 .079 .397 L.386 .574 Q.38 .586 .368 .598 Q.352 .617 .385 .638 Q.38 .658 .436 .671 Q.488 .699 .547 .672 Q.611 .664 .611 .637 Q.645 .612 .624 .593 L.62 .576 L.919 .398 Q.992 .358 1 .3 V0 H0Z"/></clipPath><clipPath id="velvetPocket" clipPathUnits="objectBoundingBox"><path d="M0 .302 Q.006 .361 .079 .397 L.386 .574 Q.38 .586 .368 .598 Q.352 .617 .385 .638 Q.38 .658 .436 .671 Q.488 .699 .547 .672 Q.611 .664 .611 .637 Q.645 .612 .624 .593 L.62 .576 L.919 .398 Q.992 .358 1 .3 V1 H0Z"/></clipPath></defs></svg><div class="vPocket"></div><div class="vTop"><span class="vInitials" aria-hidden="true"></span></div><div class="vWhole"><span class="vInitials" aria-hidden="true"></span></div><div class="smTap"><span data-t="tap"></span></div></div>
   <div class="stage"><div class="e-line" data-t="gateLine"></div><div class="mono mono1"><div class="in"><span data-f="ini"></span></div></div><div class="mono mono2"><div class="in"><span data-f="ini"></span></div></div><div class="e-card"><div class="nm" data-f="names"></div><div class="dd" data-f="dots"></div></div><div class="e-words"><div class="nm" data-f="names"></div><div class="dt" data-f="dots"></div></div></div>
 </div>
 
@@ -528,9 +531,19 @@ function prog(label){for(var i=0;i<KW.length;i++)if(KW[i][0].test(label))return{
 function svgI(k){return'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>'}
 
 /* ---------- render ---------- */
-function ini(){if(D.mono)return D.mono;var a=String(nm("groom")||"").trim().charAt(0),b=String(nm("bride")||"").trim().charAt(0);
-  if(!a||!b)return"";return lang==="en"?a.toUpperCase()+"&"+b.toUpperCase():a+" و "+b}
-function render(){
+function ini(){
+ var pair=Array.from(String(D.mono||"").trim().replace(/\s+و\s+/g,"").replace(/[^\p{L}]/gu,""));
+ if(pair.length!==2)pair=["groom","bride"].map(function(k){return Array.from(String(nm(k)||"").trim())[0]||""});
+ return pair.join("").toUpperCase();
+}
+function drawLetters(){
+ var letters=Array.from(ini());
+ document.querySelectorAll("#smEnv .vInitials").forEach(function(box){
+ box.classList.toggle("arabic",/[\u0600-\u06ff]/.test(letters.join("")));
+ box.replaceChildren(...letters.slice(0,2).map(function(ch){var e=document.createElement("i");e.textContent=ch;return e}));
+ });
+}
+function render(){drawLetters();
   var h=document.documentElement;h.lang=lang;h.dir=lang==="en"?"ltr":"rtl";$("lg").textContent=lang==="en"?"ع":"EN";$("lg").setAttribute("aria-label",lang==="en"?"العربية":"English");
   document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.getAttribute("data-t"))});
   var d=dt(),en=lang==="en",loc=en?"en-GB":"ar-EG",N=function(n){return en?String(n):arN(n)};
