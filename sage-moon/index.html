@@ -257,7 +257,15 @@ main section{position:relative;min-height:100svh;background:#f4efe2 center top/c
 #closing{background-image:url(img/sm-close.webp);background-position:center bottom;justify-content:flex-start;padding:13svh 11vw 52svh!important}
 #count{background-image:url(img/sm-stars.webp);padding-top:30svh!important}
 #welcome .names,#smPhoto .nm{font-family:var(--scr);color:var(--ink)}
-#welcome [data-t=story],#welcome .orn+.para,#welcome .wdate{display:none}
+#welcome [data-t=story],#welcome .orn+.para{display:none}
+#welcome .fam{display:none}#welcome .wdate{display:block;margin-top:8px;letter-spacing:.16em;font-size:15px}
+#smFam{background-image:url(img/sm-fam.webp);padding:10svh 14vw!important;text-align:center}
+#smFam .k{font:500 15px/1.4 var(--en);letter-spacing:.2em;text-transform:uppercase;color:var(--sage)}
+#smFam .nm{font:400 min(15vw,66px)/1.15 var(--scr);color:var(--ink);margin:22px 0 10px;white-space:pre-line}
+#smFam .iv{font:400 19px/1.6 var(--en);color:var(--ink);white-space:pre-line;margin-top:10px}
+html[lang=ar] #smFam .k{font:500 17px/1.6 var(--ar);letter-spacing:0}
+html[lang=ar] #smFam .nm{font:400 min(12vw,52px)/1.6 var(--ruq)}
+html[lang=ar] #smFam .iv{font:400 18px/1.9 var(--ar)}
 #welcome .fam{font-size:15px;margin-bottom:6px}#welcome .welcome-p{font-size:15px;line-height:1.6}
 #welcome .names{font-size:min(12vw,54px)!important;margin:10px 0 0}
 html[lang=ar] #welcome .fam,html[lang=ar] #welcome .welcome-p{font-size:15.5px}
@@ -299,6 +307,9 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
     <svg class="orn rv d3" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width=".9"><path d="M8 7h40M72 7h40"/><path d="M60 2c3 3 3 7 0 10-3-3-3-7 0-10zM50 7c4-3 7-3 10 0-3 3-6 3-10 0zm20 0c-4-3-7-3-10 0 3 3 6 3 10 0z" fill="currentColor" fill-opacity=".25"/></svg>
     <div class="wdate rv d3" data-f="longDate"></div>
   </section>
+
+  <!-- 2a · Together with their families -->
+  <section id="smFam"><div class="k rv" data-t="tgFam"></div><div class="nm rv d1" data-f="names"></div><svg class="orn rv d2" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width=".9"><path d="M8 7h40M72 7h40"/><path d="M60 2c3 3 3 7 0 10-3-3-3-7 0-10zM50 7c4-3 7-3 10 0-3 3-6 3-10 0zm20 0c-4-3-7-3-10 0 3 3 6 3 10 0z" fill="currentColor" fill-opacity=".25"/></svg><div class="iv rv d2" data-t="tgInv"></div></section>
 
   <!-- 2b · The couple -->
   <section id="smPhoto"><div class="ph" id="smPh"></div><img class="ov" src="img/sm-photo-over.webp" alt=""><div class="lbl"><div class="nm" data-f="names"></div><div class="dt" data-f="dots"></div></div></section>
@@ -420,7 +431,7 @@ var AD="٠١٢٣٤٥٦٧٨٩",arN=function(s){return String(s).replace(/\d/g,fun
 var lang=(function(){var q=location.search.match(/[?&]lang=(ar|en)/);return q?q[1]:(D.lang==="ar"?"ar":"en")})();
 
 var T={
-en:{gateLine:"With all our love,\nwe invite you to celebrate with us",tap:"Tap the seal to open",fam:"Together with their families",
+en:{tgFam:"Together with their families",tgInv:"invite you to celebrate\ntheir wedding day",gateLine:"With all our love,\nwe invite you to celebrate with us",tap:"Tap the seal to open",fam:"Together with their families",
   intro:"With grateful hearts and God's blessing,\nwe joyfully invite you to celebrate\nthe beginning of our forever",getting:"are getting married",
   story:"A new chapter of our story begins,\nand it would mean the world to us\nto have you there as it does.",saveDate:"Save the date",at:"At ",
   countTitle:"Counting down to our day",days:"Days",hours:"Hours",mins:"Minutes",secs:"Seconds",today:"Today is the day",addCal:"Add to calendar",
@@ -432,7 +443,7 @@ en:{gateLine:"With all our love,\nwe invite you to celebrate with us",tap:"Tap t
   errNet:"We couldn't save your reply. Please check your connection and try again.",okYes:"See you there!",okNo:"You'll be missed",okSub:"Thank you for letting us know. You can edit your reply any time.",
   waToo:"Also send on WhatsApp",edit:"Edit reply",demoNote:"This is a sample invitation, so replies aren't saved. On a real invitation your reply reaches the couple.",
   prevNote:"This is a preview, so replies aren't saved.",toWa:"Taking you to WhatsApp to send your reply…",thanks:"Thank you for your reply — all our love to you"},
-ar:{gateLine:"بكل الحب،\nندعوكم لمشاركتنا فرحتنا",tap:"المسوا الختم لفتح الدعوة",fam:"بمباركة الأهل والأحباب",
+ar:{tgFam:"مع أهاليهم",tgInv:"يتشرفون بدعوتكم\nلمشاركتهم فرحة زفافهما",gateLine:"بكل الحب،\nندعوكم لمشاركتنا فرحتنا",tap:"المسوا الختم لفتح الدعوة",fam:"بمباركة الأهل والأحباب",
   intro:"بقلوب ممتنة وببركة من الله،\nيسعدنا دعوتكم لتشاركونا\nبداية حكايتنا الأجمل",getting:"يحتفلان بزفافهما",
   story:"تبدأ حكايتنا فصلًا جديدًا،\nولا تكتمل فرحتنا إلا بوجودكم معنا.",saveDate:"احفظوا الموعد",at:"الساعة ",
   countTitle:"باقي على يومنا",days:"يوم",hours:"ساعة",mins:"دقيقة",secs:"ثانية",today:"النهارده الفرح",addCal:"أضف للتقويم",
