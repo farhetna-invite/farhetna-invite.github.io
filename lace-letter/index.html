@@ -63,7 +63,7 @@ main{overflow:hidden;isolation:isolate;background-image:var(--paper);perspective
 #animation{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
 #animation>div{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}
 .envelope-base{background-image:url(pocket.webp)}
-.letter{background-image:url(open.webp);transform:translateY(65%) scale(.94);box-shadow:0 4px 23px #59372d55}
+.letter{background-image:url(couture.webp);transform:translateY(65%) scale(.94);box-shadow:0 4px 23px #59372d55}
 .pocket{background-image:url(pocket.webp);clip-path:polygon(0 64%,50% 43.2%,100% 64%,100% 100%,0 100%);z-index:2}
 .flap{background-image:url(closed.webp);clip-path:polygon(0 0,100% 0,100% 19%,64% 43%,62% 51%,59% 53%,41% 53%,38% 50%,36% 43%,0 19%);transform-origin:50% 0;z-index:3}
 #animation.opening .flap{animation:lift 1.1s cubic-bezier(.55,.05,.3,1) both}
@@ -87,7 +87,18 @@ main{overflow:hidden;isolation:isolate;background-image:var(--paper);perspective
 .pill{background:#fff8ef65}.event{border-color:#a77b7655}
 @media(max-width:600px){main{width:100vw;height:100dvh;max-height:none}}
 @media(prefers-reduced-motion:reduce){#animation.opening{opacity:0}}
-.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:2cqw;width:100%;max-height:48cqh;overflow:auto;padding:1cqw}.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid #fff9ee;box-shadow:0 2px 7px #6e464433}.photos img:only-child{grid-column:span 2;max-width:78%;justify-self:center}</style>
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:2cqw;width:100%;max-height:48cqh;overflow:auto;padding:1cqw}.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid #fff9ee;box-shadow:0 2px 7px #6e464433}.photos img:only-child{grid-column:span 2;max-width:78%;justify-self:center}/* The first letter is a couture stationery card, with a single seal on the envelope only. */
+main.couture{background-image:url(couture.webp)}
+#story section:first-child.show{padding:18cqh 31% 18cqh 16%;font-size:4.7cqw}
+#story section:first-child h1{font-size:11.8cqw;line-height:1.12}
+html[lang=ar] #story section:first-child h1{font-size:min(9.7cqw,6.6cqh)!important}
+#story section:first-child .monogram{font-size:4cqw;margin-bottom:1.5cqh}
+#story section:first-child small{font-size:2.85cqw}
+html[lang=ar] #story section:first-child small{font-size:3.8cqw}
+#story section:first-child .date{font-size:3.5cqw}
+main.couture #cue{left:27%;bottom:11%}
+#back{display:none!important}
+</style>
 <body>
 <button type="button" id="lg" title="اللغة / Language">ع</button>
 <main>
@@ -111,9 +122,9 @@ main{overflow:hidden;isolation:isolate;background-image:var(--paper);perspective
 </main><a id="customize" href="customize.html" style="position:fixed;bottom:15px;right:15px;z-index:60;background:#fff9f0dd;color:#67434b;padding:7px 14px;border-radius:24px;text-decoration:none;font:14px Amiri,serif">خصّصي دعوتك</a><a href="../#designs" id="back">‹ التصاميم</a>
 <audio id="song" preload="auto" src="../blush-promise/promise.mp3" loop></audio>
 <button id="music" aria-label="Music" hidden>♫</button>
-<script src="../inv-data.js?v=laceletter1"></script><script>
+<script src="../inv-data.js?v=laceletter2"></script><script>
 const $=id=>document.getElementById(id),song=$('song'),story=$('story'),scenes=[...story.children];
-const art=new Image();art.src='open.webp';const pocketArt=new Image();pocketArt.src='pocket.webp';
+const art=new Image();art.src='open.webp';const letterArt=new Image();letterArt.src='couture.webp';const pocketArt=new Image();pocketArt.src='pocket.webp';
 const raw=window.__fhRaw, data=raw&&window.farhetnaData('smn'), live=window.farhetnaMode==='live';
 const allPages=scenes.slice();
 let arabic=(new URLSearchParams(location.search).get('lang')||raw?.__fl||raw?.invLang||(data&&!raw.groomEn?'ar':'en'))==='ar';
@@ -181,7 +192,7 @@ if($('cal')&&!isNaN(date)){
 let started=false,opened=false;
 function reveal(){if(opened||!started)return;opened=true;story.inert=false;document.body.classList.add('started');$('cue').hidden=false;showPage(0)}
 function play(){song.play().catch(()=>{$('music').textContent='♪̸'})}
-const cover=$('cover'),gate=$('gate'),card=document.querySelector('main');
+const cover=$('cover'),gate=$('gate'),card=document.querySelector('main');card.classList.add('couture');
 const anim=$('animation');let motionTimer;
 function openLetter(){if(started)return;started=true;gate.disabled=true;if(!muted){$('music').hidden=false;play()}cover.classList.add('off');anim.classList.add('opening');motionTimer=setTimeout(()=>{anim.hidden=true;reveal()},matchMedia('(prefers-reduced-motion: reduce)').matches?50:2780)}
 gate.onclick=openLetter;
@@ -189,7 +200,7 @@ $('music').onclick=()=>song.paused?play():song.pause();
 song.onplaying=()=>$('music').textContent='♫';song.onpause=()=>$('music').textContent='♪̸';
 let page=0,until=0,origin=null;
 function showPage(n){
- page=n;
+ page=n;card.classList.toggle('couture',scenes[n]===allPages[0]);
  scenes.forEach((el,i)=>{el.inert=i!==n;el.classList.toggle('show',i===n);el.setAttribute('aria-hidden',String(i!==n))});
  $('cue').hidden=n===scenes.length-1;$('prev').hidden=n===0;
 }
@@ -266,7 +277,7 @@ function translateBP(){
  set(5,'#yes','With joy','سأحضر بكل حب');set(5,'#no','Regrets','أعتذر عن الحضور');
  set(5,'small:last-child','Preview · Replies are not sent','معاينة · الردود لا تُرسل');
  if($('reply')?.dataset.status)showReply($('reply').dataset.status);
- el(6,'small').textContent=[g[0],b[0]].filter(Boolean).join(tr(' & ',' و '));
+ el(6,'small').textContent=[g[0],b[0]].filter(Boolean).join(' · ');
  set(6,'h2','And so, our forever begins…','وهنا تبدأ حكايتنا…');
  el(6,'.ar').textContent=value('closing','Your presence makes our joy complete.','بوجودكم تكتمل فرحتنا');
  set(6,'button','Close the invitation','إغلاق الدعوة');
