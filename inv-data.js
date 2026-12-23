@@ -156,7 +156,7 @@ window.farhetnaData=function(key){
     var yh=(o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:"";
     return{groom:o.groom||"",bride:o.bride||"",groomEn:o.groomEn||"",brideEn:o.brideEn||"",date:o.date||"",time:base.time,venue:o.venue||"",addr:o.addr||"",map:o.map||"",
       wa:base.wa,intro:o.intro||"",program:prog,hero:yh,album:album,music:mu||"",slug:String(o._slug||"").toLowerCase(),lang:"ar"};}
-  if(key==="sgp"||key==="rvl"){
+  if(key==="mbx"||key==="sgp"||key==="rvl"){
     return{groom:o.groom||"",bride:o.bride||"",groomEn:o.groomEn||"",brideEn:o.brideEn||"",mono:o.mono||"",date:o.date||"",time:base.time,
       venue:o.venue||"",venueEn:o.venueEn||"",addr:o.addr||"",map:o.map||"",wa:base.wa,intro:o.intro||"",program:prog,
       dress:(o.dress||[]).filter(function(c){return/^#[0-9a-f]{3,8}$/i.test(c)}),dressNote:o.dressNote||"",dressEn:o.dressEn||"",
@@ -329,7 +329,7 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
   var edit=mode==="preview"&&inFrame,sw=(raw.hide||[]).filter(function(k){return k==="cd"||k==="map"||k==="rsvp"});var AF=["intro","story","poem","dressNote","gift","notes","closing"],fl={};/* studio details get a section of their own only in invites saved from the new studio (edv), or in its preview: older invites stay exactly as they were */if(raw.edv>=1||edit)AF.forEach(function(k){if(typeof raw[k]==="string"&&raw[k].trim())fl[k]=raw[k]});/* always on for guests: the AR / EN switch, the switches above and the hidden parts */
   var look=raw.look&&typeof raw.look==="object"?raw.look:{t:{},s:{}};
   /* the studio switches (countdown / map / RSVP) and the couple's names, used by the shared hiding in live-edit.js */
-  try{Object.defineProperty(look,"__hide",{value:sw,enumerable:false,writable:true});Object.defineProperty(look,"__fields",{value:fl,enumerable:false,writable:true});var NATIVE=["rlc","bbl","pls","bgd","yqt","pgt","swp","ghv","rvl","sgp","sgm","ilt","tsn","gdc","sga","bsw","xqbh1yg"],tpl=raw.tpl||"",nat=NATIVE.indexOf(tpl)>-1||/^x[a-z0-9]{6}$/.test(tpl);
+  try{Object.defineProperty(look,"__hide",{value:sw,enumerable:false,writable:true});Object.defineProperty(look,"__fields",{value:fl,enumerable:false,writable:true});var NATIVE=["rlc","bbl","pls","bgd","yqt","pgt","swp","ghv","rvl","mbx","sgp","sgm","ilt","tsn","gdc","sga","bsw","xqbh1yg"],tpl=raw.tpl||"",nat=NATIVE.indexOf(tpl)>-1||/^x[a-z0-9]{6}$/.test(tpl);
   var lg=raw.__fl||(raw.invLang==="en"?"en":(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"&&nat?"en":"ar"));if(!raw.__fl){try{var ss=sessionStorage.getItem("fl_lang");if(ss&&!nat)lg=ss}catch(e){}}
   var nm={};if(raw.groom&&raw.groomEn&&raw.groom!==raw.groomEn)nm[raw.groom.trim()]=raw.groomEn.trim();if(raw.bride&&raw.brideEn&&raw.bride!==raw.brideEn)nm[raw.bride.trim()]=raw.brideEn.trim();if(raw.venue&&raw.venueEn)nm[raw.venue.trim()]=raw.venueEn.trim();
   Object.defineProperty(look,"__lang",{value:lg,enumerable:false,writable:true});Object.defineProperty(look,"__native",{value:nat,enumerable:false,writable:true});Object.defineProperty(look,"__toggle",{value:!edit,enumerable:false,writable:true});Object.defineProperty(look,"__namemap",{value:nm,enumerable:false,writable:true});
