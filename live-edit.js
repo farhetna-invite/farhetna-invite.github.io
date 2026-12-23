@@ -611,19 +611,30 @@ function editor(root,look,opts){
   /* «💾 حفظ التعديلات» at the end of the invitation, in the preview only (guests never get the editor) */
   var svB=null,svOk=false;
   if(opts.onSave){svB=doc.createElement("div");svB.id="flSaveEnd";svB.className="fl-ui";
-    svB.style.cssText="display:none;position:relative;z-index:2147483000;padding:22px 16px calc(110px + env(safe-area-inset-bottom));text-align:center;clear:both";
+    svB.style.cssText="display:none;position:relative;z-index:2147483000;padding:26px 16px calc(200px + env(safe-area-inset-bottom));text-align:center;clear:both;scroll-snap-align:end;scroll-snap-stop:normal";
     svB.innerHTML='<button type="button" style="all:unset;box-sizing:border-box;display:block;width:100%;max-width:420px;margin:0 auto;padding:16px 18px;border-radius:999px;background:#6d1f2f;color:#fff;font:700 17px/1.2 Tajawal,system-ui,sans-serif;text-align:center;box-shadow:0 10px 24px -10px rgba(80,20,30,.6);cursor:pointer">💾 حفظ التعديلات</button><div style="margin-top:8px;font:500 13px/1.5 Tajawal,system-ui,sans-serif;color:#6b4a50;background:rgba(255,255,255,.8);display:inline-block;padding:4px 10px;border-radius:10px">بيتحفظ على نفس لينك الضيوف</div>';
     var sbtn=svB.querySelector("button"),snote=svB.querySelector("div");
     var host=(root===doc.body||root===doc.documentElement)?doc.body:root;
-    function keepLast(){if(svOk&&host.lastElementChild!==svB)host.appendChild(svB)}
+    /* after the design's last part, inside whatever scrolls (Royal Lace scrolls a box, not the page) */
+    function keepLast(){if(!svOk)return;var secs=[];try{secs=pageSecs(root).filter(function(x){return !ui(x)&&!x.hasAttribute("data-fl-add")||x.hasAttribute("data-fl-add")})}catch(e){}
+      var last=secs[secs.length-1],par=last&&last.parentElement;
+      if(!svB.__fx){if(par&&par!==doc.documentElement){if(par.lastElementChild!==svB)par.appendChild(svB)}else if(host.lastElementChild!==svB)host.appendChild(svB)}
+      /* designs that slide or stack their pages (Burgundy Bloom, Pearl Silk, the classic studio…) have no "end" to scroll to: the button then floats at the bottom of the screen */
+      var fixed=false,win3=doc.defaultView||window;for(var q=(par&&par!==doc.documentElement)?par:host;q&&q!==doc.body&&q!==doc.documentElement;q=q.parentElement){var cs=win3.getComputedStyle(q);if(/absolute|fixed|sticky/.test(cs.position)||/hidden|clip/.test(cs.overflowY+cs.overflowX)&&q.scrollHeight<=q.clientHeight+2||cs.transform!=="none"||(q.style&&q.style.display==="none")){fixed=true;break}}
+      if(!fixed){try{var hs0=win3.getComputedStyle(doc.body).overflowY,he0=win3.getComputedStyle(doc.documentElement).overflowY;if(/hidden|clip/.test(hs0)&&/hidden|clip/.test(he0))fixed=true}catch(e){}}
+      if(root.id==="invite")fixed=true;
+      if(fixed!==svB.__fx){svB.__fx=fixed;if(fixed){doc.body.appendChild(svB);svB.style.position="fixed";svB.style.left="auto";svB.style.right="12px";svB.style.bottom="calc(16px + env(safe-area-inset-bottom))";svB.style.padding="0";svB.style.width="auto";
+          sbtn.style.width="auto";sbtn.style.padding="13px 18px";sbtn.style.fontSize="15px";snote.style.display="none"}
+        else{svB.style.position="relative";svB.style.right="";svB.style.bottom="";svB.style.left="";svB.style.padding="26px 16px calc(200px + env(safe-area-inset-bottom))";sbtn.style.width="100%";sbtn.style.padding="16px 18px";sbtn.style.fontSize="17px";snote.style.display="inline-block"}}
+      if(svB.__fx&&svB.parentElement!==doc.body)doc.body.appendChild(svB)}
     svB.addEventListener("click",function(e){e.stopPropagation()},true);
     sbtn.onclick=function(e){e.stopPropagation();e.preventDefault();if(sbtn.disabled)return;close();closePic();sbtn.disabled=true;sbtn.textContent="⏳ بنحفظ تعديلاتك…";
       Promise.resolve().then(function(){return opts.onSave()}).then(function(r){r=r||{};
         if(r.ok){sbtn.textContent="✓ تم حفظ تعديلاتك بنجاح 🤍";snote.textContent="الضيوف هيشوفوا التعديلات على نفس اللينك"}
         else{sbtn.textContent="💾 حفظ التعديلات";snote.textContent=r.msg||"ماتحفظش، اتأكدي من النت وجربي تاني"}
-      },function(){sbtn.textContent="💾 حفظ التعديلات";snote.textContent="ماتحفظش، اتأكدي من النت وجربي تاني"}).then(function(){sbtn.disabled=false;setTimeout(function(){if(!sbtn.disabled)sbtn.textContent="💾 حفظ التعديلات"},4000)})};
+      },function(){sbtn.textContent="💾 حفظ التعديلات";snote.textContent="ماتحفظش، اتأكدي من النت وجربي تاني"}).then(function(){sbtn.disabled=false})};
     Promise.resolve().then(function(){return opts.canSave?opts.canSave():true}).then(function(v){svOk=!!v;svB.style.display=svOk?"block":"none";keepLast()},function(){});
-    try{new MutationObserver(function(){keepLast()}).observe(host,{childList:true})}catch(e){}}
+    try{new MutationObserver(function(){keepLast()}).observe(host,{childList:true,subtree:false})}catch(e){}[600,2000,5000].forEach(function(ms){setTimeout(keepLast,ms)})}
   if(opts.hidden)btn.style.display="none";
   return{button:btn,show:function(v){btn.style.display=v?"":"none";if(svB)svB.style.display=v&&svOk?"block":"none";if(!v)setOn(false)},off:function(){setOn(false)}};
 }

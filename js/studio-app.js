@@ -1241,7 +1241,7 @@ async function saveEditsNow(){
     try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
     window.__fhDirty=false;try{toast("تم حفظ تعديلاتك بنجاح 🤍")}catch(e){}
     return{ok:true}
-  }catch(e){try{toast("⚠️ التعديلات ماتحفظتش، اتأكدي من النت وجربي تاني")}catch(_){}return{ok:false,msg:"ماتحفظش، اتأكدي من النت وجربي تاني"}}}
+  }catch(e){try{console.warn("FHSAVE "+((e&&(e.message||e.code))||e))}catch(_){}try{toast("⚠️ التعديلات ماتحفظتش، اتأكدي من النت وجربي تاني")}catch(_){}return{ok:false,msg:"ماتحفظش، اتأكدي من النت وجربي تاني"}}}
 window.farhetnaSaveEdits=saveEditsNow;
 /* leaving with edits that are only in the preview */
 addEventListener("beforeunload",e=>{if(window.__fhDirty&&edit.code){e.preventDefault();e.returnValue="";return ""}});
