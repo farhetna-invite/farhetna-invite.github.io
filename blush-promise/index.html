@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Omar & Laila · Blush Promise</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Amiri&display=swap">
+<style>
+*{box-sizing:border-box}html,body{overflow:hidden;overscroll-behavior:none}body{margin:0;background:#85866e;color:var(--ink);--ink:#474d33;--gold:#90603e;--paper:url(open.webp);--wall:url(closed.webp);font:500 19px 'Cormorant Garamond',Georgia,serif}
+body:before{position:fixed;inset:-24px;content:"";background:var(--wall) center/cover;filter:blur(19px) brightness(.82)}
+body.started:before{background-image:var(--paper)}
+main{position:fixed;inset:0;margin:auto;width:min(100vw,56.264svh);height:min(177.735vw,100svh);background:var(--wall) center/100% 100%;container-type:size;box-shadow:0 8px 48px #29221647}
+video,#gate,#story{position:absolute;inset:0;width:100%;height:100%;border:none}
+video{object-fit:fill;display:block}
+button,a,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:0;background:none}#gate{z-index:3;padding:0;background:transparent}
+#gate span{position:absolute;left:0;right:0;top:65%;font-size:4.8cqw;letter-spacing:.04em;font-style:italic;text-shadow:0 0 6px #fffa}
+#gate span:after{display:block;content:'✧';font-size:6cqw;margin-top:1cqh;animation:breathe 1.8s infinite alternate}
+@keyframes breathe{to{opacity:.35;}}
+#story{overflow:clip;touch-action:pan-x pinch-zoom;opacity:0;pointer-events:none;z-index:2}
+#story::-webkit-scrollbar{display:none}
+.started #story{opacity:1;pointer-events:auto}
+section{position:absolute;inset:0;height:100%;pointer-events:none;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0 11%;text-align:center;opacity:0;transition:opacity .23s ease-out;font-size:5.2cqw;line-height:1.26}
+.started section.show{opacity:1;pointer-events:auto;transition:opacity .36s ease-in .21s}
+h1,h2,p{margin:0}h1,h2{font:400 14cqw/1.15 'Great Vibes','Apple Chancery',cursive;margin:2.2cqh 0}h2{font-size:11.5cqw}
+h1 i{display:block;font:italic 7cqw/1 'Cormorant Garamond',Georgia;color:var(--gold);margin:-.3cqh 0}
+small,.date{font:600 3.15cqw/1.6 'Cormorant Garamond',Georgia;letter-spacing:.18em;text-transform:uppercase}
+.date{font-size:4cqw;letter-spacing:.15em}
+.divider{color:var(--gold);margin:1.6cqh 0;font-size:5cqw}
+.ar{font:400 5.2cqw/1.8 Amiri,serif;direction:rtl}
+#cue{position:absolute;bottom:12%;left:35%;width:30%;z-index:4;font-size:6cqw;animation:breathe 1.3s infinite alternate}
+#music{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top));border:1px solid #fffa;background:#fff9efce;border-radius:50%;width:42px;height:42px;font-size:22px;z-index:6}
+.pill{display:inline-block;border:1px solid currentColor;border-radius:50px;padding:1.1cqh 5cqw;text-decoration:none;font-size:4.4cqw;margin:1.5cqh 0}
+.cal{width:94%;display:grid;grid-template-columns:repeat(7,1fr);font-size:4.3cqw;line-height:1.85}
+.cal b{border:1px solid var(--gold);border-radius:50%;color:var(--gold)}
+#count{font-variant-numeric:tabular-nums;font-size:6cqw;letter-spacing:.035em}
+.event{display:flex;justify-content:space-between;width:88%;padding:1.1cqh 0;border-bottom:1px solid #9276504d;font-size:4.7cqw}
+.flowers{display:flex;gap:4cqw;margin:3cqh 0}.flowers span{background:var(--c);width:10cqw;aspect-ratio:1;border-radius:45% 55%;box-shadow:0 0 0 2px #ffffff90,0 0 0 3px #85684160;display:grid;place-items:center;color:white;font-size:6cqw}
+input{width:78%;text-align:center;background:transparent;border:0;border-bottom:1px solid currentColor;color:inherit;padding:8px;font:inherit;font-size:max(16px,5cqw)}
+#reply{font-style:italic;font-size:4.4cqw;min-height:3em}
+svg{width:19cqw;stroke:var(--gold);fill:none;stroke-width:1.7;margin:0 0 1.5cqh}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main.ready{background-image:var(--paper)}
+#cover{position:absolute;inset:0;z-index:2;background:var(--wall) center/100% 100% no-repeat;pointer-events:none;transition:opacity .12s linear}
+#cover.off{opacity:0}
+#gate{transition:opacity .2s}
+#gate:disabled{opacity:0;pointer-events:none}
+body:before{background-color:#85866e}
+body.started:before{background-image:var(--wall)}
+#back{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;background:#fffbf0c9;border-radius:25px;font:14px Amiri,serif;text-decoration:none;padding:5px 12px;z-index:6}
+</style>
+<body>
+<main>
+<video id="film" playsinline muted preload="auto" poster="closed.webp" src="silk.mp4"></video>
+<div id="cover"></div><button id="gate"><span>Touch the seal to open</span></button>
+<div id="story" inert>
+<section>
+<svg viewBox="0 0 100 64"><circle cx="39" cy="37" r="21"/><circle cx="62" cy="37" r="21"/><path d="M51 8l5-6h12l5 6-11 9zM51 8h22M57 2l5 15 5-15"/></svg>
+<small>We're getting engaged</small>
+<h1>Omar<i>&amp;</i>Laila</h1>
+<p><em>Two hearts, one beautiful beginning.</em></p><div class="divider">✧</div>
+<div class="date">16 · 04 · 2027</div></section>
+<section><small>With love</small><h2>Our Promise</h2><p class="ar">في يومٍ نُلبس فيه الوعدَ خاتمًا،<br>يسعدنا أن تكونوا معنا<br>لنحتفل بخطوبتنا، ونكتب معًا<br>أولى صفحات حكايتنا.</p><div class="divider">❧</div><p><em>With our families, we invite you<br>to celebrate our engagement.</em></p></section>
+<section><small>Save the date</small><h2>April 2027</h2><div class="cal" id="cal"></div><div class="divider">✧</div><div id="count"></div><small>Days · Hours · Min · Sec</small></section>
+<section><small>Friday · 16 April</small><h2>The Venue</h2><p>Dusit Thani LakeView</p><p><em>New Cairo, Egypt</em></p><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dusit+Thani+LakeView+Cairo">View location ↗</a><div class="event">Welcome <i>7:00 PM</i></div><div class="event">Ring ceremony <i>7:30 PM</i></div><div class="event">Dinner <i>9:00 PM</i></div></section>
+<section><small>Dress code</small><h2>Garden Elegance</h2><p><em>A little inspiration for the evening</em></p><div class="flowers" id="flowers"></div><p id="palette"></p><div class="divider">❧</div><p class="ar">يسعدنا حضوركم بألوان هادئة<br>مستوحاة من زهور الربيع</p></section>
+<section><small>Kindly respond by April 9</small><h2>Will you join us?</h2><input id="guest" placeholder="Your name" aria-label="Guest name" maxlength="70"><div><button class="pill" id="yes">With joy</button> <button class="pill" id="no">Regrets</button></div><p id="reply" aria-live="polite"></p><small>Preview · Replies are not sent</small></section>
+<section><small>O &amp; L</small><h2>And so, our<br>forever begins…</h2><p class="ar">بوجودكم تكتمل فرحتنا</p><div class="divider">❧</div><button class="pill" id="replay">Close the invitation</button></section>
+</div>
+<button hidden id="prev" aria-label="Previous section" style="position:absolute;left:38%;width:24%;top:7%;z-index:4;font-size:6cqw">⌃</button><button hidden id="cue" aria-label="Next section">⌄</button>
+</main><a href="../#designs" id="back">‹ التصاميم</a>
+<audio id="song" preload="auto" src="promise.mp3" loop></audio>
+<button id="music" aria-label="Music" hidden>♫</button>
+<script>
+const $=id=>document.getElementById(id),film=$('film'),song=$('song'),story=$('story'),scenes=[...story.children];
+const art=new Image();art.src='open.webp';
+const shades=['#9ba184','#d7aba2','#cfbd95','#955d5c'];
+$('flowers').innerHTML=shades.map(x=>'<span style="--c:'+x+'">✿</span>').join('');
+$('palette').textContent='Sage · Blush · Champagne · Rose';
+$('cal').innerHTML=[...'SMTWTFS','','','','',...Array.from({length:30},(_,i)=>i+1)].map(x=>x===16?'<b>16</b>':'<span>'+x+'</span>').join('');
+function tick(){let s=Math.max(0,Math.floor((Date.parse('2027-04-16T19:00:00+02:00')-Date.now())/1000));$('count').textContent=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(' : ')}
+tick();setInterval(tick,1000);
+let started=false,opened=false;
+function reveal(){if(opened||!started)return;opened=true;story.inert=false;document.body.classList.add('started');$('cue').hidden=false;showPage(0)}
+function play(){song.play().catch(()=>{$('music').textContent='♪̸'})}
+const cover=$('cover'),gate=$('gate'),card=document.querySelector('main');
+function handover(){if(started)cover.classList.add('off')}
+function still(){card.classList.add('ready');film.hidden=true;handover();reveal()}
+gate.onclick=()=>{
+ if(started)return;
+ started=true;gate.disabled=true;$('music').hidden=false;play();
+ if(film.requestVideoFrameCallback)film.requestVideoFrameCallback(handover);
+ film.play().catch(still)
+};
+film.ontimeupdate=()=>{if(film.currentTime>.03)handover();if(film.currentTime>=4.15)reveal()};
+film.onended=()=>{reveal();if(art.complete&&art.naturalWidth)still()};
+$('music').onclick=()=>song.paused?play():song.pause();
+song.onplaying=()=>$('music').textContent='♫';song.onpause=()=>$('music').textContent='♪̸';
+let page=0,until=0,origin=null;
+function showPage(n){
+ page=n;
+ scenes.forEach((el,i)=>{el.inert=i!==n;el.classList.toggle('show',i===n);el.setAttribute('aria-hidden',String(i!==n))});
+ $('cue').hidden=n===scenes.length-1;$('prev').hidden=n===0;
+}
+function move(step){
+ if(!opened||performance.now()<until||page+step<0||page+step>=scenes.length)return;
+ document.activeElement?.blur();until=performance.now()+585;showPage(page+step)
+}
+$('cue').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
+story.addEventListener('touchstart',e=>{origin=e.touches.length===1?e.touches[0]:null},{passive:true});
+story.addEventListener('touchcancel',()=>origin=null);
+story.addEventListener('touchend',e=>{
+ if(!origin)return;
+ const p=e.changedTouches[0],dy=origin.clientY-p.clientY,dx=origin.clientX-p.clientX;origin=null;
+ if(Math.abs(dy)>38&&Math.abs(dy)>Math.abs(dx))move(Math.sign(dy))
+},{passive:true});
+let wheelEnd=0;
+story.addEventListener('wheel',e=>{const now=performance.now(),last=wheelEnd;wheelEnd=now;if(now-last>175&&Math.abs(e.deltaY)>4)move(Math.sign(e.deltaY))},{passive:true});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowDown','PageDown'].includes(e.key))move(1);if(['ArrowUp','PageUp'].includes(e.key))move(-1)});
+$('yes').onclick=()=>$('reply').textContent='❧ We look forward to celebrating with you!';
+$('no').onclick=()=>$('reply').textContent='Thank you for letting us know. You’ll be missed.';
+$("replay").onclick=()=>{story.hidden=true;$("cue").hidden=true;film.poster="open.webp";film.hidden=false;film.ontimeupdate=null;film.onended=()=>{song.pause();location.replace(location.pathname+"?replay=1")};film.src="silk-end.mp4";film.play().catch(()=>location.reload())};
+</script></body></html>
