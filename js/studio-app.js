@@ -1615,7 +1615,9 @@ function draftSheet(res){const b=prepBox(`<b style="font-size:19px">💾 دعو�
   b.querySelector("#dClose").onclick=()=>b.remove();b.onclick=e=>{if(e.target===b)b.remove()};}
 async function saveDraftUi(){try{toast("⏳ بنحفظ دعوتك…");draftSheet(await saveDraft())}
   catch(e){const m=(e&&e.message)||"";toast(m==="tpl"?"اختاري تصميم الأول":m==="photo"?"الصور ماترفعتش، جربي تاني":m.includes("rate")?"استني شوية وجربي تاني":"ماتحفظتش 😕 جربي تاني");
-    try{window.farhetnaStat&&farhetnaStat("err",{i:"draft"})}catch(_){}}}
+    /* the reason goes with the report (a short code only), so the admin page shows why a save failed */
+    try{const c=(e&&e.code?String(e.code):"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,10);const why=m==="tpl"?"":m==="photo"?"photo":m==="offline"?"offline":/rate/i.test(m)?"rate":/fetch|network|load failed|timeout|aborted/i.test(m)?"net":/song|audio/i.test(m)?"song":/storage|bucket|object/i.test(m)?"storage":c?"db-"+c:"other";
+      if(why&&window.farhetnaStat)farhetnaStat("err",{i:"draft:"+why})}catch(_){}}}
 window.farhetnaSaveDraftUi=saveDraftUi;
 /* a quiet "save and continue later" line at the end of the design steps (not for guests, staff tools or payment links) */
 (function(){const h=location.hash;if(/[#&](s|i|e|k)=|[#&]prep\b/.test(h))return;

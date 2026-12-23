@@ -35,8 +35,26 @@ function music(o){if(!o.music||o.music==="design")return null;if(o.music==="none
   if(o.music==="custom")return o.songUrl||null;return"../music-"+o.music+".mp3"}
 var ENV={ilr:["ivory","sage","powder","blush"],bhy:["powder","sage","blush","ivory"]};
 
+/* the public demo of a design: an AR / EN switch too, so a visitor can see it in her language before ordering.
+   Pressing it opens the same design with sample details in that language (nothing is saved anywhere). */
+var NOSAMPLE={bdy:1,bdn:1,sbg:1,ssg:1,ssb:1,sbb:1};
+function demoLang(key){if(NOSAMPLE[key]||window.__fhDemoBtn)return;window.__fhDemoBtn=1;
+  function mk(){if(document.getElementById("flLang"))return;var t=document.body?document.body.innerText||"":"";var ar=(t.match(/[\u0600-\u06FF]/g)||[]).length,la=(t.match(/[A-Za-z]/g)||[]).length,toAr=la>ar;
+    var b=document.createElement("button");b.type="button";b.id="flLang";b.className="fl-ui";b.textContent=toAr?"ع":"EN";b.setAttribute("aria-label",toAr?"العربية":"English");
+    b.style.cssText="position:fixed;z-index:2147483500;top:calc(12px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,250,244,.9);color:#5a2a33;font:600 14px/1 Georgia,serif;box-shadow:0 4px 14px -6px rgba(0,0,0,.4);cursor:pointer";
+    /* a free corner: not over the design's own buttons */
+    try{var hit=[].some.call(document.querySelectorAll("button,a,[role=button]"),function(e){if(e===b)return false;var q=e.getBoundingClientRect();return q.width>3&&q.top<70&&q.right>innerWidth-70});if(hit){b.style.right="auto";b.style.left="12px"}}catch(e){}
+    b.onclick=function(e){e.preventDefault();e.stopPropagation();var lg=toAr?"ar":"en";
+      var d=new Date();d.setMonth(d.getMonth()+2);var ds=d.toISOString().slice(0,10);
+      var o={tpl:key,_demo:1,invLang:lg,groom:"يوسف",bride:"أميرة",groomEn:"Yusuf",brideEn:"Amira",kind:"حفل زفاف",date:ds,time:"19:00",venue:"قاعة روز جاردن",venueEn:"Rose Garden Hall",addr:"التجمع الخامس، القاهرة",music:"design"};
+      var j=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+      location.hash="d="+j+"&fl="+lg;location.reload()};
+    document.body.appendChild(b)}
+  if(document.readyState!=="loading")setTimeout(mk,800);else addEventListener("DOMContentLoaded",function(){setTimeout(mk,1200)})}
+/* designs that only ask for their data when a guest link has some (Ivory Calla, Royal Lace…) get the switch too */
+if(!raw&&!mode){try{var dk=(location.pathname.split("/").filter(Boolean)[0]||"");if(dk&&!/\.html$/.test(dk))addEventListener("DOMContentLoaded",function(){setTimeout(function(){demoLang(window.__fhKey||dk)},1500)})}catch(e){}}
 window.farhetnaData=function(key){
-  if(!raw)return null;var o=raw;
+  if(!raw){window.__fhKey=key;try{if(!window.farhetnaMode)demoLang(key)}catch(e){}return null}var o=raw;
   var hasEn=!!(o.groomEn&&o.brideEn),prog=parseProgram(o.program);
   var album=(o.photos&&o.photos.album||[]).filter(function(u){return u&&/^(https?:|data:|blob:)/.test(u)});
   var base={groom:o.groom||"",bride:o.bride||"",date:o.date||"",time:o.time||"19:00",venue:o.venue||"",addr:o.addr||"",
@@ -209,7 +227,7 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
 })();
 /* back-to-designs button: only on the public demo (not on a guest's real invitation, not inside the studio preview) */
 (function(){
-  if(mode!==null)return;
+  if(mode!==null&&!(raw&&raw._demo))return;
   try{if(window.top!==window)return}catch(e){return}
   /* public demo only: load the site's pixel + ad-source script (never on a guest's real invitation) */
   if(!document.querySelector('script[src$="fa.js"]')){var fs=document.createElement("script");fs.src="../fa.js";fs.defer=true;document.head.appendChild(fs);}
@@ -350,6 +368,6 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
       L.editor(document.body,look,{fields:fields,upload:upload,onSave:function(){return ask("save")},canSave:function(){return ask("can").then(function(r){return !!r.can})},onMode:function(v){try{parent.postMessage({fl:2,on:v},location.origin)}catch(e){}},onChange:function(l,ch){
         try{raw.look=l;if(ch)raw[ch.field]=ch.value;sessionStorage.setItem("farhetna_preview",JSON.stringify(raw))}catch(e){}
         try{parent.postMessage({fl:1,look:l,change:ch},location.origin)}catch(e){}}})}}
-  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=ed7";sc.onload=go;document.head.appendChild(sc)}
+  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=ed9";sc.onload=go;document.head.appendChild(sc)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 })();
