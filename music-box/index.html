@@ -287,6 +287,22 @@ section{padding:50px 28px;background:radial-gradient(ellipse at top,#fffaf0,tran
 @keyframes riseNote{to{transform:translateY(-22px);opacity:0}}
 #epilogue{text-align:center;line-height:1.6;color:#785027;font:italic 1.24rem/1.6 Georgia,serif;animation:lightUp 1.5s;white-space:pre-line}
 @media(prefers-reduced-motion:reduce){.cover,.door,.gear{display:none}.in .lit,#dots .dot,#epilogue,#done.on #dBig.note:before{animation:none!important}}
+</style><style>
+#flLang{display:none!important}
+#mu{left:auto;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:101}
+#lg{top:calc(12px + env(safe-area-inset-top))}
+#demoFlag{top:calc(12px + env(safe-area-inset-top))}
+#gate{background:#b98568 url(f44d.webp) center/cover no-repeat;isolation:isolate}
+#gate::before{content:"";position:absolute;inset:0;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);z-index:-1}
+#mbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:auto;width:min(100%,56.28dvh)}
+.silkEdge{display:none;position:absolute;left:0;width:100%;pointer-events:none}
+@media(max-aspect-ratio:941/1672){
+ #gate::before{display:none}
+ #mbox{width:100%;max-height:none}
+ .silkEdge{display:block}
+ #silkTop{top:0;height:calc(50% - 78.32vw + 1px)}
+ #silkBottom{bottom:0;height:calc(50% - 83.74vw + 1px)}
+}
 </style></head>
 <body class="locked">
 <div class="bg" aria-hidden="true"></div>
@@ -298,7 +314,7 @@ section{padding:50px 28px;background:radial-gradient(ellipse at top,#fffaf0,tran
 
 <!-- 1 · Envelope -->
 <div id="gate" role="button" tabindex="0" aria-label="Open the invitation">
-    <canvas id="mbox" width="941" height="1672"></canvas></div>
+    <canvas id="mbox" width="941" height="1672"></canvas><canvas class="silkEdge" aria-hidden="true" id="silkTop" width="941" height="99"></canvas><canvas class="silkEdge" aria-hidden="true" id="silkBottom" width="941" height="48"></canvas></div>
 <main id="main" aria-hidden="true">
   <!-- 2 · Welcome -->
   <section id="welcome"><div class="velvet"><canvas aria-hidden="true" id="portrait" width="941" height="1110"></canvas>
@@ -637,6 +653,7 @@ g.shadowColor='#31160a99';g.shadowBlur=18;g.shadowOffsetY=9;g.strokeStyle=gold;g
 g.drawImage(lidPhoto,-180+(360-w*scale)*bound(lidData.x,0,100,50)/100,-120+(240-h*scale)*bound(lidData.y,0,100,50)/100,w*scale,h*scale);g.lineWidth=5;g.strokeStyle='#fff2c1';g.stroke();g.restore()}
 if(lidData&&/^(https:\/\/|data:image\/jpeg;base64,)/i.test(lidData.src)){
 lidPhoto.onload=()=>{lidLoaded=true;$('welcome').classList.add('withPhoto');if(ready&&!locked)paintScene()};lidPhoto.src=lidData.src}
+const edgeTop=$('silkTop').getContext('2d'),edgeBottom=$('silkBottom').getContext('2d');
 function draw(t){
 let a=ease((t-.65)/1.55),rise=ease((t-1.55)/1.1),zoom=ease((t-2.6)/5),end=ease((t-6.5)/1.2)
 g.save();g.translate(470,620);g.scale(1+.31*zoom,1+.31*zoom);g.translate(-470,-620)
@@ -658,6 +675,10 @@ g.globalAlpha=1-ease(t/.55);label('T H E   M U S I C   B O X',235,34,'#fff6df');
 g.globalAlpha=1;
 if(end){g.globalAlpha=end;let grad=g.createLinearGradient(0,730,0,1180);grad.addColorStop(0,'#fff6eb00');grad.addColorStop(1,'#fff6eb');g.fillStyle=grad;g.fillRect(0,700,941,972);
 label('T O G E T H E R   F O R E V E R',1100,29);label(nm('groom')+(lang==='ar'?' و ':' & ')+nm('bride'),1225,97,'#64381e',lang==='ar'?'Aref Ruqaa,serif':'Georgia,serif');label('❧',1305,53,'#b58345','serif');label(String(D.date||'').split('-').reverse().join('  ·  '),1390,59);label((lang==='en'&&D.venueEn||D.venue||'')+'   '+tm(D.time||'19:00'),1470,43);label(lang==='ar'?'تفاصيل الدعوة ↓':'Wedding details ↓',1590,32,'#885637','serif');g.globalAlpha=1}
+if(g.canvas===c){
+ edgeTop.drawImage(c,0,0,941,99,0,0,941,99);
+ edgeBottom.drawImage(c,0,1624,941,48,0,0,941,48);
+}
 }
 function loop(now){if(start===null)draw(0);else draw((now-start)/1000);if(start===null||now-start<8100)requestAnimationFrame(loop)}
 
