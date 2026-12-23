@@ -1204,20 +1204,50 @@ const LK={t:{},s:{}},LKF={};let lkEd=null,lkRun=null;
 const LK_FIELDS=["groom","bride","groomEn","brideEn","mono","intro","venue","addr","venueEn","closing","poem","bism","notes","dressNote","gift","story","kind"];
 function lookChanged(l,ch){state.look=l;if(ch&&FIELDS.includes(ch.field)&&$(ch.field)){$(ch.field).value=ch.value;try{$(ch.field).dispatchEvent(new Event("input",{bubbles:true}))}catch(e){}}
   /* "saved" is said only once the edit is really kept: read back on this phone, or confirmed by the server */
-  const T=m=>{if(typeof toast==="function")toast(m)};
+  const T=m=>{if(typeof toast==="function")toast(m)};if(edit.code)window.__fhDirty=true;
   let okLocal=false;try{save();const back=JSON.parse(localStorage.getItem("da3wati2")||"null");const want=JSON.stringify({t:l.t||{},s:l.s||{},h:l.h||{}}),got=back&&back.look?JSON.stringify({t:back.look.t||{},s:back.look.s||{},h:back.look.h||{}}):JSON.stringify({t:{},s:{},h:{}});okLocal=want===got}catch(e){okLocal=false}
-  if(edit.code||(typeof PREP!=="undefined"&&PREP&&PREP.id)){T(okLocal?"✏️ اتعدّل في المعاينة · دوسي «حفظ التعديلات 💾» تحت عشان يوصل للضيوف":"⚠️ التعديل ماتحفظش، جربي تاني");return}
+  if(edit.code||(typeof PREP!=="undefined"&&PREP&&PREP.id)){T(okLocal?"✏️ اتعدّل · دوسي «💾 حفظ التعديلات» في آخر الدعوة عشان يوصل للضيوف":"⚠️ التعديل ماتحفظش، جربي تاني");return}
   if(dTok()){clearTimeout(window.__lkSv);T("⏳ بنحفظ التعديل…");window.__lkSv=setTimeout(async()=>{try{await saveDraft();T("✓ اتحفظ التعديل · هتلاقيه من أي جهاز")}catch(e){T("⚠️ التعديل ماتحفظش، اتأكدي من النت وجربي تاني")}},700);return}
   T(okLocal?"✓ اتحفظ التعديل على الموبايل ده · لو هتكمّلي من جهاز تاني دوسي «💾 احفظي دعوتك»":"⚠️ التعديل ماتحفظش على الموبايل ده، دوسي «💾 احفظي دعوتك» عشان يتحفظ");}
 function liveLook(o,fromBuilder){const L=window.FarhetnaLook;if(!L)return;const root=$("invite");
   const src=o.look||{};LK.t=Object.assign({},src.t||{});LK.s=Object.assign({},src.s||{});LK.b=Object.assign({},src.b||{});LK.h=Object.assign({},src.h||{});LK.hs=(src.hs||[]).slice();LK.add=(src.add||[]).slice();LK.ord=(src.ord||[]).slice();LK.te=Object.assign({},src.te||{});LK.af=(src.af||[]).slice();try{Object.defineProperty(LK,"__hide",{value:(o.hide||[]).filter(k=>k==="cd"||k==="map"||k==="rsvp"),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__fields",{value:Object.fromEntries(["intro","story","poem","dressNote","gift","notes","closing"].filter(k=>typeof o[k]==="string"&&o[k].trim()).map(k=>[k,o[k]])),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__lang",{value:o.invLang==="en"?"en":"ar",enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__native",{value:true,enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__toggle",{value:!fromBuilder,enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__namemap",{value:Object.fromEntries([[o.groom,o.groomEn],[o.bride,o.brideEn],[o.venue,o.venueEn]].filter(x=>x[0]&&x[1]&&x[0]!==x[1]&&o.invLang==="en").map(x=>[x[0].trim(),x[1].trim()])),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__names",{value:[o.groom,o.bride,o.groomEn,o.brideEn].filter(Boolean),enumerable:false,writable:true,configurable:true})}catch(e){}
   Object.keys(LKF).forEach(k=>delete LKF[k]);LK_FIELDS.forEach(k=>{if(typeof o[k]==="string"&&o[k].trim())LKF[k]=o[k]});
   if(!lkRun)lkRun=L.watch(root,LK);else lkRun();
-  if(fromBuilder){if(!lkEd)lkEd=L.editor(root,LK,{fields:LKF,upload:lookUpload,onChange:lookChanged,onMode:v=>document.body.classList.toggle("fl-editing",v)});lkEd.show(true);}else if(lkEd)lkEd.show(false);}
+  if(fromBuilder){if(!lkEd)lkEd=L.editor(root,LK,{fields:LKF,upload:lookUpload,onChange:lookChanged,onSave:saveEditsNow,canSave:canSaveEdits,onMode:v=>document.body.classList.toggle("fl-editing",v)});lkEd.show(true);}else if(lkEd)lkEd.show(false);}
 async function lookUpload(blob,type){if(!SB)await sbReady(8000);if(!SB)throw new Error("offline");const ext=/video/.test(type)?(/quicktime/.test(type)?"mov":/webm/.test(type)?"webm":"mp4"):"jpg";
   const path=`looks/${Date.now()}-${Math.random().toString(36).slice(2,10)}.${ext}`;const r=await SB.storage.from("photos").upload(path,blob,{contentType:type,upsert:false});
   if(r.error)throw r.error;return SB.storage.from("photos").getPublicUrl(path).data.publicUrl;}
+/* «💾 حفظ التعديلات» inside the preview: the bride's invitation is saved on the server, on the same guest link.
+   "Saved" is said only after the server has it: the saved invitation is read back and compared. */
+function canSaveEdits(){return !!edit.code}
+async function saveEditsNow(){
+  if(!edit.code)return{ok:false,msg:"احفظي دعوتك الأول من الاستوديو"};
+  try{
+    if(!SB)await sbReady(8000);if(!SB)return{ok:false,msg:"مفيش نت، جربي تاني"};
+    const code=edit.code;
+    const chk=await SB.rpc("check_code",{p_code:code,p_slug:null});if(chk.error)throw chk.error;
+    const r=chk.data||"";if(!r.startsWith("edit:"))return{ok:false,msg:"الكود مش شغال، افتحي دعوتك تاني بالكود"};
+    const slug=r.slice(5);
+    if(edit.stamp){let now=null;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)now=st.data||null}catch(e){}
+      if(now&&now!==edit.stamp&&!confirm("في تعديلات أحدث اتحفظت لدعوتك من جهاز أو صفحة تانية بعد ما فتحتي هنا.\nلو حفظتي دلوقتي، التعديلات الأحدث دي هتتمسح.\n\nدوسي «إلغاء» وافتحي دعوتك تاني بالكود، أو «موافق» عشان تحفظي اللي قدامك."))return{ok:false,msg:"ماحفظناش 🤍 افتحي دعوتك تاني بالكود عشان تشوفي آخر تعديلات"}}
+    await uploadSong(slug);await uploadPhotos(slug);
+    const data=payload(collect());
+    const sv=await SB.rpc("save_invite",{p_code:code,p_slug:slug,p_data:data});if(sv.error)throw sv.error;
+    edit.slug=sv.data||slug;
+    /* read it back: what guests will get must be what she sees */
+    const g=await SB.rpc("get_invite",{p_slug:edit.slug});if(g.error||!g.data)throw new Error("verify");
+    const pick=o=>{const l=(o&&o.look)||{};return JSON.stringify({t:l.t||{},s:l.s||{},h:l.h||{},hs:l.hs||[],add:(l.add||[]).length,b:Object.keys(l.b||{}).length,venue:o&&o.venue,music:o&&o.music})};
+    if(pick(g.data)!==pick(data))throw new Error("verify");
+    try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
+    window.__fhDirty=false;try{toast("تم حفظ تعديلاتك بنجاح 🤍")}catch(e){}
+    return{ok:true}
+  }catch(e){try{toast("⚠️ التعديلات ماتحفظتش، اتأكدي من النت وجربي تاني")}catch(_){}return{ok:false,msg:"ماتحفظش، اتأكدي من النت وجربي تاني"}}}
+window.farhetnaSaveEdits=saveEditsNow;
+/* leaving with edits that are only in the preview */
+addEventListener("beforeunload",e=>{if(window.__fhDirty&&edit.code){e.preventDefault();e.returnValue="";return ""}});
 addEventListener("message",e=>{if(e.origin!==location.origin)return;const d=e.data;if(!d||!d.fl)return;
+  if(d.fl===8){if(d.kind==="can"){e.source.postMessage({fl:9,id:d.id,can:canSaveEdits()},location.origin);return}
+    saveEditsNow().then(r=>e.source.postMessage(Object.assign({fl:9,id:d.id},r),location.origin));return}
   if(d.fl===3){lookUpload(d.blob,d.type).then(url=>e.source.postMessage({fl:4,id:d.id,url},location.origin)).catch(()=>e.source.postMessage({fl:4,id:d.id},location.origin));return}
   if(d.fl===2){document.body.classList.toggle("fl-editing",!!d.on);return}lookChanged(d.look,d.change);});
 function showInvite(o,fromBuilder){
@@ -1407,7 +1437,7 @@ $("saveBtn").onclick=async()=>{
         if(now&&now!==edit.stamp&&!confirm("في تعديلات أحدث اتحفظت لدعوتك من جهاز أو صفحة تانية بعد ما فتحتي هنا.\nلو حفظتي دلوقتي، التعديلات الأحدث دي هتتمسح.\n\nالأحسن: دوسي «إلغاء» وافتحي دعوتك تاني بالكود عشان تشوفي آخر نسخة.\nتحفظي برضه؟"))throw new Error("stale");}
       await uploadSong(finalSlug);await uploadPhotos(finalSlug);
       const sv=await SB.rpc("save_invite",{p_code:code,p_slug:finalSlug,p_data:payload(collect())});
-      if(sv.error)throw sv.error;
+      if(sv.error)throw sv.error;window.__fhDirty=false;
       edit.laceVersion=state.tpl==="xqbh1yg"?6:null;edit.code=code;edit.slug=sv.data;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
       showDone(sv.data,code,null);
     }

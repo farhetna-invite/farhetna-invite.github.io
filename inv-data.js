@@ -343,9 +343,13 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
       var upN=0,upW={};addEventListener("message",function(e){var d=e.data;if(e.origin===location.origin&&d&&d.fl===4&&upW[d.id]){upW[d.id](d);delete upW[d.id]}});
       var upload=function(blob,type){return new Promise(function(res,rej){var id=++upN;upW[id]=function(d){d.url?res(d.url):rej()};
         try{parent.postMessage({fl:3,id:id,blob:blob,type:type},location.origin)}catch(e){rej(e)}setTimeout(function(){if(upW[id]){delete upW[id];rej()}},120000)})};
-      L.editor(document.body,look,{fields:fields,upload:upload,onMode:function(v){try{parent.postMessage({fl:2,on:v},location.origin)}catch(e){}},onChange:function(l,ch){
+      /* the save button asks the studio around this preview to save to the server */
+      var ask=function(kind,extra){return new Promise(function(res){var id="q"+Math.random().toString(36).slice(2);var done=false;
+        addEventListener("message",function h(e){if(e.origin!==location.origin||!e.data||e.data.fl!==9||e.data.id!==id)return;removeEventListener("message",h);done=true;res(e.data)});
+        try{parent.postMessage(Object.assign({fl:8,id:id,kind:kind},extra||{}),location.origin)}catch(e){res({})}setTimeout(function(){if(!done)res(kind==="can"?{can:false}:{ok:false,msg:"ماتحفظش، جربي تاني"})},kind==="can"?4000:90000)})};
+      L.editor(document.body,look,{fields:fields,upload:upload,onSave:function(){return ask("save")},canSave:function(){return ask("can").then(function(r){return !!r.can})},onMode:function(v){try{parent.postMessage({fl:2,on:v},location.origin)}catch(e){}},onChange:function(l,ch){
         try{raw.look=l;if(ch)raw[ch.field]=ch.value;sessionStorage.setItem("farhetna_preview",JSON.stringify(raw))}catch(e){}
         try{parent.postMessage({fl:1,look:l,change:ch},location.origin)}catch(e){}}})}}
-  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=ed3";sc.onload=go;document.head.appendChild(sc)}
+  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=ed4";sc.onload=go;document.head.appendChild(sc)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 })();
