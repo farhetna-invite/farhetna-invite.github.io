@@ -36,6 +36,12 @@ function texts(root,cb){
     var p=n.parentNode;if(!p||SKIP[p.nodeName]||ui(p))return NodeFilter.FILTER_REJECT;
     return trim(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),n,all=[];
   while((n=w.nextNode()))all.push(n);all.forEach(cb)}
+/* the same words can stand in two places (Sage & Peony: the colours title and the label under it).
+   An edit is kept for that one place: key «words§2» = the 2nd time those words appear. Plain «words» (older saves) still means every place. */
+var OCC=new WeakMap();
+function occRun(root){var seen={},list=[];texts(root,function(n){var b=keyOf(n);list.push([n,b]);seen[b]=(seen[b]||0)+1});
+  var c={};list.forEach(function(x){var b=x[1];c[b]=(c[b]||0)+1;OCC.set(x[0],seen[b]>1?b+"\u00a7"+c[b]:b)})}
+function occOf(n){return OCC.get(n)||keyOf(n)}
 function keyOf(n){return ORIG.has(n)?ORIG.get(n):(typeof ENO!=="undefined"&&ENO.has(n))?trim(ENO.get(n)):trim(n.nodeValue)}
 
 /* ---------- hiding: words, a whole section, and the studio's section switches (all designs, one place) ---------- */
@@ -122,6 +128,7 @@ function buildSec(doc,win,ref,a,names){
     var rb=ref&&ref.querySelector("a.btn,button.btn,.btn,a[class*=btn],button");styleOf(rb,l,win,["font-family","font-size","font-weight","color","background-color","background-image","border-radius","border","padding-top","padding-bottom","padding-left","padding-right","box-shadow"]);
     l.style.display="inline-block";l.style.textDecoration="none";l.style.marginTop="6px";if(!rb){l.style.cssText+="padding:10px 18px;border-radius:999px;background:#1e6b34;color:#fff"}sec.appendChild(l)}}
   return sec}
+var MISS=[],FLBL={intro:"المقدمة",story:"حكايتكم",poem:"الشعر / الكلمة",dressNote:"ملاحظة اللبس",gift:"الهدايا",notes:"الملاحظات",closing:"الختام"};
 function addRun(root,look){
   var doc=root.ownerDocument||root,win=doc.defaultView||window,adds=(look.add||[]).slice(),F=look.__fields||{},names=look.__names||[];
   /* details written in the studio that this design has no place for: shown in a section of its own, in the design's style */
@@ -136,7 +143,9 @@ function addRun(root,look){
   function nz(x){return String(x||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[^\u0600-\u06FFa-zA-Z0-9]/g,"").toLowerCase()}
   /* classic studio designs already have a place for every studio detail: only the bride's own sections there */
   if(secs.length&&!classic){var shown=nz(visText(root));
+    var AF=look.af||[];MISS=[];
     AUTO.forEach(function(f){var v=trim(F[f[0]]||"");if(!v||(look.h&&look.h["auto:"+f[0]]))return;var probe=nz(v).slice(0,12);
+      if(AF.indexOf(f[0])<0){var ex0=ADDED.get("auto-"+f[0]);if(!(ex0&&ex0.isConnected)&&probe&&shown.indexOf(probe)<0)MISS.push(f);return}
       var ex=ADDED.get("auto-"+f[0]);if(ex&&ex.isConnected){adds.push({id:"auto-"+f[0],title:f[1],body:F[f[0]],auto:1});return}
       if(shown.indexOf(probe)>-1)return;adds.push({id:"auto-"+f[0],title:f[1],body:F[f[0]],auto:1})})}
   var keep=new Set();
@@ -188,7 +197,7 @@ function langRun(root,look){
   texts(root,function(n){var p=n.parentNode;
     if(!en){if(ENO.has(n)){var o=ENO.get(n);if(n.nodeValue!==o)n.nodeValue=o;ENO.delete(n)}return}
     var cur=ENO.has(n)?ENO.get(n):n.nodeValue;if(!/[\u0600-\u06FF]/.test(cur))return;
-    var k0=keyOf(n),e=(look.te&&look.te[k0])||enOf(cur,look);if(e==null)return;if(!ENO.has(n))ENO.set(n,n.nodeValue);var lead=cur.match(/^\s*/)[0],tail=cur.match(/\s*$/)[0];if(n.nodeValue!==lead+e+tail)n.nodeValue=lead+e+tail;
+    var k0=keyOf(n),e=(look.te&&(look.te[occOf(n)]||look.te[k0]))||enOf(cur,look);if(e==null)return;if(!ENO.has(n))ENO.set(n,n.nodeValue);var lead=cur.match(/^\s*/)[0],tail=cur.match(/\s*$/)[0];if(n.nodeValue!==lead+e+tail)n.nodeValue=lead+e+tail;
     if(p&&p.style&&!ENH.has(p)){ENH.add(p);p.dataset.flUb=p.style.unicodeBidi||"";p.style.unicodeBidi="plaintext";
       try{var ff=win.getComputedStyle(p).fontFamily;if(ARF.test(ff.split(",")[0])){loadFont(doc,"Cormorant Garamond");p.dataset.flFf=p.style.fontFamily||"";p.style.fontFamily="'Cormorant Garamond','Playfair Display',serif"}}catch(er){}}});
   [].forEach.call(root.querySelectorAll?root.querySelectorAll("[placeholder]"):[],function(i){if(ui(i))return;if(i.dataset.flPh==null){if(!en||!/[\u0600-\u06FF]/.test(i.placeholder))return;i.dataset.flPh=i.placeholder}
@@ -218,7 +227,7 @@ var HID=new Set();
 function hideRun(root,look){
   var want=new Set(),touched=new Set(),h={},hs=look.hs||[],sw=look.__hide||[];Object.keys(look.h||{}).forEach(function(k){if(look.h[k])h[trim(k)]=1});
   function add(el,collapse){if(!el||el===root||ui(el))return;want.add(el);if(collapse){var s=secOf(el);if(s&&s!==el)touched.add(s)}}
-  if(Object.keys(h).length)texts(root,function(n){if(h[keyOf(n)])add(blockOf(n),true)});
+  if(Object.keys(h).length){try{occRun(root)}catch(e){}texts(root,function(n){if(h[keyOf(n)]||h[occOf(n)])add(blockOf(n),true)})}
   if(hs.length)[].forEach.call(root.querySelectorAll(SECSEL),function(sec){if(hs.indexOf(secKey(sec))>-1)add(sec,false)});
   if(sw.indexOf("rsvp")>-1)rsvpEls(root).forEach(function(e){add(e,true)});
   if(sw.indexOf("cd")>-1)cdEls(root).forEach(function(e){add(e,true)});
@@ -251,6 +260,12 @@ function styleEl(el,st,doc){
     if((doc.defaultView||window).getComputedStyle(el).display==="inline")el.style.display="inline-block";
     el.style.translate=((st.x||0)*vw).toFixed(1)+"px "+((st.y||0)*vw).toFixed(1)+"px"}
   else{el.style.translate=b.tr;el.style.display=b.d}
+  /* «في سطر واحد»: the same one line on every phone, the words shrink a little only if that phone is narrower */
+  if(b.ws==null)b.ws=el.style.whiteSpace||"";
+  if(st&&st.w){el.style.whiteSpace="nowrap";var win2=doc.defaultView||window;var fit=function(){try{var par=el.parentElement;if(!par)return;var cs=win2.getComputedStyle(par),avail=par.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0);
+      var w=el.getBoundingClientRect().width;var cur=parseFloat(win2.getComputedStyle(el).fontSize)||0;if(avail>0&&w>avail+1&&cur){el.style.fontSize=Math.max(cur*.55,cur*avail/w*.98).toFixed(1)+"px"}}catch(e){}};
+    if(win2.getComputedStyle(el).display==="inline")el.style.display="inline-block";fit();try{win2.requestAnimationFrame(fit)}catch(e){}}
+  else el.style.whiteSpace=b.ws;
 }
 
 /* ---------- pictures: look.b = { "<original picture url>": {u:"<new url>", v:true if video} } ---------- */
@@ -320,13 +335,15 @@ function apply(root,look){
   if(!root||!look)return;var doc=root.ownerDocument||root,t=look.t||{},s=look.s||{};
   /* while the bride is still choosing, show her draft on top of what is saved */
   try{if(look.b&&(Object.keys(look.b).length||root.querySelector("[data-fl-b]")))applyPics(root,look.b);else if(root.querySelector&&root.querySelector("[data-fl-b]"))applyPics(root,{})}catch(e){}
-  var dr=look.__draft;if(dr){t=Object.assign({},t);s=Object.assign({},s);if(dr.t!==dr.k)t[dr.k]=dr.t;else delete t[dr.k];s[dr.k]=dr.s}
-  texts(root,function(n){var k=keyOf(n);
-    if(Object.prototype.hasOwnProperty.call(t,k)){ORIG.set(n,k);var v=n.nodeValue,lead=v.match(/^\s*/)[0],tail=v.match(/\s*$/)[0],nv=lead+t[k]+tail;if(v!==nv)n.nodeValue=nv}
+  var dr=look.__draft;if(dr){t=Object.assign({},t);s=Object.assign({},s);if(dr.t!==(dr.b||dr.k))t[dr.k]=dr.t;else delete t[dr.k];s[dr.k]=dr.s}
+  try{occRun(root)}catch(e){}
+  texts(root,function(n){var k0=keyOf(n),ko=occOf(n),k=Object.prototype.hasOwnProperty.call(t,ko)||s[ko]?ko:k0;
+    var tk=Object.prototype.hasOwnProperty.call(t,ko)?ko:k0;
+    if(Object.prototype.hasOwnProperty.call(t,tk)){ORIG.set(n,k0);var v=n.nodeValue,lead=v.match(/^\s*/)[0],tail=v.match(/\s*$/)[0],nv=lead+t[tk]+tail;if(v!==nv)n.nodeValue=nv}
     else if(ORIG.has(n)&&ORIG.get(n)!==trim(n.nodeValue)){/* an edit was undone */var o=ORIG.get(n);n.nodeValue=o;ORIG.delete(n)}
     var p=n.parentNode;
-    if(s[k]){var h=hostOf(n,doc);STY.set(h,k);styleEl(h,s[k],doc)}
-    else if(BASE.has(p)&&STY.get(p)===k){styleEl(p,null,doc);STY.delete(p)}});
+    var sk=s[ko]?ko:k0;if(s[sk]){var h=hostOf(n,doc);STY.set(h,sk);styleEl(h,s[sk],doc)}
+    else if(BASE.has(p)&&(STY.get(p)===k0||STY.get(p)===ko)){styleEl(p,null,doc);STY.delete(p)}});
   try{addRun(root,look)}catch(e){}
   try{langRun(root,look)}catch(e){}
   try{langBtn(root,look)}catch(e){}
@@ -393,7 +410,7 @@ function editor(root,look,opts){
     '<div class="lb">الخط</div><div class="row" id="flF"></div>'+
     '<div class="lb">اللون</div><div class="row" id="flC"></div>'+
     '<div class="lb">المكان</div><div class="sz"><button type="button" id="flMv" style="width:auto;padding:0 14px;font-size:15px">✥ حرّكيه بإيدك</button><button type="button" id="flMv0" style="width:auto;padding:0 12px;font-size:13px">مكانه الأصلي</button></div>'+
-    '<div class="lb">الحجم</div><div class="sz"><button type="button" id="flM">−</button><b id="flZ">100%</b><button type="button" id="flP">+</button></div>'+
+    '<div class="lb">الحجم</div><div class="sz"><button type="button" id="flM">−</button><b id="flZ">100%</b><button type="button" id="flP">+</button><button type="button" id="flW" style="width:auto;padding:0 12px;font-size:13px">↔️ في سطر واحد</button></div>'+
     '<div class="acts"><button type="button" class="ok" id="flOk">حفظ ✓</button><button type="button" class="rs" id="flRs">رجّعيه للأصل</button><button type="button" class="cx" id="flCx">إلغاء</button></div>'+
     '<div class="acts"><button type="button" class="hd" id="flHide">🙈 اخفي الجملة دي</button><button type="button" class="hd" id="flHideS">🙈 اخفي القسم كله</button></div>';
   var mv=doc.createElement("div");mv.id="flMove";mv.className="fl-ui";
@@ -436,11 +453,11 @@ function editor(root,look,opts){
   function syncUi(){
     [].forEach.call($("flF").children,function(b){b.classList.toggle("on",(st.f||"")===b.dataset.f)});
     [].forEach.call($("flC").querySelectorAll("button"),function(b){b.classList.toggle("on",(st.c||"")===b.dataset.c)});
-    $("flZ").textContent=Math.round((st.z||1)*100)+"%";
+    $("flZ").textContent=Math.round((st.z||1)*100)+"%";try{$("flW").classList.toggle("on",!!st.w);$("flW").style.background=st.w?"#6d1f2f":"";$("flW").style.color=st.w?"#fff":""}catch(e){}
     $("flTx").style.fontFamily=st.f?"'"+st.f+"',inherit":"inherit"}
-  function preview(){look.__draft={k:cur.k,t:$("flTx").value.replace(/\s+/g," ").trim()||cur.k,s:st};apply(root,look)}
-  function open(n){var k=keyOf(n);cur={n:n,k:k};st=Object.assign({},look.s[k]||{});
-    $("flTx").value=Object.prototype.hasOwnProperty.call(look.t,k)?look.t[k]:k;try{var te0=(look.te||{})[k]||"";$("flTe").value=te0;$("flTeW").open=!!te0}catch(e){}mark(n.parentNode);syncUi();sh.classList.add("on");
+  function preview(){look.__draft={k:cur.k,t:$("flTx").value.replace(/\s+/g," ").trim()||cur.b,s:st,b:cur.b};apply(root,look)}
+  function open(n){try{occRun(root)}catch(e){}var b=keyOf(n),k=occOf(n);cur={n:n,k:k,b:b};st=Object.assign({},look.s[k]||look.s[b]||{});
+    $("flTx").value=Object.prototype.hasOwnProperty.call(look.t,k)?look.t[k]:Object.prototype.hasOwnProperty.call(look.t,b)?look.t[b]:b;try{var te0=(look.te||{})[k]||"";$("flTe").value=te0;$("flTeW").open=!!te0}catch(e){}mark(n.parentNode);syncUi();sh.classList.add("on");
     setTimeout(function(){try{$("flTx").focus()}catch(e){}},260)}
   function close(){delete look.__draft;sh.classList.remove("on");mark(null);cur=null;apply(root,look)}
   /* a tap on words opens the editor; a tap anywhere else works as usual (so the invitation still opens) */
@@ -507,6 +524,7 @@ function editor(root,look,opts){
   $("flC").addEventListener("click",function(e){var b=e.target.closest("button.cc");if(!b)return;st.c=b.dataset.c||"";syncUi();preview()});
   $("flPick").addEventListener("input",function(){st.c=this.value;syncUi();preview()});
   $("flM").onclick=function(){st.z=Math.max(.5,Math.round(((st.z||1)-.1)*10)/10);syncUi();preview()};
+  $("flW").onclick=function(){st.w=st.w?0:1;syncUi();preview()};
   $("flP").onclick=function(){st.z=Math.min(2.5,Math.round(((st.z||1)+.1)*10)/10);syncUi();preview()};
   $("flTx").addEventListener("input",preview);
   /* move by hand */
@@ -521,18 +539,20 @@ function editor(root,look,opts){
   doc.addEventListener("touchstart",mdown,{capture:true,passive:false});doc.addEventListener("touchmove",mmove,{capture:true,passive:false});doc.addEventListener("touchend",mup,true);
   doc.addEventListener("mousedown",mdown,true);doc.addEventListener("mousemove",mmove,true);doc.addEventListener("mouseup",mup,true);
   $("flCx").onclick=close;
-  $("flRs").onclick=function(){if(!cur)return;delete look.t[cur.k];delete look.s[cur.k];close();emit(null)};
-  $("flOk").onclick=function(){if(!cur)return;var k=cur.k,v=$("flTx").value.replace(/\s+/g," ").trim()||k;
+  $("flRs").onclick=function(){if(!cur)return;delete look.t[cur.k];delete look.s[cur.k];delete look.t[cur.b];delete look.s[cur.b];close();emit(null)};
+  $("flOk").onclick=function(){if(!cur)return;var k=cur.k,kb=cur.b,v=$("flTx").value.replace(/\s+/g," ").trim()||kb;
+    /* an older save for every place of these words: keep it for the other places, this place gets its own */
+    if(k!==kb&&(Object.prototype.hasOwnProperty.call(look.t,kb)||look.s[kb])){texts(root,function(n){var o=occOf(n);if(keyOf(n)===kb&&o!==k){if(Object.prototype.hasOwnProperty.call(look.t,kb)&&!Object.prototype.hasOwnProperty.call(look.t,o))look.t[o]=look.t[kb];if(look.s[kb]&&!look.s[o])look.s[o]=look.s[kb]}});delete look.t[kb];delete look.s[kb]}
     try{var ten=$("flTe").value.replace(/\s+/g," ").trim();look.te=look.te||{};if(ten)look.te[k]=ten;else delete look.te[k];if(!Object.keys(look.te).length)delete look.te}catch(e){}
-    var clean={};if(st.f)clean.f=st.f;if(st.c)clean.c=st.c;if(st.z&&st.z!==1)clean.z=st.z;if(st.x)clean.x=st.x;if(st.y)clean.y=st.y;
-    var field=null;for(var f in fields){if(fields[f]&&trim(fields[f])===k){field=f;break}}
-    if(field&&v!==k){
+    var clean={};if(st.f)clean.f=st.f;if(st.c)clean.c=st.c;if(st.z&&st.z!==1)clean.z=st.z;if(st.x)clean.x=st.x;if(st.y)clean.y=st.y;if(st.w)clean.w=1;
+    var field=null;for(var f in fields){if(fields[f]&&trim(fields[f])===kb){field=f;break}}
+    if(field&&v!==kb){k=kb;
       /* a real detail (name, seal letters, sentence…): change it everywhere and tell the studio */
       fields[field]=v;delete look.t[k];
       if(Object.keys(clean).length)look.s[v]=clean;delete look.s[k];
       texts(root,function(n){var kk=keyOf(n);if(kk===k){ORIG.set(n,v);n.nodeValue=n.nodeValue.replace(k,v)}else if(n.nodeValue.indexOf(k)>-1&&!ORIG.has(n))n.nodeValue=n.nodeValue.split(k).join(v)});
       close();emit({field:field,value:v});return}
-    if(v!==k)look.t[k]=v;else delete look.t[k];
+    if(v!==kb)look.t[k]=v;else delete look.t[k];
     if(Object.keys(clean).length)look.s[k]=clean;else delete look.s[k];
     close();emit(null)};
   /* hide words / a whole section, see what is hidden, bring it back, or go back to the design as it came */
@@ -545,7 +565,7 @@ function editor(root,look,opts){
     look.add=look.add||[];look.ord=look.ord||[];
     var secs=pageSecs(root),keys=secs.map(secKey);
     hl.innerHTML='<h4>🗂️ أقسام الدعوة</h4><p>رتّبي الأقسام بالأسهم، أو اخفيها، أو ضيفي قسم جديد بشكل التصميم.</p><div id="flSecL"></div>'+
-      '<button type="button" class="full" id="flAddB">➕ ضيفي قسم جديد</button><div id="flAddF" hidden style="margin-top:10px">'+
+      '<div id="flMiss"></div><button type="button" class="full" id="flAddB">➕ ضيفي قسم جديد</button><div id="flAddF" hidden style="margin-top:10px">'+
       '<input id="flAT" placeholder="عنوان القسم (اختياري)" style="width:100%;box-sizing:border-box;border:1.5px solid #d9c3b7;border-radius:12px;padding:10px;font:inherit;margin-bottom:8px">'+
       '<textarea id="flAB" placeholder="الكلام" style="width:100%;box-sizing:border-box;min-height:70px;border:1.5px solid #d9c3b7;border-radius:12px;padding:10px;font:inherit;margin-bottom:8px"></textarea>'+
       '<input id="flAW" inputmode="tel" placeholder="رقم واتساب (اختياري)" style="width:100%;box-sizing:border-box;border:1.5px solid #d9c3b7;border-radius:12px;padding:10px;font:inherit;margin-bottom:8px" dir="ltr">'+
@@ -571,6 +591,10 @@ function editor(root,look,opts){
     var editing=null,img=null;
     function openAdd(a){editing=a||null;img=a&&a.img||null;$("flAddF").hidden=false;$("flAT").value=a?a.title||"":"";$("flAB").value=a?a.body||"":"";$("flAW").value=a?a.wa||"":"";$("flAIs").textContent=img?"✔ في صورة":"";$("flAB").focus()}
     $("flAddB").onclick=function(e){e.stopPropagation();openAdd(null)};
+    /* studio details this design has no place for: shown only if she taps to add them */
+    var mz=$("flMiss");if(mz&&MISS.length){mz.innerHTML='<p style="margin:10px 0 6px">كلام كتبتيه في الاستوديو ومش ظاهر في التصميم ده، تقدري تضيفيه في قسم:</p>';
+      MISS.forEach(function(f){var b=doc.createElement("button");b.type="button";b.className="full";b.style.marginBottom="6px";b.textContent="➕ اعرضي «"+(FLBL[f[0]]||f[0])+"»";
+        b.onclick=function(e){e.stopPropagation();look.af=(look.af||[]).concat([f[0]]);apply(root,look);emit(null);drawHid()};mz.appendChild(b)})}
     $("flAI").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;$("flAIs").textContent="بتترفع… ⏳";
       shrink(f,1600).then(function(bl){if(!opts.upload)throw 0;return opts.upload(bl,"image/jpeg")}).then(function(u){img=u;$("flAIs").textContent="✔ اترفعت"}).catch(function(){$("flAIs").textContent="الصورة ماترفعتش، جربي تاني"})};
     $("flAOk").onclick=function(e){e.stopPropagation();var t=trim($("flAT").value),b=$("flAB").value.trim(),w=$("flAW").value.trim();if(!t&&!b&&!img&&!w)return;
@@ -581,7 +605,7 @@ function editor(root,look,opts){
     $("flHidX").onclick=function(e){e.stopPropagation();hl.classList.remove("on")};
     $("flReset").onclick=function(e){e.stopPropagation();
       if(!win.confirm("هنرجّع شكل التصميم زي ما كان: الكلام اللي اتغير، والخطوط والألوان، والحاجات المخفية، وترتيب الأقسام، والأقسام اللي ضفتيها.\nبياناتك وصورك وموسيقتك هتفضل زي ما هي.\nنكمّل؟"))return;
-      look.t={};look.s={};look.h={};look.hs=[];look.add=[];look.ord=[];delete look.te;apply(root,look);emit(null);drawHid()}}
+      look.t={};look.s={};look.h={};look.hs=[];look.add=[];look.ord=[];delete look.te;delete look.af;apply(root,look);emit(null);drawHid()}}
   $("flMhd").onclick=function(e){e.stopPropagation();close();closePic();drawHid();hl.classList.add("on")};
   function emit(ch){try{var c=JSON.parse(JSON.stringify(look));if(c.b)for(var q in c.b){if(c.b[q]&&/^blob:/.test(c.b[q].u||""))delete c.b[q]}opts.onChange&&opts.onChange(c,ch)}catch(e){}}
   if(opts.hidden)btn.style.display="none";
