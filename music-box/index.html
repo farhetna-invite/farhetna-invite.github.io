@@ -252,14 +252,49 @@ section{padding:50px 28px;background:radial-gradient(ellipse at top,#fffaf0,tran
 .btn.fill{background:linear-gradient(140deg,#ac6954,#6b3026);border:2px ridge #e5b875;color:#fff4dc}
 #rsvp:before,#program:before{content:'♬';font:44px serif;color:#b67c37}#last{text-align:center;background:#ffeddb;padding-bottom:20px}#curtain{width:100%;display:block;margin-bottom:-10%}#last button{position:relative}#wing{position:fixed;left:calc(50% - 19px);top:0;width:38px;z-index:12;pointer-events:none;transition:transform .7s ease-out,opacity .4s;filter:drop-shadow(0 4px 3px #78361166);opacity:0}.inside #wing{opacity:1}#wing svg{animation:beat .45s ease-in-out infinite alternate}@keyframes beat{to{transform:scaleX(.4)}}
 @media(prefers-reduced-motion:reduce){#wing{display:none}.clock i{transition:none}}
-</style><style>#petals{display:none}#dress #dots{position:absolute;left:20%;width:60%;top:59%;transform:translateY(-50%);gap:0;justify-content:space-evenly}#dots .dot{width:var(--size);height:auto;aspect-ratio:1;transition:transform 1s .45s;transform:scale(0)}.jewels.in #dots .dot{transform:scale(1)}.art{margin-inline:-16px}.clock{margin-bottom:-33%}.jewels{margin-bottom:-25%}.palace{margin-bottom:-28%}.clock i,.clock b{bottom:53.2%}.clock b{bottom:51.5%}#welcome .names{top:30%}#welcome .fam{font:16px Georgia;letter-spacing:.21em}#program,#rsvp{box-shadow:inset 0 0 75px #b0734333}#shutBtn[hidden]{display:none}</style><style>#welcome.withPhoto .names{position:relative;left:0;top:auto;width:96%;margin:auto}</style></head>
+</style><style>#petals{display:none}#dress #dots{position:absolute;left:20%;width:60%;top:59%;transform:translateY(-50%);gap:0;justify-content:space-evenly}#dots .dot{width:var(--size);height:auto;aspect-ratio:1;transition:transform 1s .45s;transform:scale(0)}.jewels.in #dots .dot{transform:scale(1)}.art{margin-inline:-16px}.clock{margin-bottom:-33%}.jewels{margin-bottom:-25%}.palace{margin-bottom:-28%}.clock i,.clock b{bottom:53.2%}.clock b{bottom:51.5%}#welcome .names{top:30%}#welcome .fam{font:16px Georgia;letter-spacing:.21em}#program,#rsvp{box-shadow:inset 0 0 75px #b0734333}#shutBtn[hidden]{display:none}</style><style>#welcome.withPhoto .names{position:relative;left:0;top:auto;width:96%;margin:auto}</style><style>
+.art{position:relative}
+.gear{aspect-ratio:1;mask-image:radial-gradient(circle,transparent 57%,black 58% 69%,transparent 70%);opacity:.68}
+.clock.in .gear{animation:windUp 2s ease-out both}
+@keyframes windUp{to{transform:rotate(200deg)}}
+.palace.in:after{display:none}
+.lit{height:13%;background:radial-gradient(ellipse,#ffffdd,#ffc34d88 42%,transparent 70%);opacity:0;mix-blend-mode:screen}
+.in .lit{animation:lightUp .9s both}
+@keyframes lightUp{from{opacity:0}70%{opacity:1}to{opacity:.55}}
+.in .crystal{animation:shimmer 1.25s 1s both}
+.door{height:13%;background:url(scene1.webp);background-size:1250% 769.23%;filter:brightness(.72)}
+.in .door{animation:unlock 1.65s ease-in-out both}
+@keyframes unlock{to{transform:perspective(200px) rotateY(var(--yaw));filter:brightness(1.2)}}
+.door{height:6.5%;background-size:2072.54% 1538.46%;backface-visibility:hidden;box-shadow:0 1px 2px #623011}
+.in .door{animation-fill-mode:both}
+.in .crystal{height:5%;background:radial-gradient(ellipse,#fff 6%,#ffe89388 35%,transparent 70%)}
+.in .crystal:before,.in .crystal:after{content:'';position:absolute;inset:48% 0;background:white;box-shadow:0 0 5px #fff}
+.in .crystal:after{transform:rotate(90deg)}
+.interior{height:6.5%;background:radial-gradient(ellipse at 50% 60%,#fffdec,#ffd67c 42%,#8a411c 85%);box-shadow:inset 0 -4px 6px #d29b54}
+.jewels{isolation:isolate;background-image:none;perspective:850px}
+.jewels:before,.jewels:after{content:'';position:absolute;inset:0;background:url(scene2.webp) center/cover;pointer-events:none}
+.jewels:after{clip-path:inset(49.85% 0 0);z-index:-1}
+.jewels:before{clip-path:inset(0 0 50%);transform-origin:50% 49.9%;transform:rotateX(-90deg);backface-visibility:hidden}
+.jewels.in:before{transition:transform 1.16s .52s cubic-bezier(.18,.74,.32,1);transform:rotateX(0)}
+.cover{height:20%;transform-origin:50% 0;transform:rotateX(12deg);border-radius:50%;background:radial-gradient(ellipse,#fdf0d7,#cb9064 53%,#ffe7a9 57%,#925117 61%,#fff1c5 65%,#ae672b 69%);box-shadow:0 6px 6px #71351188;z-index:3;backface-visibility:hidden}
+.cover:before{content:'❧';position:absolute;inset:8%;display:grid;place-items:center;border:2px ridge #fbe9ad;border-radius:50%;color:#a16628;font-size:44px;text-shadow:0 1px #fff3d0}
+.jewels.in .cover{animation:liftLid .56s ease-in both}
+@keyframes liftLid{to{transform:rotateX(91deg);visibility:hidden}}
+.jewels.in #dots .dot{transition-delay:1.05s;animation:glint 1s both}
+@keyframes glint{0%,100%{filter:brightness(1)}45%{filter:brightness(1.75) drop-shadow(0 0 6px #fff)}}
+@keyframes shimmer{0%,100%{opacity:0}50%{opacity:1}}
+#done.on #dBig.note:before{content:'♫';display:block;color:#af792e;animation:riseNote 1.7s both}
+@keyframes riseNote{to{transform:translateY(-22px);opacity:0}}
+#epilogue{text-align:center;line-height:1.6;color:#785027;font:italic 1.24rem/1.6 Georgia,serif;animation:lightUp 1.5s;white-space:pre-line}
+@media(prefers-reduced-motion:reduce){.cover,.door,.gear{display:none}.in .lit,#dots .dot,#epilogue,#done.on #dBig.note:before{animation:none!important}}
+</style></head>
 <body class="locked">
 <div class="bg" aria-hidden="true"></div>
 <div id="petals" aria-hidden="true"></div>
 <button class="ctl" id="lg" type="button" title="اللغة / Language">ع</button>
 <button class="ctl off" id="mu" type="button" aria-label="Music"><svg class="bars" viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="5" width="2" height="11" rx="1"/><rect x="7.5" y="3" width="2" height="13" rx="1"/><rect x="12" y="6" width="2" height="10" rx="1"/><rect x="16" y="8" width="2" height="8" rx="1"/></svg></button>
 <div class="flag" id="demoFlag">تجربة</div>
-<audio id="bgm" loop preload="none" src="bell.mp3"></audio>
+<audio id="bgm" loop preload="auto" src="royal.mp3"></audio>
 
 <!-- 1 · Envelope -->
 <div id="gate" role="button" tabindex="0" aria-label="Open the invitation">
@@ -398,7 +433,7 @@ en:{gateLine:"With all our love,\nwe invite you to celebrate with us",tap:"Tap t
   c1:"Your presence is what makes our joy complete.",c2:"Please arrive on time so you don't miss a single moment.",c3:"Kindly note this invitation is for the named guests only.",c4:"Your prayers and kind wishes are the sweetest gift.",
   rsvpTitle:"Will you celebrate\nwith us?",rsvpSub:"Kindly let us know at your earliest convenience",yourName:"Full name",yes:"Joyfully accept",no:"Regretfully decline",
   count:"Number of guests (including you)",note:"A note for the couple — optional",send:"Send reply",sending:"Sending…",errName:"Please write your name",
-  errNet:"We couldn't save your reply. Please check your connection and try again.",okYes:"See you there!",okNo:"You'll be missed",okSub:"Thank you for letting us know. You can edit your reply any time.",
+  errNet:"We couldn't save your reply. Please check your connection and try again.",okYes:"Thank you for being part of our melody.",okNo:"You'll be missed",okSub:"Thank you for letting us know. You can edit your reply any time.",
   waToo:"Also send on WhatsApp",edit:"Edit reply",demoNote:"This is a sample invitation, so replies aren't saved. On a real invitation your reply reaches the couple.",
   prevNote:"This is a preview, so replies aren't saved.",toWa:"Taking you to WhatsApp to send your reply…",thanks:"Thank you for your reply — all our love to you"},
 ar:{gateLine:"بكل الحب،\nندعوكم لمشاركتنا فرحتنا",tap:"المسوا الختم لفتح الدعوة",fam:"بمباركة الأهل والأحباب",
@@ -410,7 +445,7 @@ ar:{gateLine:"بكل الحب،\nندعوكم لمشاركتنا فرحتنا",t
   c1:"وجودكم هو اللي بيكمّل فرحتنا.",c2:"يا ريت تشرّفونا في المعاد عشان متفوتكوش أي لحظة.",c3:"الدعوة خاصة بالأسماء المذكورة فقط.",c4:"دعواتكم الحلوة هي أجمل هدية لينا.",
   rsvpTitle:"هتشاركونا فرحتنا؟",rsvpSub:"يسعدنا تأكيدكم في أقرب وقت",yourName:"الاسم بالكامل",yes:"أكيد هحضر بكل سرور",no:"للأسف مش هقدر أحضر",
   count:"عدد الحضور (معاك)",note:"رسالة للعروسين (اختياري)",send:"إرسال الرد",sending:"بنبعت ردك…",errName:"اكتب اسمك من فضلك",
-  errNet:"معرفناش نسجّل الرد. اتأكد من النت وجرب تاني.",okYes:"مستنيينك 🤍",okNo:"هتوحشنا",okSub:"شكرًا إنك عرّفتنا. تقدر تعدّل ردك في أي وقت.",
+  errNet:"معرفناش نسجّل الرد. اتأكد من النت وجرب تاني.",okYes:"شكرًا لأنكم جزء من لحن حكايتنا.",okNo:"هتوحشنا",okSub:"شكرًا إنك عرّفتنا. تقدر تعدّل ردك في أي وقت.",
   waToo:"ابعته كمان على واتساب",edit:"تعديل الرد",demoNote:"دي دعوة تجريبية، فالرد مش بيتسجل. في الدعوة الحقيقية ردك بيوصل للعروسين.",
   prevNote:"ده عرض معاينة، فالرد مش بيتسجل.",toWa:"هنحوّلك للواتساب عشان تبعت ردك للعروسين…",thanks:"شكرًا لردّكم، ولكم منّا كل الحب"}
 };
@@ -481,7 +516,7 @@ function render(){
   $("program").classList.toggle("hide",!tl.children.length);
   /* dress code: satin swatches */
   var dots=$("dots");dots.style.setProperty("--size",Math.min(15,92/Math.max(1,cols.length))+"%");dots.innerHTML="";cols.forEach(function(c){var e=document.createElement("div");e.className="dot";
-    e.style.background="linear-gradient(118deg,"+shade(c,-.08)+" 0%,"+shade(c,.42)+" 17%,"+c+" 31%,"+shade(c,-.14)+" 44%,"+shade(c,.3)+" 60%,"+c+" 74%,"+shade(c,-.1)+" 88%,"+shade(c,.25)+" 100%)";dots.appendChild(e)});
+    e.style.background="linear-gradient(118deg,"+shade(c,-.08)+" 0%,"+shade(c,.42)+" 17%,"+c+" 31%,"+shade(c,-.14)+" 44%,"+shade(c,.3)+" 60%,"+c+" 74%,"+shade(c,-.1)+" 88%,"+shade(c,.25)+" 100%)";e.style.animationDelay=(1.6+.22*dots.children.length)+"s";dots.appendChild(e)});
   var allPastel=cols.length&&cols.every(function(c){return PASTEL.indexOf(c)>-1});$("palT").textContent=allPastel?t("pastel"):t("colours");
   $("dress").classList.toggle("hide",!cols.length&&!D.dressNote);
   $("place").classList.toggle("hide",!D.venue&&!D.addr&&!D.venueEn);
@@ -519,8 +554,51 @@ function watch(){document.querySelectorAll(".rv:not(.in)").forEach(function(e){i
 
 /* ---------- music (the romantic piano by default) ---------- */
 var au=$("bgm");if(D.music==="none"){au.removeAttribute("src");$("mu").hidden=true}else if(D.music)au.src=D.music;
+
+let ctx,bus,track,fadeJob;
+function tone(n,at,len,level,voice='sine',attack=.008){
+ if(!bus)return;
+ let o=ctx.createOscillator(),v=ctx.createGain();
+ o.type=voice;o.frequency.value=440*Math.pow(2,(n-69)/12);
+ v.gain.setValueAtTime(0,at);v.gain.linearRampToValueAtTime(level,at+attack);
+ v.gain.exponentialRampToValueAtTime(.0001,at+len);
+ o.connect(v);v.connect(bus);o.start(at);o.stop(at+len);
+}
+function chime(n,time,vol){tone(n,time,1.7,vol);tone(n+12,time,.68,vol*.27);tone(n+19,time,.33,vol*.1)}
+function sound(on){
+ clearInterval(fadeJob);
+ if(!on){if(bus)bus.gain.value=0;return}
+ try{
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();bus=ctx.createGain();bus.connect(ctx.destination);
+ if(!D.music){track=ctx.createMediaElementSource(au);track.connect(bus)}}
+ ctx.resume();bus.gain.cancelScheduledValues(ctx.currentTime);bus.gain.value=.9;
+ }catch(e){}
+}
+const clockArt=document.querySelector('.clock'),hall=document.querySelector('.palace'),caseArt=document.querySelector('.jewels');
+function ornament(el,cls,x,y,w,delay=0){
+ let node=document.createElement('span');node.className=cls;node.setAttribute('aria-hidden','true');
+ node.style.cssText='position:absolute;pointer-events:none;left:'+x+'%;top:'+y+'%;width:'+w+'%;animation-delay:'+delay+'s';el.append(node);return node}
+for(let [x,y,w] of [[66,46,18],[56,53,14],[77,39,10]]){
+ let ring=ornament(clockArt,'gear',x-w/2,y-w*.284,w);ring.style.background='repeating-conic-gradient(#cc8e34 0 9deg,transparent 9deg 20deg)';
+}
+[15,32,68,85].forEach((x,j)=>ornament(hall,'lit',x-6,37,12,.22*j));
+ornament(hall,'lit crystal',46.2,36.7,8,1);
+ornament(hall,'interior',45.5,41.9,9.65);
+for(let j=0;j<2;j++){
+ let door=ornament(hall,'door',45.5+j*4.825,41.9,4.825,1.25);
+ door.style.backgroundPosition=(45.5+j*4.825)/95.175*100+'% '+41.9/93.5*100+'%';
+ door.style.transformOrigin=j?'right':'left';door.style.setProperty('--yaw',j?'78deg':'-78deg')
+}
+ornament(caseArt,'cover',13,49.9,74);
+if(window.IntersectionObserver){
+ let strike=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&doneBox){
+ if(playing&&bus)chime(86,ctx.currentTime+1.2,.045);strike.disconnect()}},{threshold:.25});
+ document.getElementById('gate').addEventListener('transitionend',()=>{if(doneBox)strike.observe(clockArt)},{once:true});
+ window.addEventListener('boxready',()=>strike.observe(clockArt),{once:true})
+}
 var playing=false;function setMu(on){playing=on;$("mu").classList.toggle("off",!on);
-  if(on){au.volume=0;var p=au.play();if(p&&p.catch)p.catch(function(){playing=false;$("mu").classList.add("off")});var v=0,f=setInterval(function(){v+=.05;au.volume=Math.min(.85,v);if(v>=.85)clearInterval(f)},120)}else au.pause()}
+  sound(on);
+  if(on){au.volume=.8;var p=au.play();if(p&&p.catch)p.catch(function(){playing=false;$("mu").classList.add("off")});var v=.8,f=fadeJob=setInterval(function(){v+=.05;au.volume=Math.min(.85,v);if(v>=.85)clearInterval(f)},120)}else au.pause()}
 $("mu").onclick=function(){setMu(!playing)};
 
 $("lg").onclick=function(){lang=lang==="en"?"ar":"en";render();document.querySelectorAll("main .rv").forEach(function(e){e.classList.add("in")})};
@@ -539,10 +617,11 @@ if((!D.mono&&/^K/i.test(D.groomEn||D.groom)&&/^S/i.test(D.brideEn||D.bride))||St
 g.save();g.translate(x,y);g.scale(1,h/w);g.beginPath();g.arc(0,0,w,0,Math.PI*2);let b=g.createLinearGradient(-w,-w,w,w);['#8c501e','#fff1b8','#b36e32','#ffebad','#753410'].forEach((v,i)=>b.addColorStop(i/4,v));g.strokeStyle=b;g.lineWidth=14;g.fillStyle=inner?'#8d5041':'#ffecd6';g.fill();g.stroke();g.beginPath();g.arc(0,0,w-15,0,Math.PI*2);g.lineWidth=3;g.stroke();g.restore();g.save();g.fillStyle=inner?'#ffe0a1':'#975019';g.font='italic '+(inner?78:104)+'px Georgia,serif';g.textAlign='center';g.shadowColor='#5b291766';g.shadowOffsetY=3;g.shadowBlur=3;g.direction='ltr';g.fillText(D.mono||[(D.groomEn||D.groom||'').trim()[0],(D.brideEn||D.bride||'').trim()[0]].filter(Boolean).join(' & ').toUpperCase(),x,y+h*.27,w*1.65);g.restore()}
 
 let g=c.getContext('2d'),frames=[],start=null,turn=0,down=false,ready=false;
-const images=['f44d.webp','eb3d.webp','waltz.webp'].map(s=>{let i=new Image;i.src=s;return i}),[shut,openBox,pair]=images;
+const images=['f44d.webp','eb3d.webp','turn.webp'].map(s=>{let i=new Image;i.src=s;return i}),[shut,openBox,pair]=images;
 Promise.all([...images.map(i=>i.decode()),Promise.resolve()]).then(()=>{
-for(let i=0;i<16;i++){
-let f=document.createElement('canvas');f.width=f.height=305;let h=f.getContext('2d');h.drawImage(pair,Math.round(i%4*313.5)+4,Math.round(Math.floor(i/4)*313.5)+4,305,305,0,0,305,305);
+for(let i=0;i<80;i++){
+if([17,18,71,72,73].includes(i))continue;
+let f=document.createElement('canvas');f.width=f.height=305;let h=f.getContext('2d');h.drawImage(pair,i%10*304,Math.floor(i/10)*304,304,304,0,0,305,305);
 let d=h.getImageData(0,0,305,305),p=d.data;
 for(let j=0;j<p.length;j+=4){let m=Math.max(p[j],p[j+2]),v=p[j+1]-m;if(v>5){p[j+3]=255-2.3*v;p[j+1]=m}}h.putImageData(d,0,0);frames.push(f)}
 ready=true;draw(0);paintScene()})
@@ -568,8 +647,9 @@ g.save();g.globalAlpha=ease(a*4);g.drawImage(shut,0,0,941,416,0,0,941,780);g.res
 g.save();g.translate(0,785);g.scale(1,Math.max(.001,a));g.beginPath();g.moveTo(300,-10);g.bezierCurveTo(0,-130,-10,-690,531,-740);g.lineTo(565,-785);g.lineTo(610,-740);g.bezierCurveTo(1030,-690,1070,-210,757,0);g.closePath();if(a>.94)g.rect(0,-785,941,785);g.clip();g.drawImage(openBox,0,-785);stamp(542,222-785,178,105,true);gild(450-785);g.restore()
 if(a<.55){g.save();g.globalAlpha=Math.sin(a/.55*Math.PI)*.68;g.fillStyle='#ffe4b5';g.fillRect(0,0,941,1050);g.restore()}
 }
-if(rise){let n=Math.round(16*Math.min(1,Math.max(0,(t-2.64)/3.45)))%16;
-g.save();g.beginPath();g.rect(0,0,941,905);g.clip();g.translate(428,897+585*(1-rise));g.shadowColor='#471f1780';g.shadowBlur=20;g.shadowOffsetY=9;if(lidLoaded)g.scale(.53,.53);g.drawImage(frames[n],-284,-568,568,568);g.restore()}
+if(rise){let n=Math.min(1,Math.max(0,(t-2.64)/3.45))*16;
+g.save();g.beginPath();g.rect(0,0,941,905);g.clip();g.translate(428,897+585*(1-rise));g.shadowColor='#471f1780';g.shadowBlur=20;g.shadowOffsetY=9;if(lidLoaded)g.scale(.53,.53);let idx=Math.round(n*frames.length/16)%frames.length;
+g.translate(0,-5*Math.sin(n*Math.PI/4)**2);g.drawImage(frames[idx],-284,-568,568,568);g.restore()}
 if(t<.86&&(t>0||turn)){
 g.save();g.translate(566,1200);g.fillStyle='#d7a569';g.beginPath();g.ellipse(0,0,152,116,0,0,7);g.fill();g.rotate(2*Math.PI*(turn+(1-turn)*ease(t/.86)));g.beginPath();g.ellipse(0,0,156,125,-.27,0,7);g.clip();g.drawImage(shut,-566,-1200);g.restore()}
 g.restore()
@@ -582,7 +662,7 @@ label('T O G E T H E R   F O R E V E R',1100,29);label(nm('groom')+(lang==='ar'?
 function loop(now){if(start===null)draw(0);else draw((now-start)/1000);if(start===null||now-start<8100)requestAnimationFrame(loop)}
 
 let opened=false,doneBox=false;
-function finishBox(){document.body.classList.add("inside");if(doneBox)return;doneBox=true;$('gate').classList.add('gone');document.body.classList.remove('locked');$('main').removeAttribute('aria-hidden');petals(18);watch();setInterval(()=>{if(!document.hidden)petals(4)},13000)}
+function finishBox(){document.body.classList.add("inside");if(doneBox)return;doneBox=true;$('gate').classList.add('gone');document.body.classList.remove('locked');$('main').removeAttribute('aria-hidden');petals(18);watch();window.dispatchEvent(new Event('boxready'));setInterval(()=>{if(!document.hidden)petals(4)},13000)}
 function openGate(){if(opened){if(start&&performance.now()-start>900)finishBox();return}opened=true;if(D.music!=='none')setMu(true);if(reduce)return finishBox();
 let waited=performance.now();function animate(t){if(doneBox)return;if(!ready){if(t-waited>4000)return finishBox();requestAnimationFrame(animate);return}if(start===null)start=t;draw((t-start)/1000);if(t-start>=9300)finishBox();else requestAnimationFrame(animate)}requestAnimationFrame(animate)}
 c.onpointerdown=e=>{down=true;c.x=e.clientX;c.setPointerCapture(e.pointerId)}
@@ -600,7 +680,7 @@ $("minus").onclick=function(){if(cnt>1){cnt--;showCnt()}};$("plus").onclick=func
 function waLink(r){var wa=String(D.wa||"").replace(/\D/g,"");if(!wa)return"";if(/^0/.test(wa))wa="2"+wa;
   var B=D.bride||D.brideEn,G=D.groom||D.groomEn,m=r.yes?("السلام عليكم 🤍\nأنا "+r.name+"، وبأكد حضوري فرح "+B+" و"+G+" إن شاء الله\nعدد الحضور: "+r.count):("السلام عليكم 🤍\nأنا "+r.name+"، وللأسف مش هقدر أحضر فرح "+B+" و"+G+". ألف مبروك!");
   if(r.msg)m+="\n"+r.msg;return"https://wa.me/"+wa+"?text="+encodeURIComponent(m)}
-function done(r,sub){$("rf").classList.add("hide");$("done").classList.add("on");$("dBig").textContent=r.yes?t("okYes"):t("okNo");$("dSub").textContent=sub||t("okSub");
+function done(r,sub){$("rf").classList.add("hide");$("done").classList.add("on");$("dBig").classList.toggle("note",!!r.yes);$("dBig").textContent=r.yes?t("okYes"):t("okNo");$("dSub").textContent=sub||t("okSub");
   var w=waLink(r);$("dWa").classList.toggle("hide",!w||MODE!=="live");if(w)$("dWa").href=w}
 $("dEdit").onclick=function(){$("done").classList.remove("on");$("rf").classList.remove("hide");$("rn").focus()};
 try{var prev=JSON.parse(localStorage.getItem(RK)||"null");if(prev&&MODE==="live"){$("rn").value=prev.name;cnt=prev.count||1;
@@ -620,15 +700,39 @@ $("rf").onsubmit=function(e){e.preventDefault();var r={name:$("rn").value.trim()
 
 
 function paintScene(){
-let prev=g;g=$('portrait').getContext('2d');g.drawImage(openBox,0,0);stamp(542,222,178,105,true);gild(450);if(lidLoaded)g.drawImage(frames[0],276,590,304,304);else g.drawImage(frames[0],253,538,360,360);g=$('curtain').getContext('2d');draw(3);g=prev}
+let prev=g;g=$('portrait').getContext('2d');g.drawImage(openBox,0,0);stamp(542,222,178,105,true);gild(450);if(lidLoaded)g.drawImage(frames[0],276,590,304,304);else g.drawImage(frames[0],253,538,360,360);g=$('curtain').getContext('2d');draw(2.64);g=prev}
 let d0=dt();$('date').style.setProperty('--hr',(360+d0.getHours()%12*30+d0.getMinutes()/2)+'deg');$('date').style.setProperty('--min',(720+d0.getMinutes()*6)+'deg')
 let wing=$('wing'),locked=false;
-function fly(){if(locked||reduce)return;let t=scrollY/innerHeight;wing.style.transform='translate('+(Math.sin(t*3)*.07+.87)*Math.min(innerWidth*.5,250)+'px,'+(Math.cos(t*4)*19+40)+'vh) rotate('+Math.cos(t*3)*38+'deg)'}
+function fly(){if(locked||reduce)return;
+let x=Math.min(innerWidth*.42,192),y=innerHeight*.4,rot=22;
+for(let [el,px,py] of [[clockArt,.75,.67],[hall,.77,.29],[caseArt,.27,.52]]){
+ let r=el.getBoundingClientRect(),cy=r.top+r.height*py;
+ if(cy>innerHeight*.18&&cy<innerHeight*.79){x=r.left+r.width*px-innerWidth*.5;y=cy-14;rot=px>.5?24:-19;break}
+}
+wing.style.transform='translate('+x+'px,'+y+'px) rotate('+rot+'deg)'}
 addEventListener('scroll',fly,{passive:true});fly()
 $('shutBtn').onclick=function(){
-if(!ready||locked)return;locked=true;let r=$('curtain').getBoundingClientRect();wing.style.transform='translate('+(r.left+r.width*.60-innerWidth*.5)+'px,'+(r.top+r.height*.72-17)+'px)';let begin=performance.now()
-function close(now){let delta=now-begin;if(delta>800||reduce){wing.style.opacity=0;let old=g;g=$('curtain').getContext('2d');draw(reduce?0:Math.max(0,3-(delta-800)/750));g=old}
-if(delta<3100&&!reduce)requestAnimationFrame(close);else{setMu(false);$('shutBtn').hidden=true}}
+if(!ready||locked)return;locked=true;$('shutBtn').disabled=true;let begin=performance.now(),landing=false;
+function close(now){
+ let elapsed=reduce?6600:now-begin;
+ if(elapsed>=3450&&!landing){
+ landing=true;
+ let r=$('curtain').getBoundingClientRect();
+ wing.style.transform='translate('+(r.left+r.width*.60-innerWidth*.5)+'px,'+(r.top+r.height*.72-17)+'px)';
+ if(bus)bus.gain.setTargetAtTime(0,ctx.currentTime,.84);
+ }
+ if(elapsed>4250)wing.style.opacity=0;
+ if(playing&&elapsed>=3450&&!track)au.volume=Math.max(0,.85*(1-(elapsed-3450)/3150));
+ let old=g;g=$('curtain').getContext('2d');
+ draw(elapsed<3450?2.64+elapsed/1000:Math.max(0,2.64-(Math.max(0,elapsed-4250)/850)));g=old;
+ if(elapsed<6600)requestAnimationFrame(close);
+ else{
+ setMu(false);$('shutBtn').hidden=true;
+ let p=document.createElement('p');p.id='epilogue';
+ p.textContent=(lang==='ar'?'تخفت الموسيقى، ويبقى لحن حبنا إلى الأبد.':'The music fades, but our love plays on…')+'\n'+nm('groom')+(lang==='ar'?' و ':' & ')+nm('bride');
+ $('last').after(p)
+ }
+}
 requestAnimationFrame(close)}
 render();
 })();
