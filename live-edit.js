@@ -233,7 +233,7 @@ function sepRun(root,look){var doc0=root.ownerDocument||root,sp=look.__sep||{},N
   var on=(sp.n!=null&&sp.n!=="d")||(sp.s!=null&&sp.s!=="d");
   /* back to the design's own joiner */
   texts(root,function(n){if(SEPO.has(n)){var o=SEPO.get(n);if(n.nodeValue!==o&&!on)n.nodeValue=o;if(!on)SEPO.delete(n)}});
-  if(!on){SEPH.forEach(function(e){e.style.display=e.dataset.flSd||"";delete e.dataset.flSd});SEPH.clear();return}
+  if(!on){SEPH.forEach(function(e){if(e.dataset.flSd)e.setAttribute("style",e.dataset.flSd);else e.removeAttribute("style");delete e.dataset.flSd});SEPH.clear();return}
   var ini=[];N.forEach(function(x){var c=x.charAt(0);if(c&&ini.indexOf(c.toUpperCase())<0)ini.push(c.toUpperCase())});
   var g=N[0],b=N[1],gE=N[2],bE=N[3];var NP=[[g,b],[b,g],[gE,bE],[bE,gE]].filter(function(p){return p[0]&&p[1]});
   var list=[];texts(root,function(n){list.push(n)});
@@ -253,8 +253,9 @@ function sepRun(root,look){var doc0=root.ownerDocument||root,sp=look.__sep||{},N
       var p=n.parentNode,only=p&&p.nodeType===1&&trim(p.textContent)===t&&!ui(p);
       /* no joiner: on one line the names keep a space between them; names stacked on their own lines just lose the joiner's line */
       if(want===""){var inl=false;try{var dsp=(doc0.defaultView||window).getComputedStyle(p).display;inl=/^inline/.test(dsp)&&!/flex|grid/.test((doc0.defaultView||window).getComputedStyle(p.parentElement).display)}catch(e){inl=true}
-        if(only&&!inl){if(p.dataset.flSd==null)p.dataset.flSd=p.style.display||"";p.style.setProperty("display","none","important");SEPH.add(p)}else set(n,"\u00a0")}
-      else{if(only&&SEPH.has(p)){p.style.display=p.dataset.flSd||"";delete p.dataset.flSd;SEPH.delete(p)}var sym=(want==="و"&&en)?"&":want;set(n,v.replace(t,sym))}}
+        /* a joiner on its own line (Heart of Pearl «Yusuf / & / Amira»): it keeps its place as an empty line, so the names stay one under the other */
+        if(only&&!inl){if(p.dataset.flSd==null)p.dataset.flSd=p.getAttribute("style")||"";set(n,"");p.style.setProperty("font-size","0","important");p.style.setProperty("line-height","0","important");p.style.setProperty("margin","0","important");p.style.setProperty("padding","0","important");p.style.setProperty("height","0","important");SEPH.add(p)}else set(n,"\u00a0")}
+      else{if(only&&SEPH.has(p)){if(p.dataset.flSd)p.setAttribute("style",p.dataset.flSd);else p.removeAttribute("style");delete p.dataset.flSd;SEPH.delete(p)}var sym=(want==="و"&&en)?"&":want;set(n,v.replace(t,sym))}}
   })}
 var HID=new Set();
 function hideRun(root,look){
