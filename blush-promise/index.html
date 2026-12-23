@@ -45,8 +45,21 @@ body:before{background-color:#85866e}
 body.started:before{background-image:var(--wall)}
 #back{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;background:#fffbf0c9;border-radius:25px;font:14px Amiri,serif;text-decoration:none;padding:5px 12px;z-index:6}
 section.show{overflow:auto;justify-content:safe center;padding-block:12cqh;overflow-wrap:anywhere}section>*{flex-shrink:0;max-width:100%}#story{touch-action:pan-y pinch-zoom}#fhCredit{display:none!important}
+#lg{position:fixed;z-index:60;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(79,100,73,.2);background:rgba(250,246,238,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;color:#4f6449;box-shadow:0 4px 14px rgba(60,70,50,.12);font:500 17px Amiri,serif}
+#music{top:auto;right:auto;bottom:max(16px,env(safe-area-inset-bottom));left:14px}
+html[lang=ar] #lg{font:600 14px 'Cormorant Garamond',serif;letter-spacing:.04em}
+html[lang=ar] body,html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] section small,html[lang=ar] .date,html[lang=ar] .event i{font-family:Amiri,serif;letter-spacing:normal}
+html[lang=ar] h2{font-size:9.5cqw;line-height:1.5}
+html[lang=ar] h1{font-size:min(12cqw,7cqh)!important;line-height:1.45}
+html[lang=ar] #gate span,html[lang=ar] em{letter-spacing:normal;font-style:normal}
+html[lang=ar] small{font-size:4cqw}
+#count,.date{direction:ltr}
+html[lang=en] .ar{font:italic 5.2cqw/1.45 'Cormorant Garamond',Georgia,serif;direction:ltr}
+section .ar{white-space:pre-line}
+#story section[dir=rtl] .event{direction:rtl}
 </style>
 <body>
+<button type="button" id="lg" title="اللغة / Language">ع</button>
 <main>
 <video id="film" playsinline muted preload="auto" poster="closed.webp" src="silk.mp4"></video>
 <div id="cover"></div><button id="gate"><span>Touch the seal to open</span></button>
@@ -72,6 +85,10 @@ section.show{overflow:auto;justify-content:safe center;padding-block:12cqh;overf
 const $=id=>document.getElementById(id),film=$('film'),song=$('song'),story=$('story'),scenes=[...story.children];
 const art=new Image();art.src='open.webp';
 const raw=window.__fhRaw, data=raw&&window.farhetnaData('blp'), live=window.farhetnaMode==='live';
+const allPages=scenes.slice();
+let arabic=(new URLSearchParams(location.search).get('lang')||raw?.__fl||raw?.invLang||(data&&!raw.groomEn?'ar':'en'))==='ar';
+const digits=x=>arabic?String(x).replace(/[0-9]/g,n=>'٠١٢٣٤٥٦٧٨٩'[n]):String(x);
+let refreshCount=()=>{};
 const hide=raw?.hide||[], muted=data?.music==='none';
 const textAt=(i,sel,value)=>{scenes[i].querySelector(sel).textContent=value||''};
 const removeScene=i=>scenes[i].remove();
@@ -102,9 +119,9 @@ if(data){
  map.href=/^https?:\/\//i.test(data.map)?data.map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([venue,addr].filter(Boolean).join(' '));
  map.hidden=hide.includes('map')||!(venue||addr||data.map);
  v.querySelectorAll('.event').forEach(e=>e.remove());
- const events=data.program||[];
+ const events=[...(data.program||[])];
  if(!events.some(e=>e[0]===time))events.unshift([time,'Welcome']);
- events.forEach(([t,label])=>{let e=document.createElement('div'),i=document.createElement('i');e.className='event';i.textContent=clock(t);e.append(label,i);v.append(e)});
+ events.forEach(([t,label])=>{let e=document.createElement('div'),i=document.createElement('i');e.className='event';e.dataset.label=label;e.dataset.time=t;i.textContent=clock(t);e.append(label,i);v.append(e)});
  if(hide.includes('cd'))removeScene(2);
  textAt(4,'h2','');textAt(4,'.ar',raw.dressNote);textAt(4,'em',raw.dressEn);
  if(hide.includes('dress')||(!raw.dress?.length&&!raw.dressNote&&!raw.dressEn))removeScene(4);
@@ -118,13 +135,13 @@ $('flowers')?.replaceChildren(...shades.map(c=>{let a=document.createElement('sp
 if(!data)$('palette').textContent='Sage · Blush · Champagne · Rose';
 if($('cal')&&!isNaN(date)){
  const y=date.getFullYear(),m=date.getMonth();
- $('cal').innerHTML=[...'SMTWTFS',...Array(new Date(y,m,1).getDay()).fill(''),...Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>i+1)].map(x=>x===date.getDate()?'<b>'+x+'</b>':'<span>'+x+'</span>').join('');
+
  const wall=Date.parse(day+'T'+time.slice(0,5)+':00Z');
  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(wall);
  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
  const target=2*wall-Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute);
- function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));$('count').textContent=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(' : ')}
- tick();setInterval(tick,1000);
+ function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));$('count').textContent=digits([Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(' : '))}
+ refreshCount=tick;tick();setInterval(tick,1000);
 }
 let started=false,opened=false;
 function reveal(){if(opened||!started)return;opened=true;story.inert=false;document.body.classList.add('started');$('cue').hidden=false;showPage(0)}
@@ -164,16 +181,78 @@ story.addEventListener('touchend',e=>{
 let wheelEnd=0;
 story.addEventListener('wheel',e=>{const now=performance.now(),last=wheelEnd;wheelEnd=now;if(now-last>175&&Math.abs(e.deltaY)>4)move(Math.sign(e.deltaY))},{passive:true});
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowDown','PageDown'].includes(e.key))move(1);if(['ArrowUp','PageUp'].includes(e.key))move(-1)});
+const feedback={name:['Please enter your name','اكتبوا الاسم من فضلكم'],error:['Please try again','حاولوا مرة أخرى'],yes:['❧ We look forward to celebrating with you!','❧ هنفرح بوجودكم معانا!'],no:['Thank you for letting us know. You’ll be missed.','شكرًا لإبلاغنا، هنفتقدكم!']};
+function showReply(k){const r=$('reply');if(r){r.dataset.status=k;r.textContent=feedback[k][+arabic]}}
+function translateBP(){
+ const ar=arabic, tr=(en,arab)=>ar?arab:en, lang=tr('en','ar'),locale=tr('en-GB','ar-EG');
+ const el=(i,q)=>allPages[i].querySelector(q);
+ const set=(i,q,en,arab)=>{let e=el(i,q);if(e){e.textContent=tr(en,arab)||'';e.dir='auto'}};
+ const value=(key,en,arab)=>data?(raw[key+(ar?'':'En')]||raw[key]||raw[key+'En']||''):tr(en,arab);
+ document.documentElement.lang=lang;document.documentElement.dir=tr('ltr','rtl');
+ $('lg').textContent=tr('ع','EN');$('lg').setAttribute('aria-label',tr('العربية','English'));
+ $('gate').querySelector('span').textContent=tr('Touch the seal to open','المسوا الختم لفتح الدعوة');
+ $('back').textContent=tr('‹ Designs','التصاميم ›');
+ $('music').ariaLabel=tr('Music','الموسيقى');$('prev').ariaLabel=tr('Previous section','الصفحة السابقة');$('cue').ariaLabel=tr('Next section','الصفحة التالية');
+ let g=value('groom','Omar','عمر'),b=value('bride','Laila','ليلى');
+ const amp=document.createElement('i');amp.textContent=tr('&','و');
+ const title=el(0,'h1');title.dir=tr('ltr','rtl');title.replaceChildren(g,amp,b);
+ document.title=[g,b].filter(Boolean).join(tr(' & ',' و '))+' · Blush Promise';
+ let kind=raw?.kind||'حفل خطوبة';
+ const kinds={'حفل زفاف':"We're getting married",'حفل خطوبة':"We're getting engaged",'عقد قران':'Marriage ceremony','حفل حنة':'Henna night'};
+ set(0,'small',kinds[kind]||kind,kind==='حفل خطوبة'?'خطوبتنا':kind);
+ set(0,'em','Two hearts, one beautiful beginning.','قلبان وبداية واحدة جميلة.');
+ set(1,'small','With love','بكل الحب');set(1,'h2','Our Promise','وعدنا');
+ el(1,'.ar').textContent=value('intro','On the day we seal our promise with a ring, join us as we write the first pages of our story.','في يومٍ نُلبس فيه الوعدَ خاتمًا،\nيسعدنا أن تكونوا معنا\nلنحتفل بخطوبتنا، ونكتب معًا\nأولى صفحات حكايتنا.');
+ el(1,'.ar').dir='auto';
+ el(1,'em').textContent=value('story','With our families, we invite you to celebrate our engagement.','ندعوكم مع أهلنا لمشاركتنا فرحة خطوبتنا.');
+ set(2,'small','Save the date','احفظوا الموعد');
+ set(2,'small:last-child','Days · Hours · Min · Sec','أيام · ساعات · دقائق · ثوانٍ');
+ el(2,'small:last-child').dir='ltr';
+ if(!isNaN(date)){
+ el(0,'.date').textContent=digits(day.split('-').reverse().join(' · '));
+ el(2,'h2').textContent=date.toLocaleDateString(locale,{month:'long',year:'numeric'});
+ el(3,'small').textContent=date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'});
+ const y=date.getFullYear(),m=date.getMonth(),cal=el(2,'.cal');
+ const cells=[...tr('SMTWTFS','حنثرخجس'),...Array(new Date(y,m,1).getDay()).fill(''),...Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>i+1)];
+ cal.replaceChildren(...cells.map(x=>{let e=document.createElement(x===date.getDate()?'b':'span');e.textContent=digits(x);return e}));refreshCount();
+ }
+ set(3,'h2','The Venue','مكان الحفل');
+ el(3,'p').textContent=value('venue','Dusit Thani LakeView','دوسيت تاني ليك فيو');
+ el(3,'em').textContent=value('addr','New Cairo, Egypt','القاهرة الجديدة، مصر');
+ set(3,'a','View location ↗','افتحوا الخريطة ↗');
+ const events=['Welcome','Ring ceremony','Dinner'],times=['19:00','19:30','21:00'];
+ allPages[3].querySelectorAll('.event').forEach((e,i)=>{
+ const label=e.dataset.label??events[i],time=e.dataset.time??times[i];
+ const labels={'Welcome':'استقبال الضيوف','Ring ceremony':'لبس الدبل','Dinner':'العشاء'};
+ const t=document.createElement('i');t.textContent=digits(clock(time)).replace(' AM',tr(' AM',' ص')).replace(' PM',tr(' PM',' م'));
+ e.replaceChildren(ar&&Object.prototype.hasOwnProperty.call(labels,label)?labels[label]:label,t);
+ });
+ set(4,'small','Dress code','ألوان الحفل');
+ if(!data){set(4,'h2','Garden Elegance','أناقة الحديقة');set(4,'em','A little inspiration for the evening','درجات ناعمة مستوحاة من زهور الربيع');set(4,'#palette','Sage · Blush · Champagne · Rose','ساج · وردي فاتح · شامبين · وردي داكن');set(4,'.ar','We would love to see you in soft spring shades.','يسعدنا حضوركم بألوان هادئة.')}
+ else{el(4,'em').textContent=tr(raw.dressEn||raw.dressNote,raw.dressNote||raw.dressEn)||'';el(4,'.ar').textContent=''}
+ set(5,'small',data?'RSVP':'Kindly respond by April 9',data?'تأكيد الحضور':'نرجو الرد قبل ٩ أبريل');
+ set(5,'h2','Will you join us?','هتشاركونا فرحتنا؟');
+ const guest=el(5,'input');guest.placeholder=tr('Your name','الاسم');guest.setAttribute('aria-label',guest.placeholder);
+ set(5,'#yes','With joy','أكيد هحضر');set(5,'#no','Regrets','بعتذر');
+ set(5,'small:last-child','Preview · Replies are not sent','معاينة · الردود لا تُرسل');
+ if($('reply')?.dataset.status)showReply($('reply').dataset.status);
+ el(6,'small').textContent=[g[0],b[0]].filter(Boolean).join(tr(' & ',' و '));
+ set(6,'h2','And so, our forever begins…','وهنا تبدأ حكايتنا…');
+ el(6,'.ar').textContent=value('closing','Your presence makes our joy complete.','بوجودكم تكتمل فرحتنا');
+ set(6,'button','Close the invitation','إغلاق الدعوة');
+}
+$('lg').onclick=()=>{arabic=!arabic;translateBP();const url=new URL(location.href);url.searchParams.set('lang',arabic?'ar':'en');history.replaceState(history.state,'',url)};
+translateBP();
 async function reply(yes){
- const name=$('guest').value.trim(),out=$('reply');
+ const name=$('guest').value.trim();
  if(live){
- if(!name){$('guest').focus();out.textContent='Please enter your name';return}
+ if(!name){$('guest').focus();showReply('name');return}
  $('yes').disabled=$('no').disabled=true;
  const r={name,yes,count:1};
  const saved=await window.farhetnaSaveRsvp(r);
- if(!saved&&!window.farhetnaRsvp(r)){$('yes').disabled=$('no').disabled=false;out.textContent='Please try again';return}
+ if(!saved&&!window.farhetnaRsvp(r)){$('yes').disabled=$('no').disabled=false;showReply('error');return}
  }
- out.textContent=yes?'❧ We look forward to celebrating with you!':'Thank you for letting us know. You’ll be missed.';
+ showReply(yes?'yes':'no');
 }
 if($('yes')){$('yes').onclick=()=>reply(true);$('no').onclick=()=>reply(false)}
 $("replay").onclick=()=>{story.hidden=true;$("cue").hidden=true;film.poster="open.webp";film.hidden=false;film.ontimeupdate=null;film.onended=()=>{song.pause();location.reload()};film.src="silk-end.mp4";film.play().catch(()=>location.reload())};
