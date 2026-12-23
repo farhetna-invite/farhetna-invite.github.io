@@ -333,7 +333,7 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
   var lg=raw.__fl||(raw.invLang==="en"?"en":(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"&&nat?"en":"ar"));if(!raw.__fl){try{var ss=sessionStorage.getItem("fl_lang");if(ss&&!nat)lg=ss}catch(e){}}
   var nm={};if(raw.groom&&raw.groomEn&&raw.groom!==raw.groomEn)nm[raw.groom.trim()]=raw.groomEn.trim();if(raw.bride&&raw.brideEn&&raw.bride!==raw.brideEn)nm[raw.bride.trim()]=raw.brideEn.trim();if(raw.venue&&raw.venueEn)nm[raw.venue.trim()]=raw.venueEn.trim();
   Object.defineProperty(look,"__lang",{value:lg,enumerable:false,writable:true});Object.defineProperty(look,"__native",{value:nat,enumerable:false,writable:true});Object.defineProperty(look,"__toggle",{value:!edit,enumerable:false,writable:true});Object.defineProperty(look,"__namemap",{value:nm,enumerable:false,writable:true});
-  Object.defineProperty(look,"__en",{value:raw.invLang==="en"||!!(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"),enumerable:false,writable:true});Object.defineProperty(look,"__names",{value:[raw.groom,raw.bride,raw.groomEn,raw.brideEn].filter(Boolean),enumerable:false,writable:true})}catch(e){}
+  Object.defineProperty(look,"__sep",{value:{n:raw.sepN,s:raw.sepS},enumerable:false,writable:true});Object.defineProperty(look,"__en",{value:raw.invLang==="en"||!!(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"),enumerable:false,writable:true});Object.defineProperty(look,"__names",{value:[raw.groom,raw.bride,raw.groomEn,raw.brideEn].filter(Boolean),enumerable:false,writable:true})}catch(e){}
   /* a picture saved before its upload finished keeps a local blob: link that only works on the phone that picked it; drop it so the design's own picture shows */
   if(look.b&&!edit){for(var bk in look.b){var bv=look.b[bk];if(!bv||(!bv.u&&!bv.h&&bv.x==null&&bv.y==null)||/^blob:/.test(bv.u||""))delete look.b[bk]}}
   var F=["groom","bride","groomEn","brideEn","mono","intro","venue","addr","venueEn","closing","poem","bism","notes","dressNote","gift","story","kind"];
@@ -343,9 +343,13 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
       var upN=0,upW={};addEventListener("message",function(e){var d=e.data;if(e.origin===location.origin&&d&&d.fl===4&&upW[d.id]){upW[d.id](d);delete upW[d.id]}});
       var upload=function(blob,type){return new Promise(function(res,rej){var id=++upN;upW[id]=function(d){d.url?res(d.url):rej()};
         try{parent.postMessage({fl:3,id:id,blob:blob,type:type},location.origin)}catch(e){rej(e)}setTimeout(function(){if(upW[id]){delete upW[id];rej()}},120000)})};
-      L.editor(document.body,look,{fields:fields,upload:upload,onMode:function(v){try{parent.postMessage({fl:2,on:v},location.origin)}catch(e){}},onChange:function(l,ch){
+      /* the save button asks the studio around this preview to save to the server */
+      var ask=function(kind,extra){return new Promise(function(res){var id="q"+Math.random().toString(36).slice(2);var done=false;
+        addEventListener("message",function h(e){if(e.origin!==location.origin||!e.data||e.data.fl!==9||e.data.id!==id)return;removeEventListener("message",h);done=true;res(e.data)});
+        try{parent.postMessage(Object.assign({fl:8,id:id,kind:kind},extra||{}),location.origin)}catch(e){res({})}setTimeout(function(){if(!done)res(kind==="can"?{can:false}:{ok:false,msg:"ماتحفظش، جربي تاني"})},kind==="can"?4000:90000)})};
+      L.editor(document.body,look,{fields:fields,upload:upload,onSave:function(){return ask("save")},canSave:function(){return ask("can").then(function(r){return !!r.can})},onMode:function(v){try{parent.postMessage({fl:2,on:v},location.origin)}catch(e){}},onChange:function(l,ch){
         try{raw.look=l;if(ch)raw[ch.field]=ch.value;sessionStorage.setItem("farhetna_preview",JSON.stringify(raw))}catch(e){}
         try{parent.postMessage({fl:1,look:l,change:ch},location.origin)}catch(e){}}})}}
-  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=ed3";sc.onload=go;document.head.appendChild(sc)}
+  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=ed6";sc.onload=go;document.head.appendChild(sc)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 })();

@@ -382,13 +382,13 @@ const COR="sa/0b58d57b93.webp";document.querySelectorAll("[data-cor]").forEach(i
 const HERO="sa/f947b8e06b.webp",ROSE="sa/3ca57caa79.webp";
 const DRESS=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0","#7a1c2e","#1f2c4d","#d4af5f","#1d1b1c"];
 function dualLang(k){return ["vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(k)}
-function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";o.edv=1;
+function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";if(state.sepN!=null)o.sepN=state.sepN;if(state.sepS!=null)o.sepS=state.sepS;o.edv=1;
 if(dualLang(o.tpl)){
 o.langAuto=sel.value==="auto";const names=o.bride+" "+o.groom;
 if(o.langAuto)o.invLang=/[ء-ي]/.test(names)?"ar":/[a-z]/i.test(names)||o.brideEn&&o.groomEn?"en":document.documentElement.lang==="en"?"en":"ar";
 if(o.invLang==="en"&&o.intro.trim()===$("intro").defaultValue.trim()&&/^بكل الحب والفرح/.test(o.intro))o.intro="";
 }if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length||Object.keys(state.look.h||{}).length||(state.look.hs||[]).length||(state.look.add||[]).length||Object.keys(state.look.te||{}).length||(state.look.af||[]).length||(state.look.ord||[]).length))o.look=state.look;return o;}
-function fill(o){FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.langAuto?"auto":o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
+function fill(o){state.sepN=o.sepN!=null?o.sepN:null;state.sepS=o.sepS!=null?o.sepS:null;try{window.__fhSepSync&&__fhSepSync()}catch(e){}FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.langAuto?"auto":o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
 function save(){try{const o=collect();o.photos={hero:/^http/.test(PH.hero||"")?PH.hero:null,album:PH.album.filter(u=>/^http/.test(u))};localStorage.setItem("da3wati2",JSON.stringify(o))}catch(e){}}
 FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"&&!dualLang(state.tpl)){il.value="en";save()}},0);$("bism").addEventListener("change",save);
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -1206,20 +1206,50 @@ const LK={t:{},s:{}},LKF={};let lkEd=null,lkRun=null;
 const LK_FIELDS=["groom","bride","groomEn","brideEn","mono","intro","venue","addr","venueEn","closing","poem","bism","notes","dressNote","gift","story","kind"];
 function lookChanged(l,ch){state.look=l;if(ch&&FIELDS.includes(ch.field)&&$(ch.field)){$(ch.field).value=ch.value;try{$(ch.field).dispatchEvent(new Event("input",{bubbles:true}))}catch(e){}}
   /* "saved" is said only once the edit is really kept: read back on this phone, or confirmed by the server */
-  const T=m=>{if(typeof toast==="function")toast(m)};
+  const T=m=>{if(typeof toast==="function")toast(m)};if(edit.code)window.__fhDirty=true;
   let okLocal=false;try{save();const back=JSON.parse(localStorage.getItem("da3wati2")||"null");const want=JSON.stringify({t:l.t||{},s:l.s||{},h:l.h||{}}),got=back&&back.look?JSON.stringify({t:back.look.t||{},s:back.look.s||{},h:back.look.h||{}}):JSON.stringify({t:{},s:{},h:{}});okLocal=want===got}catch(e){okLocal=false}
-  if(edit.code||(typeof PREP!=="undefined"&&PREP&&PREP.id)){T(okLocal?"✏️ اتعدّل في المعاينة · دوسي «حفظ التعديلات 💾» تحت عشان يوصل للضيوف":"⚠️ التعديل ماتحفظش، جربي تاني");return}
+  if(edit.code||(typeof PREP!=="undefined"&&PREP&&PREP.id)){T(okLocal?"✏️ اتعدّل · دوسي «💾 حفظ التعديلات» في آخر الدعوة عشان يوصل للضيوف":"⚠️ التعديل ماتحفظش، جربي تاني");return}
   if(dTok()){clearTimeout(window.__lkSv);T("⏳ بنحفظ التعديل…");window.__lkSv=setTimeout(async()=>{try{await saveDraft();T("✓ اتحفظ التعديل · هتلاقيه من أي جهاز")}catch(e){T("⚠️ التعديل ماتحفظش، اتأكدي من النت وجربي تاني")}},700);return}
   T(okLocal?"✓ اتحفظ التعديل على الموبايل ده · لو هتكمّلي من جهاز تاني دوسي «💾 احفظي دعوتك»":"⚠️ التعديل ماتحفظش على الموبايل ده، دوسي «💾 احفظي دعوتك» عشان يتحفظ");}
 function liveLook(o,fromBuilder){const L=window.FarhetnaLook;if(!L)return;const root=$("invite");
-  const src=o.look||{};LK.t=Object.assign({},src.t||{});LK.s=Object.assign({},src.s||{});LK.b=Object.assign({},src.b||{});LK.h=Object.assign({},src.h||{});LK.hs=(src.hs||[]).slice();LK.add=(src.add||[]).slice();LK.ord=(src.ord||[]).slice();LK.te=Object.assign({},src.te||{});LK.af=(src.af||[]).slice();try{Object.defineProperty(LK,"__hide",{value:(o.hide||[]).filter(k=>k==="cd"||k==="map"||k==="rsvp"),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__fields",{value:Object.fromEntries(["intro","story","poem","dressNote","gift","notes","closing"].filter(k=>typeof o[k]==="string"&&o[k].trim()).map(k=>[k,o[k]])),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__lang",{value:o.invLang==="en"?"en":"ar",enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__native",{value:true,enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__toggle",{value:!fromBuilder,enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__namemap",{value:Object.fromEntries([[o.groom,o.groomEn],[o.bride,o.brideEn],[o.venue,o.venueEn]].filter(x=>x[0]&&x[1]&&x[0]!==x[1]&&o.invLang==="en").map(x=>[x[0].trim(),x[1].trim()])),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__names",{value:[o.groom,o.bride,o.groomEn,o.brideEn].filter(Boolean),enumerable:false,writable:true,configurable:true})}catch(e){}
+  const src=o.look||{};LK.t=Object.assign({},src.t||{});LK.s=Object.assign({},src.s||{});LK.b=Object.assign({},src.b||{});LK.h=Object.assign({},src.h||{});LK.hs=(src.hs||[]).slice();LK.add=(src.add||[]).slice();LK.ord=(src.ord||[]).slice();LK.te=Object.assign({},src.te||{});LK.af=(src.af||[]).slice();try{Object.defineProperty(LK,"__hide",{value:(o.hide||[]).filter(k=>k==="cd"||k==="map"||k==="rsvp"),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__fields",{value:Object.fromEntries(["intro","story","poem","dressNote","gift","notes","closing"].filter(k=>typeof o[k]==="string"&&o[k].trim()).map(k=>[k,o[k]])),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__lang",{value:o.invLang==="en"?"en":"ar",enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__native",{value:true,enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__toggle",{value:!fromBuilder,enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__namemap",{value:Object.fromEntries([[o.groom,o.groomEn],[o.bride,o.brideEn],[o.venue,o.venueEn]].filter(x=>x[0]&&x[1]&&x[0]!==x[1]&&o.invLang==="en").map(x=>[x[0].trim(),x[1].trim()])),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__sep",{value:{n:o.sepN,s:o.sepS},enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__names",{value:[o.groom,o.bride,o.groomEn,o.brideEn].filter(Boolean),enumerable:false,writable:true,configurable:true})}catch(e){}
   Object.keys(LKF).forEach(k=>delete LKF[k]);LK_FIELDS.forEach(k=>{if(typeof o[k]==="string"&&o[k].trim())LKF[k]=o[k]});
   if(!lkRun)lkRun=L.watch(root,LK);else lkRun();
-  if(fromBuilder){if(!lkEd)lkEd=L.editor(root,LK,{fields:LKF,upload:lookUpload,onChange:lookChanged,onMode:v=>document.body.classList.toggle("fl-editing",v)});lkEd.show(true);}else if(lkEd)lkEd.show(false);}
+  if(fromBuilder){if(!lkEd)lkEd=L.editor(root,LK,{fields:LKF,upload:lookUpload,onChange:lookChanged,onSave:saveEditsNow,canSave:canSaveEdits,onMode:v=>document.body.classList.toggle("fl-editing",v)});lkEd.show(true);}else if(lkEd)lkEd.show(false);}
 async function lookUpload(blob,type){if(!SB)await sbReady(8000);if(!SB)throw new Error("offline");const ext=/video/.test(type)?(/quicktime/.test(type)?"mov":/webm/.test(type)?"webm":"mp4"):"jpg";
   const path=`looks/${Date.now()}-${Math.random().toString(36).slice(2,10)}.${ext}`;const r=await SB.storage.from("photos").upload(path,blob,{contentType:type,upsert:false});
   if(r.error)throw r.error;return SB.storage.from("photos").getPublicUrl(path).data.publicUrl;}
+/* «💾 حفظ التعديلات» inside the preview: the bride's invitation is saved on the server, on the same guest link.
+   "Saved" is said only after the server has it: the saved invitation is read back and compared. */
+function canSaveEdits(){return !!edit.code}
+async function saveEditsNow(){
+  if(!edit.code)return{ok:false,msg:"احفظي دعوتك الأول من الاستوديو"};
+  try{
+    if(!SB)await sbReady(8000);if(!SB)return{ok:false,msg:"مفيش نت، جربي تاني"};
+    const code=edit.code;
+    const chk=await SB.rpc("check_code",{p_code:code,p_slug:null});if(chk.error)throw chk.error;
+    const r=chk.data||"";if(!r.startsWith("edit:"))return{ok:false,msg:"الكود مش شغال، افتحي دعوتك تاني بالكود"};
+    const slug=r.slice(5);
+    if(edit.stamp){let now=null;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)now=st.data||null}catch(e){}
+      if(now&&now!==edit.stamp&&!confirm("في تعديلات أحدث اتحفظت لدعوتك من جهاز أو صفحة تانية بعد ما فتحتي هنا.\nلو حفظتي دلوقتي، التعديلات الأحدث دي هتتمسح.\n\nدوسي «إلغاء» وافتحي دعوتك تاني بالكود، أو «موافق» عشان تحفظي اللي قدامك."))return{ok:false,msg:"ماحفظناش 🤍 افتحي دعوتك تاني بالكود عشان تشوفي آخر تعديلات"}}
+    await uploadSong(slug);await uploadPhotos(slug);
+    const data=payload(collect());
+    const sv=await SB.rpc("save_invite",{p_code:code,p_slug:slug,p_data:data});if(sv.error)throw sv.error;
+    edit.slug=sv.data||slug;
+    /* read it back: what guests will get must be what she sees */
+    const g=await SB.rpc("get_invite",{p_slug:edit.slug});if(g.error||!g.data)throw new Error("verify");
+    const pick=o=>{const l=(o&&o.look)||{};return JSON.stringify({t:l.t||{},s:l.s||{},h:l.h||{},hs:l.hs||[],add:(l.add||[]).length,b:Object.keys(l.b||{}).length,venue:o&&o.venue,music:o&&o.music})};
+    if(pick(g.data)!==pick(data))throw new Error("verify");
+    try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
+    window.__fhDirty=false;try{toast("تم حفظ تعديلاتك بنجاح 🤍")}catch(e){}
+    return{ok:true}
+  }catch(e){try{console.warn("FHSAVE "+((e&&(e.message||e.code))||e))}catch(_){}try{toast("⚠️ التعديلات ماتحفظتش، اتأكدي من النت وجربي تاني")}catch(_){}return{ok:false,msg:"ماتحفظش، اتأكدي من النت وجربي تاني"}}}
+window.farhetnaSaveEdits=saveEditsNow;
+/* leaving with edits that are only in the preview */
+addEventListener("beforeunload",e=>{if(window.__fhDirty&&edit.code){e.preventDefault();e.returnValue="";return ""}});
 addEventListener("message",e=>{if(e.origin!==location.origin)return;const d=e.data;if(!d||!d.fl)return;
+  if(d.fl===8){if(d.kind==="can"){e.source.postMessage({fl:9,id:d.id,can:canSaveEdits()},location.origin);return}
+    saveEditsNow().then(r=>e.source.postMessage(Object.assign({fl:9,id:d.id},r),location.origin));return}
   if(d.fl===3){lookUpload(d.blob,d.type).then(url=>e.source.postMessage({fl:4,id:d.id,url},location.origin)).catch(()=>e.source.postMessage({fl:4,id:d.id},location.origin));return}
   if(d.fl===2){document.body.classList.toggle("fl-editing",!!d.on);return}lookChanged(d.look,d.change);});
 function showInvite(o,fromBuilder){
@@ -1409,7 +1439,7 @@ $("saveBtn").onclick=async()=>{
         if(now&&now!==edit.stamp&&!confirm("في تعديلات أحدث اتحفظت لدعوتك من جهاز أو صفحة تانية بعد ما فتحتي هنا.\nلو حفظتي دلوقتي، التعديلات الأحدث دي هتتمسح.\n\nالأحسن: دوسي «إلغاء» وافتحي دعوتك تاني بالكود عشان تشوفي آخر نسخة.\nتحفظي برضه؟"))throw new Error("stale");}
       await uploadSong(finalSlug);await uploadPhotos(finalSlug);
       const sv=await SB.rpc("save_invite",{p_code:code,p_slug:finalSlug,p_data:payload(collect())});
-      if(sv.error)throw sv.error;
+      if(sv.error)throw sv.error;window.__fhDirty=false;
       edit.laceVersion=state.tpl==="xqbh1yg"?6:null;edit.code=code;edit.slug=sv.data;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
       showDone(sv.data,code,null);
     }
@@ -2009,3 +2039,16 @@ go(st,true);vis();
 })();
 window.__test={showInvite,collect,state};
 })();
+
+/* the joiner between the names, and between the seal letters: chosen by the bride, else the design as it is */
+(function(){const ST=()=>window.__test.state;const OPTS=[["d","زي التصميم"],["و","و"],["&","&"],["♥","♥"],["","بدون"]];
+  function chips(k){return '<div class="kchips" data-sep="'+k+'">'+OPTS.map(o=>'<button type="button" data-v="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>').join("")+'</div>'}
+  function sync(){document.querySelectorAll("[data-sep]").forEach(w=>{const k=w.dataset.sep,cur=ST()[k]==null?"d":ST()[k];w.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===cur)))})}
+  window.__fhSepSync=sync;
+  function mk(){const m=[...document.querySelectorAll("#bride")].find(x=>!x.closest("[inert]"));if(!m||document.getElementById("sepBox"))return;const row=m.closest(".row")||m;
+    const box=document.createElement("div");box.id="sepBox";box.className="wedOnly";
+    box.innerHTML='<label>الفاصل بين أسامي العروسين</label>'+chips("sepN")+'<label>الفاصل بين حروف الختم</label>'+chips("sepS")+'<p class="hint">مثال: «ك م» بدل «ك و م». لو سبتيه «زي التصميم» هيفضل زي ما هو.</p>';
+    row.insertAdjacentElement("afterend",box);
+    box.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;e.preventDefault();const k=b.parentElement.dataset.sep;ST()[k]=b.dataset.v==="d"?null:b.dataset.v;sync();
+      try{m.dispatchEvent(new Event("input",{bubbles:true}))}catch(_){}});sync()}
+  mk();document.addEventListener("DOMContentLoaded",mk);setTimeout(mk,1500);setTimeout(mk,4000);})();
