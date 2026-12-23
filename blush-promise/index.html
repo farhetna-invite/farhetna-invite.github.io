@@ -44,6 +44,7 @@ main,main.ready{background-image:var(--paper)}
 body:before{background-color:#85866e}
 body.started:before{background-image:var(--wall)}
 #back{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;background:#fffbf0c9;border-radius:25px;font:14px Amiri,serif;text-decoration:none;padding:5px 12px;z-index:6}
+section.show{overflow:auto;justify-content:safe center;padding-block:12cqh;overflow-wrap:anywhere}section>*{flex-shrink:0;max-width:100%}#story{touch-action:pan-y pinch-zoom}#fhCredit{display:none!important}
 </style>
 <body>
 <main>
@@ -67,15 +68,64 @@ body.started:before{background-image:var(--wall)}
 </main><a href="../#designs" id="back">‹ التصاميم</a>
 <audio id="song" preload="auto" src="promise.mp3" loop></audio>
 <button id="music" aria-label="Music" hidden>♫</button>
-<script>
+<script src="../inv-data.js?v=blp1"></script><script>
 const $=id=>document.getElementById(id),film=$('film'),song=$('song'),story=$('story'),scenes=[...story.children];
 const art=new Image();art.src='open.webp';
-const shades=['#9ba184','#d7aba2','#cfbd95','#955d5c'];
-$('flowers').innerHTML=shades.map(x=>'<span style="--c:'+x+'">✿</span>').join('');
-$('palette').textContent='Sage · Blush · Champagne · Rose';
-$('cal').innerHTML=[...'SMTWTFS','','','','',...Array.from({length:30},(_,i)=>i+1)].map(x=>x===16?'<b>16</b>':'<span>'+x+'</span>').join('');
-function tick(){let s=Math.max(0,Math.floor((Date.parse('2027-04-16T19:00:00+02:00')-Date.now())/1000));$('count').textContent=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(' : ')}
-tick();setInterval(tick,1000);
+const raw=window.__fhRaw, data=raw&&window.farhetnaData('blp'), live=window.farhetnaMode==='live';
+const hide=raw?.hide||[], muted=data?.music==='none';
+const textAt=(i,sel,value)=>{scenes[i].querySelector(sel).textContent=value||''};
+const removeScene=i=>scenes[i].remove();
+const day=data?.date||(!data?'2027-04-16':'');
+const date=new Date(day+'T00:00:00'), time=data?.time||'19:00';
+const fmt=o=>date.toLocaleDateString('en-GB',o);
+const clock=t=>{if(!t)return '';let [h,m]=t.split(':');return (+h%12||12)+':'+(m||'00')+(+h>=12?' PM':' AM')};
+if(data){
+ $('back').hidden=true;
+ const g=raw.groomEn||data.groom||'',b=raw.brideEn||data.bride||'';
+ document.title=[g,b].filter(Boolean).join(' & ')+' · Blush Promise';
+ const title=scenes[0].querySelector('h1'),sep=document.createElement('i');sep.textContent='&';
+ title.replaceChildren(g,sep,b);title.dir='auto';
+ title.style.fontSize=Math.min(14,95/Math.max(1,g.length,b.length))+'cqw';
+ textAt(6,'small',[g[0],b[0]].filter(Boolean).join(' & '));
+ if(raw.kind&&!/خطوب/.test(raw.kind)){textAt(0,'small',raw.kind);textAt(1,'em','');}
+ textAt(1,'.ar',raw.intro||'يسعدنا أن تشاركونا فرحتنا');
+ if(raw.story)textAt(1,'em',raw.story);else textAt(1,'em','');
+ if(raw.closing)textAt(6,'.ar',raw.closing);
+ if(!isNaN(date)){
+ textAt(0,'.date',day.split('-').reverse().join(' · '));
+ textAt(2,'h2',fmt({month:'long',year:'numeric'}));
+ textAt(3,'small',fmt({weekday:'long',day:'numeric',month:'long'}));
+ }else{removeScene(2);textAt(0,'.date','');textAt(3,'small','')}
+ const v=scenes[3],venue=raw.venueEn||data.venue,addr=raw.addrEn||data.addr;
+ textAt(3,'p',venue);textAt(3,'em',addr);
+ const map=v.querySelector('a');
+ map.href=/^https?:\/\//i.test(data.map)?data.map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([venue,addr].filter(Boolean).join(' '));
+ map.hidden=hide.includes('map')||!(venue||addr||data.map);
+ v.querySelectorAll('.event').forEach(e=>e.remove());
+ const events=data.program||[];
+ if(!events.some(e=>e[0]===time))events.unshift([time,'Welcome']);
+ events.forEach(([t,label])=>{let e=document.createElement('div'),i=document.createElement('i');e.className='event';i.textContent=clock(t);e.append(label,i);v.append(e)});
+ if(hide.includes('cd'))removeScene(2);
+ textAt(4,'h2','');textAt(4,'.ar',raw.dressNote);textAt(4,'em',raw.dressEn);
+ if(hide.includes('dress')||(!raw.dress?.length&&!raw.dressNote&&!raw.dressEn))removeScene(4);
+ textAt(5,'small','RSVP');scenes[5].querySelector('small:last-child').hidden=live;
+ if(hide.includes('rsvp'))removeScene(5);
+ if(muted)song.removeAttribute('src');else if(data.music)song.src=data.music;
+ scenes.splice(0,scenes.length,...story.children);
+}
+const shades=data?(raw.dress||[]).filter(c=>/^#[a-f0-9]{3,8}$/i.test(c)):['#9ba184','#d7aba2','#cfbd95','#955d5c'];
+$('flowers')?.replaceChildren(...shades.map(c=>{let a=document.createElement('span');a.style.setProperty('--c',c);a.textContent='✿';return a}));
+if(!data)$('palette').textContent='Sage · Blush · Champagne · Rose';
+if($('cal')&&!isNaN(date)){
+ const y=date.getFullYear(),m=date.getMonth();
+ $('cal').innerHTML=[...'SMTWTFS',...Array(new Date(y,m,1).getDay()).fill(''),...Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>i+1)].map(x=>x===date.getDate()?'<b>'+x+'</b>':'<span>'+x+'</span>').join('');
+ const wall=Date.parse(day+'T'+time.slice(0,5)+':00Z');
+ const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(wall);
+ const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+ const target=2*wall-Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute);
+ function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));$('count').textContent=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(' : ')}
+ tick();setInterval(tick,1000);
+}
 let started=false,opened=false;
 function reveal(){if(opened||!started)return;opened=true;story.inert=false;document.body.classList.add('started');$('cue').hidden=false;showPage(0)}
 function play(){song.play().catch(()=>{$('music').textContent='♪̸'})}
@@ -84,7 +134,7 @@ function handover(){if(started)cover.classList.add('off')}
 function still(){card.classList.add('ready');handover();reveal();requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{film.hidden=true},450)))}
 gate.onclick=()=>{
  if(started)return;
- started=true;gate.disabled=true;$('music').hidden=false;play();
+ started=true;gate.disabled=true;if(!muted){$('music').hidden=false;play();}
  if(film.requestVideoFrameCallback)film.requestVideoFrameCallback(handover);
  film.play().catch(still)
 };
@@ -108,12 +158,23 @@ story.addEventListener('touchcancel',()=>origin=null);
 story.addEventListener('touchend',e=>{
  if(!origin)return;
  const p=e.changedTouches[0],dy=origin.clientY-p.clientY,dx=origin.clientX-p.clientX;origin=null;
+ const sec=scenes[page];if(sec.scrollHeight>sec.clientHeight+2&&((dy>0&&sec.scrollTop+sec.clientHeight<sec.scrollHeight-2)||(dy<0&&sec.scrollTop>2)))return;
  if(Math.abs(dy)>38&&Math.abs(dy)>Math.abs(dx))move(Math.sign(dy))
 },{passive:true});
 let wheelEnd=0;
 story.addEventListener('wheel',e=>{const now=performance.now(),last=wheelEnd;wheelEnd=now;if(now-last>175&&Math.abs(e.deltaY)>4)move(Math.sign(e.deltaY))},{passive:true});
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowDown','PageDown'].includes(e.key))move(1);if(['ArrowUp','PageUp'].includes(e.key))move(-1)});
-$('yes').onclick=()=>$('reply').textContent='❧ We look forward to celebrating with you!';
-$('no').onclick=()=>$('reply').textContent='Thank you for letting us know. You’ll be missed.';
-$("replay").onclick=()=>{story.hidden=true;$("cue").hidden=true;film.poster="open.webp";film.hidden=false;film.ontimeupdate=null;film.onended=()=>{song.pause();location.replace(location.pathname+"?replay=1")};film.src="silk-end.mp4";film.play().catch(()=>location.reload())};
+async function reply(yes){
+ const name=$('guest').value.trim(),out=$('reply');
+ if(live){
+ if(!name){$('guest').focus();out.textContent='Please enter your name';return}
+ $('yes').disabled=$('no').disabled=true;
+ const r={name,yes,count:1};
+ const saved=await window.farhetnaSaveRsvp(r);
+ if(!saved&&!window.farhetnaRsvp(r)){$('yes').disabled=$('no').disabled=false;out.textContent='Please try again';return}
+ }
+ out.textContent=yes?'❧ We look forward to celebrating with you!':'Thank you for letting us know. You’ll be missed.';
+}
+if($('yes')){$('yes').onclick=()=>reply(true);$('no').onclick=()=>reply(false)}
+$("replay").onclick=()=>{story.hidden=true;$("cue").hidden=true;film.poster="open.webp";film.hidden=false;film.ontimeupdate=null;film.onended=()=>{song.pause();location.reload()};film.src="silk-end.mp4";film.play().catch(()=>location.reload())};
 </script></body></html>

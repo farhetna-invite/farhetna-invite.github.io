@@ -9,7 +9,7 @@ const CFG={
   whatsapp:"201004017383",
   price:"٢٩٩ جنيه",
   pricePremium:"٢٩٩ جنيه",
-  premium:["smn","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","mbx","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
+  premium:["blp","smn","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","mbx","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
   instapay:"01280067110",vcash:"01004017383",
   site:"https://farhetnainvite.com/",
   pixel:"" // رقم Meta Pixel (فيسبوك/إنستجرام) لما يبقى عندك
@@ -136,6 +136,7 @@ const SIG={rlc:{dir:"royal-lace",name:"Royal Lace",th:"custom/royal/f.webp"},bbl
   hop:{dir:"heart-of-pearl",name:"Heart of Pearl",th:"heart-of-pearl/start.jpg"},
   ghv:{dir:"golden-harvest",name:"Golden Harvest",th:"golden-harvest/thumb.webp"},
   rvl:{dir:"rose-veil",name:"Rose Veil",th:"rose-veil/4287.webp?v=6"},
+  blp:{dir:"blush-promise",name:"Blush Promise",th:"blush-promise/closed.webp",price:299},
   smn:{dir:"sage-moon",name:"Sage Moon",th:"sage-moon/thumb.webp?v=2"},
   mbx:{price:399,dir:"music-box",name:"The Music Box",th:"music-box/thumb.webp?v=2"},
   sgp:{dir:"sage-peony",name:"Sage & Peony",th:"home-t-sage.webp"},
@@ -168,6 +169,7 @@ const SIG_PALS={vlt:[P("#f6e9dc","#6d1f2f","#4a0f1c","#8a2c3f","#fbf4ea","#3a1a2
   hop:[P("#ede2d1","#435466","#425265","#ac9573","#f3f1ee","#435466","#a99a83","#aea79d")],
   ghv:[P("#eed8ac","#996b32","#674520","#c79651","#fff9ee","#58371f","#ab8249","#877364")],
   rvl:[P("#f6d3ce","#7d8857","#56603a","#e8b4b8","#fbefe6","#4a4436","#c9828a","#8a7a6c")],
+  blp:[P("#faf5ec","#949c80","#474d33","#d7aba2","#fffdf8","#474d33","#90603e","#955d5c")],
   smn:[P("#f4efe2","#7f8c6a","#3d4936","#e7b8b4","#fbf8ee","#4a5541","#c9a96b","#8a957a")],
   mbx:[P("#f1e7d8","#b58257","#754327","#e7b3b1","#fbf7ef","#5e382c","#c98a90","#896b56")],
   sgp:[P("#f1e7d8","#8fa58a","#4f6449","#e7b3b1","#fbf7ef","#3e463a","#c98a90","#7d8577")],
@@ -253,11 +255,11 @@ function thumb(k){
   return `<svg class="thumb" viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice">${art}</svg>`;
 }
 cdReg("xqbh1yg",{name:"Lace Veil",thumb:"cards/lace-veil-white-thumb.webp"});
-["smn","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","mbx","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
+["blp","smn","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","mbx","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
 function mkTpl(k,first){
   const b=document.createElement("button");b.className="tpl"+(isKid(k)?" bdt":"");b.dataset.k=k;if(isBd(k))b.dataset.g="bd";if(isSb(k))b.dataset.g="sb";if(isRb(k))b.dataset.g="rb";
   b.innerHTML=thumb(k)+`<b>${TPL[k].name}</b>`+(CFG.premium.includes(k)?`<span class="prem">فاخر ✦</span>`:"");
-  b.onclick=()=>{const was=!!SIG[state.tpl];state.tpl=k;px("ViewContent",evData({tpl:k}),{once:"vc:"+k});if(k==="swp"&&$("kind").value==="حفل زفاف")$("kind").value="حفل خطوبة";state.pal=0;if(SIG[k]&&!was)state.music="design";if(!SIG[k]&&state.music==="design")state.music="box";drawBuilder();save();};
+  b.onclick=()=>{const was=!!SIG[state.tpl];state.tpl=k;px("ViewContent",evData({tpl:k}),{once:"vc:"+k});if(k==="blp")$("kindChips").querySelector('button[data-v="حفل خطوبة"]')?.click();if(k==="swp"&&$("kind").value==="حفل زفاف")$("kind").value="حفل خطوبة";state.pal=0;if(SIG[k]&&!was)state.music="design";if(!SIG[k]&&state.music==="design")state.music="box";drawBuilder();save();};
   const grid=$("tpls");if(k==="mbx")grid.prepend(b);else if(first)grid.insertBefore(b,grid.firstElementChild?.dataset.k==="mbx"?grid.firstElementChild.nextSibling:grid.firstChild);else grid.appendChild(b);
   if(SIG[k]&&SIG[k].cd){const im=b.querySelector("image");if(im&&SIG[k].th)im.setAttribute("href",SIG[k].th)}
   return b;
@@ -1791,7 +1793,7 @@ if(!data&&sm){
     catch(e){ld.innerHTML="💌<div>الدعوة دي مش موجودة</div><small>اتأكد من اللينك أو كلّم صاحب الدعوة</small>";}})();
 }
 else if(data){showInvite(data,false);}
-else{try{const s=JSON.parse(localStorage.getItem("da3wati2")||"null");if(s)fill(s);}catch(e){}setTimeout(songBack,0);{const pm=location.hash.match(/[#&]p=([A-Za-z0-9_-]+)/);if(pm){try{fill(dec(pm[1]));save();history.replaceState(null,"",location.pathname+location.hash.replace(/[#&]p=[A-Za-z0-9_-]+/,"").replace(/^&/,"#"));}catch(e){}}}{const cm=location.hash.match(/[#&]col=(pk|bl|ch|nd|bp)\b/);if(cm&&$("cdCol"))$("cdCol").value=cm[1];}const tm=location.hash.match(/[#&]t=([a-z0-9]+)/);if(tm&&TPL[tm[1]]){state.tpl=tm[1];state.pal=0;if(SIG[tm[1]])state.music="design";}
+else{try{const s=JSON.parse(localStorage.getItem("da3wati2")||"null");if(s)fill(s);}catch(e){}setTimeout(songBack,0);{const pm=location.hash.match(/[#&]p=([A-Za-z0-9_-]+)/);if(pm){try{fill(dec(pm[1]));save();history.replaceState(null,"",location.pathname+location.hash.replace(/[#&]p=[A-Za-z0-9_-]+/,"").replace(/^&/,"#"));}catch(e){}}}{const cm=location.hash.match(/[#&]col=(pk|bl|ch|nd|bp)\b/);if(cm&&$("cdCol"))$("cdCol").value=cm[1];}const tm=location.hash.match(/[#&]t=([a-z0-9]+)/);if(tm&&TPL[tm[1]]){state.tpl=tm[1];if(state.tpl==="blp")$("kind").value="حفل خطوبة";state.pal=0;if(SIG[tm[1]])state.music="design";}
   if(/[#&]bd\b/.test(location.hash)&&!isBd(state.tpl)){state.tpl="bdy";state.pal=0;state.music="design";}
   if(/[#&]rb\b/.test(location.hash)){const w=/[#&]rb=him/.test(location.hash)?"rbm":/[#&]rb=her/.test(location.hash)?"rbw":(isRb(state.tpl)?state.tpl:"rbw");if(w!==state.tpl){state.tpl=w;state.pal=0;state.music="design";}}
   if(/[#&]sb\b/.test(location.hash)){const w=/[#&]sb=boy/.test(location.hash)?"sbb":/[#&]sb=girl/.test(location.hash)?"sbg":/[#&]sb=story/.test(location.hash)?"ssg":(isSb(state.tpl)?state.tpl:"sbg");if(w!==state.tpl){state.tpl=w;state.pal=0;state.music="design";}}if(HIDDEN_TPL.includes(state.tpl)){state.tpl="brd";state.pal=0;}drawBuilder();
@@ -1809,7 +1811,7 @@ setInterval(()=>{if(!B.hidden&&isEd())sync();},1500);
 sync();})();
 /* simpler studio: relevant fields, collapsed design grid, short music list, done-for-you link */
 (function(){
-  const POEM=["royal"],CLOSE=["smn","royal","bab","fyk","sga","bsw","pgt","snd","mbx","sgp","rvl"];
+  const POEM=["royal"],CLOSE=["blp","smn","royal","bab","fyk","sga","bsw","pgt","snd","mbx","sgp","rvl"];
   let draft=false;try{draft=!!localStorage.getItem("da3wati2")}catch(e){}
   let gridOpen=!(draft||/[#&]t=/.test(location.hash)),trkAll=false;
   const tg=$("tplToggle"),grid=$("tpls"),tm=$("trkMore"),tr=$("tracks");
@@ -1837,6 +1839,7 @@ sync();})();
     "حفل حنة":"قبل الليلة الكبيرة، تحلو السهرة بوجودكم… ندعوكم لمشاركتنا ليلة الحنة، ليلة فرح وضحك وذكريات لا تُنسى.\nتعالوا نفرح سوا ونكمّل البهجة بيكم. 🌸"};
   const isDef=v=>{v=(v||"").trim();return !v||Object.values(INTRO).some(t=>t.trim()===v)||/يتشرف أهل العروسين/.test(v);};
   function setIntro(){const t=INTRO[sel.value];if(t&&isDef($("intro").value)){$("intro").value=t;try{save()}catch(e){}}}
+  if(state.tpl==="blp" && sel.value==="حفل خطوبة")setIntro();
   [...sel.options].slice(0,4).forEach(op=>{const b=document.createElement("button");b.type="button";b.textContent=op.textContent;b.dataset.v=op.value;
     b.onclick=()=>{sel.value=op.value;setIntro();sel.dispatchEvent(new Event("input",{bubbles:true}));sel.dispatchEvent(new Event("change",{bubbles:true}));sync();};box.appendChild(b);});
   function sync(){box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===sel.value));}

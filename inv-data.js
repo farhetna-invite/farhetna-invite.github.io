@@ -37,7 +37,7 @@ var ENV={ilr:["ivory","sage","powder","blush"],bhy:["powder","sage","blush","ivo
 
 /* the public demo of a design: an AR / EN switch too, so a visitor can see it in her language before ordering.
    Pressing it opens the same design with sample details in that language (nothing is saved anywhere). */
-var NOSAMPLE={bdy:1,bdn:1,sbg:1,ssg:1,ssb:1,sbb:1};
+var NOSAMPLE={"blush-promise":1,blp:1,bdy:1,bdn:1,sbg:1,ssg:1,ssb:1,sbb:1};
 function demoLang(key){if(NOSAMPLE[key]||window.__fhDemoBtn)return;window.__fhDemoBtn=1;
   function mk(){if(document.getElementById("flLang"))return;
     /* a design with its own language button keeps just that one */
@@ -349,7 +349,7 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
   var edit=mode==="preview"&&inFrame,sw=(raw.hide||[]).filter(function(k){return k==="cd"||k==="map"||k==="rsvp"});var AF=["intro","story","poem","dressNote","gift","notes","closing"],fl={};/* studio details get a section of their own only in invites saved from the new studio (edv), or in its preview: older invites stay exactly as they were */if(raw.edv>=1||edit)AF.forEach(function(k){if(typeof raw[k]==="string"&&raw[k].trim())fl[k]=raw[k]});/* always on for guests: the AR / EN switch, the switches above and the hidden parts */
   var look=raw.look&&typeof raw.look==="object"?raw.look:{t:{},s:{}};
   /* the studio switches (countdown / map / RSVP) and the couple's names, used by the shared hiding in live-edit.js */
-  try{Object.defineProperty(look,"__hide",{value:sw,enumerable:false,writable:true});Object.defineProperty(look,"__fields",{value:fl,enumerable:false,writable:true});var NATIVE=["smn","rlc","bbl","pls","bgd","yqt","pgt","swp","ghv","rvl","mbx","sgp","sgm","ilt","tsn","gdc","sga","bsw","xqbh1yg"],tpl=raw.tpl||"",nat=NATIVE.indexOf(tpl)>-1||/^x[a-z0-9]{6}$/.test(tpl);
+  try{Object.defineProperty(look,"__hide",{value:sw,enumerable:false,writable:true});Object.defineProperty(look,"__fields",{value:fl,enumerable:false,writable:true});var NATIVE=["blp","smn","rlc","bbl","pls","bgd","yqt","pgt","swp","ghv","rvl","mbx","sgp","sgm","ilt","tsn","gdc","sga","bsw","xqbh1yg"],tpl=raw.tpl||"",nat=NATIVE.indexOf(tpl)>-1||/^x[a-z0-9]{6}$/.test(tpl);
   var lg=raw.__fl||(raw.invLang==="en"?"en":(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"&&nat?"en":"ar"));if(!raw.__fl){try{var ss=sessionStorage.getItem("fl_lang");if(ss&&!nat)lg=ss}catch(e){}}
   var nm={};if(raw.groom&&raw.groomEn&&raw.groom!==raw.groomEn)nm[raw.groom.trim()]=raw.groomEn.trim();if(raw.bride&&raw.brideEn&&raw.bride!==raw.brideEn)nm[raw.bride.trim()]=raw.brideEn.trim();if(raw.venue&&raw.venueEn)nm[raw.venue.trim()]=raw.venueEn.trim();
   Object.defineProperty(look,"__lang",{value:lg,enumerable:false,writable:true});Object.defineProperty(look,"__native",{value:nat,enumerable:false,writable:true});Object.defineProperty(look,"__toggle",{value:!edit,enumerable:false,writable:true});Object.defineProperty(look,"__namemap",{value:nm,enumerable:false,writable:true});
