@@ -267,7 +267,7 @@ html[lang=ar] #smEnv .smTap span{font:500 14px/1.4 var(--ar);letter-spacing:0}
 #gate.s2 #smEnv .o.l{transform:rotateY(89deg) translateX(-30%);filter:brightness(1.2);opacity:0}
 #gate.s2 #smEnv .o.r{transform:rotateY(-89deg) translateX(30%);filter:brightness(.9);opacity:0}
 /* 3 · the dotted inside pales to white, then the first page */
-#gate.s3 #smEnv .veil{opacity:1}
+
 #gate{background:#9aa27f url(img/sm-inside.webp) center/cover}
 /* the first page writes itself in */
 @keyframes smWrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -454,7 +454,7 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
 /* ---------- demo data (replaced by the couple's real details from the studio) ---------- */
 var D={
   groom:"يوسف",bride:"أميرة",groomEn:"Yusuf",brideEn:"Amira",hero:"img/sm-demo-couple.webp",mono:"",
-  date:"2027-04-17",time:"19:00",venue:"قاعة الياسمين",venueEn:"Jasmine Hall",addr:"التجمع الخامس، القاهرة",addrEn:"New Cairo, Egypt",map:"",wa:"",
+  date:"2027-04-17",time:"19:00",venue:"The Moonlight Ballroom",venueEn:"The Moonlight Ballroom",addr:"التجمع الخامس، القاهرة",addrEn:"New Cairo, Egypt",map:"",wa:"",
   intro:"",program:[["19:00","استقبال الضيوف"],["19:30","دخول العروسين"],["20:00","الرقصة الأولى"],["21:00","العشاء"],["22:00","تقطيع التورتة"]],
   dress:["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8"],dressNote:"",closing:"",notes:"",music:"",slug:"",lang:"en"
 };
@@ -613,7 +613,7 @@ function petals(n){if(reduce)return;var box=$("petals");for(var i=0;i<n;i++)(fun
 var opened=false;function openGate(){if(opened)return;opened=true;var g=$("gate");g.classList.add("s1");if(D.music!=="none")setMu(true);
   if(navigator.vibrate)navigator.vibrate(12);
   setTimeout(function(){g.classList.add("s2")},reduce?50:1050);setTimeout(function(){g.classList.add("s3")},reduce?100:2700);
-  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:3600);
+  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:2500);
   setInterval(function(){if(!document.hidden)petals(4)},13000)}
 $("gate").addEventListener("click",openGate);$("gate").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openGate()}});
 
