@@ -2,7 +2,7 @@
    Nothing personal goes to the statistics or to Meta: only step codes (gate / start / done / login / fail / leave). */
 (function(){
 "use strict";
-var CFG={sbUrl:"https://fjoyqftndulavcjcxaya.supabase.co",sbKey:"sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui",wa:"201280067110",
+var CFG={sbUrl:"https://fjoyqftndulavcjcxaya.supabase.co",sbKey:"sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui",wa:"201004017383",
   resetByEmail:false};               /* true only after Brevo SMTP is set up in Supabase (otherwise the reset e-mail would not arrive) */
 var $=function(i){return document.getElementById(i)};
 var Q=new URLSearchParams(location.search);
