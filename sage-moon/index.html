@@ -253,7 +253,8 @@ html[lang=ar] #smEnv .smTap span{font:500 16px/1.4 var(--ar);letter-spacing:0}
 main section{position:relative;min-height:100svh;background:#f4efe2 center top/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 #welcome{background-image:url(img/sm-arch.webp);padding:33svh 19vw 30svh!important}
 #date{background-image:url(img/sm-stars.webp);padding:44svh 16vw 22svh!important}
-#count,#program,#place,#dress,#closing,#rsvp{background-image:url(img/sm-lamp.webp);padding:12svh 9vw 30svh!important}
+#count,#program,#place,#dress,#rsvp{background-image:url(img/sm-lamp.webp);padding:12svh 9vw 30svh!important}
+#closing{background-image:url(img/sm-close.webp);background-position:center bottom;justify-content:flex-start;padding:13svh 11vw 52svh!important}
 #count{background-image:url(img/sm-stars.webp);padding-top:30svh!important}
 #welcome .names,#smPhoto .nm{font-family:var(--scr);color:var(--ink)}
 #welcome [data-t=story],#welcome .orn+.para,#welcome .wdate{display:none}
@@ -362,12 +363,7 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
   </section>
 
   <!-- 8 · Closing -->
-  <section id="closing">
-    <img class="corner bl sm" src="img/peony-bl.webp" alt="" loading="lazy">
-    <h2 class="rv" data-t="closeTitle"></h2>
-    <svg class="orn rv d1" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width=".9"><path d="M8 7h40M72 7h40"/><path d="M60 2c3 3 3 7 0 10-3-3-3-7 0-10zM50 7c4-3 7-3 10 0-3 3-6 3-10 0zm20 0c-4-3-7-3-10 0 3 3 6 3 10 0z" fill="currentColor" fill-opacity=".25"/></svg>
-    <div class="cl rv d2" id="cl"></div>
-  </section>
+  
 
   <!-- 9 · RSVP -->
   <section id="rsvp">
@@ -394,6 +390,12 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
     <div class="sign rv d1" data-f="names"></div>
   </section>
   <footer><a href="https://farhetnainvite.com/">💌 صمّمي دعوتك مع فرحتنا</a></footer>
+  <section id="closing">
+    <img class="corner bl sm" src="img/peony-bl.webp" alt="" loading="lazy">
+    <h2 class="rv" data-t="closeTitle"></h2>
+    <svg class="orn rv d1" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width=".9"><path d="M8 7h40M72 7h40"/><path d="M60 2c3 3 3 7 0 10-3-3-3-7 0-10zM50 7c4-3 7-3 10 0-3 3-6 3-10 0zm20 0c-4-3-7-3-10 0 3 3 6 3 10 0z" fill="currentColor" fill-opacity=".25"/></svg>
+    <div class="cl rv d2" id="cl"></div>
+  </section>
 </main>
 
 <script src="../inv-data.js?v=ed9"></script>
