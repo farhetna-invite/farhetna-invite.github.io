@@ -39,7 +39,9 @@ var ENV={ilr:["ivory","sage","powder","blush"],bhy:["powder","sage","blush","ivo
    Pressing it opens the same design with sample details in that language (nothing is saved anywhere). */
 var NOSAMPLE={bdy:1,bdn:1,sbg:1,ssg:1,ssb:1,sbb:1};
 function demoLang(key){if(NOSAMPLE[key]||window.__fhDemoBtn)return;window.__fhDemoBtn=1;
-  function mk(){if(document.getElementById("flLang"))return;var t=document.body?document.body.innerText||"":"";var ar=(t.match(/[\u0600-\u06FF]/g)||[]).length,la=(t.match(/[A-Za-z]/g)||[]).length,toAr=la>ar;
+  function mk(){if(document.getElementById("flLang"))return;
+    /* a design with its own language button keeps just that one */
+    if([].some.call(document.querySelectorAll("button,a,[role=button]"),function(b){var t=(b.textContent||"").trim();return /^(EN|AR|ع|عربي|English)$/i.test(t)&&b.getBoundingClientRect().width>0}))return;var t=document.body?document.body.innerText||"":"";var ar=(t.match(/[\u0600-\u06FF]/g)||[]).length,la=(t.match(/[A-Za-z]/g)||[]).length,toAr=la>ar;
     var b=document.createElement("button");b.type="button";b.id="flLang";b.className="fl-ui";b.textContent=toAr?"ع":"EN";b.setAttribute("aria-label",toAr?"العربية":"English");
     b.style.cssText="position:fixed;z-index:2147483500;top:calc(12px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,250,244,.9);color:#5a2a33;font:600 14px/1 Georgia,serif;box-shadow:0 4px 14px -6px rgba(0,0,0,.4);cursor:pointer";
     /* a free corner: not over the design's own buttons */
@@ -174,11 +176,11 @@ window.farhetnaData=function(key){
     var yh=(o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:"";
     return{groom:o.groom||"",bride:o.bride||"",groomEn:o.groomEn||"",brideEn:o.brideEn||"",date:o.date||"",time:base.time,venue:o.venue||"",addr:o.addr||"",map:o.map||"",
       wa:base.wa,intro:o.intro||"",program:prog,hero:yh,album:album,music:mu||"",slug:String(o._slug||"").toLowerCase(),lang:"ar"};}
-  if(key==="mbx"||key==="sgp"||key==="rvl"){
+  if(key==="smn"||key==="mbx"||key==="sgp"||key==="rvl"){
     return{groom:o.groom||"",bride:o.bride||"",groomEn:o.groomEn||"",brideEn:o.brideEn||"",mono:o.mono||"",date:o.date||"",time:base.time,
       venue:o.venue||"",venueEn:o.venueEn||"",addr:o.addr||"",map:o.map||"",wa:base.wa,intro:o.intro||"",program:prog,
       dress:(o.dress||[]).filter(function(c){return/^#[0-9a-f]{3,8}$/i.test(c)}),dressNote:o.dressNote||"",dressEn:o.dressEn||"",
-      closing:o.closing||"",notes:o.notes||"",music:mu||null,slug:String(o._slug||"").toLowerCase()};}
+      closing:o.closing||"",notes:o.notes||"",music:mu||null,slug:String(o._slug||"").toLowerCase(),hero:(key==="smn"&&o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:""};}
   return base;
 };
 
@@ -347,7 +349,7 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
   var edit=mode==="preview"&&inFrame,sw=(raw.hide||[]).filter(function(k){return k==="cd"||k==="map"||k==="rsvp"});var AF=["intro","story","poem","dressNote","gift","notes","closing"],fl={};/* studio details get a section of their own only in invites saved from the new studio (edv), or in its preview: older invites stay exactly as they were */if(raw.edv>=1||edit)AF.forEach(function(k){if(typeof raw[k]==="string"&&raw[k].trim())fl[k]=raw[k]});/* always on for guests: the AR / EN switch, the switches above and the hidden parts */
   var look=raw.look&&typeof raw.look==="object"?raw.look:{t:{},s:{}};
   /* the studio switches (countdown / map / RSVP) and the couple's names, used by the shared hiding in live-edit.js */
-  try{Object.defineProperty(look,"__hide",{value:sw,enumerable:false,writable:true});Object.defineProperty(look,"__fields",{value:fl,enumerable:false,writable:true});var NATIVE=["rlc","bbl","pls","bgd","yqt","pgt","swp","ghv","rvl","mbx","sgp","sgm","ilt","tsn","gdc","sga","bsw","xqbh1yg"],tpl=raw.tpl||"",nat=NATIVE.indexOf(tpl)>-1||/^x[a-z0-9]{6}$/.test(tpl);
+  try{Object.defineProperty(look,"__hide",{value:sw,enumerable:false,writable:true});Object.defineProperty(look,"__fields",{value:fl,enumerable:false,writable:true});var NATIVE=["smn","rlc","bbl","pls","bgd","yqt","pgt","swp","ghv","rvl","mbx","sgp","sgm","ilt","tsn","gdc","sga","bsw","xqbh1yg"],tpl=raw.tpl||"",nat=NATIVE.indexOf(tpl)>-1||/^x[a-z0-9]{6}$/.test(tpl);
   var lg=raw.__fl||(raw.invLang==="en"?"en":(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"&&nat?"en":"ar"));if(!raw.__fl){try{var ss=sessionStorage.getItem("fl_lang");if(ss&&!nat)lg=ss}catch(e){}}
   var nm={};if(raw.groom&&raw.groomEn&&raw.groom!==raw.groomEn)nm[raw.groom.trim()]=raw.groomEn.trim();if(raw.bride&&raw.brideEn&&raw.bride!==raw.brideEn)nm[raw.bride.trim()]=raw.brideEn.trim();if(raw.venue&&raw.venueEn)nm[raw.venue.trim()]=raw.venueEn.trim();
   Object.defineProperty(look,"__lang",{value:lg,enumerable:false,writable:true});Object.defineProperty(look,"__native",{value:nat,enumerable:false,writable:true});Object.defineProperty(look,"__toggle",{value:!edit,enumerable:false,writable:true});Object.defineProperty(look,"__namemap",{value:nm,enumerable:false,writable:true});
