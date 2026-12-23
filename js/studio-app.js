@@ -1364,7 +1364,8 @@ function priceOf(o){if(o.tpl==="ssg"||o.tpl==="ssb")return window.FG&&FG.abroad?
 $("linkBtn").onclick=()=>{const o=collect();
   if(!o.groom||(!o.bride&&!/اختياري/.test(($("lBride")||{}).textContent||""))){toast("اكتبي اسم العريس والعروسة الأول");return;}
   if(!o.date){toast("اختاري تاريخ المناسبة الأول 📅");$("date").scrollIntoView({behavior:"smooth",block:"center"});return;}
-  px("InitiateCheckout",evData(o),{once:"ic:"+o.tpl});
+  /* editing an invitation she already has is not a new checkout: nothing to Meta, nothing to the stats */
+  if(!edit.code)px("InitiateCheckout",evData(o),{once:"ic:"+o.tpl});
   $("getForm").hidden=false;$("getDone").hidden=true;$("getErr").textContent="";
   $("payPrice").textContent=priceOf(o);$("payNum").textContent=CFG.instapay;
   if(window.FG&&FG.abroad){const k=CFG.premium.includes(o.tpl)?"premium":"basic",pp=$("payPrice");
@@ -1485,7 +1486,8 @@ function prepPriceUi(){$("payPrice").textContent=ARN(PREP.price)+" جنيه";}
 function prepPay(){if(PREP.state!=="ready")return;
   if(PREP.firstVer===null)PREP.firstVer=PREP.ver;
   const o=collect();
-  px("InitiateCheckout",Object.assign(evData(o),{value:PREP.price}),{once:"ic:prep:"+PREP.tok.slice(0,8)});
+  /* a prepared invitation is a deal already agreed on WhatsApp, not an ad checkout: own stats only, nothing to Meta */
+  try{if(window.farhetnaStat)farhetnaStat("InitiateCheckout",Object.assign(evData(o),{value:PREP.price}));else(window.__stQ=window.__stQ||[]).push(["InitiateCheckout",Object.assign(evData(o),{value:PREP.price})])}catch(e){}
   $("getForm").hidden=false;$("getDone").hidden=true;$("getErr").textContent="";setMode(false);
   $("haveCode").hidden=true;$("slugWrap").hidden=false;
   $("getSub").textContent="دعوتك جاهزة ✨ حوّلي المبلغ، وارفعي صورة التحويل، واختاري اسم اللينك اللي هيتبعت لضيوفك.";
