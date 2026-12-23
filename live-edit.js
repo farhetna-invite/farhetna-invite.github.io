@@ -184,7 +184,7 @@ function enOf(v,look){var k=trim(v),te=look.te||{},D=window.FH_EN||{};if(te[k])r
   return null}
 function langRun(root,look){
   var en=look.__lang==="en",doc=root.ownerDocument||root,win=doc.defaultView||window;
-  if(en&&!window.FH_EN&&!enReq){enReq=true;var sc=doc.createElement("script");sc.src="/fh-en.js?v=1";sc.onload=function(){try{apply(root,look)}catch(e){}};doc.head.appendChild(sc);return}
+  if(en&&!window.FH_EN&&!enReq){enReq=true;var sc=doc.createElement("script");sc.src="/fh-en.js?v=ed1";sc.onload=function(){try{apply(root,look)}catch(e){}};doc.head.appendChild(sc);return}
   texts(root,function(n){var p=n.parentNode;
     if(!en){if(ENO.has(n)){var o=ENO.get(n);if(n.nodeValue!==o)n.nodeValue=o;ENO.delete(n)}return}
     var cur=ENO.has(n)?ENO.get(n):n.nodeValue;if(!/[\u0600-\u06FF]/.test(cur))return;
