@@ -42,7 +42,7 @@ var OCC=new WeakMap();
 function occRun(root){var seen={},list=[];texts(root,function(n){var b=keyOf(n);list.push([n,b]);seen[b]=(seen[b]||0)+1});
   var c={};list.forEach(function(x){var b=x[1];c[b]=(c[b]||0)+1;OCC.set(x[0],seen[b]>1?b+"\u00a7"+c[b]:b)})}
 function occOf(n){return OCC.get(n)||keyOf(n)}
-function keyOf(n){return ORIG.has(n)?ORIG.get(n):(typeof ENO!=="undefined"&&ENO.has(n))?trim(ENO.get(n)):trim(n.nodeValue)}
+function keyOf(n){return ORIG.has(n)?ORIG.get(n):(typeof ENO!=="undefined"&&ENO.has(n))?trim(ENO.get(n)):(typeof SEPO!=="undefined"&&SEPO.has(n))?trim(SEPO.get(n)):trim(n.nodeValue)}
 
 /* ---------- hiding: words, a whole section, and the studio's section switches (all designs, one place) ---------- */
 var SECSEL="section,.cd-page,[data-fl-sec]";
@@ -223,6 +223,37 @@ function placeLang(doc,b){var win=doc.defaultView||window,W=win.innerWidth;
   var btns=[].filter.call(doc.querySelectorAll("button,a,[role=button]"),function(e){if(e===b||ui(e))return false;try{if(!e.checkVisibility())return false}catch(x){}var q=e.getBoundingClientRect();return q.width>3&&q.width<300&&q.top<200});
   for(var i=0;i<spots.length;i++){var sp=spots[i],top=parseFloat(sp[0]),x=sp[2]==="left"?12:W-54,clash=btns.some(function(e){var q=e.getBoundingClientRect();return q.left<x+42+6&&q.right>x-6&&q.top<top+42+6&&q.bottom>top-6});
     if(!clash){b.style.top="calc("+sp[0]+" + env(safe-area-inset-top))";b.style.left=sp[2]==="left"?"12px":"auto";b.style.right=sp[2]==="right"?"12px":"auto";b.style.insetInlineEnd="auto";return}}}
+/* ---------- the joiner between the couple's names and between the seal letters: «و», «&», «♥» or none ----------
+   chosen in the studio (sepN for names, sepS for the seal); not chosen = the design as it is */
+var SEPO=new WeakMap(),SEPH=new Set(),SEPR=/^\s*(و|&|＆|♥|♡|❤|❤️|\+|and)\s*$/i,SEPIN="(?:\\s*(?:و|&|＆|♥|♡|❤️|❤|\\+)\\s*|\\s+and\\s+|\\s+)";
+function sepFmt(v,en){if(v==="")return " ";if(v==="و"&&en)v="&";return " "+v+" "}
+function esc(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+function sepRun(root,look){var sp=look.__sep||{},N=(look.__names||[]).filter(function(x){return x&&trim(x)}).map(trim);
+  var en=look.__lang==="en"||look.__en===true&&look.__lang!=="ar";
+  var on=(sp.n!=null&&sp.n!=="d")||(sp.s!=null&&sp.s!=="d");
+  /* back to the design's own joiner */
+  texts(root,function(n){if(SEPO.has(n)){var o=SEPO.get(n);if(n.nodeValue!==o&&!on)n.nodeValue=o;if(!on)SEPO.delete(n)}});
+  if(!on){SEPH.forEach(function(e){e.style.display=e.dataset.flSd||"";delete e.dataset.flSd});SEPH.clear();return}
+  var ini=[];N.forEach(function(x){var c=x.charAt(0);if(c&&ini.indexOf(c.toUpperCase())<0)ini.push(c.toUpperCase())});
+  var g=N[0],b=N[1],gE=N[2],bE=N[3];var NP=[[g,b],[b,g],[gE,bE],[bE,gE]].filter(function(p){return p[0]&&p[1]});
+  var list=[];texts(root,function(n){list.push(n)});
+  function orig(n){return SEPO.has(n)?SEPO.get(n):n.nodeValue}
+  function set(n,v){if(!SEPO.has(n))SEPO.set(n,n.nodeValue);if(n.nodeValue!==v)n.nodeValue=v}
+  function near(i,d){for(var j=i+d,k=0;j>=0&&j<list.length&&k<3;j+=d,k++){var t=trim(orig(list[j]));if(t)return t}return ""}
+  list.forEach(function(n,i){var v=orig(n),t=trim(v);if(!t)return;
+    /* both names in one line */
+    if(sp.n!=null&&sp.n!=="d"){for(var q=0;q<NP.length;q++){var re=new RegExp("("+esc(NP[q][0])+")"+SEPIN+"("+esc(NP[q][1])+")");if(re.test(v)){set(n,v.replace(re,function(m,a,c){return a+sepFmt(sp.n,en)+c}));return}}}
+    /* the seal letters in one line: «ك و م», «M&S» */
+    if(sp.s!=null&&sp.s!=="d"&&t.length<=9){var m=t.match(/^([^\s&＆♥♡❤+و])\s*(?:و|&|＆|♥|♡|❤️|❤|\+)?\s*([^\s&＆♥♡❤+و])$/);
+      if(m&&ini.indexOf(m[1].toUpperCase())>-1&&ini.indexOf(m[2].toUpperCase())>-1&&m[1]!==m[2]){var lead=v.match(/^\s*/)[0],tail=v.match(/\s*$/)[0];set(n,lead+m[1]+sepFmt(sp.s,en)+m[2]+tail);return}}
+    /* the joiner standing alone between two names or two letters */
+    if(SEPR.test(t)){var a=near(i,-1),c=near(i,1),isSeal=a.length<=2&&c.length<=2&&ini.indexOf(a.slice(-1).toUpperCase())>-1&&ini.indexOf(c.charAt(0).toUpperCase())>-1;
+      var isNames=!isSeal&&N.some(function(x){return a.indexOf(x)>-1||a===x})&&N.some(function(x){return c.indexOf(x)>-1||c===x});
+      var want=isSeal?sp.s:isNames?sp.n:null;if(want==null||want==="d")return;
+      var p=n.parentNode,only=p&&p.nodeType===1&&trim(p.textContent)===t&&!ui(p);
+      if(want===""){if(only){if(p.dataset.flSd==null)p.dataset.flSd=p.style.display||"";p.style.setProperty("display","none","important");SEPH.add(p)}else set(n," ")}
+      else{if(only&&SEPH.has(p)){p.style.display=p.dataset.flSd||"";delete p.dataset.flSd;SEPH.delete(p)}var sym=(want==="و"&&en)?"&":want;set(n,v.replace(t,sym))}}
+  })}
 var HID=new Set();
 function hideRun(root,look){
   var want=new Set(),touched=new Set(),h={},hs=look.hs||[],sw=look.__hide||[];Object.keys(look.h||{}).forEach(function(k){if(look.h[k])h[trim(k)]=1});
@@ -346,6 +377,7 @@ function apply(root,look){
     else if(BASE.has(p)&&(STY.get(p)===k0||STY.get(p)===ko)){styleEl(p,null,doc);STY.delete(p)}});
   try{addRun(root,look)}catch(e){}
   try{langRun(root,look)}catch(e){}
+  try{sepRun(root,look)}catch(e){}
   try{langBtn(root,look)}catch(e){}
   try{hideRun(root,look)}catch(e){}
 }
@@ -627,7 +659,7 @@ function editor(root,look,opts){
           sbtn.style.width="auto";sbtn.style.padding="13px 18px";sbtn.style.fontSize="15px";snote.style.display="none"}
         else{svB.style.position="relative";svB.style.right="";svB.style.bottom="";svB.style.left="";svB.style.padding="26px 16px calc(200px + env(safe-area-inset-bottom))";sbtn.style.width="100%";sbtn.style.padding="16px 18px";sbtn.style.fontSize="17px";snote.style.display="inline-block"}}
       if(svB.__fx&&svB.parentElement!==doc.body)doc.body.appendChild(svB)}
-    svB.addEventListener("click",function(e){e.stopPropagation()},true);
+    svB.addEventListener("click",function(e){if(e.target===svB||e.target===snote)e.stopPropagation()});
     sbtn.onclick=function(e){e.stopPropagation();e.preventDefault();if(sbtn.disabled)return;close();closePic();sbtn.disabled=true;sbtn.textContent="⏳ بنحفظ تعديلاتك…";
       Promise.resolve().then(function(){return opts.onSave()}).then(function(r){r=r||{};
         if(r.ok){sbtn.textContent="✓ تم حفظ تعديلاتك بنجاح 🤍";snote.textContent="الضيوف هيشوفوا التعديلات على نفس اللينك"}

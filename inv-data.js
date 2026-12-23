@@ -333,7 +333,7 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
   var lg=raw.__fl||(raw.invLang==="en"?"en":(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"&&nat?"en":"ar"));if(!raw.__fl){try{var ss=sessionStorage.getItem("fl_lang");if(ss&&!nat)lg=ss}catch(e){}}
   var nm={};if(raw.groom&&raw.groomEn&&raw.groom!==raw.groomEn)nm[raw.groom.trim()]=raw.groomEn.trim();if(raw.bride&&raw.brideEn&&raw.bride!==raw.brideEn)nm[raw.bride.trim()]=raw.brideEn.trim();if(raw.venue&&raw.venueEn)nm[raw.venue.trim()]=raw.venueEn.trim();
   Object.defineProperty(look,"__lang",{value:lg,enumerable:false,writable:true});Object.defineProperty(look,"__native",{value:nat,enumerable:false,writable:true});Object.defineProperty(look,"__toggle",{value:!edit,enumerable:false,writable:true});Object.defineProperty(look,"__namemap",{value:nm,enumerable:false,writable:true});
-  Object.defineProperty(look,"__en",{value:raw.invLang==="en"||!!(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"),enumerable:false,writable:true});Object.defineProperty(look,"__names",{value:[raw.groom,raw.bride,raw.groomEn,raw.brideEn].filter(Boolean),enumerable:false,writable:true})}catch(e){}
+  Object.defineProperty(look,"__sep",{value:{n:raw.sepN,s:raw.sepS},enumerable:false,writable:true});Object.defineProperty(look,"__en",{value:raw.invLang==="en"||!!(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"),enumerable:false,writable:true});Object.defineProperty(look,"__names",{value:[raw.groom,raw.bride,raw.groomEn,raw.brideEn].filter(Boolean),enumerable:false,writable:true})}catch(e){}
   /* a picture saved before its upload finished keeps a local blob: link that only works on the phone that picked it; drop it so the design's own picture shows */
   if(look.b&&!edit){for(var bk in look.b){var bv=look.b[bk];if(!bv||(!bv.u&&!bv.h&&bv.x==null&&bv.y==null)||/^blob:/.test(bv.u||""))delete look.b[bk]}}
   var F=["groom","bride","groomEn","brideEn","mono","intro","venue","addr","venueEn","closing","poem","bism","notes","dressNote","gift","story","kind"];
@@ -350,6 +350,6 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
       L.editor(document.body,look,{fields:fields,upload:upload,onSave:function(){return ask("save")},canSave:function(){return ask("can").then(function(r){return !!r.can})},onMode:function(v){try{parent.postMessage({fl:2,on:v},location.origin)}catch(e){}},onChange:function(l,ch){
         try{raw.look=l;if(ch)raw[ch.field]=ch.value;sessionStorage.setItem("farhetna_preview",JSON.stringify(raw))}catch(e){}
         try{parent.postMessage({fl:1,look:l,change:ch},location.origin)}catch(e){}}})}}
-  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=ed4";sc.onload=go;document.head.appendChild(sc)}
+  function load(){if(window.FarhetnaLook){go();return}var sc=document.createElement("script");sc.src="/live-edit.js?v=ed5";sc.onload=go;document.head.appendChild(sc)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 })();
