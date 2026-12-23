@@ -341,6 +341,19 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
 #gate.s1{background:transparent!important;transition:background 0s}
 #gate.s1 #smEnv .tw{opacity:0}
 body.locked #welcome .welcome-p,body.locked #welcome .names,body.locked #welcome .getting,body.locked #welcome .wdate{opacity:0}
+
+/* ===== top and bottom flaps open together, then the invitation ===== */
+#smEnv .c.b{display:block!important}
+#smEnv .c.f{clip-path:polygon(-1% -1%,50.5% 50%,-1% 101%,-1% -1%,101% -1%,101% 101%,49.5% 50%,101% -1%);clip-path:polygon(-1% -1%,50% 50%,-1% 101%);transition:opacity 1.2s ease .9s!important}
+#smEnv .c.r{background-image:url(img/sm-env-closed.webp);background-position:44% 50%;clip-path:polygon(101% -1%,50% 50%,101% 101%);transition:opacity 1.2s ease .9s}
+#smEnv .c.t,#smEnv .c.b{-webkit-mask:none!important;mask:none!important;z-index:2;backface-visibility:visible}
+#smEnv .c.t{clip-path:polygon(-1% -1%,101% -1%,50% 50.5%);transform-origin:50% 0;transition:transform 1.6s cubic-bezier(.45,0,.25,1),opacity .6s ease 1s!important}
+#smEnv .c.b{clip-path:polygon(-1% 101%,101% 101%,50% 49.5%);transform-origin:50% 100%;transition:transform 1.6s cubic-bezier(.45,0,.25,1),opacity .6s ease 1s!important}
+#gate.s1 #smEnv .c.t{transform:rotateX(-165deg)!important;opacity:0!important}
+#gate.s1 #smEnv .c.b{transform:rotateX(165deg)!important;opacity:0!important}
+#gate.s1 #smEnv .c.r{opacity:0}
+#smEnv .seal{background:url(img/sm-seal.png) center/contain no-repeat;z-index:4;transition:opacity .5s ease,transform .5s ease!important}
+#gate.s1 #smEnv .seal{opacity:0;transform:translate(-50%,-50%) scale(1.15)}
 </style>
 </head>
 <body class="locked">
@@ -353,7 +366,7 @@ body.locked #welcome .welcome-p,body.locked #welcome .names,body.locked #welcome
 
 <!-- 1 · Envelope -->
 <div id="gate" role="button" tabindex="0" aria-label="Open the invitation">
-  <div id="smEnv"><div class="o l"></div><div class="o r"></div><div class="c f"></div><div class="c t"></div><div class="c b"></div><div class="card" aria-hidden="true"></div><div class="tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="veil"></div><div class="seal" aria-hidden="true"></div>
+  <div id="smEnv"><div class="o l"></div><div class="o r"></div><div class="c f"></div><div class="c t"></div><div class="c b"></div><div class="card" aria-hidden="true"></div><div class="c r" aria-hidden="true"></div><div class="tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="veil"></div><div class="seal" aria-hidden="true"></div>
     <div class="smTap"><span data-t="tap"></span></div></div>
   <div class="stage"><div class="e-line" data-t="gateLine"></div><div class="mono mono1"><div class="in"><span data-f="ini"></span></div></div><div class="mono mono2"><div class="in"><span data-f="ini"></span></div></div><div class="e-card"><div class="nm" data-f="names"></div><div class="dd" data-f="dots"></div></div><div class="e-words"><div class="nm" data-f="names"></div><div class="dt" data-f="dots"></div></div></div>
 </div>
@@ -639,7 +652,7 @@ function petals(n){if(reduce)return;var box=$("petals");for(var i=0;i<n;i++)(fun
 var opened=false;function openGate(){if(opened)return;opened=true;var g=$("gate");g.classList.add("s1");if(D.music!=="none")setMu(true);
   if(navigator.vibrate)navigator.vibrate(12);
   try{var cw=Math.min(innerWidth*.62,340),chh=cw*16/9;g.style.setProperty("--full",Math.max(innerWidth/cw,innerHeight/chh).toFixed(3))}catch(e){}
-  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:2900);
+  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:2200);
   setInterval(function(){if(!document.hidden)petals(4)},13000)}
 $("gate").addEventListener("click",openGate);$("gate").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openGate()}});
 
