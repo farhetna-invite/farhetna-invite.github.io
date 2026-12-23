@@ -293,7 +293,7 @@ function render(){
   document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.getAttribute("data-t"))});
   document.querySelectorAll("[data-h]").forEach(function(e){e.innerHTML=t(e.getAttribute("data-h"))});
   var G=nm("groom"),B=nm("bride");
-  var a=String(nm("groom")||"").trim().charAt(0),b=String(nm("bride")||"").trim().charAt(0);$("ini").textContent=en?(a.toUpperCase()+"&"+b.toUpperCase()):(a+" و "+b);
+  var a=String(nm("groom")||"").trim().charAt(0),b=String(nm("bride")||"").trim().charAt(0);$("ini").textContent=(en||(!isAr(a)&&!isAr(b)))?(a.toUpperCase()+"&"+b.toUpperCase()):(a+" و "+b);
   var n=$("names");n.textContent="";[G,"♡",B].forEach(function(x,i){var s=document.createElement(i===1?"i":"span");s.textContent=x;n.appendChild(s)});
   var d=dt(),loc=en?"en-GB":"ar-EG";
   $("when").innerHTML="";var w1=document.createElement("div");w1.textContent=d.toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).replace(/,/g,en?" ·":"،");
@@ -318,8 +318,8 @@ function render(){
   $("vName").textContent=pick(D.venue,D.venueEn);$("vAddr").textContent=pick(D.addr,D.addrEn);
   var q=[D.venue,D.addr].filter(Boolean).join(", ");$("map").href=D.map||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q));
   if(!mapDone&&!mapBlocked){mapDone=1;var fr=document.createElement("iframe");fr.loading="lazy";fr.title="Map";fr.src="https://maps.google.com/maps?q="+encodeURIComponent(mq()||q)+"&z=15&output=embed";$("map").appendChild(fr)}
-  $("fin").textContent=G+(en?" & ":" و ")+B;
-  document.title=G+(en?" & ":" و ")+B+" · "+(en?"Wedding Invitation":"دعوة فرح");$("gate").setAttribute("aria-label",t("tap"));
+  $("fin").textContent=G+((en||(!isAr(G)&&!isAr(B)))?" & ":" و ")+B;
+  document.title=G+((en||(!isAr(G)&&!isAr(B)))?" & ":" و ")+B+" · "+(en?"Wedding Invitation":"دعوة فرح");$("gate").setAttribute("aria-label",t("tap"));
   showCnt();tick();watch();
 }
 var mapDone=0,mapBlocked=false;

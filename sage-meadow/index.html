@@ -460,7 +460,7 @@ function dt(){var p=String(D.time||"19:00").split(":");var d=new Date((D.date||"
 function tm(hm){if(!hm)return"";var p=String(hm).split(":"),h=+p[0],m=p[1]||"00",h12=h%12||12;if(lang==="en")return h12+":"+m+(h<12?" AM":" PM");return arN(h12+":"+m)+(h<12?" ص":" م")}
 function nm(k){return lang==="en"?(D[k+"En"]||D[k]):(D[k]||D[k+"En"])}
 function isAr(s){return/[؀-ۿ]/.test(s||"")}
-function ini(){if(D.mono)return D.mono;var a=String(nm("groom")||"").trim().charAt(0),b=String(nm("bride")||"").trim().charAt(0);if(!a||!b)return"";return lang==="en"?a.toUpperCase()+"&"+b.toUpperCase():a+" و "+b}
+function ini(){if(D.mono)return D.mono;var a=String(nm("groom")||"").trim().charAt(0),b=String(nm("bride")||"").trim().charAt(0);if(!a||!b)return"";return(lang==="en"||(!isAr(a)&&!isAr(b)))?a.toUpperCase()+"&"+b.toUpperCase():a+" و "+b}
 
 var IC={ceremony:'<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="m10.5 5 1.5-2 1.5 2-1.5 2z"/>',arrive:'<path d="M8 3h5l-.7 7a1.9 1.9 0 0 1-3.6 0z"/><path d="M10.5 12v8M8 20h5"/><path d="M15.5 6l2 2M17 3.5l.5 1"/>',
  dinner:'<path d="M5 3v7a2.5 2.5 0 0 0 5 0V3M7.5 10v11M17 21V3c-2 1-3 4-3 8h3"/>',music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
@@ -478,12 +478,12 @@ function render(){
   document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.getAttribute("data-t"))});
   var d=dt(),loc=en?"en-GB":"ar-EG",N=function(n){return en?String(n):arN(n)},G=nm("groom"),B=nm("bride");
   var F={ini:ini(),day:N(d.getDate()),month:d.toLocaleDateString(loc,{month:"long"}),year:N(d.getFullYear()),
-    venue:en?(D.venueEn||D.venue):D.venue,city:en?(D.addrEn||(isAr(D.addr)?"":D.addr)):D.addr,namesAmpTxt:G+(en?" & ":" و ")+B,
+    venue:en?(D.venueEn||D.venue):D.venue,city:en?(D.addrEn||(isAr(D.addr)?"":D.addr)):D.addr,namesAmpTxt:G+((en||(!isAr(G)&&!isAr(B)))?" & ":" و ")+B,
     longDate:en?(d.getDate()+" "+d.toLocaleDateString("en-GB",{month:"long"})+" "+d.getFullYear()):(N(d.getDate())+" "+F_m()+" "+N(d.getFullYear())),
     dressNote:en?(D.dressEn||(isAr(D.dressNote)?"":D.dressNote)||"Soft sage, ivory and champagne tones — and comfy shoes for dancing on the lawn"):(D.dressNote||"ألوان السيج والأوف وايت والشامبين، وجزمة مريحة للرقص على النجيلة")};
   function F_m(){return d.toLocaleDateString("ar-EG",{month:"long"})}
   document.querySelectorAll("[data-f]").forEach(function(e){var k=e.getAttribute("data-f");
-    if(k==="namesAmp"||k==="namesStack"){e.textContent="";var parts=[G,en?"&":"و",B];parts.forEach(function(x,i){var s=document.createElement(i===1?"i":"span");s.textContent=k==="namesAmp"?(i===1?" "+x+" ":x):x;if(k==="namesStack"&&i!==1){s.style.display="block"}e.appendChild(s)});return}
+    if(k==="namesAmp"||k==="namesStack"){e.textContent="";var parts=[G,(en||(!isAr(G)&&!isAr(B)))?"&":"و",B];parts.forEach(function(x,i){var s=document.createElement(i===1?"i":"span");s.textContent=k==="namesAmp"?(i===1?" "+x+" ":x):x;if(k==="namesStack"&&i!==1){s.style.display="block"}e.appendChild(s)});return}
     e.textContent=F[k]==null?"":F[k]});
   /* photos */
   var ph=photos(),strip=document.querySelectorAll("#strip i");
@@ -505,7 +505,7 @@ function render(){
     fr.src="https://maps.google.com/maps?q="+encodeURIComponent(mapQuery()||q)+"&z=15&output=embed";$("map").appendChild(fr)}
   $("place").classList.toggle("hide",!D.venue&&!D.addr&&!D.venueEn);
   $("gcal").href=gcal();$("vName").placeholder=t("namePh");$("pName").placeholder=t("namePh");
-  $("gate").setAttribute("aria-label",t("tap"));document.title=G+(en?" & ":" و ")+B+" · "+(en?"Wedding Invitation":"دعوة فرح");
+  $("gate").setAttribute("aria-label",t("tap"));document.title=G+((en||(!isAr(G)&&!isAr(B)))?" & ":" و ")+B+" · "+(en?"Wedding Invitation":"دعوة فرح");
   showCnt();tick();watch();
 }
 var mapDone=0;

@@ -513,12 +513,12 @@ function svgI(k){return'<svg viewBox="0 0 48 48" fill="none" stroke="currentColo
 
 /* ---------- render ---------- */
 function ini(){if(D.mono)return D.mono;var a=String(nm("groom")||"").trim().charAt(0),b=String(nm("bride")||"").trim().charAt(0);
-  if(!a||!b)return"";return lang==="en"?a.toUpperCase()+"&"+b.toUpperCase():a+" و "+b}
+  if(!a||!b)return"";return(lang==="en"||(!isAr(a)&&!isAr(b)))?a.toUpperCase()+"&"+b.toUpperCase():a+" و "+b}
 function render(){
   var h=document.documentElement;h.lang=lang;h.dir=lang==="en"?"ltr":"rtl";$("lg").textContent=lang==="en"?"ع":"EN";
   document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.getAttribute("data-t"))});
   var d=dt(),en=lang==="en",loc=en?"en-GB":"ar-EG",N=function(n){return en?String(n):arN(n)};
-  var G=nm("groom"),B=nm("bride"),amp=en?" & ":" و ";
+  var G=nm("groom"),B=nm("bride"),amp=(en||(!isAr(G)&&!isAr(B)))?" & ":" و ";
   var monthName=d.toLocaleDateString(loc,{month:"long"});
   var studioIntro=en?"":D.intro;
   var F={names:G+amp+B,ini:ini(),
@@ -531,7 +531,7 @@ function render(){
   F.palNames=cols.map(function(c){return(DN[c]||["",""])[en?1:0]}).filter(Boolean).join(en?" · ":" · ");
   document.querySelectorAll("[data-f]").forEach(function(e){var k=e.getAttribute("data-f");if(k!=="namesHtml")e.textContent=F[k]==null?"":F[k]});
   var nh=document.querySelector('[data-f="namesHtml"]');nh.textContent="";
-  [G,en?"&":"و",B].forEach(function(x,i){var s=document.createElement("span");if(i===1)s.className="amp";s.textContent=i===1?" "+x+" ":x;nh.appendChild(s)});
+  [G,(en||(!isAr(G)&&!isAr(B)))?"&":"و",B].forEach(function(x,i){var s=document.createElement("span");if(i===1)s.className="amp";s.textContent=i===1?" "+x+" ":x;nh.appendChild(s)});
   requestAnimationFrame(function(){[nh].forEach(function(el){el.style.fontSize="";var fs=parseFloat(getComputedStyle(el).fontSize);
     while(el.scrollWidth>el.clientWidth+2&&fs>28){fs-=2;el.style.fontSize=fs+"px"}})});
   /* programme */
