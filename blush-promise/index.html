@@ -36,7 +36,7 @@ input{width:78%;text-align:center;background:transparent;border:0;border-bottom:
 svg{width:19cqw;stroke:var(--gold);fill:none;stroke-width:1.7;margin:0 0 1.5cqh}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-main.ready{background-image:var(--paper)}
+main,main.ready{background-image:var(--paper)}
 #cover{position:absolute;inset:0;z-index:2;background:var(--wall) center/100% 100% no-repeat;pointer-events:none;transition:opacity .12s linear}
 #cover.off{opacity:0}
 #gate{transition:opacity .2s}
@@ -81,7 +81,7 @@ function reveal(){if(opened||!started)return;opened=true;story.inert=false;docum
 function play(){song.play().catch(()=>{$('music').textContent='♪̸'})}
 const cover=$('cover'),gate=$('gate'),card=document.querySelector('main');
 function handover(){if(started)cover.classList.add('off')}
-function still(){card.classList.add('ready');film.hidden=true;handover();reveal()}
+function still(){card.classList.add('ready');handover();reveal();requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{film.hidden=true},450)))}
 gate.onclick=()=>{
  if(started)return;
  started=true;gate.disabled=true;$('music').hidden=false;play();
