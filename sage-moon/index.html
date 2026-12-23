@@ -236,22 +236,38 @@ footer a{color:var(--sage3)}
 :root{--ink:#3d4936;--sage:#6f7d5e}
 body{background:#e9e3d2}
 .bg,.corner,.g-flw{display:none!important}
-#gate{background:#a3ab8d}
 #gate .stage{display:none!important}
 #smEnv{position:fixed;inset:0;overflow:hidden}
-#smEnv .h{position:absolute;inset:0;background:url(img/sm-env-open.webp) center/cover no-repeat;transition:transform 1.5s cubic-bezier(.65,0,.25,1)}
-#smEnv .c{position:absolute;inset:0;background:url(img/sm-env.webp) center/cover no-repeat;transition:opacity .9s ease}
-#gate.s1 #smEnv .c{opacity:0}
-#smEnv .h.t{clip-path:polygon(0 0,100% 0,100% 50%,0 50%)}
-#smEnv .h.b{clip-path:polygon(0 50%,100% 50%,100% 100%,0 100%)}
+#smEnv .o,#smEnv .c{position:absolute;inset:0;background:center/cover no-repeat}
+#smEnv .o{background-image:url(img/sm-env-open.webp);transition:transform 1.25s cubic-bezier(.6,0,.3,1)}
+#smEnv .o.l{clip-path:inset(0 50% 0 0)}#smEnv .o.r{clip-path:inset(0 0 0 50%)}
+#smEnv .c{background-image:url(img/sm-env.webp);transition:clip-path .95s cubic-bezier(.55,0,.35,1),transform .95s cubic-bezier(.55,0,.35,1)}
+#smEnv .c.f{transition:opacity .7s ease .15s}#smEnv .c.t{clip-path:polygon(-2% -2%,102% -2%,50% 50%)}#smEnv .c.b{clip-path:polygon(-2% 102%,102% 102%,50% 50%)}
+#smEnv .veil{position:absolute;inset:0;background:#fbfaf6;opacity:0;transition:opacity .8s ease;pointer-events:none}
+#smEnv .tw{position:absolute;left:50%;top:50%;width:0;height:0}
+#smEnv .tw i{position:absolute;width:14px;height:14px;margin:-7px;background:radial-gradient(circle,#fff6dc 0 18%,transparent 19%),conic-gradient(from 45deg,transparent 0 22%,#f4e3b8 0 28%,transparent 0 47%,#f4e3b8 0 53%,transparent 0 72%,#f4e3b8 0 78%,transparent 0 97%,#f4e3b8 0);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:smTw 2.2s ease-in-out infinite}
+#smEnv .tw i:nth-child(1){transform:translate(-70px,-40px)}#smEnv .tw i:nth-child(2){transform:translate(64px,-58px) scale(.7);animation-delay:.4s}#smEnv .tw i:nth-child(3){transform:translate(78px,34px) scale(1.2);animation-delay:.9s}
+#smEnv .tw i:nth-child(4){transform:translate(-58px,62px) scale(.8);animation-delay:1.3s}#smEnv .tw i:nth-child(5){transform:translate(-92px,10px) scale(.6);animation-delay:.6s}#smEnv .tw i:nth-child(6){transform:translate(20px,-88px) scale(.9);animation-delay:1.6s}#smEnv .tw i:nth-child(7){transform:translate(8px,90px) scale(.7);animation-delay:1s}
+@keyframes smTw{0%,100%{opacity:0;scale:.6}50%{opacity:1;scale:1.15}}
 #smEnv .seal{position:absolute;left:50%;top:50%;width:min(24vw,24vh*.56);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 0 rgba(255,236,190,.55);animation:smPulse 2.4s ease-out infinite}
 @keyframes smPulse{0%{box-shadow:0 0 0 0 rgba(255,236,190,.6)}80%,100%{box-shadow:0 0 0 22px rgba(255,236,190,0)}}
 #smEnv .smTap{position:absolute;left:0;right:0;bottom:calc(9vh + env(safe-area-inset-bottom));text-align:center;transition:opacity .6s}
 #smEnv .smTap span{display:inline-block;padding:8px 18px;border-radius:999px;background:rgba(250,246,234,.82);color:#4a5541;font:500 15px/1.3 var(--en);letter-spacing:.06em}
 html[lang=ar] #smEnv .smTap span{font:500 16px/1.4 var(--ar);letter-spacing:0}
-#gate.s2 #smEnv .h.t{transform:translateY(-102%)}#gate.s2 #smEnv .h.b{transform:translateY(102%)}
-#gate.s1 #smEnv .seal,#gate.s1 #smEnv .smTap{opacity:0;animation:none}
+/* 1 · the top and bottom flaps lift away */
+#gate.s1 #smEnv .c.f{opacity:0}#gate.s1 #smEnv .c.t{clip-path:polygon(-2% -2%,102% -2%,50% -2%)}#gate.s1 #smEnv .c.b{clip-path:polygon(-2% 102%,102% 102%,50% 102%)}
+#gate.s1 #smEnv .seal,#gate.s1 #smEnv .smTap,#gate.s1 #smEnv .tw{opacity:0;animation:none}
+/* 2 · the seal breaks and the sides part */
+#gate.s2 #smEnv .o.l{transform:translateX(-101%)}#gate.s2 #smEnv .o.r{transform:translateX(101%)}
+/* 3 · the dotted inside pales to white, then the first page */
+#gate.s3 #smEnv .veil{opacity:1}
 #gate{background:#9aa27f url(img/sm-inside.webp) center/cover}
+/* the first page writes itself in */
+@keyframes smWrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes smWriteR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+body:not(.locked) #welcome .welcome-p,body:not(.locked) #welcome .names,body:not(.locked) #welcome .getting,body:not(.locked) #welcome .wdate{animation:smWrite 1.6s ease-out both}
+html[lang=ar] body:not(.locked) #welcome .welcome-p,html[lang=ar] body:not(.locked) #welcome .names,html[lang=ar] body:not(.locked) #welcome .getting,html[lang=ar] body:not(.locked) #welcome .wdate{animation-name:smWriteR}
+body:not(.locked) #welcome .names{animation-delay:.5s;animation-duration:2s}body:not(.locked) #welcome .getting{animation-delay:1.4s}body:not(.locked) #welcome .wdate{animation-delay:1.9s}
 main section{position:relative;min-height:100svh;background:#f4efe2 center top/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 #welcome{background-image:url(img/sm-arch.webp);padding:33svh 19vw 30svh!important}
 #date{background-image:url(img/sm-stars.webp);padding:44svh 16vw 22svh!important}
@@ -291,7 +307,7 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
 
 <!-- 1 · Envelope -->
 <div id="gate" role="button" tabindex="0" aria-label="Open the invitation">
-  <div id="smEnv"><div class="h t"></div><div class="h b"></div><div class="c"></div><div class="seal" aria-hidden="true"></div>
+  <div id="smEnv"><div class="o l"></div><div class="o r"></div><div class="c f"></div><div class="c t"></div><div class="c b"></div><div class="tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="veil"></div><div class="seal" aria-hidden="true"></div>
     <div class="smTap"><span data-t="tap"></span></div></div>
   <div class="stage"><div class="e-line" data-t="gateLine"></div><div class="mono mono1"><div class="in"><span data-f="ini"></span></div></div><div class="mono mono2"><div class="in"><span data-f="ini"></span></div></div><div class="e-card"><div class="nm" data-f="names"></div><div class="dd" data-f="dots"></div></div><div class="e-words"><div class="nm" data-f="names"></div><div class="dt" data-f="dots"></div></div></div>
 </div>
@@ -576,7 +592,7 @@ function petals(n){if(reduce)return;var box=$("petals");for(var i=0;i<n;i++)(fun
 /* ---------- open the envelope ---------- */
 var opened=false;function openGate(){if(opened)return;opened=true;var g=$("gate");g.classList.add("s1");if(D.music!=="none")setMu(true);
   if(navigator.vibrate)navigator.vibrate(12);
-  setTimeout(function(){g.classList.add("s2")},reduce?50:950);
+  setTimeout(function(){g.classList.add("s2")},reduce?50:950);setTimeout(function(){g.classList.add("s3")},reduce?100:2250);
   setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:3000);
   setInterval(function(){if(!document.hidden)petals(4)},13000)}
 $("gate").addEventListener("click",openGate);$("gate").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openGate()}});
