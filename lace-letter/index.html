@@ -89,7 +89,7 @@ main{overflow:hidden;isolation:isolate;background-image:var(--paper);perspective
 @media(prefers-reduced-motion:reduce){#animation.opening{opacity:0}}
 .photos{display:grid;grid-template-columns:repeat(2,1fr);gap:2cqw;width:100%;max-height:48cqh;overflow:auto;padding:1cqw}.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid #fff9ee;box-shadow:0 2px 7px #6e464433}.photos img:only-child{grid-column:span 2;max-width:78%;justify-self:center}/* The first letter is a couture stationery card, with a single seal on the envelope only. */
 main.couture{background-image:url(couture.webp)}
-#story section:first-child.show{padding:18cqh 31% 18cqh 16%;font-size:4.7cqw}
+#story section:first-child,#story section:first-child.show{padding:18cqh 31% 18cqh 16%;font-size:4.7cqw}
 #story section:first-child h1{font-size:11.8cqw;line-height:1.12}
 html[lang=ar] #story section:first-child h1{font-size:min(9.7cqw,6.6cqh)!important}
 #story section:first-child .monogram{font-size:4cqw;margin-bottom:1.5cqh}
@@ -99,7 +99,7 @@ html[lang=ar] #story section:first-child small{font-size:3.8cqw}
 main.couture #cue{left:27%;bottom:11%}
 #back{display:none!important}
 /* Keep the same photographed couture letter through every section. */
-#story section.show{padding:17cqh 31% 17cqh 16%;font-size:4.55cqw;line-height:1.35;scrollbar-width:none}
+#story section,#story section.show{padding:17cqh 31% 17cqh 16%;font-size:4.55cqw;line-height:1.35;scrollbar-width:none;overflow:auto;justify-content:safe center}
 #story section.show::-webkit-scrollbar{display:none}
 #story section:not(:first-child) h2{font-size:8.6cqw;line-height:1.19;margin:1.8cqh 0}
 html[lang=ar] #story section:not(:first-child) h2{font-size:7.2cqw;line-height:1.4}
