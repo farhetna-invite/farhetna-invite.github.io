@@ -327,6 +327,20 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
 #gate.s2 #smEnv .card{opacity:1;transform:translate(-50%,-58%) scale(1)}
 #gate.s3 #smEnv .card{transform:translate(-50%,-50%) scale(var(--full,1.9));border-radius:0;box-shadow:none}
 #gate.s3 #smEnv .o,#gate.s3 #smEnv .c{opacity:0;transition:opacity .6s ease}
+
+/* ===== Swan-Palace style opening: the top flap folds open, the envelope fades, the words come in ===== */
+#smEnv .o,#smEnv .card,#smEnv .c.b{display:none!important}
+#smEnv{perspective:1500px}
+#smEnv .c.f{clip-path:polygon(-1% -1%,50% 50.5%,101% -1%,101% 101%,-1% 101%);transition:opacity 1.9s ease-in-out .9s!important}
+#smEnv .c.t{-webkit-mask:none;mask:none;clip-path:polygon(-1% -1%,101% -1%,50% 50.5%);transform-origin:50% 0;transition:transform 2.4s ease-in-out,opacity .9s ease 1.5s!important;z-index:2}
+#smEnv .seal{z-index:3;transition:opacity .6s ease .3s}
+#gate.s1 #smEnv .c.t{transform:rotateX(90deg)!important;opacity:0!important}
+#gate.s1 #smEnv .c.f{opacity:0!important}
+#gate.s1 #smEnv .seal{opacity:0}
+#smEnv .seal{transition:opacity .45s ease!important}
+#gate.s1{background:transparent!important;transition:background 0s}
+#gate.s1 #smEnv .tw{opacity:0}
+body.locked #welcome .welcome-p,body.locked #welcome .names,body.locked #welcome .getting,body.locked #welcome .wdate{opacity:0}
 </style>
 </head>
 <body class="locked">
@@ -624,8 +638,8 @@ function petals(n){if(reduce)return;var box=$("petals");for(var i=0;i<n;i++)(fun
 /* ---------- open the envelope ---------- */
 var opened=false;function openGate(){if(opened)return;opened=true;var g=$("gate");g.classList.add("s1");if(D.music!=="none")setMu(true);
   if(navigator.vibrate)navigator.vibrate(12);
-  try{var cw=Math.min(innerWidth*.62,340),chh=cw*16/9;g.style.setProperty("--full",Math.max(innerWidth/cw,innerHeight/chh).toFixed(3))}catch(e){}setTimeout(function(){g.classList.add("s2")},reduce?50:900);setTimeout(function(){g.classList.add("s3")},reduce?100:2150);
-  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:3000);
+  try{var cw=Math.min(innerWidth*.62,340),chh=cw*16/9;g.style.setProperty("--full",Math.max(innerWidth/cw,innerHeight/chh).toFixed(3))}catch(e){}
+  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:2900);
   setInterval(function(){if(!document.hidden)petals(4)},13000)}
 $("gate").addEventListener("click",openGate);$("gate").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openGate()}});
 
