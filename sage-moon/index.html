@@ -239,16 +239,6 @@ body{background:#e9e3d2}
 #gate .stage{display:none!important}
 #smEnv{position:fixed;inset:0;overflow:hidden}
 #smEnv{perspective:1100px}
-#smEnv .o,#smEnv .c{position:absolute;inset:0;background:center/cover no-repeat}
-#smEnv .c{background-image:url(img/sm-env-closed.webp);background-position:44% 50%}
-#smEnv .o{background-image:url(img/sm-env-open.webp);backface-visibility:hidden;transition:transform 1.35s cubic-bezier(.55,0,.25,1),filter 1.35s ease,opacity .4s ease 1s}
-#smEnv .o.l{clip-path:inset(0 50% 0 0);transform-origin:0 50%}#smEnv .o.r{clip-path:inset(0 0 0 50%);transform-origin:100% 50%}
-/* the closed envelope: its side flaps turn into the open ones, its top and bottom flaps slide away */
-#smEnv .c.f{transition:opacity .8s ease .2s}
-#smEnv .c.t,#smEnv .c.b{-webkit-mask:radial-gradient(circle at 50% 50%,transparent calc(min(19vw,19vh*.56)/2 + 12px),#000 calc(min(19vw,19vh*.56)/2 + 14px));mask:radial-gradient(circle at 50% 50%,transparent calc(min(19vw,19vh*.56)/2 + 12px),#000 calc(min(19vw,19vh*.56)/2 + 14px))}
-#smEnv .c.t{clip-path:polygon(-1% -1%,101% -1%,50% 50.5%);transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .35s ease .7s}
-#smEnv .c.b{clip-path:polygon(-1% 101%,101% 101%,50% 49.5%);transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .35s ease .7s}
-#smEnv .veil{position:absolute;inset:0;background:#fbfaf6;opacity:0;transition:opacity .9s ease;pointer-events:none}
 #smEnv .tw{position:absolute;left:50%;top:50%;width:0;height:0;transition:opacity .4s}
 #smEnv .tw i{position:absolute;width:14px;height:14px;margin:-7px;background:#f6e9c6;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:smTw 2.2s ease-in-out infinite;filter:drop-shadow(0 0 3px #fff3cf)}
 #smEnv .tw i:nth-child(1){transform:translate(-70px,-40px)}#smEnv .tw i:nth-child(2){transform:translate(64px,-58px) scale(.7);animation-delay:.4s}#smEnv .tw i:nth-child(3){transform:translate(78px,34px) scale(1.2);animation-delay:.9s}
@@ -268,7 +258,7 @@ html[lang=ar] #smEnv .smTap span{font:500 14px/1.4 var(--ar);letter-spacing:0}
 #gate.s2 #smEnv .o.r{transform:rotateY(-89deg) translateX(30%);filter:brightness(.9);opacity:0}
 /* 3 · the dotted inside pales to white, then the first page */
 #gate.s3 #smEnv .veil{opacity:1}
-#gate{background:#9aa27f url(img/sm-inside.webp) center/cover}
+#gate{background:#9aa27f }
 /* the first page writes itself in */
 @keyframes smWrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes smWriteR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
@@ -310,7 +300,6 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
 .lunarStamp span{position:absolute;top:42%;left:62%;transform:translate(-50%,-50%);font:400 min(8cqw,4.2cqh)/1 var(--scr);white-space:nowrap;color:#726344;text-shadow:0 1px #ffefc5}
 html[lang=ar] .lunarStamp span{font-family:var(--ruq)}
 #gate.s1 .lunarStamp{top:3%;opacity:0}
-#smEnv .seal{left:calc(44% + var(--paperW)*.033);top:calc(50% - var(--paperW)*.0105);width:calc(var(--paperW)*.206);background:url(img/sm-env-closed.webp) 46.6% 49.5%/485.44% auto;overflow:hidden;pointer-events:none}
 #smEnv .seal:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 26%,#fffadcbb,transparent 73%);transform:translateX(-110%)}
 #gate.s1 #smEnv .seal{animation:liftSM 1.05s both}
 #gate.s1 .seal:after{animation:glintSM .62s both}
@@ -320,12 +309,6 @@ html[lang=ar] .lunarStamp span{font-family:var(--ruq)}
 #gate.s1 #smEnv .tw i{animation:smTw .48s both}
 #gate.s1 #smEnv .tw i:nth-child(1){animation-delay:0s}#gate.s1 #smEnv .tw i:nth-child(2){animation-delay:0.055s}#gate.s1 #smEnv .tw i:nth-child(3){animation-delay:0.11s}#gate.s1 #smEnv .tw i:nth-child(4){animation-delay:0.165s}#gate.s1 #smEnv .tw i:nth-child(5){animation-delay:0.22s}#gate.s1 #smEnv .tw i:nth-child(6){animation-delay:0.275s}#gate.s1 #smEnv .tw i:nth-child(7){animation-delay:0.33s}
 #smEnv .smTap{animation-delay:.65s}
-#smEnv .c.t,#smEnv .c.b{mask:radial-gradient(circle at calc(44% + var(--paperW)*.033) calc(50% - var(--paperW)*.0105),transparent calc(var(--paperW)*.11),black calc(var(--paperW)*.115))}
-#smEnv .c.f{transition-delay:.56s}
-#smEnv .c.t,#smEnv .c.b{transition-delay:.52s,1.22s}
-#smEnv .c.t{transform-origin:top}
-#gate.s1 #smEnv .c.t{transform:rotateX(100deg)}
-#smEnv .veil{display:none}
 @media(min-aspect-ratio:4/5){#smEnv{width:63svh;max-width:100%;margin:auto}#gate{background:#a8ae91}}
 .lunarScene{position:absolute;inset:0;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 35%,#fff9db 0%,#f4efda 24%,#c1cab1 68%,#85957a);color:#434f39}
 .lunarScene:after{content:"";position:absolute;inset:65% -25% -10%;background:radial-gradient(ellipse 36% 47% at 24% 70%,#fffdf4d9,transparent),radial-gradient(ellipse 40% 52% at 68% 80%,#fffdf6de,transparent),radial-gradient(ellipse 34% 40% at 85% 41%,#fffefa85,transparent);animation:driftSM 7s ease-in-out infinite alternate}
@@ -343,6 +326,33 @@ html[lang=ar] .lunarLine{font-family:var(--ar);font-style:normal}
 #gate{transition:opacity .65s,visibility .65s}
 
 @media(prefers-reduced-motion:reduce){#gate #smEnv *{animation:none!important;transition:none!important}#smEnv .smTap{opacity:1}}
+</style><style>
+#smEnv{perspective:150svh;perspective-origin:50% 0;background:#f4ebd5;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' opacity='.16' filter='url(%23n)' d='M0 0h155v155H0z'/%3E%3C/svg%3E")}
+.smLining,.smPocket,.smWing,.smBase,.smPaper,.smPaper>svg,.smBase>svg{position:absolute;inset:0;width:100%;height:100%}
+.smLining{background:var(--grain),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='88'%3E%3Cpath fill='%23b28c46' opacity='.55' d='M17 14q0 8 6 8-6 0-6 8 0-8-6-8 6 0 6-8M51 61l1 4 3 1-3 1-1 4-1-4-3-1 3-1z'/%3E%3Ccircle cx='51' cy='22' r='1' fill='%23d2ae64'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 24%,#fffef6,#efdfbd 65%);box-shadow:inset 0 0 8cqw #836d4836}
+.smWing{clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);background:var(--grain),linear-gradient(105deg,#a0a889,#828c6d 52%,#a5ad8f)}
+.smBase{clip-path:polygon(0 98%,50% 48%,100% 98%,100% 100%,0 100%);background:var(--grain),linear-gradient(155deg,#bfc6a5,#acb594 70%,#929e7d)}
+.smPocket{filter:drop-shadow(0 -3px 5px #4d492436)}
+.smLid{position:absolute;inset:0 0 auto;height:55%;transform-origin:50% 0;filter:drop-shadow(0 5px 5px #38361e55);backface-visibility:hidden}
+.smPaper{clip-path:polygon(0 0,48% 97%,49% 98.5%,50% 99%,51% 98.5%,52% 97%,100% 0);background:var(--grain),linear-gradient(125deg,#c8cdb0,#aeb694 55%,#99a481)}
+#smEnv .smPaper .lunarStamp{top:36%;width:min(38cqw,18cqh)}
+#smEnv .lunarStamp span{left:54%;top:53%;font-size:min(6.4cqw,3.4cqh)}
+#smEnv .seal{top:51%;width:min(25cqw,13cqh);background:url(img/sm-env-closed.webp) 46.6% 49.5%/485.44% auto;box-shadow:0 4px 7px #36250866,0 1px 2px #61491c;overflow:hidden}
+#smEnv .tw{top:51%}
+#smEnv .smTap span{background:transparent;color:#39412c;text-shadow:0 1px 1px #f8f5df88}
+#smEnv .lunarScene{transform:translateY(45%) scale(.86);border-radius:12px;box-shadow:0 -4px 24px #59461b33;overflow:hidden}
+#smEnv .lunarScene:before{content:"";position:absolute;inset:2.5%;border:1px solid #bf984e99;outline:1px solid #fff6c880;outline-offset:3px;border-radius:9px}
+#gate.s1 .smLid{animation:unfoldSM 1.14s .68s cubic-bezier(.42,0,.34,1) both}
+@keyframes unfoldSM{0%{transform:rotateX(0)}100%{transform:rotateX(112deg)}}
+#gate.s1 .smPocket{animation:slideSM 1.32s 1.48s cubic-bezier(.48,0,.25,1) forwards}
+@keyframes slideSM{to{transform:translateY(105%)}}
+#gate.s1 #smEnv .lunarScene{animation:riseSM 1.55s 1.3s cubic-bezier(.42,0,.22,1) forwards}
+@keyframes riseSM{0%{transform:translateY(45%) scale(.86)}65%{transform:translateY(0) scale(.89);border-radius:12px}100%{transform:translateY(0) scale(1);border-radius:0}}
+#gate.s1 #smEnv .seal{animation:releaseSM 1s both}
+@keyframes releaseSM{0%,30%{opacity:1;transform:translate(-50%,-50%)}65%{opacity:1;transform:translate(-50%,-70%) scale(1.07);box-shadow:0 14px 16px #33200955}100%{opacity:0;transform:translate(-50%,-112%) scale(1.12)}}
+#gate.s2 .lunarNames{animation-delay:.85s}
+#gate.s2 .lunarLine{animation-delay:1.22s}
+@media(prefers-reduced-motion:reduce){#gate.s1{opacity:0}}
 </style></head>
 <body class="locked">
 <div class="bg" aria-hidden="true"></div>
@@ -354,7 +364,7 @@ html[lang=ar] .lunarLine{font-family:var(--ar);font-style:normal}
 
 <!-- 1 · Envelope -->
 <div id="gate" role="button" tabindex="0" aria-label="Open the invitation">
-  <div id="smEnv"><div class="lunarScene"><div class="lunarSky"><i style="left:12%;height:27%;animation-delay:-0s"></i><i style="left:23%;height:19%;animation-delay:-0.6s"></i><i style="left:34%;height:12%;animation-delay:-1.2s"></i><i style="left:66%;height:15%;animation-delay:-1.7999999999999998s"></i><i style="left:77%;height:24%;animation-delay:-2.4s"></i><i style="left:88%;height:30%;animation-delay:-3s"></i></div><div class="lunarGold"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="shineSM" x2=".85" y2="1"><stop stop-color="#976734"/><stop offset=".28" stop-color="#fff2bd"/><stop offset=".56" stop-color="#c29854"/><stop offset=".8" stop-color="#fff1be"/><stop offset="1" stop-color="#a57136"/></linearGradient></defs><path d="M118 14A84 84 0 1 0 181 120A74 74 0 0 1 118 14Z" stroke="url(#shineSM)" stroke-width="1.8"/><path d="M147 30l3 14 11 3-11 3-3 14-3-14-11-3 11-3zM172 65l2 8 7 2-7 2-2 8-2-8-7-2 7-2z" fill="url(#shineSM)"/></svg></div><div class="lunarNames" data-f="names"></div><div class="lunarLine" data-t="lunar"></div></div><div class="o l"></div><div class="o r"></div><div class="c f"></div><div class="c t"></div><div class="c b"></div><div class="lunarStamp" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="foilSM" x2=".85" y2="1"><stop stop-color="#976734"/><stop offset=".28" stop-color="#fff2bd"/><stop offset=".56" stop-color="#c29854"/><stop offset=".8" stop-color="#fff1be"/><stop offset="1" stop-color="#a57136"/></linearGradient></defs><path d="M118 14A84 84 0 1 0 181 120A74 74 0 0 1 118 14Z" stroke="url(#foilSM)" stroke-width="1.8"/><path d="M147 30l3 14 11 3-11 3-3 14-3-14-11-3 11-3zM172 65l2 8 7 2-7 2-2 8-2-8-7-2 7-2z" fill="url(#foilSM)"/></svg><span data-f="ini"></span></div><div class="tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="veil"></div><div class="seal" aria-hidden="true"></div>
+  <div id="smEnv"><div class="smLining" aria-hidden="true"></div><div class="lunarScene"><div class="lunarSky"><i style="left:12%;height:27%;animation-delay:-0s"></i><i style="left:23%;height:19%;animation-delay:-0.6s"></i><i style="left:34%;height:12%;animation-delay:-1.2s"></i><i style="left:66%;height:15%;animation-delay:-1.7999999999999998s"></i><i style="left:77%;height:24%;animation-delay:-2.4s"></i><i style="left:88%;height:30%;animation-delay:-3s"></i></div><div class="lunarGold"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="shineSM" x2=".85" y2="1"><stop stop-color="#976734"/><stop offset=".28" stop-color="#fff2bd"/><stop offset=".56" stop-color="#c29854"/><stop offset=".8" stop-color="#fff1be"/><stop offset="1" stop-color="#a57136"/></linearGradient></defs><path d="M118 14A84 84 0 1 0 181 120A74 74 0 0 1 118 14Z" stroke="url(#shineSM)" stroke-width="1.8"/><path d="M147 30l3 14 11 3-11 3-3 14-3-14-11-3 11-3zM172 65l2 8 7 2-7 2-2 8-2-8-7-2 7-2z" fill="url(#shineSM)"/></svg></div><div class="lunarNames" data-f="names"></div><div class="lunarLine" data-t="lunar"></div></div><div class="smPocket" aria-hidden="true"><div class="smWing"></div><div class="smBase"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M-1 100L50 49L101 100" fill="none" stroke="#f5dfaa" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></div></div><div class="smLid"><div class="smPaper"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M-1 -4L48 94Q50 98 52 94L101 -4" fill="none" stroke="#f5dfaa" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg><div class="lunarStamp" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="foilSM" x2=".85" y2="1"><stop stop-color="#976734"/><stop offset=".28" stop-color="#fff2bd"/><stop offset=".56" stop-color="#c29854"/><stop offset=".8" stop-color="#fff1be"/><stop offset="1" stop-color="#a57136"/></linearGradient></defs><path d="M118 14A84 84 0 1 0 181 120A74 74 0 0 1 118 14Z" stroke="url(#foilSM)" stroke-width="1.8"/><path d="M147 30l3 14 11 3-11 3-3 14-3-14-11-3 11-3zM172 65l2 8 7 2-7 2-2 8-2-8-7-2 7-2z" fill="url(#foilSM)"/></svg><span data-f="ini"></span></div></div></div><div class="tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="seal" aria-hidden="true"></div>
     <div class="smTap"><span data-t="tap"></span></div></div>
   <div class="stage"><div class="e-line" data-t="gateLine"></div><div class="mono mono1"><div class="in"><span data-f="ini"></span></div></div><div class="mono mono2"><div class="in"><span data-f="ini"></span></div></div><div class="e-card"><div class="nm" data-f="names"></div><div class="dd" data-f="dots"></div></div><div class="e-words"><div class="nm" data-f="names"></div><div class="dt" data-f="dots"></div></div></div>
 </div>
@@ -640,7 +650,7 @@ function petals(n){return;if(reduce)return;var box=$("petals");for(var i=0;i<n;i
 var opened=false;function openGate(){if(opened)return;opened=true;var g=$("gate");g.classList.add("s1");if(D.music!=="none")setMu(true);
   if(navigator.vibrate)navigator.vibrate(12);
   setTimeout(function(){g.classList.add("s2")},reduce?50:1400);setTimeout(function(){g.classList.add("s3")},reduce?100:2700);
-  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:3850);
+  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:4050);
   setInterval(function(){if(!document.hidden)petals(4)},13000)}
 $("gate").addEventListener("click",openGate);$("gate").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openGate()}});
 
