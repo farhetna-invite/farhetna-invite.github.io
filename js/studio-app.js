@@ -136,7 +136,7 @@ const SIG={rlc:{dir:"royal-lace",name:"Royal Lace",th:"custom/royal/f.webp"},bbl
   hop:{dir:"heart-of-pearl",name:"Heart of Pearl",th:"heart-of-pearl/start.jpg"},
   ghv:{dir:"golden-harvest",name:"Golden Harvest",th:"golden-harvest/thumb.webp"},
   rvl:{dir:"rose-veil",name:"Rose Veil",th:"rose-veil/4287.webp?v=6"},
-  mbx:{dir:"music-box",name:"The Music Box",th:"music-box/thumb.webp"},
+  mbx:{price:399,dir:"music-box",name:"The Music Box",th:"music-box/thumb.webp?v=2"},
   sgp:{dir:"sage-peony",name:"Sage & Peony",th:"home-t-sage.webp"},
   sgm:{dir:"sage-meadow",name:"Sage Meadow",th:"home-t-meadow.webp"},
   ilt:{dir:"ivory-lantern",name:"Ivory Lantern",th:"home-t-lantern.webp"},
