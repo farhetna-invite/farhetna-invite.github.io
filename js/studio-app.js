@@ -380,7 +380,7 @@ const COR="sa/0b58d57b93.webp";document.querySelectorAll("[data-cor]").forEach(i
 const HERO="sa/f947b8e06b.webp",ROSE="sa/3ca57caa79.webp";
 const DRESS=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0","#7a1c2e","#1f2c4d","#d4af5f","#1d1b1c"];
 function dualLang(k){return ["vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(k)}
-function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";
+function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";o.edv=1;
 if(dualLang(o.tpl)){
 o.langAuto=sel.value==="auto";const names=o.bride+" "+o.groom;
 if(o.langAuto)o.invLang=/[ء-ي]/.test(names)?"ar":/[a-z]/i.test(names)||o.brideEn&&o.groomEn?"en":document.documentElement.lang==="en"?"en":"ar";
