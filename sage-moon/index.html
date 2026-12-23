@@ -316,44 +316,9 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
 #dress .dot::before{content:"";position:absolute;inset:0;background:url(img/sm-seal.png) center/112% no-repeat;filter:grayscale(1) contrast(1.5);mix-blend-mode:soft-light;opacity:1}
 #dress .dot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.45),transparent 42%)}
 
-/* ===== a plain envelope opening, like the other invitations: the flaps open, the card rises out and fills the screen ===== */
-#smEnv .o.l,#smEnv .o.r{clip-path:none}
-#smEnv .o.r{display:none}
-#gate.s2 #smEnv .o.l,#gate.s2 #smEnv .o.r{transform:none!important;filter:none!important;opacity:1!important}
-
-
-#smEnv .card{position:absolute;left:50%;top:50%;width:62vw;max-width:340px;aspect-ratio:9/16;background:#f4efe2 url(img/sm-arch.webp) center/cover;border-radius:10px;
-  box-shadow:0 18px 40px -14px rgba(40,50,30,.55);transform:translate(-50%,-38%) scale(.86);opacity:0;transition:transform 1.25s cubic-bezier(.5,0,.25,1),opacity .5s ease,border-radius 1s}
-#gate.s2 #smEnv .card{opacity:1;transform:translate(-50%,-58%) scale(1)}
-#gate.s3 #smEnv .card{transform:translate(-50%,-50%) scale(var(--full,1.9));border-radius:0;box-shadow:none}
-#gate.s3 #smEnv .o,#gate.s3 #smEnv .c{opacity:0;transition:opacity .6s ease}
-
-/* ===== Swan-Palace style opening: the top flap folds open, the envelope fades, the words come in ===== */
-#smEnv .o,#smEnv .card,#smEnv .c.b{display:none!important}
-#smEnv{perspective:1500px}
-#smEnv .c.f{clip-path:polygon(-1% -1%,50% 50.5%,101% -1%,101% 101%,-1% 101%);transition:opacity 1.9s ease-in-out .9s!important}
-#smEnv .c.t{-webkit-mask:none;mask:none;clip-path:polygon(-1% -1%,101% -1%,50% 50.5%);transform-origin:50% 0;transition:transform 2.4s ease-in-out,opacity .9s ease 1.5s!important;z-index:2}
-#smEnv .seal{z-index:3;transition:opacity .6s ease .3s}
-#gate.s1 #smEnv .c.t{transform:rotateX(90deg)!important;opacity:0!important}
-#gate.s1 #smEnv .c.f{opacity:0!important}
-#gate.s1 #smEnv .seal{opacity:0}
-#smEnv .seal{transition:opacity .45s ease!important}
-#gate.s1{background:transparent!important;transition:background 0s}
-#gate.s1 #smEnv .tw{opacity:0}
+/* opens straight onto the invitation: no green or white page behind the envelope */
+#gate{background:transparent!important}
 body.locked #welcome .welcome-p,body.locked #welcome .names,body.locked #welcome .getting,body.locked #welcome .wdate{opacity:0}
-
-/* ===== top and bottom flaps open together, then the invitation ===== */
-#smEnv .c.b{display:block!important}
-#smEnv .c.f{clip-path:polygon(-1% -1%,50.5% 50%,-1% 101%,-1% -1%,101% -1%,101% 101%,49.5% 50%,101% -1%);clip-path:polygon(-1% -1%,50% 50%,-1% 101%);transition:opacity 1.2s ease .9s!important}
-#smEnv .c.r{background-image:url(img/sm-env-closed.webp);background-position:44% 50%;clip-path:polygon(101% -1%,50% 50%,101% 101%);transition:opacity 1.2s ease .9s}
-#smEnv .c.t,#smEnv .c.b{-webkit-mask:none!important;mask:none!important;z-index:2;backface-visibility:visible}
-#smEnv .c.t{clip-path:polygon(-1% -1%,101% -1%,50% 50.5%);transform-origin:50% 0;transition:transform 1.6s cubic-bezier(.45,0,.25,1),opacity .6s ease 1s!important}
-#smEnv .c.b{clip-path:polygon(-1% 101%,101% 101%,50% 49.5%);transform-origin:50% 100%;transition:transform 1.6s cubic-bezier(.45,0,.25,1),opacity .6s ease 1s!important}
-#gate.s1 #smEnv .c.t{transform:rotateX(-165deg)!important;opacity:0!important}
-#gate.s1 #smEnv .c.b{transform:rotateX(165deg)!important;opacity:0!important}
-#gate.s1 #smEnv .c.r{opacity:0}
-#smEnv .seal{background:url(img/sm-seal.png) center/contain no-repeat;z-index:4;transition:opacity .5s ease,transform .5s ease!important}
-#gate.s1 #smEnv .seal{opacity:0;transform:translate(-50%,-50%) scale(1.15)}
 </style>
 </head>
 <body class="locked">
@@ -366,7 +331,7 @@ body.locked #welcome .welcome-p,body.locked #welcome .names,body.locked #welcome
 
 <!-- 1 · Envelope -->
 <div id="gate" role="button" tabindex="0" aria-label="Open the invitation">
-  <div id="smEnv"><div class="o l"></div><div class="o r"></div><div class="c f"></div><div class="c t"></div><div class="c b"></div><div class="card" aria-hidden="true"></div><div class="c r" aria-hidden="true"></div><div class="tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="veil"></div><div class="seal" aria-hidden="true"></div>
+  <div id="smEnv"><div class="o l"></div><div class="o r"></div><div class="c f"></div><div class="c t"></div><div class="c b"></div><div class="tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="veil"></div><div class="seal" aria-hidden="true"></div>
     <div class="smTap"><span data-t="tap"></span></div></div>
   <div class="stage"><div class="e-line" data-t="gateLine"></div><div class="mono mono1"><div class="in"><span data-f="ini"></span></div></div><div class="mono mono2"><div class="in"><span data-f="ini"></span></div></div><div class="e-card"><div class="nm" data-f="names"></div><div class="dd" data-f="dots"></div></div><div class="e-words"><div class="nm" data-f="names"></div><div class="dt" data-f="dots"></div></div></div>
 </div>
@@ -651,8 +616,8 @@ function petals(n){if(reduce)return;var box=$("petals");for(var i=0;i<n;i++)(fun
 /* ---------- open the envelope ---------- */
 var opened=false;function openGate(){if(opened)return;opened=true;var g=$("gate");g.classList.add("s1");if(D.music!=="none")setMu(true);
   if(navigator.vibrate)navigator.vibrate(12);
-  try{var cw=Math.min(innerWidth*.62,340),chh=cw*16/9;g.style.setProperty("--full",Math.max(innerWidth/cw,innerHeight/chh).toFixed(3))}catch(e){}
-  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:2200);
+  setTimeout(function(){g.classList.add("s2")},reduce?50:1050);setTimeout(function(){g.classList.add("s3")},reduce?100:2700);
+  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:2500);
   setInterval(function(){if(!document.hidden)petals(4)},13000)}
 $("gate").addEventListener("click",openGate);$("gate").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openGate()}});
 
