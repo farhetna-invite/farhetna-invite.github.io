@@ -132,6 +132,32 @@ body:before{content:"";position:fixed;inset:0;backdrop-filter:blur(36px);backgro
 #cdHint{color:#633644;background:#fff9f0dc;padding:4px 14px;border-radius:40px;text-shadow:none;font:16px Amiri,serif;cursor:pointer}
 #cdMain .pg .cd-el>.in:has(.cd-t){animation-name:softIn!important}
 @media(prefers-reduced-motion:reduce){.leaf,.gseal,.gtype,.pg.on .introG>*{transition:none;animation:none}}
+</style><style>
+#cdMain .portraitG,#cdMain .surpriseG{height:100%;position:relative;container-type:size;text-align:center;color:#713844;font-family:Amiri,serif;background:#faf4ed url(blush-garden/lacebg.webp) center/100% 100%}
+.pendulum{position:absolute;top:0;left:50%;width:min(96cqw,49cqh);height:74%;transform-origin:50% 0;translate:-50% 0}
+.pg.on .pendulum{animation:satinSwing 3.6s ease-in-out both}
+@keyframes satinSwing{0%{transform:rotate(-4deg)}32%{transform:rotate(2.7deg)}58%{transform:rotate(-1.45deg)}82%{transform:rotate(.6deg)}100%{transform:rotate(0)}}
+.satin{position:absolute;left:46%;top:-1%;height:26%;width:8%;background:linear-gradient(90deg,#a36767,#efb9b6 7%,#fee1d8 22%,#d8a09c 65%,#be817f 90%,#f7d6c9);box-shadow:4px 3px 8px #763b3433}
+.satin:after{content:'';position:absolute;bottom:-14%;left:7%;width:86%;aspect-ratio:1;border:3px ridge #cb9b63;border-radius:50%}
+.frameG{position:absolute;width:100%;aspect-ratio:3/4;left:0;top:53%;translate:0 -50%}
+.frameG img{position:absolute;inset:0;width:100%;height:100%}
+.frameG img:first-child{clip-path:ellipse(26.5% 24.7% at 50% 50%);object-fit:cover;transform:scale(1.005)}
+.frameG img.pairG{inset:24% 23%;width:54%;height:53%;clip-path:ellipse(49% 47% at 50% 50%)}
+.frameG .blooms{width:47%;height:auto;inset:auto 1% 12% auto;transform:rotate(-38deg);filter:drop-shadow(1px 3px 4px #57281125)}
+.vow{position:absolute;top:72%;left:9%;width:82%;font-size:min(5.65cqw,2.8cqh);line-height:1.75}
+.vow:after{display:block;content:'❧';color:#a47d53;font-size:1.4em}
+#cdMain .surpriseG{background-image:url(blush-garden/embroid.webp);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.surpriseG h2{font:normal min(6.1cqw,3.25cqh)/1.65 Amiri,serif;margin:0 0 3cqh}
+.surpriseG .cd-dc{width:76%;display:grid;grid-template-columns:repeat(3,1fr);direction:rtl;gap:3cqw;font-size:5cqw}
+.surpriseG .cd-dc-c b{color:#96642f;font:700 5.6cqw Amiri,serif;visibility:hidden}
+.surpriseG .cd-dc-c.found b{visibility:visible;animation:goldDate 1.2s both}
+@keyframes goldDate{0%{color:#fae7a6;transform:scale(.9)}50%{text-shadow:0 0 12px #f7bf55}100%{color:#875625}}
+.surpriseG .cd-dc-c{cursor:pointer;border:1px solid #aa855859}
+.surpriseG .cd-dc small{display:block;margin-top:1cqh;font-size:4.2cqw}
+.surpriseG .bloomDate{position:absolute;top:63%;width:36%;opacity:0;transform:scale(.55);transition:opacity 1s,transform 1.2s}
+.surpriseG.bloomed .bloomDate{opacity:1;transform:scale(1)}
+.surpriseG .promptG{margin-top:3cqh;font-size:4.4cqw}
+@media(prefers-reduced-motion:reduce){.pg.on .pendulum,.surpriseG .cd-dc-c.found b{animation:none}}
 </style></head>
 <body>
 <div id="cdLoad"><i></i><span>بنجهّز الدعوة…</span></div>
@@ -170,8 +196,20 @@ function start(spec){
   var secs=[].slice.call(M.children),cur=-1;
 var stage=secs[0].querySelector('.cd-stage'),intro=document.createElement('div');
 intro.className='introG';
-intro.innerHTML='<div>وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div><img alt="" src="blush-garden/rings.webp"><div>نتشرّف بدعوتكم لحفل زفاف</div><strong>'+F.esc(d.groom)+' <label>&amp;</label> '+F.esc(d.bride)+'</strong><div>بحضوركم تكتمل فرحتنا</div><time>'+F.esc(String(d.date).split('-').reverse().join(' · '))+'</time>';
+intro.innerHTML='<div>وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div><img alt="" src="blush-garden/rings.webp"><div>نتشرّف بدعوتكم لحفل زفاف</div><strong>'+F.esc(d.groom)+' <label>&amp;</label> '+F.esc(d.bride)+'</strong><div>بحضوركم تكتمل فرحتنا</div>';
 stage.appendChild(intro);
+secs[1].innerHTML='<div class="portraitG"><div class="pendulum"><div class="satin"></div><div class="frameG"><img class="pairG" alt="أمير وفريدة" src="blush-garden/couple2.webp"><img alt="" src="blush-garden/frame-hang.webp"><img class="blooms" alt="" src="blush-garden/garland-top.webp"></div></div><div class="vow">وبين كلّ احتمالات الحياة،<br>كان أجمل أقداري أن ألتقيك.</div></div>';
+var when=new Date(d.date+'T12:00:00'),values=['day','month','year'].map(function(k){var opts={};opts[k]=k==='month'?'long':'numeric';return new Intl.DateTimeFormat('ar-EG',opts).format(when)});
+secs[2].innerHTML='<div class="surpriseG"><h2>لكل حكاية يومٌ لا يُنسى…<br>اكتشفوا يومنا</h2><div class="cd-dc">'+['اليوم','الشهر','السنة'].map(function(name,i){return '<div><div class="cd-dc-c" role="button" tabindex="0" aria-label="اكشفوا '+name+'"><b></b><canvas class="cd-scr" data-c="#c79b85" data-l=""></canvas></div><small>'+name+'</small></div>'}).join('')+'</div><div class="promptG">اخدشوا البطاقات لكشف الموعد</div><img class="bloomDate" src="blush-garden/garland-top.webp" alt=""></div>';
+var surprise=secs[2].firstChild;
+surprise.querySelectorAll('.cd-dc-c').forEach(function(tile,i){
+ var layer=tile.querySelector('canvas'),obs=new MutationObserver(function(){if(layer.style.opacity==='0'||!layer.isConnected)unlock()});
+ function unlock(){obs.disconnect();tile.classList.add('found');tile.querySelector('b').textContent=values[i];tile.setAttribute('aria-label',values[i]);tile.removeAttribute('role');tile.removeAttribute('tabindex');
+ if(surprise.querySelectorAll('.found').length===3){surprise.classList.add('bloomed');surprise.querySelector('.promptG').style.visibility='hidden'}}
+ obs.observe(layer,{attributes:true,attributeFilter:['style']});obs.observe(tile,{childList:true});
+ tile.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();layer.remove();unlock()}};
+ tile.onclick=function(e){if(e.detail===0){layer.remove();unlock()}};
+});
   secs.forEach(function(s,i){s.querySelectorAll("video").forEach(function(v){v.setAttribute("playsinline","");v.muted=true;if(i>1)v.preload="metadata"})});
   F.tickers(M,d);F.interact(M,function(){show(cur+1)});F.scrollFx(M);
   /* dots + hint */
@@ -189,7 +227,7 @@ stage.appendChild(intro);
     var h=document.getElementById("cdHint");if(h)h.style.display=i===secs.length-1?"none":""}
   if(tr==="scroll"){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.55)show(+e.target.dataset.i)})},{root:M,threshold:[.56]});secs.forEach(function(s){io.observe(s)})}
   else{var y0=null,x0=null,lock=0;
-    M.addEventListener("touchstart",function(e){y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
+    M.addEventListener("touchstart",function(e){if(e.target.closest(".cd-dc-c")){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
     M.addEventListener("touchend",function(e){if(y0==null)return;var dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;y0=null;
       var dl=tr==="slide"?dx:-dy;if(tr==="slide"&&Math.abs(dx)<Math.abs(dy))return;if(Math.abs(dl)<45||Date.now()-lock<500)return;lock=Date.now();
       show(cur+(tr==="slide"?(dl>0?1:-1):(dl>0?1:-1)))},{passive:true});
