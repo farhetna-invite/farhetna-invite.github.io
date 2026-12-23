@@ -2039,14 +2039,14 @@ window.__test={showInvite,collect,state};
 })();
 
 /* the joiner between the names, and between the seal letters: chosen by the bride, else the design as it is */
-(function(){const OPTS=[["d","زي التصميم"],["و","و"],["&","&"],["♥","♥"],["","بدون"]];
+(function(){const ST=()=>window.__test.state;const OPTS=[["d","زي التصميم"],["و","و"],["&","&"],["♥","♥"],["","بدون"]];
   function chips(k){return '<div class="kchips" data-sep="'+k+'">'+OPTS.map(o=>'<button type="button" data-v="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>').join("")+'</div>'}
-  function sync(){document.querySelectorAll("[data-sep]").forEach(w=>{const k=w.dataset.sep,cur=state[k]==null?"d":state[k];w.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===cur)))})}
+  function sync(){document.querySelectorAll("[data-sep]").forEach(w=>{const k=w.dataset.sep,cur=ST()[k]==null?"d":ST()[k];w.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===cur)))})}
   window.__fhSepSync=sync;
   function mk(){const m=[...document.querySelectorAll("#bride")].find(x=>!x.closest("[inert]"));if(!m||document.getElementById("sepBox"))return;const row=m.closest(".row")||m;
     const box=document.createElement("div");box.id="sepBox";box.className="wedOnly";
     box.innerHTML='<label>الفاصل بين أسامي العروسين</label>'+chips("sepN")+'<label>الفاصل بين حروف الختم</label>'+chips("sepS")+'<p class="hint">مثال: «ك م» بدل «ك و م». لو سبتيه «زي التصميم» هيفضل زي ما هو.</p>';
     row.insertAdjacentElement("afterend",box);
-    box.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;e.preventDefault();const k=b.parentElement.dataset.sep;state[k]=b.dataset.v==="d"?null:b.dataset.v;sync();
-      try{save()}catch(_){}try{m.dispatchEvent(new Event("input",{bubbles:true}))}catch(_){}});sync()}
+    box.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;e.preventDefault();const k=b.parentElement.dataset.sep;ST()[k]=b.dataset.v==="d"?null:b.dataset.v;sync();
+      try{m.dispatchEvent(new Event("input",{bubbles:true}))}catch(_){}});sync()}
   mk();document.addEventListener("DOMContentLoaded",mk);setTimeout(mk,1500);setTimeout(mk,4000);})();
