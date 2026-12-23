@@ -315,6 +315,18 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
 #dress .dot{width:78px;height:78px;background:var(--c)!important;box-shadow:0 7px 14px -4px rgba(60,55,40,.35),inset 0 0 0 4px rgba(255,255,255,.12)!important;border-radius:47% 53% 50% 50%/52% 48% 52% 48%}
 #dress .dot::before{content:"";position:absolute;inset:0;background:url(img/sm-seal.png) center/112% no-repeat;filter:grayscale(1) contrast(1.5);mix-blend-mode:soft-light;opacity:1}
 #dress .dot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.45),transparent 42%)}
+
+/* ===== a plain envelope opening, like the other invitations: the flaps open, the card rises out and fills the screen ===== */
+#smEnv .o.l,#smEnv .o.r{clip-path:none}
+#smEnv .o.r{display:none}
+#gate.s2 #smEnv .o.l,#gate.s2 #smEnv .o.r{transform:none!important;filter:none!important;opacity:1!important}
+
+
+#smEnv .card{position:absolute;left:50%;top:50%;width:62vw;max-width:340px;aspect-ratio:9/16;background:#f4efe2 url(img/sm-arch.webp) center/cover;border-radius:10px;
+  box-shadow:0 18px 40px -14px rgba(40,50,30,.55);transform:translate(-50%,-38%) scale(.86);opacity:0;transition:transform 1.25s cubic-bezier(.5,0,.25,1),opacity .5s ease,border-radius 1s}
+#gate.s2 #smEnv .card{opacity:1;transform:translate(-50%,-58%) scale(1)}
+#gate.s3 #smEnv .card{transform:translate(-50%,-50%) scale(var(--full,1.9));border-radius:0;box-shadow:none}
+#gate.s3 #smEnv .o,#gate.s3 #smEnv .c{opacity:0;transition:opacity .6s ease}
 </style>
 </head>
 <body class="locked">
@@ -327,7 +339,7 @@ html[lang=ar] #smPhoto .lbl .nm{font-size:min(8vw,36px);line-height:1.5}
 
 <!-- 1 · Envelope -->
 <div id="gate" role="button" tabindex="0" aria-label="Open the invitation">
-  <div id="smEnv"><div class="o l"></div><div class="o r"></div><div class="c f"></div><div class="c t"></div><div class="c b"></div><div class="tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="veil"></div><div class="seal" aria-hidden="true"></div>
+  <div id="smEnv"><div class="o l"></div><div class="o r"></div><div class="c f"></div><div class="c t"></div><div class="c b"></div><div class="card" aria-hidden="true"></div><div class="tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="veil"></div><div class="seal" aria-hidden="true"></div>
     <div class="smTap"><span data-t="tap"></span></div></div>
   <div class="stage"><div class="e-line" data-t="gateLine"></div><div class="mono mono1"><div class="in"><span data-f="ini"></span></div></div><div class="mono mono2"><div class="in"><span data-f="ini"></span></div></div><div class="e-card"><div class="nm" data-f="names"></div><div class="dd" data-f="dots"></div></div><div class="e-words"><div class="nm" data-f="names"></div><div class="dt" data-f="dots"></div></div></div>
 </div>
@@ -612,8 +624,8 @@ function petals(n){if(reduce)return;var box=$("petals");for(var i=0;i<n;i++)(fun
 /* ---------- open the envelope ---------- */
 var opened=false;function openGate(){if(opened)return;opened=true;var g=$("gate");g.classList.add("s1");if(D.music!=="none")setMu(true);
   if(navigator.vibrate)navigator.vibrate(12);
-  setTimeout(function(){g.classList.add("s2")},reduce?50:1050);setTimeout(function(){g.classList.add("s3")},reduce?100:2700);
-  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:2500);
+  try{var cw=Math.min(innerWidth*.62,340),chh=cw*16/9;g.style.setProperty("--full",Math.max(innerWidth/cw,innerHeight/chh).toFixed(3))}catch(e){}setTimeout(function(){g.classList.add("s2")},reduce?50:900);setTimeout(function(){g.classList.add("s3")},reduce?100:2150);
+  setTimeout(function(){g.classList.add("gone");document.body.classList.remove("locked");$("main").removeAttribute("aria-hidden");petals(18);watch()},reduce?300:3000);
   setInterval(function(){if(!document.hidden)petals(4)},13000)}
 $("gate").addEventListener("click",openGate);$("gate").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openGate()}});
 
