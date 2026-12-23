@@ -98,10 +98,11 @@ body:before{content:"";position:fixed;inset:0;backdrop-filter:blur(36px);backgro
 #cdLoad:after{content:"";width:106px;height:106px;background:url(blush-garden/seal.webp) center/contain no-repeat}
 #cdOp{container-type:size;perspective:1400px;background:transparent!important;touch-action:manipulation}
 .leaf{height:100%;width:50%;position:absolute;top:0;overflow:hidden;transition:transform 2.15s cubic-bezier(.55,.04,.2,1) .46s;backface-visibility:hidden}
-.leaf:before{content:"";position:absolute;top:0;width:100cqw;height:100%;background:linear-gradient(90deg,#bc98771a,transparent 38%,#fff8ee83 49.6%,#aa846739 50%,transparent 53%),url(blush-garden/garland-top.webp) center top/100% auto no-repeat,url(blush-garden/embroid.webp) center/100% 100%}
+.leaf:before,.garden:not(.go):before{content:"";position:absolute;top:0;width:100cqw;height:100%;background:url(blush-garden/garland-top.webp) center top/100% auto no-repeat,url(blush-garden/embroid.webp) center/100% 100%}
+.garden:not(.go):before{left:0}
+.garden:not(.go) .leaf{visibility:hidden}
 .leaf.l,.leaf.l:before{left:0;transform-origin:left}
 .leaf.r,.leaf.r:before{right:0;transform-origin:right}
-.leaf:after{content:"";position:absolute;inset:0;border-inline:1px solid #9d795851;box-shadow:inset 0 0 13px #593a251f}
 .go .leaf.l{transform:rotateY(-102deg)}
 .go .leaf.r{transform:rotateY(102deg)}
 .gseal,.gtype{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);transition:opacity .5s,transform .68s;pointer-events:none}
@@ -134,18 +135,11 @@ body:before{content:"";position:fixed;inset:0;backdrop-filter:blur(36px);backgro
 @media(prefers-reduced-motion:reduce){.leaf,.gseal,.gtype,.pg.on .introG>*{transition:none;animation:none}}
 </style><style>
 #cdMain .portraitG,#cdMain .surpriseG{height:100%;position:relative;container-type:size;text-align:center;color:#713844;font-family:Amiri,serif;background:#faf4ed url(blush-garden/lacebg.webp) center/100% 100%}
-.pendulum{position:absolute;top:0;left:50%;width:min(96cqw,49cqh);height:74%;transform-origin:50% 0;translate:-50% 0}
-.pg.on .pendulum{animation:satinSwing 3.6s ease-in-out both}
-@keyframes satinSwing{0%{transform:rotate(-4deg)}32%{transform:rotate(2.7deg)}58%{transform:rotate(-1.45deg)}82%{transform:rotate(.6deg)}100%{transform:rotate(0)}}
-.satin{position:absolute;left:46%;top:-1%;height:26%;width:8%;background:linear-gradient(90deg,#a36767,#efb9b6 7%,#fee1d8 22%,#d8a09c 65%,#be817f 90%,#f7d6c9);box-shadow:4px 3px 8px #763b3433}
-.satin:after{content:'';position:absolute;bottom:-14%;left:7%;width:86%;aspect-ratio:1;border:3px ridge #cb9b63;border-radius:50%}
-.frameG{position:absolute;width:100%;aspect-ratio:3/4;left:0;top:53%;translate:0 -50%}
-.frameG img{position:absolute;inset:0;width:100%;height:100%}
-.frameG img:first-child{clip-path:ellipse(26.5% 24.7% at 50% 50%);object-fit:cover;transform:scale(1.005)}
-.frameG img.pairG{inset:24% 23%;width:54%;height:53%;clip-path:ellipse(49% 47% at 50% 50%)}
-.frameG .blooms{position:absolute;width:41%;height:auto;inset:auto 9% 20% auto;transform:rotate(-38deg);filter:drop-shadow(1px 3px 4px #57281125)}
-.vow{position:absolute;top:72%;left:9%;width:82%;font-size:min(5.65cqw,2.8cqh);line-height:1.75}
-.vow:after{display:block;content:'❧';color:#a47d53;font-size:1.4em}
+#cdMain .portraitG{background-image:url(blush-garden/embroid.webp)}
+.portraitG .pairG{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:min(69cqw,35cqh);aspect-ratio:3/4;object-fit:cover;display:block;mask-image:radial-gradient(ellipse 50% 50%,black 70%,#000d 81%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 50% 50%,black 70%,#000d 81%,transparent 100%)}
+.vow{position:absolute;top:60%;left:8%;width:84%;font-size:min(5.65cqw,2.8cqh);line-height:1.75}
+.pg.on .vow{animation:softIn 1s .35s both}
+
 #cdMain .surpriseG{background-image:url(blush-garden/embroid.webp);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .surpriseG h2{font:normal min(6.1cqw,3.25cqh)/1.65 Amiri,serif;margin:0 0 3cqh}
 .surpriseG .cd-dc{width:76%;display:grid;grid-template-columns:repeat(3,1fr);direction:rtl;gap:3cqw;font-size:5cqw}
@@ -157,7 +151,7 @@ body:before{content:"";position:fixed;inset:0;backdrop-filter:blur(36px);backgro
 .surpriseG .bloomDate{position:absolute;top:64%;width:29%;opacity:0;transform:scale(.55);transition:opacity 1s,transform 1.2s}
 .surpriseG.bloomed .bloomDate{opacity:1;transform:scale(1)}
 .surpriseG .promptG{margin-top:3cqh;font-size:4.4cqw}
-@media(prefers-reduced-motion:reduce){.pg.on .pendulum,.surpriseG .cd-dc-c.found b{animation:none}}
+@media(prefers-reduced-motion:reduce){.pg.on .vow,.surpriseG .cd-dc-c.found b{animation:none}}
 </style></head>
 <body>
 <div id="cdLoad"><i></i><span>بنجهّز الدعوة…</span></div>
@@ -209,7 +203,7 @@ function posy(name){
  flowers+='</g>'});
  return '<svg class="'+name+'" viewBox="0 0 240 105" aria-hidden="true"><defs>'+['a','b'].map(function(k){return '<linearGradient id="'+name+k+'" x2="0" y2="1"><stop stop-color="#fff6ea"/><stop offset=".44" stop-color="'+(k==='a'?'#f2c5bb':'#edafa9')+'"/><stop offset="1" stop-color="'+(k==='a'?'#bd8476':'#a65562')+'"/></linearGradient>'}).join('')+'</defs>'+leaves+flowers+'</svg>'
 }
-secs[1].innerHTML='<div class="portraitG"><div class="pendulum"><div class="satin"></div><div class="frameG"><img class="pairG" alt="أمير وفريدة" src="blush-garden/couple2.webp"><img alt="" src="blush-garden/frame-hang.webp">'+posy("blooms")+'</div></div><div class="vow">وبين كلّ احتمالات الحياة،<br>كان أجمل أقداري أن ألتقيك.</div></div>';
+secs[1].innerHTML='<div class="portraitG"><img class="pairG" alt="أمير وفريدة" src="blush-garden/couple2.webp"><div class="vow">وبين كلّ احتمالات الحياة،<br>كان أجمل أقداري أن ألتقيك.</div></div>';
 var when=new Date(d.date+'T12:00:00'),values=['day','month','year'].map(function(k){var opts={};opts[k]=k==='month'?'long':'numeric';return new Intl.DateTimeFormat('ar-EG',opts).format(when)});
 secs[2].innerHTML='<div class="surpriseG"><h2>لكل حكاية يومٌ لا يُنسى…<br>اكتشفوا يومنا</h2><div class="cd-dc">'+['اليوم','الشهر','السنة'].map(function(name,i){return '<div><div class="cd-dc-c" role="button" tabindex="0" aria-label="اكشفوا '+name+'"><b></b><canvas class="cd-scr" data-c="#c79b85" data-l=""></canvas></div><small>'+name+'</small></div>'}).join('')+'</div><div class="promptG">اخدشوا البطاقات لكشف الموعد</div>'+posy("bloomDate")+'</div>';
 var surprise=secs[2].firstChild;
