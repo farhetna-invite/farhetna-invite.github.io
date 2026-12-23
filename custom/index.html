@@ -108,6 +108,8 @@ function load(){
   return fetch(U,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify(body)})
     .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(s){if(!s||!s.pages)throw 0;try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),s:s}))}catch(e){}return s})}
 if(id==="xqbh1yg"&&(!raw||raw.laceVersion===6)&&!location.hash.includes("cdp"))location.replace("lace-veil-v6.html"+location.search+location.hash);
+/* Blush Garden: the studio, the guests and the gallery all show the same (new) page */
+else if(id==="xuvqh22"&&!location.hash.includes("cdp"))location.replace("garden-atelier.html"+location.search+location.hash);
 else load().then(start,fail);
 
 function start(spec){
