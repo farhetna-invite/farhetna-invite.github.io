@@ -119,6 +119,46 @@ html[lang=en] #story .ar{font-size:4.4cqw;line-height:1.4}
 #story .divider{margin:1.3cqh 0}
 main.couture #prev{left:29%;width:24%;top:10.5%!important}
 #story .photos{max-height:44cqh}
+/* Each scene is a complete physical stationery card, including its lace and paper. */
+body.started main.couture{background-image:none;background-color:#c89e95}
+#story{perspective:1400px;perspective-origin:50% 45%;isolation:isolate}
+#story section{background:url(couture.webp) center/100% 100% no-repeat;
+  padding:17cqh 39% 17cqh 17%;font-size:4.15cqw;transform:translateZ(0);
+  transform-origin:0% 50%;backface-visibility:hidden;transition:none;
+  overflow:auto;scrollbar-width:none;
+}
+#story section.show{padding:17cqh 39% 17cqh 17%;font-size:4.15cqw;opacity:1;transition:none}
+#story section:first-child,#story section:first-child.show{padding:18cqh 37% 18cqh 17%;font-size:4.35cqw}
+#story section:not(:first-child) h2{font-size:7.6cqw}
+html[lang=ar] #story section:not(:first-child) h2{font-size:6.7cqw}
+#story section:first-child h1{font-size:11.3cqw}
+#story .ar,html[lang=en] #story .ar{font-size:4.05cqw;line-height:1.45}
+#story .event{font-size:3.65cqw;gap:1.1cqw;line-height:1.4;width:100%;padding:.9cqh 0}
+#story .event i{white-space:nowrap;flex-shrink:0}
+#story .cal{font-size:3.45cqw;line-height:1.6}
+#story #count{font-size:3.7cqw}
+#story .flowers{gap:1.8cqw}#story .flowers span{width:7.6cqw}
+#story .pill{font-size:3.7cqw;max-width:100%;padding:1cqh 2.5cqw}
+#story section.show.sheet-leave,#story section.show.sheet-under,#story section.sheet-enter,#story section.sheet-return{opacity:1;pointer-events:none;transition:none;overflow:hidden}
+#story.turning{pointer-events:none}
+#story.turning section{scrollbar-width:none}
+#story .sheet-leave{z-index:3;animation:paper-turn .88s cubic-bezier(.45,.04,.25,1) both}
+#story .sheet-enter{z-index:1;animation:paper-uncover .88s cubic-bezier(.22,.61,.36,1) both}
+#story .sheet-under{z-index:1;animation:paper-under .88s ease both}
+#story .sheet-return{z-index:3;animation:paper-return .88s cubic-bezier(.22,.61,.36,1) both}
+html[lang=ar] #story section{transform-origin:100% 50%}
+html[lang=ar] #story .sheet-leave{animation-name:paper-turn-rtl}
+html[lang=ar] #story .sheet-return{animation-name:paper-return-rtl}
+@keyframes paper-turn{0%{transform:rotateY(0deg) translateZ(2px);filter:brightness(1);box-shadow:0 0 0 #4c292600}36%{transform:rotateY(-30deg) translateZ(15px);filter:brightness(.98);box-shadow:12px 3px 25px #4c292660}78%{transform:rotateY(-76deg) translateZ(5px);filter:brightness(.85);box-shadow:20px 3px 22px #4c292655}100%{transform:rotateY(-101deg);filter:brightness(.84)}}
+@keyframes paper-turn-rtl{0%{transform:rotateY(0deg) translateZ(2px);filter:brightness(1)}36%{transform:rotateY(30deg) translateZ(15px);filter:brightness(.98);box-shadow:-12px 3px 25px #4c292660}78%{transform:rotateY(76deg) translateZ(5px);filter:brightness(.85)}100%{transform:rotateY(101deg);filter:brightness(.84)}}
+@keyframes paper-uncover{0%{transform:scale(.966) translateZ(-15px);filter:brightness(.86)}100%{transform:scale(1) translateZ(0);filter:brightness(1)}}
+@keyframes paper-under{0%{transform:scale(1);filter:brightness(1)}100%{transform:scale(.966);filter:brightness(.85)}}
+@keyframes paper-return{0%{transform:rotateY(-101deg);filter:brightness(.84)}45%{transform:rotateY(-39deg) translateZ(12px);filter:brightness(.96);box-shadow:12px 3px 25px #4c292660}100%{transform:rotateY(0deg);filter:brightness(1)}}
+@keyframes paper-return-rtl{0%{transform:rotateY(101deg);filter:brightness(.84)}45%{transform:rotateY(39deg) translateZ(12px);filter:brightness(.96);box-shadow:-12px 3px 25px #4c292660}100%{transform:rotateY(0deg);filter:brightness(1)}}
+main.couture #prev{left:27%;top:11%!important}
+main.couture #cue{left:24%;bottom:10.8%}
+#cue:disabled,#prev:disabled{opacity:0;animation:none}
+@media(prefers-reduced-motion:reduce){#story section{animation:none!important}}
 </style>
 <body>
 <button type="button" id="lg" title="اللغة / Language">ع</button>
@@ -219,7 +259,7 @@ function openLetter(){if(started)return;started=true;gate.disabled=true;if(!mute
 gate.onclick=openLetter;
 $('music').onclick=()=>song.paused?play():song.pause();
 song.onplaying=()=>$('music').textContent='♫';song.onpause=()=>$('music').textContent='♪̸';
-let page=0,until=0,origin=null;
+let page=0,until=0,origin=null,turning=false,turnTimer=0;
 function showPage(n){
  page=n;card.classList.add('couture');
  scenes.forEach((el,i)=>{el.inert=i!==n;el.classList.toggle('show',i===n);el.setAttribute('aria-hidden',String(i!==n))});
@@ -227,7 +267,24 @@ function showPage(n){
 }
 function move(step){
  if(!opened||performance.now()<until||page+step<0||page+step>=scenes.length)return;
- document.activeElement?.blur();until=performance.now()+585;showPage(page+step)
+ if(turning)return;
+ const target=page+step,from=scenes[page],to=scenes[target];
+ document.activeElement?.blur();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){showPage(target);return}
+ turning=true;until=performance.now()+950;
+ story.classList.add('turning');
+ $('cue').disabled=$('prev').disabled=true;
+ from.inert=to.inert=true;
+ to.setAttribute('aria-hidden','true');to.scrollTop=0;
+ from.classList.add(step>0?'sheet-leave':'sheet-under');
+ to.classList.add(step>0?'sheet-enter':'sheet-return');
+ let finished=false;
+ const moving=step>0?from:to;
+ const finish=()=>{if(finished)return;finished=true;clearTimeout(turnTimer);moving.removeEventListener('animationend',finish);
+   from.classList.remove('sheet-leave','sheet-under');to.classList.remove('sheet-enter','sheet-return');
+   showPage(target);story.classList.remove('turning');$('cue').disabled=$('prev').disabled=false;turning=false;until=0;
+ };
+ moving.addEventListener('animationend',finish,{once:true});turnTimer=setTimeout(finish,1050);
 }
 $('cue').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
 story.addEventListener('touchstart',e=>{origin=e.touches.length===1?e.touches[0]:null},{passive:true});
@@ -236,11 +293,12 @@ story.addEventListener('touchend',e=>{
  if(!origin)return;
  const p=e.changedTouches[0],dy=origin.clientY-p.clientY,dx=origin.clientX-p.clientX;origin=null;
  const sec=scenes[page];if(sec.scrollHeight>sec.clientHeight+2&&((dy>0&&sec.scrollTop+sec.clientHeight<sec.scrollHeight-2)||(dy<0&&sec.scrollTop>2)))return;
- if(Math.abs(dy)>38&&Math.abs(dy)>Math.abs(dx))move(Math.sign(dy))
+ if(Math.abs(dy)>38&&Math.abs(dy)>Math.abs(dx))move(Math.sign(dy));
+ else if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))move(Math.sign(dx)*(arabic?-1:1))
 },{passive:true});
 let wheelEnd=0;
 story.addEventListener('wheel',e=>{const now=performance.now(),last=wheelEnd;wheelEnd=now;if(now-last>175&&Math.abs(e.deltaY)>4)move(Math.sign(e.deltaY))},{passive:true});
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowDown','PageDown'].includes(e.key))move(1);if(['ArrowUp','PageUp'].includes(e.key))move(-1)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowDown','PageDown'].includes(e.key))move(1);if(['ArrowUp','PageUp'].includes(e.key))move(-1);if(e.key==='ArrowLeft')move(arabic?-1:1);if(e.key==='ArrowRight')move(arabic?1:-1)});
 const feedback={name:['Please enter your name','اكتبوا الاسم من فضلكم'],error:['Please try again','حاولوا مرة أخرى'],yes:['❧ We look forward to celebrating with you!','❧ هنفرح بوجودكم معانا!'],no:['Thank you for letting us know. You’ll be missed.','شكرًا لإبلاغنا، هنفتقدكم!']};
 function showReply(k){const r=$('reply');if(r){r.dataset.status=k;r.textContent=feedback[k][+arabic]}}
 function translateBP(){
@@ -252,7 +310,7 @@ function translateBP(){
  $('lg').textContent=tr('ع','EN');$('lg').setAttribute('aria-label',tr('العربية','English'));
  $('gate').querySelector('span').textContent=tr('Touch the seal to open','المسوا الختم لفتح الدعوة');
  $('back').textContent=tr('‹ Designs','التصاميم ›');$('customize').textContent=tr('Customize · EGP 299','خصّصي دعوتك · ٢٩٩ جنيه');
- $('music').ariaLabel=tr('Music','الموسيقى');$('prev').ariaLabel=tr('Previous section','الصفحة السابقة');$('cue').ariaLabel=tr('Next section','الصفحة التالية');
+ $('music').ariaLabel=tr('Music','الموسيقى');$('prev').ariaLabel=tr('Previous card','الكارت السابق');$('cue').ariaLabel=tr('Turn the card','قلّبي الكارت');
  let g=value('groom','Adam','آدم'),b=value('bride','Nour','نور');
  const amp=document.createElement('i');amp.textContent=tr('&','و');
  el(0,'.monogram').textContent=[...([g,b].map(n=>Array.from(n.trim())[0]||''))].filter(Boolean).join(' · '); const title=el(0,'h1');title.dir=tr('ltr','rtl');title.replaceChildren(g,amp,b);
