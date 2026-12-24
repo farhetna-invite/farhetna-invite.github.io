@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>حسن وشام</title>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>رفيق وسهر | Lavender Vows</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa&family=Great+Vibes&display=swap">
 <script>window.__fhDemoBtn=1</script><script src="../inv-data.js"></script>
 <style>
@@ -45,4 +45,16 @@ let rail=$('#grid');if(rail){rail.onscroll=()=>{let mid=rail.getBoundingClientRe
 modal.onclick=()=>modal.close();
 gate.onclick=()=>{if(start)return;start=active=true;$('#gate span').hidden=true;if(!muted)music.play().catch(()=>{});v.play().catch(()=>{});gate.classList.add('open');setTimeout(()=>{gate.hidden=true;$('nav').hidden=false;nav()},1500)};document.addEventListener('keydown',e=>{if(!modal.open&&!e.target.matches('input')&&['ArrowDown','ArrowUp'].includes(e.key))turn(e.key==='ArrowDown'?1:-1)});$('#lang').onclick=()=>{let current=Number($("#grid")?.dataset.current||0);en=!en;render();focusPhoto(current,"instant")};$('#music').hidden=muted;$('#music').onclick=()=>{muted=!muted;if(muted)music.pause();else if(start)music.play().catch(()=>{});$('#music').textContent=muted?'×':'♫'};
 function turn(d){if(!gate.hidden)return;idx=Math.max(0,Math.min(pages.length-1,idx+d));nav()}$('#next').onclick=()=>turn(1);$('#prev').onclick=()=>turn(-1);let x,y;document.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};document.ontouchend=e=>{let dx=x-e.changedTouches[0].clientX,dy=y-e.changedTouches[0].clientY;if(modal.open){if(Math.abs(dx)>40){pic=(pic+(en?1:-1)*Math.sign(dx)+pics.length)%pics.length;$('dialog img').src=pics[pic]}return}if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)*1.35)turn(Math.sign(dy))};if($('form'))$('form').onsubmit=async e=>{e.preventDefault();let r={name:$('input').value.trim(),yes:e.submitter.id==='yes',count:1};if(!r.name)return;let live=window.farhetnaMode==='live',ok=live&&await window.farhetnaSaveRsvp(r);if(live&&!ok&&window.farhetnaRsvp(r))return;$('small').textContent=!live?(en?'Demo only · No reply sent':'معاينة فقط · لم يُرسل الرد'):ok?(en?'Thank you':'شكرًا لردّكم'):(en?'Try again':'تعذّر الإرسال')};render()
+</script><script>
+// Lavender Vows: allow the existing song to start before the seal opens.
+(function(){
+const audio=document.querySelector('audio'),button=document.querySelector('#music');
+if(!audio||button.hidden)return;
+function playEarly(event){
+ if(!muted&&audio.paused&&!event?.target?.closest?.('#music'))audio.play().catch(()=>{});
+}
+button.onclick=()=>{muted=!audio.paused;if(muted)audio.pause();else playEarly();button.textContent=muted?'×':'♫'};
+for(const name of ['pointerdown','touchend','keydown','click'])document.addEventListener(name,playEarly,{capture:true,passive:true});
+playEarly();
+})();
 </script></html>
