@@ -145,6 +145,20 @@ if($('cal')&&!isNaN(date)){
 }
 let started=false,opened=false;
 function reveal(){if(opened||!started)return;opened=true;story.inert=false;document.body.classList.add('started');$('cue').hidden=false;showPage(0)}
+// Reuse the tapped audio element for iOS. Only the selected music loops.
+if(!muted){
+ const track=song.src;
+ const preload=new Audio();
+ preload.preload='auto';preload.src=track;
+ function startTrack(){
+  song.onended=song.onerror=null;
+  song.loop=true;song.src=track;play();
+ }
+ song.loop=false;
+ song.onended=startTrack;
+ song.onerror=()=>{if(started)startTrack();else{song.onended=song.onerror=null;song.loop=true;song.src=track}};
+ song.src='bow-release.mp3';
+}
 function play(){song.play().catch(()=>{$('music').textContent='♪̸'})}
 const cover=$('cover'),gate=$('gate'),card=document.querySelector('main');
 function handover(){if(started)cover.classList.add('off')}
