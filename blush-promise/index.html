@@ -157,7 +157,7 @@ if(!muted){
  song.loop=false;
  song.onended=startTrack;
  song.onerror=()=>{if(started)startTrack();else{song.onended=song.onerror=null;song.loop=true;song.src=track}};
- song.src='bow-release.mp3';
+ song.src='bow-original.m4a';
 }
 function play(){song.play().catch(()=>{$('music').textContent='♪̸'})}
 const cover=$('cover'),gate=$('gate'),card=document.querySelector('main');
