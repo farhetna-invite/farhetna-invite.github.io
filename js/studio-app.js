@@ -1377,8 +1377,31 @@ $("linkBtn").onclick=()=>{const o=collect();
       pp.closest(".stp").insertAdjacentElement("beforebegin",d)}}
   if(edit.code){$("slugWrap").hidden=true;$("codeIn").value=edit.code;$("orderBox").hidden=true;$("codeBox").hidden=true;
     $("getSub").textContent="هتتحفظ التعديلات على نفس اللينك: "+CFG.site+edit.slug;$("saveBtn").textContent="حفظ التعديلات 💾";useCode=true;}
-  else{$("slugWrap").hidden=false;$("getSub").textContent="اختاري اسم اللينك اللي هيتبعت لضيوفك، وحوّلي وارفعي صورة التحويل، ودعوتك هتتفعّل في دقايق";setMode(false);}
+  else{$("slugWrap").hidden=false;$("getSub").textContent="اختاري اسم اللينك اللي هيتبعت لضيوفك، وحوّلي وارفعي صورة التحويل، ودعوتك هتتفعّل في دقايق";setMode(false);leadGate();}
   openM("getMdl");};
+/* ===== «عرايس ماكمّلوش الدفع»: before the payment methods, one field: her WhatsApp number.
+   Saved as «لسه مادفعتش» with her design and a link back to her invitation; it turns «دفعت» on the server by itself
+   when her order (receipt) arrives. No Meta event here: InitiateCheckout / Purchase stay exactly as they were. ===== */
+const LEAD_KEY="farhetna_lead_ph";
+function leadPh(v){try{if(v===undefined)return sessionStorage.getItem(LEAD_KEY)||"";sessionStorage.setItem(LEAD_KEY,v)}catch(e){return""}}
+function leadNorm(v){let d=String(v||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/\D/g,"");
+  if(/^20(1\d{9})$/.test(d))d="0"+d.slice(2);if(/^0020(1\d{9})$/.test(d))d="0"+d.slice(4);return d}
+function leadGate(){const f=$("getForm"),done=leadPh();
+  if(done){f.classList.remove("lead-on");$("leadBox").hidden=true;if(!$("phoneIn").value)$("phoneIn").value=done;return}
+  f.classList.add("lead-on");$("leadBox").hidden=false;$("leadErr").textContent="";setTimeout(()=>{try{$("leadPh").focus()}catch(e){}},250)}
+$("leadPh").addEventListener("input",()=>{$("leadErr").textContent=""});
+$("leadPh").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("leadGo").click()}});
+$("leadGo").onclick=async()=>{const ph=leadNorm($("leadPh").value),btn=$("leadGo");
+  if(!/^01\d{9}$/.test(ph)){$("leadErr").textContent="اكتبي رقم واتساب صحيح: ١١ رقم ويبدأ بـ 01، زي 01012345678";$("leadPh").focus();return}
+  btn.disabled=true;const old=btn.textContent;btn.textContent="⏳ لحظة…";
+  try{if(!SB)await sbReady(6000);
+    let link="";try{const t=dTok();if(t)link=draftLink(t);else{const r=await Promise.race([saveDraft(),new Promise((_,j)=>setTimeout(()=>j(new Error("slow")),7000))]);link=r&&r.link||""}}catch(e){}
+    if(SB){const r=await SB.rpc("save_pay_lead",{p_phone:ph,p_tpl:collect().tpl||null,p_link:link||null,p_vid:(window.farhetnaVid&&farhetnaVid())||null});
+      if(r.error)console.warn("FHLEAD",r.error.message||r.error)}
+  }catch(e){console.warn("FHLEAD",e&&e.message||e)}
+  /* whatever happens with the save, she always goes on to pay */
+  leadPh(ph);if(!$("phoneIn").value)$("phoneIn").value=ph;
+  btn.disabled=false;btn.textContent=old;$("leadBox").hidden=true;$("getForm").classList.remove("lead-on")};
 $("slugIn").addEventListener("input",e=>{e.target.value=e.target.value.toLowerCase().replace(/[\s_]+/g,"-").replace(/[^a-z0-9-]/g,"");});
 function shrinkImage(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
   const m=1100,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);

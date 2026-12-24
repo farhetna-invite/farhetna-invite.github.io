@@ -14,7 +14,10 @@
 <link rel="canonical" href="https://farhetnainvite.com/studio.html">
 <style>.wz-pre{pointer-events:none}html:not(.wz-pre-on) .wz-pre,html:not(.wz-wait) .wz-pre,body.wz-on .wz-pre{display:none!important}
 html.wz-pre-on.wz-wait body:not(.wz-on) .wz-pre{visibility:visible}html.wz-pre-on body:not(.wz-on)::before{display:none!important}
-html.wz-wait body:not(.wz-on) #builder{visibility:hidden}html.wz-wait body:not(.wz-on)::before{content:"";position:fixed;top:42%;left:50%;width:30px;height:30px;margin:-15px;border:3px solid #ead9c6;border-top-color:#8a2a3c;border-radius:50%;animation:wzSpin .8s linear infinite;z-index:5}@keyframes wzSpin{to{transform:rotate(360deg)}}</style>
+html.wz-wait body:not(.wz-on) #builder{visibility:hidden}html.wz-wait body:not(.wz-on)::before{content:"";position:fixed;top:42%;left:50%;width:30px;height:30px;margin:-15px;border:3px solid #ead9c6;border-top-color:#8a2a3c;border-radius:50%;animation:wzSpin .8s linear infinite;z-index:5}@keyframes wzSpin{to{transform:rotate(360deg)}}#getForm.lead-on>*:not(#leadBox):not(h3):not(.x){display:none!important}
+#leadBox label{display:block;font-weight:700;margin:6px 0 6px}#leadBox input{width:100%;font-size:18px;padding:12px 14px;border:1.5px solid #e2cfc4;border-radius:12px;box-sizing:border-box}
+#leadBox .leadnote{font-size:13.5px;color:#6b4a50;margin:8px 2px 2px;line-height:1.7}
+</style>
 <script>/* first design picture: start loading it with the page (not for guests opening an invitation) */
 if(!/[#&?](s|i|k|e)=/.test(location.hash+location.search)){var l=document.createElement("link");l.rel="preload";l.as="image";l.href="velvet-letter/thumb.webp?v=wine7";l.setAttribute("fetchpriority","high");document.head.appendChild(l)}</script>
 <script>/* a new visitor (Arabic, no saved draft, no special link) sees a copy of the first screen at once, while the studio code loads; the real one replaces it in the same place */
@@ -2433,6 +2436,13 @@ if(/[#&?]s=[a-z0-9-]+/i.test(location.hash+location.search)){document.write('<st
   <div id="getForm">
     <h3 id="getMdlT">لينك دعوتك 💌</h3>
     <p class="sub" id="getSub">اختاري اسم اللينك اللي هيتبعت لضيوفك، واكتبي كود التفعيل</p>
+    <div id="leadBox" hidden>
+      <label for="leadPh">رقم الواتساب</label>
+      <input id="leadPh" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" maxlength="16" style="text-align:right">
+      <p class="leadnote">اكتبي رقم الواتساب عشان نبعتلك لينك دعوتك جاهز 💌</p>
+      <div class="err" id="leadErr"></div>
+      <div class="row2"><button type="button" class="btn primary" id="leadGo">كمّلي للدفع</button></div>
+    </div>
     <div id="slugWrap">
       <label for="slugIn">اسم اللينك (حروف إنجليزي وأرقام و - بس)</label>
       <div class="slugrow"><span>farhetnainvite.com/</span><input id="slugIn" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="omar-malika"></div>

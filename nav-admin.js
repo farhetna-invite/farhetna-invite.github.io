@@ -69,7 +69,7 @@ const seg=document.createElement("div");seg.className="nv-seg";
 P.prepend(head,seg,home,moreMenu,back);
 
 const SEGS={orders:[["site","طلبات الموقع"],["prep","دعوات مجهزة"]],
- cust:[["leads","فرص البيع والمتابعة"],["reg","المسجلين"],["file","ملف العميلات"]],
+ cust:[["leads","فرص البيع والمتابعة"],["unpaid","عرايس ماكمّلوش الدفع"],["reg","المسجلين"],["file","ملف العميلات"]],
  stats:[["sales","المبيعات"],["ads","الإعلانات"],["journey","رحلة الزوار"],["designs","التصميمات"]]};
 const DEF={orders:"site",cust:"leads",stats:"sales"};
 let T="home",S="";
@@ -77,7 +77,7 @@ let T="home",S="";
 /* which card belongs where; a card that isn't known stays under «المزيد» list so nothing gets lost */
 function map(){const m=new Map();const put=(el,t,s)=>{if(el)m.set(el,[t,s])};
  put(cardOf("orders"),"orders","site");put($("prepCard"),"orders","prep");
- put($("rcCard"),"cust","leads");put($("cuCard"),"cust","reg");put(cardOf("users"),"cust","file");
+ put($("rcCard"),"cust","leads");put($("upCard"),"cust","unpaid");put($("cuCard"),"cust","reg");put(cardOf("users"),"cust","file");
  put($("stCard"),"stats","*");put($("slCard"),"stats","sales");
  put(cardOf("newc"),"more","codes");put(cardOf("list"),"more","allcodes");put($("magCard"),"more","mag");put($("memCard"),"more","mem");put($("abCard"),"more","ab");put($("secCard"),"more","sec");
  return m}
