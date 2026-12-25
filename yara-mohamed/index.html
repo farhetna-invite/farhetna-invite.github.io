@@ -9,7 +9,7 @@
 <meta property="og:description" content="You are cordially invited to our wedding · The Glass House">
 <meta property="og:image" content="https://farhetnainvite.com/yara-mohamed/f7.webp">
 <meta name="theme-color" content="#2a0b14">
-<link rel="preload" as="image" href="f1.webp">
+<link rel="preload" as="image" href="ym-base.webp">
 <link rel="stylesheet" href="../custom/fonts.css">
 <style>
 :root{--wine:#4b1420;--ink:#5a2a2e;--cream:#f1e8dc;--gold:#b08d57;--olive:#5f6b32}
@@ -17,18 +17,44 @@
 html,body{background:#24070f;color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif}
 body{min-height:100svh;overflow:hidden}
 body.open{overflow-y:auto}
-.bg{position:fixed;inset:0;background:url(silk.webp) center/cover;z-index:0}
-.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 45%,rgba(20,4,9,.15) 30%,rgba(20,4,9,.7))}
+.bg{position:fixed;inset:0;background:url(f0.webp) center 40%/auto 115% repeat-x;z-index:0;filter:brightness(.82) saturate(.95)}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 85% at 50% 45%,rgba(20,4,9,0) 40%,rgba(20,4,9,.55))}
 main{position:relative;z-index:1}
 /* the opening: Yara's own pictures, one after the other */
 .hero{height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.stage{position:relative;width:min(100vw,72svh);aspect-ratio:1;overflow:hidden;
-  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
-  mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease,transform 6s ease-out;transform:scale(1.04)}
-.stage img.on{opacity:1;transform:scale(1)}
-.stage img.rise{transform:translateY(5%) scale(1.02)}
-.stage img.rise.on{transform:translateY(0) scale(1)}
+.hero{overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:min(108vw,60svh);aspect-ratio:756/1344;transform:translate(-50%,-50%);perspective:1700px;font-size:calc(min(108vw,60svh)/75.6);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.hero::before{content:"";position:absolute;inset:-20px;background:url(ym-base.webp) center/cover;filter:blur(6px) brightness(.8)}
+.sc{position:absolute;inset:0;transition:transform 16s cubic-bezier(.3,.1,.3,1)}
+.stage.op .sc{transform:scale(1.05)}
+.sc>*{position:absolute;display:block}
+#iBase{inset:0;width:100%;height:100%}
+#iUp{left:6.085%;top:4.836%;width:88.228%;height:28.795%;transform-origin:50% 100%;transform:perspective(1700px) rotateX(-90deg);visibility:hidden;filter:drop-shadow(0 -.4em .6em rgba(20,0,6,.35))}
+#iBody{transition:opacity .6s;left:5.688%;top:33.482%;width:88.889%;height:36.756%;opacity:0;transition:opacity .35s}
+#iFront{transition:opacity .6s;left:5.688%;top:34.524%;width:88.889%;height:35.714%;opacity:0;transition:opacity .35s;z-index:5}
+#iFlap{transform:perspective(1700px) rotateX(0deg);left:5.291%;top:33.185%;width:89.683%;height:27.083%;transform-origin:50% 0;z-index:6;filter:drop-shadow(0 .5em .7em rgba(20,0,6,.35))}
+.inside{inset:0;z-index:4;clip-path:inset(0 0 30.9% 0)}
+.stage.fw .inside{z-index:7;clip-path:none}
+
+.cw{position:absolute;left:18.915%;top:22.321%;width:62.169%;height:50.298%;transform:translateY(37%) scale(.74);visibility:hidden;filter:drop-shadow(0 .8em 1.4em rgba(25,0,8,.45))}
+.cw img{width:100%;height:100%;display:block;filter:sepia(.22) brightness(.96)}
+#iCalla{left:-17.857%;top:67.336%;width:43.651%;height:40.476%;z-index:8;opacity:0;transform:translate(-40%,30%) rotate(-28deg) scaleX(-1);transform-origin:70% 20%;filter:drop-shadow(.4em .8em 1em rgba(20,0,6,.5))}
+.stage.cl #iCalla{opacity:1;transform:translate(0,0) rotate(-6deg) scaleX(-1);transition:transform 2.4s cubic-bezier(.25,.6,.25,1),opacity 1.6s}
+.txt{position:absolute;inset:7% 9% 6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#4b3530}
+.txt>*{clip-path:inset(-20% 100% -20% -12%);opacity:.2;transition:clip-path 1s linear,opacity 1s}
+.txt>.w{clip-path:inset(-20% -12% -20% -12%);opacity:1}
+.t1{font:500 1.6em/1.75 'Cinzel',serif;letter-spacing:.2em}
+.t2{font:400 6.4em/1.05 'Pinyon Script',cursive;color:#3e2a27;letter-spacing:0}
+.t2.a{margin-top:.18em}
+.rl{width:9em;height:1px;background:#8c7468;margin:2.6em 0 1.8em;position:relative}
+.rl i{position:absolute;left:50%;top:-.25em;width:.5em;height:.5em;background:#8c7468;transform:translateX(-50%) rotate(45deg)}
+.t3{font:500 2.05em/1.3 'Cinzel',serif;letter-spacing:.14em}
+.gh{width:4.6em;height:4.6em;margin:1.7em 0 .9em}
+.t4{font:500 1.85em/1.3 'Cinzel',serif;letter-spacing:.16em}
+.t5{font:500 1.6em/1.3 'Cinzel',serif;letter-spacing:.16em;margin-top:2.1em}
+.rl.b{margin:1.1em 0 0;width:15em}.rl.b i{display:none}
 .hint{position:absolute;bottom:calc(9svh + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:500 13px/1.4 'Cinzel',serif;letter-spacing:.32em;color:#f3e3cf;opacity:.9;transition:opacity .6s}
 .hint span{display:inline-block;animation:breathe 2.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
@@ -73,18 +99,29 @@ body.open #mu{display:flex}
 <body>
 <div class="bg"></div>
 <button id="mu" aria-label="Music">♪</button>
-<audio id="song" src="../music-canon.mp3" preload="none" loop></audio>
+<audio id="song" src="../custom/royal/music.mp3" preload="none" loop></audio>
 <main>
   <section class="hero" id="hero">
-    <div class="stage" id="stage" role="button" aria-label="Open the invitation">
-      <img src="f1.webp" class="on" alt="">
-      <img src="f2.webp" alt="">
-      <img src="f3.webp" class="rise" alt="">
-      <img src="f4.webp" class="rise" alt="">
-      <img src="f5.webp" alt="">
-      <img src="f6.webp" alt="">
-      <img src="f7.webp" alt="You are cordially invited to the wedding of Yara and Mohamed, 27 January 2027, The Glass House, guest arrival 4 PM">
-    </div>
+    <div class="stage" id="stage" role="button" aria-label="Open the invitation"><div class="sc" id="sc">
+      <img id="iBase" src="ym-base.webp" alt="">
+      <img id="iUp" src="ym-up.webp" alt="">
+      <img id="iBody" src="ym-body.webp" alt="">
+      <div class="inside"><div class="cw" id="cw"><img src="ym-card.webp" alt="">
+        <div class="txt" aria-label="You are cordially invited to the wedding of Yara and Mohamed, 27 January 2027, The Glass House, guest arrival 4 PM">
+          <div class="t1">You are<br>cordially invited<br>to the wedding of</div>
+          <div class="t2 a">Yara and</div>
+          <div class="t2">Mohamed</div>
+          <div class="rl"><i></i></div>
+          <div class="t3">27.JANUARY.2027</div>
+          <svg class="gh" viewBox="0 0 48 48" fill="none" stroke="#6d5850" stroke-width="1.3" stroke-linejoin="round"><path d="M24 4 7 30v14h34V30Z"/><path d="M24 12 13 30v14M24 12l11 18v14M24 4v40M7 30h34M10 37h28"/><path d="M21 44v-7h6v7"/></svg>
+          <div class="t4">THE GLASS HOUSE</div>
+          <div class="t5">GUEST ARRIVAL 4PM</div>
+          <div class="rl b"><i></i></div>
+        </div></div></div>
+      <img id="iFront" src="ym-front.webp" alt="">
+      <img id="iFlap" src="ym-flap.webp" alt="">
+      <img id="iCalla" src="ym-calla.webp" alt="">
+    </div></div>
     <div class="hint"><span>TAP TO OPEN</span></div>
     <div class="down">SCROLL<i>⌄</i></div>
   </section>
@@ -137,15 +174,23 @@ if(window.YM_DEMO){const d=document.createElement('script');d.src='../inv-data.j
 </script>
 <script>
 (function(){
-  const imgs=[...document.querySelectorAll('#stage img')],song=document.getElementById('song'),mu=document.getElementById('mu');
+  const song=document.getElementById('song'),mu=document.getElementById('mu');
   let opened=false;
-  function show(i){imgs.forEach((im,k)=>im.classList.toggle('on',k===i||(k<i&&k===i-1)));setTimeout(()=>imgs.forEach((im,k)=>{if(k<i)im.classList.remove('on')}),1000)}
+  const st=document.getElementById('stage'),q=id=>document.getElementById(id),lines=[...st.querySelectorAll('.txt>*')];
+  const at=(t,f)=>setTimeout(f,t);
   function open(){
     if(opened)return;opened=true;document.body.classList.add('open');
     try{song.volume=.75;song.play().catch(()=>{})}catch(e){}
-    const steps=[[1,0],[2,1300],[3,2600],[4,3800],[5,4900],[6,6000]];
-    steps.forEach(([i,t])=>setTimeout(()=>show(i),t));
-    setTimeout(()=>document.body.classList.add('done'),7400);
+    const fl=q('iFlap'),up=q('iUp'),cw=q('cw'),E='cubic-bezier(.45,.05,.3,1)';
+    st.classList.add('op');q('iBody').style.opacity=1;q('iFront').style.opacity=1;   /* the inside of the envelope, under the closed flap */
+    at(450,()=>{fl.style.transition='transform 1.5s cubic-bezier(.42,0,.8,.55)';fl.style.transform='perspective(1700px) rotateX(90deg)'});   /* the flap lifts, slowly */
+    at(1950,()=>{fl.style.visibility='hidden';up.style.visibility='visible';up.style.transition='transform 1.7s cubic-bezier(.2,.45,.3,1)';up.style.transform='perspective(1700px) rotateX(0deg)'});   /* and settles open */
+    at(3500,()=>{cw.style.visibility='visible';cw.style.transition='transform 2.6s cubic-bezier(.45,.05,.35,1)';cw.style.transform='translateY(-48.8%) scale(.74)'});   /* the card slides up out of the pocket */
+    at(6150,()=>{st.classList.add('fw');cw.style.transition='transform 2.2s cubic-bezier(.35,.1,.2,1)';cw.style.transform='none'});   /* and comes down in front */
+    at(7500,()=>st.classList.add('cl'));                  /* the lilies */
+    const L=[[8100,1300],[9100,1500],[10300,1500],[11500,600],[11900,1000],[12600,600],[13000,1000],[13700,1000],[14400,600]];   /* the words are written, line by line */
+    lines.forEach((ln,k)=>at(L[k][0],()=>{ln.style.transitionDuration=L[k][1]+'ms,'+L[k][1]+'ms';ln.classList.add('w')}));
+    at(15200,()=>document.body.classList.add('done'));
   }
   document.getElementById('stage').addEventListener('click',open);
   document.querySelector('.hint').addEventListener('click',open);
@@ -177,7 +222,7 @@ if(window.YM_DEMO){const d=document.createElement('script');d.src='../inv-data.j
     .catch(()=>{$('rE').textContent="Couldn't send right now, please try again";$('rE').hidden=false})
     .finally(()=>{$('rB').disabled=false;$('rB').textContent="SEND REPLY"})};
   // warm the next pictures so the opening never waits
-  imgs.slice(1).forEach(im=>{const i=new Image();i.src=im.src});
+  ['ym-up','ym-body','ym-front','ym-card','ym-calla'].forEach(n=>{const i=new Image();i.src=n+'.webp'});
 })();
 </script>
 </body>
