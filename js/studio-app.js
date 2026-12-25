@@ -1974,7 +1974,7 @@ function vis(){const tp=state.tpl;["groom","date","time","venue","addr"].forEach
   const en=!ivy.hidden,mOn=!$("mono").hidden;
   H(enAcc,!en&&!mOn);H(enNames,!en);H(venEnAcc,!en);take("dressEn").forEach(n=>H(n,!en));
   const et=en?"الأسامي بالإنجليزي":"حروف الختم بالإنجليزي",es=en?"بتظهر لما الضيف يختار English":"زي K&S · بتتكتب على الختم";if(enAcc.querySelector(".t b").textContent!==et){enAcc.querySelector(".t b").textContent=et;enAcc.querySelector(".t small").textContent=es}
-  H(aPh,bab.hidden);$("bHeroIn").accept=tp==="hsh"?"image/*,video/mp4,video/quicktime,video/webm":"image/*";if(tp==="hsh"){if($("bHeroTxt").textContent==="📷 اختاري صورة لكم")$("bHeroTxt").textContent="اختاري صورة أو فيديو للبرواز";const row=$("pBride").closest(".row");if(row&&row.hidden)row.hidden=false;}H(lidPanel,tp!=="mbx");
+  H(aPh,bab.hidden);$("bHeroIn").accept=tp==="hsh"?"image/*,video/mp4,video/quicktime,video/webm":"image/*";if(tp==="hsh"){if($("bHeroTxt").textContent==="📷 اختاري صورة لكم")$("bHeroTxt").textContent="اختاري صورة أو فيديو للبرواز";const row=$("pBride").closest(".row");if(row&&row.hidden)row.hidden=false;}if(tp==="blp"){const row=$("pBride").closest(".row");if(row&&row.hidden)row.hidden=false}H(lidPanel,tp!=="mbx");
   ["olDress","olProg"].forEach(k=>H($("h_"+k).closest("label"),tp!=="olv"));
   H(aDress,tp!=="olv"&&!["dressPick","dressNote","dressLadies","dressEn"].some(i=>{const e=$(i);return e&&!e.hidden&&!e.closest("[hidden]")}));
   [...aSet.querySelectorAll(".sw2"),...aRsvp.querySelectorAll(".sw2")].forEach(l=>H(l,l.querySelector("input[id^=h_ol]")?tp!=="olv":$("secBox").hidden));H($("fxSw"),tp!=="enp");
@@ -1984,7 +1984,10 @@ function vis(){const tp=state.tpl;["groom","date","time","venue","addr"].forEach
      prog:["enp","gdc","hop","snd","swp","tsn"],
      gift:["azl","bbl","bgd","bhy","blp","bsw","enp","gdc","hop","hsh","ica","ilr","ilt","ivs","mbx","olg","pgt","pls","rbm","rbw","rlc","rvl","sga","sgm","sgp","smn","snd","swp","yqt"]};
    const nx=(e,k)=>{if(e)e.classList.toggle("fh-nos",NS[k].includes(tp))};
-   nx($("pBride")&&$("pBride").closest(".row"),"par");nx($("notes")&&($("notes").closest("label")||$("notes")),"notes");nx(aProg,"prog");nx(aGift,"gift");}
+   nx($("pBride")&&$("pBride").closest(".row"),"par");nx($("notes")&&($("notes").closest("label")||$("notes")),"notes");nx(aProg,"prog");nx(aGift,"gift");
+   /* Blush Promise has no photos box (where the parents' names live), so its parents' names move to the text box */
+   {const pr=$("pBride")&&$("pBride").closest(".row");if(pr){if(!pr.__home)pr.__home=[pr.parentElement,pr.nextSibling];const mv=tp==="blp";
+     if(mv&&pr.parentElement!==IN(aTxt))IN(aTxt).appendChild(pr);else if(!mv&&pr.parentElement!==pr.__home[0])pr.__home[0].insertBefore(pr,pr.__home[1]&&pr.__home[1].parentElement===pr.__home[0]?pr.__home[1]:null);if(mv)pr.hidden=false}}}
   const lb=$("lBride")&&$("lBride").textContent||"",bo=/اختياري/.test(lb)?"1":"";if($("bride").dataset.opt!==bo)$("bride").dataset.opt=bo;
   const tn=(TPL[tp]&&TPL[tp].name)||"";$("wzTn").textContent=tn;
   let src="";if(SIG[tp])src=SIG[tp].th;else{const t=document.querySelector('#tpls .tpl[aria-pressed="true"]');const im=t&&t.querySelector("image");if(im)src=im.getAttribute("data-lz")||im.getAttribute("href");else if(t&&t.querySelector("svg"))src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(t.querySelector("svg")))}
