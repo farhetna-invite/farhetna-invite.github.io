@@ -486,7 +486,7 @@ function render(){
   /* closing */
   var cl=$("cl");cl.innerHTML="";var lines=[];
   if(!en&&D.closing)lines.push(D.closing);else lines.push(t("c1"),t("c2"));
-  if(!en&&D.notes)lines.push(D.notes);else if(en&&D.notes&&!isAr(D.notes))lines.push(D.notes);else lines.push(t("c3"));
+  if(!en&&D.notes)lines.push(D.notes);else if(en&&D.notes&&!isAr(D.notes))lines.push(D.notes);else if(!window.__fhRaw)lines.push(t("c3"));
   lines.push(t("c4"));lines.forEach(function(x){var p=document.createElement("p");p.textContent=x;cl.appendChild(p)});
   /* map + calendar */
   $("mapBtn").href=D.map||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([D.venue,D.addr].filter(Boolean).join(" ")));

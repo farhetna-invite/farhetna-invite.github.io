@@ -485,7 +485,7 @@ function fill(){
   $('#where').hidden=!EV.length;
   if(!mapBlocked)$$('.map').forEach(a=>{const f=document.createElement('iframe');f.className='live';f.loading='lazy';f.title='Map';f.referrerPolicy='no-referrer-when-downgrade';
     f.src='https://maps.google.com/maps?q='+encodeURIComponent(a.dataset.q)+'&z=15&output=embed';a.classList.add('has-live');a.insertBefore(f,a.querySelector('.go'))});
-  $('#seal').innerHTML=seal();wreath();signpost();lights();
+  if($('#seal'))$('#seal').innerHTML=seal();wreath();signpost();lights();
   $$('.board').forEach(b=>{const go=()=>{const el=document.getElementById('ev-'+b.dataset.k);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
   photoSlot($('[data-photo="hero"]'),D.hero||'img/candles.webp');
   photoSlot($('#storyPh'),D.storyPhoto);$('#storyPh').hidden=!D.storyPhoto;
@@ -498,7 +498,7 @@ function fill(){
 }
 const C={events:[]};
 fill();
-const placeSeal=()=>{const h=$('#cover .env').getBoundingClientRect(),w=h.width;const sc=Math.max(w/941,h.height/1672),offY=(h.height-1672*sc)/2;$('#seal').style.top=(offY+1170*sc)+'px'};placeSeal();addEventListener('resize',placeSeal);
+const placeSeal=()=>{if(!$('#cover .env')||!$('#seal'))return;const h=$('#cover .env').getBoundingClientRect(),w=h.width;const sc=Math.max(w/941,h.height/1672),offY=(h.height-1672*sc)/2;$('#seal').style.top=(offY+1170*sc)+'px'};placeSeal();addEventListener('resize',placeSeal);
 $('#lgB').onclick=()=>{lang=AR?'en':'ar';fill();placeSeal();$$('.rv,.grow').forEach(e=>e.classList.add('in'))};
 
 /* ---------- music: the couple's track from the studio, or our romantic piano ---------- */

@@ -172,7 +172,7 @@ function amp(el,a,b){el.textContent="";el.appendChild(document.createTextNode(a)
 function render(){
   var en=lang==="en";document.documentElement.lang=lang;document.documentElement.dir=en?"ltr":"rtl";
   $("lg").textContent=en?"ع":"EN";$("seal").setAttribute("aria-label",t("open"));
-  $("demoFlag").textContent=t("demo");$("demoFlag").hidden=!!MODE;
+  if($("demoFlag")){$("demoFlag").textContent=t("demo");$("demoFlag").hidden=!!MODE;}
   $("bism").textContent=t("bism");$("verse").textContent=t("verse");$("ref").textContent=t("ref");
   var n=nm(en);
   var mono=D.mono&&!en?D.mono:null;

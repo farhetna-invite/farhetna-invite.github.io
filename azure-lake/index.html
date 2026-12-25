@@ -350,6 +350,7 @@ function render(){
   var cols=(D.dress||[]).filter(function(c){return/^#[0-9a-f]{6}$/i.test(c)});var dots=$("dots");dots.innerHTML="";cols.forEach(function(c){var i=document.createElement("i");i.style.background=c;dots.appendChild(i)});
   dots.parentNode.classList.toggle("hide",!cols.length);var la=D.demo?t("ladiesT"):(lang==="en"&&isAr(D.dressLadies)?"":D.dressLadies||""),ge=D.demo?t("gentsT"):(lang==="en"&&isAr(D.dressGents)?"":D.dressGents||"");
   $("dLt").textContent=la;$("dGt").textContent=ge;$("dL").classList.toggle("hide",!la);$("dG").classList.toggle("hide",!ge);$("dNotes").classList.toggle("hide",!la&&!ge);
+  {var ds=$("dTxt").closest("section");if(ds&&!D.demo){var noDress=!pick(D.dressNote,D.dressEn)&&!cols.length&&!la&&!ge;ds.hidden=noDress;ds.classList.toggle("hide",noDress)}} /* nothing about clothes from the couple → no clothes section */
   var rail=$("rail");if(!rail.children.length)["img/dress1.webp","img/dress2.webp","img/dress3.webp","img/dress4.webp"].forEach(function(u){var im=document.createElement("img");im.src=u;im.alt="";im.loading="lazy";rail.appendChild(im)});
   if(D.couple)$("cImg").src=D.couple;
   document.title=G+(en?" & ":" و ")+B+" · "+(en?"Wedding Invitation":"دعوة فرح");$("gate").setAttribute("aria-label",t("tap"));

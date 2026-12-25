@@ -356,7 +356,7 @@ function t(k){return T[lang][k]}
 function render(){
   var en=lang==="en";document.documentElement.lang=lang;document.documentElement.dir=en?"ltr":"rtl";
   $("lg").textContent=en?"ع":"EN";$("hint").textContent=t("tap");$("tap").setAttribute("aria-label",t("open"));
-  $("demoFlag").textContent=t("demo");$("demoFlag").hidden=!!MODE;
+  if($("demoFlag")){$("demoFlag").textContent=t("demo");$("demoFlag").hidden=!!MODE;}
   var G=en?(D.groomEn||D.groom):(D.groom||D.groomEn),B=en?(D.brideEn||D.bride):(D.bride||D.brideEn);
   var gE=D.groomEn||G,bE=D.brideEn||B;
   var mi=(D.mono||"").replace(/[^A-Za-z]/g,"");

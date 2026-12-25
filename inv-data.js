@@ -78,6 +78,7 @@ window.farhetnaData=function(key){
   if(key==="bbl"||key==="bgd"){
     var lat=function(x){return /[A-Za-z]/.test(x||"")&&!/[\u0600-\u06FF]/.test(x||"")};
     if(!hasEn&&(o.invLang==="en"||(lat(o.groom)&&lat(o.bride))))hasEn=true; /* names typed in English (or English chosen) → English invitation */
+    var qlg=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];if(qlg)hasEn=qlg==="en"; /* the guest pressed ع / EN: names and hall follow that language */
     base.lang=hasEn?"en":"ar";if(hasEn){base.groom=o.groomEn||o.groom;base.bride=o.brideEn||o.bride;if(o.venueEn)base.venue=o.venueEn;}
     if(key==="bbl")base.look={env:"burgundy",seal:"orig"};
     if(!hasEn){base.welcome="يسعدنا ويشرّفنا وجودكم معانا في أجمل أيامنا";base.thanks="شكرًا لأنكم جزء من حكايتنا، ووجودكم معانا هو أجمل هدية. مستنيينكم تنوّروا فرحتنا."}

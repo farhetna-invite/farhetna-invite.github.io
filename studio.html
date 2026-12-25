@@ -17,7 +17,7 @@ html.wz-pre-on.wz-wait body:not(.wz-on) .wz-pre{visibility:visible}html.wz-pre-o
 html.wz-wait body:not(.wz-on) #builder{visibility:hidden}html.wz-wait body:not(.wz-on)::before{content:"";position:fixed;top:42%;left:50%;width:30px;height:30px;margin:-15px;border:3px solid #ead9c6;border-top-color:#8a2a3c;border-radius:50%;animation:wzSpin .8s linear infinite;z-index:5}@keyframes wzSpin{to{transform:rotate(360deg)}}#getForm.lead-on>*:not(#leadBox):not(h3):not(.x){display:none!important}
 #leadBox label{display:block;font-weight:700;margin:6px 0 6px}#leadBox input{width:100%;font-size:18px;padding:12px 14px;border:1.5px solid #e2cfc4;border-radius:12px;box-sizing:border-box}
 #leadBox .leadnote{font-size:13.5px;color:#6b4a50;margin:8px 2px 2px;line-height:1.7}
-</style>
+.fh-nos{display:none!important}</style>
 <script>/* first design picture: start loading it with the page (not for guests opening an invitation) */
 if(!/[#&?](s|i|k|e)=/.test(location.hash+location.search)){var l=document.createElement("link");l.rel="preload";l.as="image";l.href="velvet-letter/thumb.webp?v=wine7";l.setAttribute("fetchpriority","high");document.head.appendChild(l)}</script>
 <script>/* a new visitor (Arabic, no saved draft, no special link) sees a copy of the first screen at once, while the studio code loads; the real one replaces it in the same place */
@@ -1462,7 +1462,7 @@ body.inviting .stbar{display:none}
 </style>
 <script src="geo.js?v=2" defer></script>
 <script src="live-edit.js?v=ed9" defer></script>
-<script src="js/studio-app.js?v=lead1" defer></script>
+<script src="js/studio-app.js?v=rev1" defer></script>
 
 <script src="fa.js" defer></script>
 <script src="stats.js?v=4" defer></script>

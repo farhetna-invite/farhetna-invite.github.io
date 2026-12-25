@@ -320,7 +320,7 @@ var mapHref="";
 function render(){
   var en=lang==="en";document.documentElement.lang=lang;document.documentElement.dir=en?"ltr":"rtl";
   $("lg").textContent=en?"ع":"EN";$("tapT").textContent=t("tap");$("seal").setAttribute("aria-label",t("open"));
-  $("demoFlag").textContent=t("demo");$("demoFlag").hidden=!!MODE;$("cueT").textContent=t("scroll");
+  if($("demoFlag")){$("demoFlag").textContent=t("demo");$("demoFlag").hidden=!!MODE;}$("cueT").textContent=t("scroll");
   var G=en?(D.groomEn||D.groom):(D.groom||D.groomEn),B=en?(D.brideEn||D.bride):(D.bride||D.brideEn);
   var gE=D.groomEn||G,bE=D.brideEn||B,hasEn=!!(D.groomEn&&D.brideEn)||!L;
   /* hero: English script names like the reference, Arabic names under them */
