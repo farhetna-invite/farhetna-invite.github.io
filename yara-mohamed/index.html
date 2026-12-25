@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yara & Mohamed · 27 January 2027</title>
+<meta name="description" content="You are cordially invited to the wedding of Yara and Mohamed · 27 January 2027 · The Glass House">
+<meta property="og:title" content="Yara & Mohamed · 27.01.2027">
+<meta property="og:description" content="You are cordially invited to our wedding · The Glass House">
+<meta property="og:image" content="https://farhetnainvite.com/yara-mohamed/f7.webp">
+<meta name="theme-color" content="#2a0b14">
+<link rel="preload" as="image" href="f1.webp">
+<link rel="stylesheet" href="../custom/fonts.css">
+<style>
+:root{--wine:#4b1420;--ink:#5a2a2e;--cream:#f1e8dc;--gold:#b08d57;--olive:#5f6b32}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{background:#24070f;color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif}
+body{min-height:100svh;overflow:hidden}
+body.open{overflow-y:auto}
+.bg{position:fixed;inset:0;background:url(silk.webp) center/cover;z-index:0}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 45%,rgba(20,4,9,.15) 30%,rgba(20,4,9,.7))}
+main{position:relative;z-index:1}
+/* the opening: Yara's own pictures, one after the other */
+.hero{height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.stage{position:relative;width:min(100vw,72svh);aspect-ratio:1;overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease,transform 6s ease-out;transform:scale(1.04)}
+.stage img.on{opacity:1;transform:scale(1)}
+.stage img.rise{transform:translateY(5%) scale(1.02)}
+.stage img.rise.on{transform:translateY(0) scale(1)}
+.hint{position:absolute;bottom:calc(9svh + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:500 13px/1.4 'Cinzel',serif;letter-spacing:.32em;color:#f3e3cf;opacity:.9;transition:opacity .6s}
+.hint span{display:inline-block;animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+body.open .hint{opacity:0;pointer-events:none}
+.down{position:absolute;bottom:calc(4svh + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);opacity:0;transition:opacity 1s;font:400 12px 'Cinzel',serif;letter-spacing:.3em;color:#f3e3cf;text-align:center;pointer-events:none}
+.down i{display:block;font-style:normal;font-size:20px;animation:breathe 1.8s infinite}
+body.done .down{opacity:.85}
+/* the details */
+.card{width:min(88vw,440px);margin:0 auto 7svh;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  color:var(--ink);text-align:center;padding:42px 26px;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}
+.card.seen{opacity:1;transform:none}
+.cap{font:500 12px/1.9 'Cinzel',serif;letter-spacing:.3em;text-transform:uppercase;color:#7a5a52}
+.script{font:400 46px/1.15 'Pinyon Script',cursive;color:var(--ink);margin:10px 0 6px}
+.rule{width:110px;height:1px;background:var(--gold);margin:18px auto;position:relative}
+.rule::after{content:"";position:absolute;left:50%;top:-2px;width:5px;height:5px;background:var(--gold);transform:translateX(-50%) rotate(45deg)}
+.big{font:500 19px/1.4 'Cinzel',serif;letter-spacing:.12em}
+.count{display:flex;justify-content:center;gap:14px;margin-top:14px}
+.count div{min-width:58px}
+.count b{display:block;font:500 34px/1 'Cormorant Garamond',serif;color:var(--ink)}
+.count small{font:500 10px 'Cinzel',serif;letter-spacing:.22em;color:#8a6a60}
+.venue img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;margin:18px 0 8px}
+.btn{display:inline-block;margin-top:18px;padding:13px 26px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:500 12px 'Cinzel',serif;letter-spacing:.24em;border-radius:40px;background:transparent}
+.btn.solid{background:var(--wine);color:#f6eadb;border-color:var(--wine)}
+.text{font:400 19px/1.6 'Cormorant Garamond',serif;color:#5e3f3a}
+.photo{padding:14px 14px 30px}.photo img{width:100%;border-radius:2px;display:block}
+.rf{margin-top:20px;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.rf input,.rf textarea{font:400 18px 'Cormorant Garamond',serif;color:var(--ink);background:rgba(255,255,255,.5);border:1px solid rgba(90,42,46,.35);border-radius:3px;padding:12px 14px;outline:none;text-align:center;resize:none}
+.rf input:focus,.rf textarea:focus{border-color:var(--ink)}
+.yn{display:flex;gap:8px}.yn button{flex:1;font:500 11px/1.3 'Cinzel',serif;letter-spacing:.1em;padding:12px 6px;border:1px solid rgba(90,42,46,.4);background:transparent;color:var(--ink);border-radius:3px}
+.yn button.on{background:var(--wine);color:#f6eadb;border-color:var(--wine)}
+.gc{display:flex;align-items:center;justify-content:center;gap:16px;font:500 12px 'Cinzel',serif;letter-spacing:.2em;color:#7a5a52}
+.gc button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(90,42,46,.4);background:transparent;color:var(--ink);font-size:18px}
+.gc b{font:500 24px 'Cormorant Garamond',serif;color:var(--ink);min-width:20px}
+.rf .btn{align-self:center;margin-top:4px;border:0}.rerr{font:400 16px 'Cormorant Garamond',serif;color:#9a2b2b}
+footer{text-align:center;padding:0 0 calc(40px + env(safe-area-inset-bottom));font:400 12px 'Cinzel',serif;letter-spacing:.2em;color:#e9d6c3;opacity:.8}
+footer a{color:inherit}
+#mu{position:fixed;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid rgba(243,227,207,.5);background:rgba(36,7,15,.45);color:#f3e3cf;font-size:17px;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+body.open #mu{display:flex}
+@media (prefers-reduced-motion:reduce){.stage img{transition:opacity .4s}.card{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<button id="mu" aria-label="Music">♪</button>
+<audio id="song" src="../music-canon.mp3" preload="none" loop></audio>
+<main>
+  <section class="hero" id="hero">
+    <div class="stage" id="stage" role="button" aria-label="Open the invitation">
+      <img src="f1.webp" class="on" alt="">
+      <img src="f2.webp" alt="">
+      <img src="f3.webp" class="rise" alt="">
+      <img src="f4.webp" class="rise" alt="">
+      <img src="f5.webp" alt="">
+      <img src="f6.webp" alt="">
+      <img src="f7.webp" alt="You are cordially invited to the wedding of Yara and Mohamed, 27 January 2027, The Glass House, guest arrival 4 PM">
+    </div>
+    <div class="hint"><span>TAP TO OPEN</span></div>
+    <div class="down">SCROLL<i>⌄</i></div>
+  </section>
+
+  <section class="card" id="cd">
+    <div class="cap">Counting down to</div>
+    <div class="script">our forever</div>
+    <div class="big">27 · 01 · 2027</div>
+    <div class="count" dir="ltr"><div><b id="cD">0</b><small>DAYS</small></div><div><b id="cH">0</b><small>HOURS</small></div><div><b id="cM">0</b><small>MIN</small></div><div><b id="cS">0</b><small>SEC</small></div></div>
+  </section>
+
+  <section class="card photo">
+    <img src="couple.webp" alt="Yara and Mohamed" loading="lazy">
+    <div class="script" style="margin-top:14px">Yara &amp; Mohamed</div>
+    <div class="cap">Two hearts · one forever</div>
+  </section>
+
+  <section class="card venue">
+    <div class="cap">The celebration</div>
+    <div class="script">The Glass House</div>
+    <div class="text">Obour · Al-Qalyubia</div>
+    <img src="f8.webp" alt="The Glass House" loading="lazy">
+    <div class="cap">Wednesday · 27 January 2027</div>
+    <div class="big" style="margin-top:6px">Guest arrival 4 PM</div>
+    <a class="btn solid" target="_blank" rel="noopener" href="https://maps.google.com?q=5FWR+C24%20The%20Glass%20house,%20Rd%2010,%20Gamaiet%20Ahmed%20Orabi,%20Obour,%20Al-Qalyubia%20Governorate%206363020&amp;ftid=0x14581b001aab9f59:0xce6be05ba003dca3">OPEN IN MAPS</a><br>
+    <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Yara%20%26%20Mohamed%27s%20Wedding&amp;dates=20270127T140000Z/20270127T200000Z&amp;location=The%20Glass%20House%2C%20Obour&amp;details=You%20are%20cordially%20invited%20%E2%99%A1">SAVE THE DATE</a>
+  </section>
+
+  <section class="card" id="rsvp">
+    <div class="cap">With love</div>
+    <div class="script">Yara &amp; Mohamed</div>
+    <div class="rule"></div>
+    <div class="text">Your presence is the most beautiful part of our day.<br>Kindly let us know if you can make it.</div>
+    <form id="rf" class="rf" autocomplete="off">
+      <input id="rN" maxlength="60" placeholder="Your name" required>
+      <div class="yn"><button type="button" data-y="1" class="on">Joyfully accept</button><button type="button" data-y="0">Regretfully decline</button></div>
+      <div class="gc" id="gc"><span>Guests</span><button type="button" id="gm">−</button><b id="gN">1</b><button type="button" id="gp">+</button></div>
+      <textarea id="rM" maxlength="300" rows="2" placeholder="A note for the couple (optional)"></textarea>
+      <button class="btn solid" id="rB" type="submit">SEND REPLY</button>
+      <p class="rerr" id="rE" hidden></p>
+    </form>
+    <div class="rdone" id="rD" hidden><div class="script" style="font-size:38px">Thank you</div><div class="text" id="rDt"></div><button class="btn" type="button" id="rAg">CHANGE MY REPLY</button></div>
+  </section>
+</main>
+<footer>made with love by <a href="https://farhetnainvite.com/" target="_blank" rel="noopener">Farhetna</a></footer>
+<script>
+/* the gallery demo (?demo): same page with the site's "Designs" button; replies are not sent */
+window.YM_DEMO=/[?&]demo\b/.test(location.search);
+if(window.YM_DEMO){const d=document.createElement('script');d.src='../inv-data.js?v=blp1';document.head.appendChild(d)}
+</script>
+<script>
+(function(){
+  const imgs=[...document.querySelectorAll('#stage img')],song=document.getElementById('song'),mu=document.getElementById('mu');
+  let opened=false;
+  function show(i){imgs.forEach((im,k)=>im.classList.toggle('on',k===i||(k<i&&k===i-1)));setTimeout(()=>imgs.forEach((im,k)=>{if(k<i)im.classList.remove('on')}),1000)}
+  function open(){
+    if(opened)return;opened=true;document.body.classList.add('open');
+    try{song.volume=.75;song.play().catch(()=>{})}catch(e){}
+    const steps=[[1,0],[2,1300],[3,2600],[4,3800],[5,4900],[6,6000]];
+    steps.forEach(([i,t])=>setTimeout(()=>show(i),t));
+    setTimeout(()=>document.body.classList.add('done'),7400);
+  }
+  document.getElementById('stage').addEventListener('click',open);
+  document.querySelector('.hint').addEventListener('click',open);
+  mu.addEventListener('click',()=>{if(song.paused){song.play().catch(()=>{});mu.textContent='♪'}else{song.pause();mu.textContent='×'}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!song.paused){song.pause();song.dataset.w=1}else if(!document.hidden&&song.dataset.w){delete song.dataset.w;song.play().catch(()=>{})}});
+  // the cards appear as the guest scrolls to them
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.2}):null;
+  document.querySelectorAll('.card').forEach(c=>io?io.observe(c):c.classList.add('seen'));
+  // countdown to 27 Jan 2027, 4 PM Cairo (UTC+2)
+  const T=Date.UTC(2027,0,27,14,0,0),$=id=>document.getElementById(id);
+  function tick(){let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5);d-=D*864e5;const H=Math.floor(d/36e5);d-=H*36e5;const M=Math.floor(d/6e4);d-=M*6e4;
+    $('cD').textContent=D;$('cH').textContent=H;$('cM').textContent=M;$('cS').textContent=Math.floor(d/1e3)}
+  tick();setInterval(tick,1000);
+  // guest replies go to the couple's replies page (same as every Farhetna invitation)
+  const SB={url:"https://fjoyqftndulavcjcxaya.supabase.co",key:"sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui"},SLUG="yara-mohamed",RK="farhetna_rsvp_yara-mohamed";
+  let yes=true,gn=1;const dev=(()=>{try{let d=localStorage.getItem("farhetna_dev");if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem("farhetna_dev",d)}return d}catch(e){return ""}})();
+  document.querySelectorAll('.yn button').forEach(b=>b.onclick=()=>{yes=b.dataset.y==="1";document.querySelectorAll('.yn button').forEach(x=>x.classList.toggle('on',x===b));$('gc').hidden=!yes});
+  $('gm').onclick=()=>{gn=Math.max(1,gn-1);$('gN').textContent=gn};$('gp').onclick=()=>{gn=Math.min(20,gn+1);$('gN').textContent=gn};
+  function done(r){$('rf').hidden=true;$('rD').hidden=false;$('rDt').textContent=r.yes?("We can't wait to see you"+(r.count>1?" · "+r.count+" guests":"")+" ♡"):"You will be missed. Thank you for letting us know ♡"}
+  if(!window.YM_DEMO)try{const old=JSON.parse(localStorage.getItem(RK)||"null");if(old)done(old)}catch(e){}
+  $('rAg').onclick=()=>{$('rf').hidden=false;$('rD').hidden=true};
+  $('rf').onsubmit=e=>{e.preventDefault();const name=$('rN').value.trim();$('rE').hidden=true;
+    if(name.length<2){$('rE').textContent="Please write your name";$('rE').hidden=false;return}
+    const r={name,yes,count:yes?gn:0,msg:$('rM').value.trim()};$('rB').disabled=true;$('rB').textContent="SENDING…";
+    if(window.YM_DEMO){setTimeout(()=>{done(r);$('rB').disabled=false;$('rB').textContent="SEND REPLY"},500);return}
+    fetch(SB.url+"/rest/v1/rpc/add_rsvp",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB.key,Authorization:"Bearer "+SB.key},
+      body:JSON.stringify({p_slug:SLUG,p_name:r.name,p_attending:r.yes,p_guests:r.count,p_note:r.msg,p_device:dev})})
+    .then(res=>{if(!res.ok)throw 0;try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}done(r)})
+    .catch(()=>{$('rE').textContent="Couldn't send right now, please try again";$('rE').hidden=false})
+    .finally(()=>{$('rB').disabled=false;$('rB').textContent="SEND REPLY"})};
+  // warm the next pictures so the opening never waits
+  imgs.slice(1).forEach(im=>{const i=new Image();i.src=im.src});
+})();
+</script>
+</body>
+</html>
