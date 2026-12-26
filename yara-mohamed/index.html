@@ -94,11 +94,27 @@ footer a{color:inherit}
 #mu{position:fixed;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid rgba(243,227,207,.5);background:rgba(36,7,15,.45);color:#f3e3cf;font-size:17px;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 body.open #mu{display:flex}
 @media (prefers-reduced-motion:reduce){.stage img{transition:opacity .4s}.card{transition:none;opacity:1;transform:none}}
+
+/* Arabic */
+#lg{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:6;min-width:42px;height:42px;padding:0 10px;border-radius:21px;border:1px solid rgba(243,227,207,.5);background:rgba(36,7,15,.45);color:#f3e3cf;font:600 15px/1 'Tajawal','Cinzel',sans-serif;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);cursor:pointer}
+html[lang=ar] body{font-family:'Amiri',serif}
+html[lang=ar] :is(.t1,.t3,.t4,.t5,.cap,.big,.btn,.yn button,.gc,.hint,.down,footer,.rf input,.rf textarea,.count small){font-family:'Tajawal',sans-serif;letter-spacing:0;text-transform:none}
+html[lang=ar] .t1{font-size:2.25em;line-height:1.65;font-weight:500}
+html[lang=ar] .t2{font-family:'Aref Ruqaa',serif;font-size:6em;line-height:1.2}
+html[lang=ar] .t3,html[lang=ar] .t4{font-size:2.5em;font-weight:500}
+html[lang=ar] .t5{font-size:2.15em}
+html[lang=ar] .script{font-family:'Aref Ruqaa',serif;font-size:38px;line-height:1.5}
+html[lang=ar] .text{font-family:'Amiri',serif;font-size:19px;line-height:1.8}
+html[lang=ar] .cap{font-size:14px}html[lang=ar] .big{font-size:19px}html[lang=ar] .btn{font-size:14px}
+html[lang=ar] .hint{font-size:15px}html[lang=ar] .count small{font-size:12px}
+html[dir=rtl] .txt>*{clip-path:inset(-30% -12% -30% 100%)}
+html[dir=rtl] .txt>.w{clip-path:inset(-30% -12% -30% -12%)}
 </style>
 </head>
 <body>
 <div class="bg"></div>
 <button id="mu" aria-label="Music">♪</button>
+<button id="lg" type="button" aria-label="العربية">ع</button>
 <audio id="song" src="../custom/royal/music.mp3" preload="none" loop></audio>
 <main>
   <section class="hero" id="hero">
@@ -168,6 +184,36 @@ body.open #mu{display:flex}
 </main>
 <footer>made with love by <a href="https://farhetnainvite.com/" target="_blank" rel="noopener">Farhetna</a></footer>
 <script>
+/* EN / ع: the same invitation in Arabic. The page opens in English; ع or #fl=ar switches. */
+(function(){
+  const AR=[['.t1','بكل الحب<br>ندعوكم لحضور<br>حفل زفاف'],['.t2.a','يارا'],['.t2:not(.a)','ومحمد'],['.t3','٢٧ يناير ٢٠٢٧'],
+   ['.t4','ذا جلاس هاوس'],['.t5','استقبال الضيوف ٤ عصرًا'],['.hint span','اضغط لفتح الدعوة'],['.down','اسحب لأسفل<i>⌄</i>'],
+   ['#cd .cap','العد التنازلي'],['#cd .script','لبداية حكايتنا'],['#cd .big','٢٧ · ٠١ · ٢٠٢٧'],
+   ['.count small',['يوم','ساعة','دقيقة','ثانية']],['.photo .script','يارا ومحمد'],['.photo .cap','قلبان · وحكاية واحدة'],
+   ['.venue .cap',['الحفل','الأربعاء · ٢٧ يناير ٢٠٢٧']],['.venue .script','ذا جلاس هاوس'],['.venue .text','العبور · القليوبية'],
+   ['.venue .big','استقبال الضيوف ٤ عصرًا'],['.venue .btn',['افتح الخريطة','احفظ الموعد']],
+   ['#rsvp>.cap','مع الحب'],['#rsvp>.script','يارا ومحمد'],['#rsvp>.text','وجودكم أجمل ما في يومنا.<br>يسعدنا أن تخبرونا بحضوركم.'],
+   ['.yn button',['سأحضر بكل سرور','أعتذر عن الحضور']],['#gc span','عدد الضيوف'],['#rB','إرسال الرد'],['#rD .script','شكرًا لكم'],['#rAg','تغيير ردي'],
+   ['footer','صُنعت بحب من <a href="https://farhetnainvite.com/" target="_blank" rel="noopener">فرحتنا</a>']];
+  const PH={rN:['Your name','اسمك'],rM:['A note for the couple (optional)','كلمة للعروسين (اختياري)']};
+  window.YL='en';
+  window.YT=(en,ar)=>window.YL==='ar'?ar:en;
+  function set(l){window.YL=l;const ar=l==='ar',h=document.documentElement;h.lang=ar?'ar':'en';h.dir=ar?'rtl':'ltr';
+    AR.forEach(([q,v])=>document.querySelectorAll(q).forEach((el,k)=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;
+      const a=Array.isArray(v)?v[k]:v;if(a!=null)el.innerHTML=ar?a:el.dataset.en}));
+    Object.keys(PH).forEach(id=>{const el=document.getElementById(id);if(el)el.placeholder=PH[id][ar?1:0]});
+    const c=document.querySelector('.count');if(c)c.dir=ar?'rtl':'ltr';
+    const t=document.querySelector('.txt');if(t)t.setAttribute('aria-label',ar?'بكل الحب ندعوكم لحضور حفل زفاف يارا ومحمد، ٢٧ يناير ٢٠٢٧، ذا جلاس هاوس، استقبال الضيوف ٤ عصرًا':'You are cordially invited to the wedding of Yara and Mohamed, 27 January 2027, The Glass House, guest arrival 4 PM');
+    const b=document.getElementById('lg');b.textContent=ar?'EN':'ع';b.setAttribute('aria-label',ar?'English':'العربية');
+    const rB=document.getElementById('rB');if(rB&&!rB.disabled)rB.textContent=ar?'إرسال الرد':'SEND REPLY';
+    window.dispatchEvent(new Event('ym:lang'))}
+  document.getElementById('lg').onclick=e=>{e.stopPropagation();const l=window.YL==='ar'?'en':'ar';set(l);
+    try{history.replaceState(null,'',location.pathname+location.search+(l==='ar'?'#fl=ar':''))}catch(x){}};
+  if(/[#&?]fl=ar\b|[?&]lang=ar\b/.test(location.href))set('ar');
+})();
+</script>
+<script>
+
 /* the gallery demo (?demo): same page with the site's "Designs" button; replies are not sent */
 window.YM_DEMO=/[?&]demo\b/.test(location.search);
 if(window.YM_DEMO){const d=document.createElement('script');d.src='../inv-data.js?v=blp1';document.head.appendChild(d)}
@@ -209,18 +255,19 @@ if(window.YM_DEMO){const d=document.createElement('script');d.src='../inv-data.j
   let yes=true,gn=1;const dev=(()=>{try{let d=localStorage.getItem("farhetna_dev");if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem("farhetna_dev",d)}return d}catch(e){return ""}})();
   document.querySelectorAll('.yn button').forEach(b=>b.onclick=()=>{yes=b.dataset.y==="1";document.querySelectorAll('.yn button').forEach(x=>x.classList.toggle('on',x===b));$('gc').hidden=!yes});
   $('gm').onclick=()=>{gn=Math.max(1,gn-1);$('gN').textContent=gn};$('gp').onclick=()=>{gn=Math.min(20,gn+1);$('gN').textContent=gn};
-  function done(r){$('rf').hidden=true;$('rD').hidden=false;$('rDt').textContent=r.yes?("We can't wait to see you"+(r.count>1?" · "+r.count+" guests":"")+" ♡"):"You will be missed. Thank you for letting us know ♡"}
+  let lastR=null;window.addEventListener('ym:lang',()=>{if(lastR&&!$('rD').hidden)done(lastR)});
+  function done(r){lastR=r;$('rf').hidden=true;$('rD').hidden=false;$('rDt').textContent=r.yes?YT("We can't wait to see you"+(r.count>1?" · "+r.count+" guests":"")+" ♡","في انتظاركم بكل حب"+(r.count>1?" · "+r.count+" ضيوف":"")+" ♡"):YT("You will be missed. Thank you for letting us know ♡","سنفتقد وجودكم، شكرًا لأنكم أخبرتمونا ♡")}
   if(!window.YM_DEMO)try{const old=JSON.parse(localStorage.getItem(RK)||"null");if(old)done(old)}catch(e){}
   $('rAg').onclick=()=>{$('rf').hidden=false;$('rD').hidden=true};
   $('rf').onsubmit=e=>{e.preventDefault();const name=$('rN').value.trim();$('rE').hidden=true;
-    if(name.length<2){$('rE').textContent="Please write your name";$('rE').hidden=false;return}
-    const r={name,yes,count:yes?gn:0,msg:$('rM').value.trim()};$('rB').disabled=true;$('rB').textContent="SENDING…";
-    if(window.YM_DEMO){setTimeout(()=>{done(r);$('rB').disabled=false;$('rB').textContent="SEND REPLY"},500);return}
+    if(name.length<2){$('rE').textContent=YT("Please write your name","من فضلك اكتب اسمك");$('rE').hidden=false;return}
+    const r={name,yes,count:yes?gn:0,msg:$('rM').value.trim()};$('rB').disabled=true;$('rB').textContent=YT("SENDING…","جارٍ الإرسال…");
+    if(window.YM_DEMO){setTimeout(()=>{done(r);$('rB').disabled=false;$('rB').textContent=YT("SEND REPLY","إرسال الرد")},500);return}
     fetch(SB.url+"/rest/v1/rpc/add_rsvp",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB.key,Authorization:"Bearer "+SB.key},
       body:JSON.stringify({p_slug:SLUG,p_name:r.name,p_attending:r.yes,p_guests:r.count,p_note:r.msg,p_device:dev})})
     .then(res=>{if(!res.ok)throw 0;try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}done(r)})
-    .catch(()=>{$('rE').textContent="Couldn't send right now, please try again";$('rE').hidden=false})
-    .finally(()=>{$('rB').disabled=false;$('rB').textContent="SEND REPLY"})};
+    .catch(()=>{$('rE').textContent=YT("Couldn't send right now, please try again","تعذّر الإرسال الآن، حاول مرة أخرى");$('rE').hidden=false})
+    .finally(()=>{$('rB').disabled=false;$('rB').textContent=YT("SEND REPLY","إرسال الرد")})};
   // warm the next pictures so the opening never waits
   ['ym-up','ym-body','ym-front','ym-card','ym-calla'].forEach(n=>{const i=new Image();i.src=n+'.webp'});
 })();
