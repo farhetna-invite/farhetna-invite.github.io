@@ -180,10 +180,10 @@ main.couture #cue{left:24%;bottom:10.8%}
 <section><small>A &amp; N</small><h2>And so, our<br>forever begins…</h2><p class="ar">بوجودكم تكتمل فرحتنا</p><div class="divider">❧</div><button class="pill" id="replay">Close the invitation</button></section>
 </div>
 <button hidden id="prev" aria-label="Previous section" style="position:absolute;left:38%;width:24%;top:7%;z-index:4;font-size:6cqw">⌃</button><button hidden id="cue" aria-label="Next section">⌄</button>
-</main><a id="customize" href="customize.html" style="position:fixed;bottom:15px;right:15px;z-index:60;background:#fff9f0dd;color:#67434b;padding:7px 14px;border-radius:24px;text-decoration:none;font:14px Amiri,serif">خصّصي دعوتك</a><a href="../#designs" id="back">‹ التصاميم</a>
+</main><a id="customize" href="../studio.html?v=fh26#t=llt" style="position:fixed;bottom:15px;right:15px;z-index:60;background:#fff9f0dd;color:#67434b;padding:7px 14px;border-radius:24px;text-decoration:none;font:14px Amiri,serif">خصّصي دعوتك</a><a href="../#designs" id="back">‹ التصاميم</a>
 <audio id="song" preload="auto" src="../blush-promise/promise.mp3" loop></audio>
 <button id="music" aria-label="Music" hidden>♫</button>
-<script src="../inv-data.js?v=laceletter2"></script><script>
+<script src="../inv-data.js?v=llt3"></script><script>
 const $=id=>document.getElementById(id),song=$('song'),story=$('story'),scenes=[...story.children];
 const art=new Image();art.src='open.webp';const letterArt=new Image();letterArt.src='couture.webp';const pocketArt=new Image();pocketArt.src='pocket.webp';
 const raw=window.__fhRaw, data=raw&&window.farhetnaData('smn'), live=window.farhetnaMode==='live';
@@ -235,7 +235,7 @@ if(data){
 const family=document.createElement('section');family.innerHTML='<small></small><h2></h2><p></p><div class="divider">❧</div><p></p>';
 if(!data||raw.pGroom||raw.pBride){(allPages[2].isConnected?allPages[2]:allPages[3]).before(family);scenes.splice(0,scenes.length,...story.children)}
 const gallery=document.createElement('section');gallery.innerHTML='<small></small><h2></h2><div class="photos"></div>';
-const urls=(raw?.photos?.album||[]).filter(u=>typeof u==='string'&&/^(https?:|data:image\/|blob:)/.test(u)).slice(0,12);
+const urls=[raw?.photos?.hero,...(raw?.photos?.album||[])].filter(u=>typeof u==='string'&&/^(https?:|data:image\/|blob:)/.test(u)).slice(0,12);
 if(urls.length&&!hide.includes('extra')){let box=gallery.querySelector('.photos');urls.forEach(url=>{let im=document.createElement('img');im.src=url;im.alt='';im.loading='lazy';box.append(im)});(allPages[5].isConnected?allPages[5]:allPages[6]).before(gallery);scenes.splice(0,scenes.length,...story.children)}
 const shades=data?(raw.dress||[]).filter(c=>/^#[a-f0-9]{3,8}$/i.test(c)):['#bc8f8b','#f4ebdc','#d5bda4','#9d7c91'];
 $('flowers')?.replaceChildren(...shades.map(c=>{let a=document.createElement('span');a.style.setProperty('--c',c);a.textContent='✿';return a}));

@@ -9,7 +9,7 @@ const CFG={
   whatsapp:"201004017383",
   price:"٢٩٩ جنيه",
   pricePremium:"٢٩٩ جنيه",
-  premium:["aib","lav","hsh","blp","smn","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","mbx","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
+  premium:["llt","aib","lav","hsh","blp","smn","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","mbx","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
   instapay:"01280067110",vcash:"01004017383",
   site:"https://farhetnainvite.com/",
   pixel:"" // رقم Meta Pixel (فيسبوك/إنستجرام) لما يبقى عندك
@@ -123,7 +123,7 @@ const TRACKS=[
   {id:"custom",name:"ارفعي أغنيتك",sub:"ملف من الموبايل"}
 ];
 /* Signature designs live in their own folders; the studio passes the couple's details to them */
-const SIG={aib:{dir:"amore-in-bloom",name:"Amore in Bloom",th:"amore-in-bloom/cover.webp",price:299},lav:{dir:"lavender-vows",name:"Lavender Vows",th:"lavender-vows/cover.webp",price:299},hsh:{dir:"rose-keepsake",name:"Rose Keepsake",th:"rose-keepsake/0.webp"},rlc:{dir:"royal-lace",name:"Royal Lace",th:"custom/royal/f.webp"},bbl:{dir:"burgundy-bloom",name:"Burgundy Bloom",th:"home-t-bloom.webp"},ilr:{dir:"ivory-lace-royal",name:"Ivory Lace Royal",th:"home-t-ivoryroyal.webp"},
+const SIG={llt:{dir:"lace-letter",name:"The Lace Letter",th:"lace-letter/closed.webp",price:299},aib:{dir:"amore-in-bloom",name:"Amore in Bloom",th:"amore-in-bloom/cover.webp",price:299},lav:{dir:"lavender-vows",name:"Lavender Vows",th:"lavender-vows/cover.webp",price:299},hsh:{dir:"rose-keepsake",name:"Rose Keepsake",th:"rose-keepsake/0.webp"},rlc:{dir:"royal-lace",name:"Royal Lace",th:"custom/royal/f.webp"},bbl:{dir:"burgundy-bloom",name:"Burgundy Bloom",th:"home-t-bloom.webp"},ilr:{dir:"ivory-lace-royal",name:"Ivory Lace Royal",th:"home-t-ivoryroyal.webp"},
   pls:{dir:"pearl-silk",name:"Pearl & Silk",th:"home-t-pearl.webp"},bhy:{dir:"blue-hydrangea",name:"Blue Hydrangea",th:"home-t-hydrangea.webp"},
   uws:{dir:"unwritten-story",name:"The Unwritten Story",th:"home-t-unwritten.webp"},bgd:{dir:"blushing-garden",name:"Blushing Garden",th:"home-t-blush.webp"},
   vlt:{dir:"velvet-letter",name:"Velvet Letter",th:"velvet-letter/thumb.webp"},
@@ -193,12 +193,13 @@ const SIG_PALS={vlt:[P("#f6e9dc","#6d1f2f","#4a0f1c","#8a2c3f","#fbf4ea","#3a1a2
 /* birthday invitations (their own price and form wording) */
 const BD_TPL=["bdy","bdn"];const isBd=k=>BD_TPL.includes(k);
 const SB_TPL=["sbg","sbb","ssg","ssb"];const isSb=k=>SB_TPL.includes(k);const RB_TPL=["rbw","rbm"];const isRb=k=>RB_TPL.includes(k);const KID_TPL=BD_TPL.concat(SB_TPL,RB_TPL);const isKid=k=>KID_TPL.includes(k);
+SIG_PALS.llt=SIG_PALS.smn;
 Object.keys(SIG).forEach(k=>TPL[k]={name:SIG[k].name,opener:"ext",pals:SIG_PALS[k]});
 /* designs made in the dashboard studio (folder custom/, key "x"+6): registered like a Signature design so the order, edit, preview and payment paths stay the same */
 const CD_RE=/^x[a-z0-9]{6}$/;
 function cdReg(k,info){if(!CD_RE.test(k||""))return false;info=info||{};const o=SIG[k]||{};SIG[k]={dir:"custom",name:info.name||o.name||"تصميم خاص",th:info.thumb||o.th||"",cd:1,price:o.price};if(k==="xuvqh22")SIG[k].th="cards/blush-garden.webp?v=1";/* same cover as the gallery */
   TPL[k]={name:SIG[k].name,opener:"ext",pals:SIG_PALS.vlt};if(info.category==="birthday"&&!BD_TPL.includes(k)){BD_TPL.push(k);KID_TPL.push(k)}if(!CFG.premium.includes(k))CFG.premium.push(k);return true}
-const SIG_ALBUM=["aib","lav","hsh","smn","ivs","ica","hop","ghv","xqbh1yg","vlt","yqt","olg","bbl","ilr","bhy","bgd","sgm","ilt","tsn","azl","gdc","sga","bsw"];
+const SIG_ALBUM=["llt","aib","lav","hsh","smn","ivs","ica","hop","ghv","xqbh1yg","vlt","yqt","olg","bbl","ilr","bhy","bgd","sgm","ilt","tsn","azl","gdc","sga","bsw"];
 const HIDDEN_TPL=["classic","modern","islamic","floral"];let state={tpl:"brd",pal:0,music:"box"};
 let customUrl=null;
 
@@ -255,7 +256,7 @@ function thumb(k){
   return `<svg class="thumb" viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice">${art}</svg>`;
 }
 cdReg("xqbh1yg",{name:"Lace Veil",thumb:"cards/lace-veil-white-thumb.webp"});
-["aib","lav","hsh","blp","smn","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","mbx","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
+["aib","lav","hsh","blp","smn","llt","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","mbx","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
 function mkTpl(k,first){
   const b=document.createElement("button");b.className="tpl"+(isKid(k)?" bdt":"");b.dataset.k=k;if(isBd(k))b.dataset.g="bd";if(isSb(k))b.dataset.g="sb";if(isRb(k))b.dataset.g="rb";
   b.innerHTML=thumb(k)+`<b>${TPL[k].name}</b>`+(CFG.premium.includes(k)?`<span class="prem">فاخر ✦</span>`:"");
@@ -1356,7 +1357,7 @@ function waLink(t){return `https://wa.me/${CFG.whatsapp}?text=${encodeURICompone
 function errOf(e){const m=(e&&(e.message||e.details||""))+"";try{if(window.farhetnaStat)farhetnaStat("err",{i:Object.keys(MSG).find(k=>m.includes(k))||("net:"+m.replace(/[^A-Za-z_ :.-]/g,"").slice(0,40))})}catch(_){}for(const k in MSG)if(m.includes(k))return MSG[k];return MSG.net;}
 function payload(o){const d=Object.assign({},o);const src=edit.src||(window.farhetnaAttribution?window.farhetnaAttribution():(window.farhetnaSource&&window.farhetnaSource()));if(src)d._src=src;if(d.music==="custom"){d.songUrl=edit.songUrl||null;if(!d.songUrl)d.music="piano";}return d;}
 let receiptData=null,useCode=false;
-function setMode(code){useCode=code;$("orderBox").hidden=code;$("codeBox").hidden=!code;
+function setMode(code){useCode=code;if($("albumExtra"))albumOffer(collect());$("orderBox").hidden=code;$("codeBox").hidden=!code;
   $("saveBtn").textContent=edit.code?"حفظ التعديلات 💾":(code?"تفعيل ونشر الدعوة 💌":"تأكيد الطلب");}
 $("haveCode").onclick=()=>setMode(true);$("noCode").onclick=()=>setMode(false);
 /* outside Egypt: the abroad price (charged in EGP) */
@@ -1377,7 +1378,7 @@ $("linkBtn").onclick=()=>{const o=collect();
       pp.closest(".stp").insertAdjacentElement("beforebegin",d)}}
   if(edit.code){$("getMdlT").textContent="حفظ التعديلات";$("slugWrap").hidden=true;$("codeIn").value=edit.code;$("orderBox").hidden=true;$("codeBox").hidden=true;
     $("getSub").textContent="هتتحفظ التعديلات على نفس اللينك: "+CFG.site+edit.slug;$("saveBtn").textContent="حفظ التعديلات 💾";useCode=true;}
-  else{$("slugWrap").hidden=false;$("getSub").textContent="الخطوة ٣ من ٣ · "+priceOf(o)+" · اكتبي بياناتك وحوّلي بإحدى الطريقتين وارفعي الإيصال.";setMode(false);leadGate();}
+  else{$("slugWrap").hidden=false;$("getSub").textContent="الخطوة ٣ من ٣ · "+priceOf(o)+" · اكتبي بياناتك وحوّلي بإحدى الطريقتين وارفعي الإيصال.";setMode(false);leadGate();albumOffer(o);}
   openM("getMdl");};
 /* ===== «عرايس ماكمّلوش الدفع»: before the payment methods, one field: her WhatsApp number.
    Saved as «لسه مادفعتش» with her design and a link back to her invitation; it turns «دفعت» on the server by itself
@@ -1386,6 +1387,14 @@ const LEAD_KEY="farhetna_lead_ph";
 function leadPh(v){try{if(v===undefined)return sessionStorage.getItem(LEAD_KEY)||"";sessionStorage.setItem(LEAD_KEY,v)}catch(e){return""}}
 function leadNorm(v){let d=String(v||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/\D/g,"");
   if(/^20(1\d{9})$/.test(d))d="0"+d.slice(2);if(/^0020(1\d{9})$/.test(d))d="0"+d.slice(4);return d}
+function albumOffer(o){
+ const wrap=$("albumExtra"),price=egpOf(o);
+ wrap.hidden=!!(edit.code||PREP.tok||useCode||isKid(o.tpl)||window.FG&&FG.abroad||!price);
+ if(wrap.hidden)return;
+ $("albumTotal").textContent=(price+249).toLocaleString("ar-EG")+" جنيه";
+ $("albumBase").textContent=priceOf(o);
+ $("albumAsk").href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("حابة أضيف ألبوم الذكريات بـ٢٤٩ جنيه مع دعوة "+evData(o).content_name+"، إيه خطوات تأكيد الإضافة؟");
+}
 function leadGate(){
   $("getMdlT").textContent="تأكيد الطلب";
   const field=$("slugIn");
@@ -1741,7 +1750,7 @@ $("authGo").onclick=async()=>{const err=$("authErr");err.textContent="";if(!SB)a
   }catch(e){err.textContent=AERR((e&&e.message)||"");}finally{b.disabled=false;}};
 const STN={active:"شغّالة ✅",pending:"قيد المراجعة ⏳",disabled:"مقفولة"};
 async function openAccount(){if(!USER){openAuth(null,openAccount);return;}
-  const md=USER.user_metadata||{};$("acctHi").textContent="أهلاً "+(md.name||"")+" 🤍";$("acctMail").textContent=USER.email||"";
+  const md=USER.user_metadata||{};$("acctHi").textContent="فرحتي · أهلاً "+(md.name||"")+" 🤍";$("acctMail").textContent=USER.email||"";
   const box=$("myList");box.innerHTML='<p class="note" style="text-align:center">بنجيب دعواتك…</p>';openM("acctMdl");
   try{const r=await SB.rpc("my_invites");if(r.error)throw r.error;box.innerHTML="";
     if(!(r.data||[]).length){box.innerHTML='<p class="note" style="text-align:center;padding:10px">لسه ما عملتيش دعوات، يلا نعمل أول واحدة 💌</p>';return;}
@@ -1754,7 +1763,20 @@ async function openAccount(){if(!USER){openAuth(null,openAccount);return;}
       const w=document.createElement("a");w.className="w";w.target="_blank";w.rel="noopener";w.textContent="شاركي";
       w.href=`https://wa.me/?text=${encodeURIComponent("يسعدنا دعوتكم 🤍\n"+CFG.site+x.slug)}`;const gp=document.createElement("button");gp.className="g";gp.textContent="صور الضيوف 📸";a.append(e,w);
       const gw=document.createElement("div");gw.className="gpw";gp.onclick=()=>loadGuestPhotos(x.slug,gw,gp);
-      if(x.tpl==="ivy")a.appendChild(gp);d.append(t,l,a,gw);box.appendChild(d);});
+      if(x.tpl==="ivy")a.appendChild(gp);
+      a.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px";
+      const action=(label,fn)=>{const el=document.createElement("button");el.className="e";el.type="button";el.textContent=label;el.onclick=fn;a.append(el)};
+      action("نسخ اللينك",async()=>{try{await navigator.clipboard.writeText(CFG.site+x.slug);toast("اتنسخ اللينك")}catch{prompt("انسخي اللينك",CFG.site+x.slug)}});
+      const detail=document.createElement("div");detail.hidden=true;
+      if(x.code){
+        action("ردود الحضور",async()=>{detail.hidden=!detail.hidden;if(detail.hidden)return;
+          detail.textContent="بنحمّل الردود…";
+          try{const res=await SB.rpc("rsvps_by_code",{p_code:x.code});if(res.error)throw res.error;
+          if(res.data?.length)rsdRender(detail,res.data,esc2);else detail.textContent="لسه مفيش ردود"}catch{detail.textContent="تعذر تحميل الردود، جربي تاني"}});
+        if(!isKid(x.tpl)&&(!x.status||x.status==="active"))action("كارت QR",async()=>{try{const res=await SB.rpc("load_by_code",{p_code:x.code});if(res.error||!res.data?.data)throw Error();await qrCard(res.data.data,CFG.site+x.slug,x.slug)}catch{toast("تعذر تجهيز الكارت")}});
+      }
+      d.append(t,l,a,gw,detail);
+      if(x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)){const days=Math.round((Date.parse(x.date)-Date.parse(new Date().toLocaleDateString("sv-SE",{timeZone:"Africa/Cairo"})))/86400000);if(days>=0){const when=document.createElement("p");when.textContent=days?"فاضل "+days.toLocaleString("ar-EG")+" يوم على مناسبتكم":"النهارده يومكم 🤍";t.after(when)}}box.appendChild(d);});
   }catch(e){box.innerHTML='<p class="err" style="text-align:center">في مشكلة في الاتصال، جربي تاني</p>';}}
 async function loadGuestPhotos(slug,gw,btn){if(gw.dataset.open){gw.innerHTML="";delete gw.dataset.open;return;}gw.dataset.open=1;
   gw.innerHTML='<p class="note" style="text-align:center">بنجيب الصور…</p>';
@@ -1781,6 +1803,12 @@ function rsdRender(w,rows,esc){
     '<div class="rsd-st"><div class="y"><span>هيحضروا</span><b>'+ar(yes.length)+'</b></div><div class="p"><span>عدد الأفراد</span><b>'+ar(ppl)+'</b></div><div class="n"><span>معتذرين</span><b>'+ar(no)+'</b></div></div></div>'+
     '<div class="rsd-tools"><div class="rsd-tabs" role="group" aria-label="فلترة الردود"><button type="button" data-f="all" aria-pressed="true">الكل<i>'+ar(rows.length)+'</i></button><button type="button" data-f="y" aria-pressed="false">هيحضروا<i>'+ar(yes.length)+'</i></button><button type="button" data-f="n" aria-pressed="false">معتذرين<i>'+ar(no)+'</i></button></div>'+
     '<label class="rsd-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="search" placeholder="دوّري باسم الضيف" aria-label="دوّري باسم الضيف"></label></div><ul class="rsd-list"></ul></div>';
+  const exportBtn=document.createElement("button");exportBtn.type="button";exportBtn.className="editcode";exportBtn.textContent="تحميل قائمة الضيوف CSV";
+  exportBtn.onclick=()=>{
+    const cell=v=>{let s=String(v??"").replace(/[\r\n\t]/g," ");if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+    const content=[["الاسم","الحضور","العدد","الرسالة"],...rows.map(r=>[r.name,r.attending?"حضور":"اعتذار",r.attending?r.guests||1:0,r.note])].map(r=>r.map(cell).join(",")).join("\r\n");
+    const link=document.createElement("a");link.href=URL.createObjectURL(new Blob(["\uFEFF"+content],{type:"text/csv;charset=utf-8"}));link.download="Farhetna-guests.csv";w.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)};
+  w.append(exportBtn);
   var list=w.querySelector(".rsd-list"),f="all",q="";
   function paint(){var r=rows.filter(function(x){return(f==="all"||(f==="y")===!!x.attending)&&(!q||String(x.name||"").toLowerCase().indexOf(q)>-1)});
     if(!r.length){list.innerHTML='<li class="rsd-empty">مفيش ردود هنا</li>';return}
@@ -1814,7 +1842,7 @@ $("freshBtn").onclick=freshStart;
   if(has){$("freshBtn").hidden=false;document.querySelector(".frSep").hidden=false}})();
 $("newInvBtn").onclick=()=>{closeM("acctMdl");edit.code=null;edit.slug=null;edit.songUrl=null;edit.src=null;$("slugIn").value="";$("linkBtn").textContent="شاركي الدعوة 💌";try{updNote()}catch(e){}window.scrollTo({top:0,behavior:"smooth"});toast("اختاري التصميم وابدئي 💌");};
 $("logoutBtn").onclick=async()=>{try{await SB.auth.signOut();}catch(e){}USER=null;showUser();closeM("acctMdl");toast("خرجتي من حسابك");};
-sbReady().then(()=>{if(SB&&!/[#&](i|s)=/.test(location.hash)){SB.auth.getSession().then(r=>{USER=r.data&&r.data.session?r.data.session.user:null;showUser();if(USER){try{if(!sessionStorage.getItem("fh_cs")){sessionStorage.setItem("fh_cs","1");setTimeout(()=>custSync({}),4000);stA({i:"price:studio"})}}catch(e){}}}).catch(()=>{});
+sbReady().then(()=>{if(SB&&!/[#&](i|s)=/.test(location.hash)){SB.auth.getSession().then(r=>{USER=r.data&&r.data.session?r.data.session.user:null;showUser();if(USER&&new URLSearchParams(location.search).get("my")==="1")openAccount();if(USER){try{if(!sessionStorage.getItem("fh_cs")){sessionStorage.setItem("fh_cs","1");setTimeout(()=>custSync({}),4000);stA({i:"price:studio"})}}catch(e){}}}).catch(()=>{});
   SB.auth.onAuthStateChange((ev,ses)=>{USER=ses?ses.user:null;showUser();});}});
 /* ---------------- boot ---------------- */
 let INV_SLUG=null;let data=null;const h=location.hash.match(/[#&]i=([^&]+)/)||location.search.match(/[?&]i=([^&]+)/);
@@ -1847,7 +1875,7 @@ setInterval(()=>{if(!B.hidden&&isEd())sync();},1500);
 sync();})();
 /* simpler studio: relevant fields, collapsed design grid, short music list, done-for-you link */
 (function(){
-  const POEM=["royal"],CLOSE=["blp","smn","royal","bab","fyk","sga","bsw","pgt","snd","mbx","sgp","rvl"];
+  const POEM=["royal"],CLOSE=["llt","blp","smn","royal","bab","fyk","sga","bsw","pgt","snd","mbx","sgp","rvl"];
   let draft=false;try{draft=!!localStorage.getItem("da3wati2")}catch(e){}
   let gridOpen=!(draft||/[#&]t=/.test(location.hash)),trkAll=false;
   const tg=$("tplToggle"),grid=$("tpls"),tm=$("trkMore"),tr=$("tracks");
@@ -2001,7 +2029,7 @@ function vis(){const tp=state.tpl;["groom","date","time","venue"].forEach(i=>tag
   {const NS={par:["azl","bbl","bgd","bhy","bsw","ghv","hop","ilr","ivs","rbm","rbw","sga","sgm","tsn","yqt"],
      notes:["azl","bbl","bgd","bhy","blp","enp","gdc","ilr","ilt","ivs","pls","rlc","rvl","sgm","swp","tsn","vlt","yqt"],
      prog:["enp","gdc","hop","snd","swp","tsn"],
-     gift:["azl","bbl","bgd","bhy","blp","bsw","enp","gdc","hop","hsh","ica","ilr","ilt","ivs","mbx","olg","pgt","pls","rbm","rbw","rlc","rvl","sga","sgm","sgp","smn","snd","swp","yqt"]};
+     gift:["llt","azl","bbl","bgd","bhy","blp","bsw","enp","gdc","hop","hsh","ica","ilr","ilt","ivs","mbx","olg","pgt","pls","rbm","rbw","rlc","rvl","sga","sgm","sgp","smn","snd","swp","yqt"]};
    const nx=(e,k)=>{if(e)e.classList.toggle("fh-nos",NS[k].includes(tp))};
    nx($("pBride")&&$("pBride").closest(".row"),"par");nx($("notes")&&($("notes").closest("label")||$("notes")),"notes");nx(aProg,"prog");nx(aGift,"gift");
    /* Blush Promise has no photos box (where the parents' names live), so its parents' names move to the text box */
@@ -2067,6 +2095,8 @@ new MutationObserver(()=>{const sv=$("sigView"),on=(sv&&sv.classList.contains("o
 
 /* ---------- order sheet: link → your details → payment ---------- */
 const ob=$("orderBox"),pay=ob.querySelector(".pay");const stps=[...pay.querySelectorAll(".stp")];
+const offer=el("details","ac",'<summary style="padding:12px;cursor:pointer">ألبوم ذكريات الضيوف · إضافة اختيارية بـ٢٤٩ جنيه</summary><div style="padding:0 14px 14px;line-height:1.8">ضيوفك يرفعوا صورهم وفيديوهاتهم من كارت QR. <a href="/memories/" target="_blank" rel="noopener">جرّبي الألبوم</a><br>إجمالي الدعوة والألبوم <b id="albumTotal"></b>.<br>حوّلي هنا قيمة الدعوة بس <b id="albumBase"></b>. طلب الألبوم ودفعه منفصلين على واتساب.<br><a id="albumAsk" target="_blank" rel="noopener" style="display:block;padding:9px;color:#fff;background:#642035;border-radius:25px;text-align:center">اطلبي الإضافة على واتساب</a></div>');
+offer.id="albumExtra";offer.hidden=true;ob.append(offer);
 const who=el("div","wz-who");who.append(el("label","",'اسمك <em class="rq">مطلوب</em>'),$("nameIn"),el("label","",'رقم واتساب <em class="rq">مطلوب</em><small> لمتابعة طلبك حتى لو لسه مكمّلتيش الدفع</small>'),$("phoneIn"));
 ob.insertBefore(who,pay);stps[2].remove();stps[3].remove();
 stps[0].querySelector("i").textContent="١";stps[1].querySelector("i").textContent="٢";
