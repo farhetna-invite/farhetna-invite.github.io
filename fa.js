@@ -13,7 +13,7 @@ var DAY=864e5,AKEY="farhetna_attr",SKEY="farhetna_src";
 var GUEST=/[#&](s|i)=/.test(location.hash)&&(/studio/.test(location.pathname)||!!document.getElementById("tpls"));   /* guests viewing an invite are not shoppers */
 /* the owner's own visits are not shoppers: an admin tab (session key) or a device switched off from the admin dashboard */
 var STAFF=(function(){try{return !!sessionStorage.getItem("fp")||localStorage.getItem("farhetna_staff")==="1"}catch(e){return false}})();
-if(STAFF)GUEST=true;
+if(STAFF||(!QA&&(/[?&](test|qa|e2e)=/.test(location.search)||navigator.webdriver)))GUEST=true;
 
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
@@ -59,13 +59,13 @@ window.farhetnaAttribution=function(){
 var queue=[],loaded=false;
 function load(){
   if(loaded||!PIXEL_ID||GUEST)return;loaded=true;
-  if(QA){window.fbq=function(){var a=[].slice.call(arguments);if(a[0]==="track")__qaLog("بيكسل ← "+a[1]+"  "+JSON.stringify(a[2]||{})+"  id="+((a[3]||{}).eventID||"—"));else if(a[0]==="init")__qaLog("بيكسل init (تجريبي، مش بيتبعت)")};}
+  if(QA){window.fbq=function(){var a=[].slice.call(arguments);if(a[0]==="track"||a[0]==="trackCustom")__qaLog("بيكسل ← "+a[1]+"  "+JSON.stringify(a[2]||{})+"  id="+((a[3]||{}).eventID||"—"));else if(a[0]==="init")__qaLog("بيكسل init (تجريبي، مش بيتبعت)")};}
   else{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");}
   fbq("init",PIXEL_ID);fbq("track","PageView",{},{eventID:eid("PageView")});
-  queue.forEach(function(a){fbq("track",a[0],a[1],{eventID:a[2]})});queue=[];
+  queue.forEach(function(a){fbq(EXTRA[a[0]]?"trackCustom":"track",a[0],a[1],{eventID:a[2]})});queue=[];
 }
 function eid(ev){return ev.toLowerCase()+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
-var ALLOWED={ViewContent:1,InitiateCheckout:1,Lead:1,CompleteRegistration:1,Contact:1};   /* Purchase: server only */
+var EXTRA={InvitePreview:1,ReceiptSelected:1};var ALLOWED={InvitePreview:1,ReceiptSelected:1,ViewContent:1,InitiateCheckout:1,Lead:1,CompleteRegistration:1,Contact:1};   /* Purchase: server only */
 function clean(d){var o={};for(var k in (d||{})){var v=d[k];if(v===undefined||v===null||v==="")continue;o[k]=v}
   if(o.value!==undefined){o.value=Math.round(+o.value)||0;if(!o.value)delete o.value}
   if(o.value!==undefined||o.content_ids)o.currency="EGP";
@@ -75,21 +75,21 @@ window.farhetnaTrack=function(ev,data,opt){
   opt=opt||{};if(!ALLOWED[ev]||!PIXEL_ID||GUEST)return false;
   if(opt.once){if(ss("fa1:"+opt.once))return false;ss("fa1:"+opt.once,"1")}
   var d=clean(data),id=opt.eventID||eid(ev);
-  if(loaded&&window.fbq)fbq("track",ev,d,{eventID:id});else queue.push([ev,d,id]);
+  if(loaded&&window.fbq)fbq(EXTRA[ev]?"trackCustom":"track",ev,d,{eventID:id});else queue.push([ev,d,id]);
   return true;
 };
 /* a finished order (Lead) ends this purchase attempt: the next real attempt can send InitiateCheckout again */
 /* events the page asked for before this file loaded */
 (window.__faQ||[]).splice(0).forEach(function(a){window.farhetnaTrack(a[0],a[1],a[2])});
-window.farhetnaNewAttempt=function(){try{for(var i=sessionStorage.length-1;i>=0;i--){var k=sessionStorage.key(i);if(k&&k.indexOf("fa1:ic:")===0)sessionStorage.removeItem(k)}}catch(e){}};
+window.farhetnaNewAttempt=function(){try{for(var i=sessionStorage.length-1;i>=0;i--){var k=sessionStorage.key(i);if(k&&/^fa1:(ic|receipt|invitepreview):/.test(k))sessionStorage.removeItem(k)}}catch(e){}};
 
 /* links marked in the HTML: data-track="ViewContent" = opening a design's live demo */
 document.addEventListener("click",function(e){
   var a=e.target.closest&&e.target.closest("[data-track]");if(!a)return;
   var ev=a.getAttribute("data-track");
   if(ev==="ViewContent"){
-    var card=a.closest("[class*=card],article,li,.dc")||a.parentNode,ord=card&&card.querySelector('a[href*="#t="]');
-    var m=ord&&ord.getAttribute("href").match(/[#&]t=([a-z0-9]+)/),id=m?m[1]:(a.getAttribute("data-design")||"").toLowerCase().replace(/\s+/g,"-");
+    var card=a.closest("[class*=card],article,li,.dc")||a.parentNode,ord=card&&card.querySelector('a[href*="#t="],a[href*="#cd="]');
+    var m=ord&&ord.getAttribute("href").match(/[#&](?:t|cd)=([a-z0-9]+)/),id=m?m[1]:(a.getAttribute("data-design")||"").toLowerCase().replace(/\s+/g,"-");
     var price=+(a.getAttribute("data-price")||(ord&&ord.getAttribute("data-price"))||0);
     window.farhetnaTrack("ViewContent",{content_ids:id?[id]:undefined,content_name:a.getAttribute("data-design")||undefined,value:price||undefined},{once:"vc:"+id});
   }else window.farhetnaTrack(ev,{content_name:a.getAttribute("data-design")||undefined});

@@ -1,19 +1,36 @@
 (()=>{
 const sec=document.getElementById('designs'),grid=document.getElementById('dzGrid'),more=document.getElementById('dzMore'),cards=[...grid.children];
 const $=id=>document.getElementById(id), en=()=>document.documentElement.classList.contains('lang-en')||document.documentElement.lang==='en',t=(a,b)=>en()?b:a;
+cards.forEach((c,i)=>{if(!c.dataset.pick)c.dataset.pick='item-'+i;if(!c.dataset.look)c.dataset.look='';if(!c.dataset.hue)c.dataset.hue='';if(!c.dataset.opening)c.dataset.opening=''});
 const id=c=>c.dataset.pick, name=c=>c.querySelector('h3').textContent.trim(), all=cards.map(id);
 function read(k){try{return JSON.parse(localStorage.getItem('fh-'+k)||'[]').filter(x=>all.includes(x))}catch{return []}}
 function save(k,a){try{localStorage.setItem('fh-'+k,JSON.stringify(a))}catch{}}
 let fav=read('fav'),seen=read('seen'),mode='all',expanded=false;
 const shared=[...new Set((new URLSearchParams(location.search).get('picks')||'').split(',').filter(x=>all.includes(x)))];
 let custom=shared,quiz=false;
+const publishedRanking=null,approvedReviews=[];
+const best=publishedRanking&&Date.parse(publishedRanking.to)>Date.now()-31*86400000?[...new Set(publishedRanking.ids.filter(v=>all.includes(v)))].slice(0,4):[];
+function stories(){
+ const root=$('realStories');root.replaceChildren();
+ const entries=approvedReviews.filter(r=>r.verified&&r.consent&&r.text);
+ root.hidden=!entries.length;
+ if(entries.length){const heading=document.createElement('h2');heading.textContent=t('فرحتهم مع فرحتنا','Their Farhetna stories');root.append(heading);
+ for(const r of entries){const q=document.createElement('blockquote');q.textContent=r.text;root.append(q)}}
+}
+function reviewHref(){
+ const consent=$('feedbackConsent').checked;
+ const message=t('حابة أشارك تجربتي مع فرحتنا. ','I’d like to review Farhetna. ')+(consent?t('موافقة على نشر نص رأيي بدون اسمي أو صوري.','You may publish my review anonymously without photos.'):t('رأيي للفريق فقط، بدون نشر.','Private feedback only. Do not publish.'));
+ $('reviewLink').href='https://wa.me/201004017383?text='+encodeURIComponent(message)
+}
+$('feedbackConsent').onchange=reviewHref;
 const groups=[['all','الكل','All'],['edit','اختياراتنا','Our picks'],['fav','المفضلة','Saved'],['seen','شوفتيها قبل كده','Recently seen']];
+if(best.length)groups.splice(1,0,['best','الأكثر طلبًا','Most ordered']);
 const styles=['رومانسي','ملكي','دانتيل','ناعم','مختلف','كلاسيك'],stylesEn=['Romantic','Royal','Lace','Soft','Unique','Classic'];
 const colors=['وردي','عاجي وذهبي','أخضر','نبيتي','أزرق وموف','دافئ'],colorsEn=['Blush','Ivory & gold','Green','Burgundy','Blue & lilac','Warm'];
 const openings=['ظرف أو رسالة','فيونكة','أبواب','مفاجأة'],openEn=['Envelope or letter','Bow','Doors','Surprise'];
 const toolbar=$('pickBar'),filter=$('pickStyle'),color=$('pickColor'),note=$('pickNote');
 function opts(el,labels,title){const old=el.value;el.replaceChildren(new Option(title,''),...labels.map((v,i)=>new Option(v,i)));el.value=old}
-function labels(){
+function labels(){stories();reviewHref();
  opts(filter,en()?stylesEn:styles,t('الستايل','Style'));opts(color,en()?colorsEn:colors,t('اللون','Colour'));
  $('pickQuiz').textContent=t('✧ ساعديني أختار','✧ Find my style');$('pickShare').textContent=t('شاركي المفضلة','Share favourites');
  toolbar.replaceChildren();
@@ -23,7 +40,7 @@ function labels(){
  paint()
 }
 function paint(){
- const list={fav,seen,custom,edit:['blush-promise','sage-moon','the-music-box','the-lace-letter']}[mode]||all;
+ const list={best,fav,seen,custom,edit:['blush-promise','sage-moon','the-music-box','the-lace-letter']}[mode]||all;
  const show=cards.filter(c=>list.includes(id(c))&&(!filter.value||c.dataset.look.includes(filter.value))&&(!color.value||c.dataset.hue===color.value)).sort((a,b)=>list.indexOf(id(a))-list.indexOf(id(b)));
  cards.forEach(c=>{const n=show.indexOf(c);c.hidden=n<0||(!expanded&&n>=12);c.style.order=n;c.style.setProperty('--i','0');c.classList.add('in');
  const heart=c.querySelector('.saveDesign'),on=fav.includes(id(c));heart.setAttribute('aria-pressed',on);heart.setAttribute('aria-label',(on?t('إزالة من المفضلة','Unsave'):t('إضافة للمفضلة','Save'))+' '+name(c));heart.textContent=on?'♥':'♡'});
@@ -33,7 +50,7 @@ function paint(){
  note.textContent=show.length?'':mode==='fav'&&!fav.length?t('المسي القلب على أي تصميم عشان تحفظيه هنا.','Tap a heart to save a design.'):mode==='seen'&&!seen.length?t('افتحي أي دعوة وهتلاقيها هنا.','Open a sample to see it here.'):t('جربي لون أو ستايل تاني.','Try another colour or style.');
 }
 cards.forEach(c=>{const btn=document.createElement('button');btn.type='button';btn.className='saveDesign';c.append(btn);
- btn.onclick=()=>{let x=id(c);fav=fav.includes(x)?fav.filter(y=>x!==y):[x,...fav];save('fav',fav);labels();btn.focus({preventScroll:true})};
+ btn.onclick=()=>{let x=id(c);fav=fav.includes(x)?fav.filter(y=>x!==y):[x,...fav];save('fav',fav);labels();if(!c.hidden)btn.focus({preventScroll:true})};
  c.addEventListener('click',e=>{if(e.target.closest('a')){seen=[id(c),...seen.filter(v=>v!==id(c))].slice(0,12);save('seen',seen)}},true)
 });
 filter.onchange=color.onchange=()=>{expanded=false;paint()};
@@ -49,6 +66,7 @@ $('pickQuiz').onclick=()=>{let answers=[];
  custom=[...cards].sort((a,b)=>score(b)-score(a)).slice(0,3).map(id);quiz=true;mode='custom';filter.value=color.value='';dialog.close();labels();toolbar.scrollIntoView({block:'center'})}})}
  ask(0);dialog.showModal()};
 if(shared.length)mode='custom';
+document.querySelectorAll('.fhReel a').forEach(a=>a.addEventListener('click',()=>{const x=a.getAttribute('aria-label');if(all.includes(x))save('seen',[x,...seen.filter(y=>y!==x)].slice(0,12))}));
 labels();sec.querySelectorAll('.rv2').forEach(e=>e.classList.add('in'));
 new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']});
 window.addEventListener('pageshow',()=>{fav=read('fav');seen=read('seen');labels()});

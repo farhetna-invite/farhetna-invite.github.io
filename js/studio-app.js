@@ -1356,7 +1356,7 @@ async function qrCard(o,link,slug){const b=$("qrCardBtn"),t0=b.textContent;b.tex
 function waLink(t){return `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;}
 function errOf(e){const m=(e&&(e.message||e.details||""))+"";try{if(window.farhetnaStat)farhetnaStat("err",{i:Object.keys(MSG).find(k=>m.includes(k))||("net:"+m.replace(/[^A-Za-z_ :.-]/g,"").slice(0,40))})}catch(_){}for(const k in MSG)if(m.includes(k))return MSG[k];return MSG.net;}
 function payload(o){const d=Object.assign({},o);const src=edit.src||(window.farhetnaAttribution?window.farhetnaAttribution():(window.farhetnaSource&&window.farhetnaSource()));if(src)d._src=src;if(d.music==="custom"){d.songUrl=edit.songUrl||null;if(!d.songUrl)d.music="piano";}return d;}
-let receiptData=null,useCode=false;
+let receiptData=null,useCode=false,receiptSeq=0;
 function setMode(code){useCode=code;if($("albumExtra"))albumOffer(collect());$("orderBox").hidden=code;$("codeBox").hidden=!code;
   $("saveBtn").textContent=edit.code?"حفظ التعديلات 💾":(code?"تفعيل ونشر الدعوة 💌":"تأكيد الطلب");}
 $("haveCode").onclick=()=>setMode(true);$("noCode").onclick=()=>setMode(false);
@@ -1428,9 +1428,9 @@ $("slugIn").addEventListener("input",e=>{e.target.value=e.target.value.toLowerCa
 function shrinkImage(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
   const m=1100,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
   c.getContext("2d").drawImage(im,0,0,c.width,c.height);let q=.75,d=c.toDataURL("image/jpeg",q);while(d.length>600000&&q>.35){q-=.1;d=c.toDataURL("image/jpeg",q);}res(d);};im.src=r.result;};r.readAsDataURL(file);});}
-$("rcptIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("rcptTxt").textContent="بيتجهز…";
-  try{receiptData=await shrinkImage(f);if(!edit.code&&!useCode&&!/[?&]test=1/.test(location.search))px("ReceiptSelected",evData(collect()),{once:"receipt:"+state.tpl});$("rcptPrev").src=receiptData;$("rcptPrev").hidden=false;$("rcptTxt").textContent="✔ اترفعت صورة التحويل (اضغطي لو عايزة تغيّريها)";$("rcptLbl").classList.add("ok");}
-  catch(err){receiptData=null;$("rcptTxt").textContent="الصورة دي مش شغالة، جربي سكرين شوت تاني";}};
+$("rcptIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;const seq=++receiptSeq;receiptData=null;$("rcptPrev").hidden=true;$("rcptLbl").classList.remove("ok");$("rcptTxt").textContent="بيتجهز…";
+  try{const nextReceipt=await shrinkImage(f);if(seq!==receiptSeq)return;receiptData=nextReceipt;if(!edit.code&&!useCode&&!/[?&]test=1/.test(location.search))px("ReceiptSelected",evData(collect()),{once:"receipt:"+state.tpl});$("rcptPrev").src=receiptData;$("rcptPrev").hidden=false;$("rcptTxt").textContent="✓ الصورة جاهزة، اضغطي تأكيد الطلب لإرسالها";$("rcptLbl").classList.add("ok");}
+  catch(err){if(seq!==receiptSeq)return;receiptData=null;$("rcptTxt").textContent="الصورة دي مش شغالة، جربي سكرين شوت تاني";}};
 async function uploadSong(slug){
   const o=collect();if(!(o.music==="custom"&&customFile))return;
   const nm=(customFile.name||"").toLowerCase(),tp=(customFile.type||"").toLowerCase();
@@ -1451,6 +1451,7 @@ async function uploadSong(slug){
   }
   const er=new Error("song");er.detail=((last&&(last.message||last.error||last.statusCode))||"")+"";throw er;}
 function showDone(slug,code,orderNo){
+  ++receiptSeq;receiptData=null;$("rcptIn").value="";$("rcptPrev").hidden=true;$("rcptPrev").removeAttribute("src");$("rcptLbl").classList.remove("ok");$("rcptTxt").textContent="اختاري صورة التحويل";
   const o=collect(),link=CFG.site+slug;
   $("qrCardBtn").onclick=()=>qrCard(o,link,slug);
   $("finalLink").textContent=link;
@@ -1768,6 +1769,8 @@ async function openAccount(){if(!USER){openAuth(null,openAccount);return;}
       const action=(label,fn)=>{const el=document.createElement("button");el.className="e";el.type="button";el.textContent=label;el.onclick=fn;a.append(el)};
       action("نسخ اللينك",async()=>{try{await navigator.clipboard.writeText(CFG.site+x.slug);toast("اتنسخ اللينك")}catch{prompt("انسخي اللينك",CFG.site+x.slug)}});
       const detail=document.createElement("div");detail.hidden=true;
+      const view=document.createElement("a");view.href=CFG.site+encodeURIComponent(x.slug);view.target="_blank";view.rel="noopener";view.className="g";view.textContent="افتحي الدعوة";a.append(view);
+      if(x.status==="active"){const review=document.createElement("a");review.href="/#feedback";review.className="g";review.target="_blank";review.rel="noopener";review.textContent="قيّمي تجربتك";a.append(review)}
       if(x.code){
         action("ردود الحضور",async()=>{detail.hidden=!detail.hidden;if(detail.hidden)return;
           detail.textContent="بنحمّل الردود…";
@@ -1776,7 +1779,16 @@ async function openAccount(){if(!USER){openAuth(null,openAccount);return;}
         if(!isKid(x.tpl)&&(!x.status||x.status==="active"))action("كارت QR",async()=>{try{const res=await SB.rpc("load_by_code",{p_code:x.code});if(res.error||!res.data?.data)throw Error();await qrCard(res.data.data,CFG.site+x.slug,x.slug)}catch{toast("تعذر تجهيز الكارت")}});
       }
       d.append(t,l,a,gw,detail);
-      if(x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)){const days=Math.round((Date.parse(x.date)-Date.parse(new Date().toLocaleDateString("sv-SE",{timeZone:"Africa/Cairo"})))/86400000);if(days>=0){const when=document.createElement("p");when.textContent=days?"فاضل "+days.toLocaleString("ar-EG")+" يوم على مناسبتكم":"النهارده يومكم 🤍";t.after(when)}}box.appendChild(d);});
+      function dateLine(date){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+ const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Cairo"}).format(new Date()),days=Math.round((Date.parse(date)-Date.parse(today))/86400000);
+ const when=document.createElement("p");when.style.cssText="text-align:center;padding:8px;background:#f9f2eb;border-radius:12px";
+ when.textContent=days>0?"فاضل "+days.toLocaleString("ar-EG")+" يوم على مناسبتكم":days===0?"النهارده يومكم 🤍":date;
+ t.after(when)
+}
+if(x.date)dateLine(x.date);
+else if(x.code&&x.status==="active"){action("ميعاد المناسبة",async ev=>{const btn=ev.currentTarget;btn.disabled=true;
+try{const res=await SB.rpc("load_by_code",{p_code:x.code});if(!res.data?.data?.date)throw Error();dateLine(res.data.data.date);btn.remove()}catch{btn.disabled=false;toast("تعذّر تحميل الميعاد")}})}box.appendChild(d);});
   }catch(e){box.innerHTML='<p class="err" style="text-align:center">في مشكلة في الاتصال، جربي تاني</p>';}}
 async function loadGuestPhotos(slug,gw,btn){if(gw.dataset.open){gw.innerHTML="";delete gw.dataset.open;return;}gw.dataset.open=1;
   gw.innerHTML='<p class="note" style="text-align:center">بنجيب الصور…</p>';
@@ -1842,7 +1854,7 @@ $("freshBtn").onclick=freshStart;
   if(has){$("freshBtn").hidden=false;document.querySelector(".frSep").hidden=false}})();
 $("newInvBtn").onclick=()=>{closeM("acctMdl");edit.code=null;edit.slug=null;edit.songUrl=null;edit.src=null;$("slugIn").value="";$("linkBtn").textContent="شاركي الدعوة 💌";try{updNote()}catch(e){}window.scrollTo({top:0,behavior:"smooth"});toast("اختاري التصميم وابدئي 💌");};
 $("logoutBtn").onclick=async()=>{try{await SB.auth.signOut();}catch(e){}USER=null;showUser();closeM("acctMdl");toast("خرجتي من حسابك");};
-sbReady().then(()=>{if(SB&&!/[#&](i|s)=/.test(location.hash)){SB.auth.getSession().then(r=>{USER=r.data&&r.data.session?r.data.session.user:null;showUser();if(USER&&new URLSearchParams(location.search).get("my")==="1")openAccount();if(USER){try{if(!sessionStorage.getItem("fh_cs")){sessionStorage.setItem("fh_cs","1");setTimeout(()=>custSync({}),4000);stA({i:"price:studio"})}}catch(e){}}}).catch(()=>{});
+sbReady().then(()=>{if(SB&&!/[#&](i|s)=/.test(location.hash)){SB.auth.getSession().then(r=>{USER=r.data&&r.data.session?r.data.session.user:null;showUser();if(new URLSearchParams(location.search).get("my")==="1"&&!location.hash)openAccount();if(USER){try{if(!sessionStorage.getItem("fh_cs")){sessionStorage.setItem("fh_cs","1");setTimeout(()=>custSync({}),4000);stA({i:"price:studio"})}}catch(e){}}}).catch(()=>{});
   SB.auth.onAuthStateChange((ev,ses)=>{USER=ses?ses.user:null;showUser();});}});
 /* ---------------- boot ---------------- */
 let INV_SLUG=null;let data=null;const h=location.hash.match(/[#&]i=([^&]+)/)||location.search.match(/[?&]i=([^&]+)/);
@@ -2067,7 +2079,7 @@ function go(s,noScroll){
   prog.querySelectorAll(".bars i").forEach((b,j)=>b.className=j<i-1?"done":j===i-1?"on":"");
   prog.querySelectorAll(".lbl span").forEach((b,j)=>{b.className=j<i-1?"done":j===i-1?"on":"";b.textContent=LBL[j]+(j<i-1?" ✓":"")});
   $("wzPrev").hidden=s==="tpl"||s==="s1";$("wzNext").textContent=s==="s1"?"شوفي دعوتك":s==="s4"?(edit.code?"حفظ التعديلات": "احصلي على دعوتك بـ "+priceOf(collect())):NEXT[s];$("wzNext").classList.toggle("go",s==="s4");
-  if(s==="s4")buildSum();try{sessionStorage.setItem("wz_step",s)}catch(e){}check();vis();if(!noScroll)scrollTo(0,0);if(jump)requestAnimationFrame(()=>jump.scrollIntoView({block:"center"}));}
+  if(s==="s4"){buildSum();if(!edit.code&&!PREP.tok&&!TEST)px("InvitePreview",evData(collect()),{once:"invitepreview:"+state.tpl})}try{sessionStorage.setItem("wz_step",s)}catch(e){}check();vis();if(!noScroll)scrollTo(0,0);if(jump)requestAnimationFrame(()=>jump.scrollIntoView({block:"center"}));}
 $("wzNext").onclick=()=>{if(!okStep(cur)){const e=need(cur).find(x=>!x.value.trim());if(e){need(cur).filter(x=>!x.value.trim()).forEach(x=>showErr(x,"الخانة دي مطلوبة"));e.scrollIntoView({block:"center",behavior:"smooth"})}return}
   if(cur==="s4"){$("linkBtn").click();return}go(cur==="tpl"?"s1":"s4")};
 $("wzPrev").onclick=()=>go("s1");

@@ -74,7 +74,7 @@ card.innerHTML=`<div class="st-top"><h3>📊 إحصائيات وتحليل ال�
 <div class="st-sec"><h4>🛤️ رحلة العميل <span class="st-seg" id="stFt"><button type="button" data-f="self" class="on">صممت بنفسها</button><button type="button" data-f="prep">لينك مجهز</button></span></h4><div id="stFunnel"></div>
  <div class="st-btns" style="margin-top:8px"><button type="button" class="btn g" id="stOutA">🚪 خرجوا قبل الدفع</button><button type="button" class="btn g" id="stOutB">💳 وصلوا للدفع ومارفعوش</button></div></div>
 <div class="st-sec"><h4>🧭 جم منين؟ <small>دوسي على المصدر للحملات والإعلانات</small></h4><div class="st-scroll"><table class="st-t" id="stSrc"></table></div><p class="st-sub" id="stUtm"></p></div>
-<div class="st-sec"><h4>💌 التصميمات <small>دوسي على العنوان للترتيب</small></h4><div class="st-scroll"><table class="st-t" id="stDes"></table></div></div>
+<div class="st-sec"><h4>💌 التصميمات <small>دوسي على العنوان للترتيب</small></h4><div id="fhRank" style="padding:14px;border-radius:16px;background:#fbf3ed;margin-bottom:10px"></div><div class="st-scroll"><table class="st-t" id="stDes"></table></div></div>
 <div class="st-sec"><h4>📱 الأجهزة والمتصفحات والدول</h4><div id="stDev"></div></div>
 <div class="st-sec"><h4>🚫 طلبات مستبعدة من الإحصائيات <small>الطلب نفسه ما بيتغيرش، ومفيش حاجة بتتبعت لميتا</small></h4><div id="stFlags"></div></div>
 <div class="st-sec"><h4>⬇️ تصدير</h4><div class="st-btns"><button type="button" class="btn g" data-x="daily">يوم بيوم</button><button type="button" class="btn g" data-x="sources">المصادر والإعلانات</button><button type="button" class="btn g" data-x="designs">التصميمات</button><button type="button" class="btn g" data-x="funnel">رحلة العميل</button></div><p class="st-sub">ملفات CSV بتتفتح في Excel وGoogle Sheets.</p></div>
@@ -132,7 +132,7 @@ function chart(){const d=DATA.daily||[],box=$$("stChart"),W=Math.max(box.clientW
 $$("stMet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;METRIC=b.dataset.m;document.querySelectorAll("#stMet button").forEach(x=>x.classList.toggle("on",x===b));if(DATA)chart()});
 addEventListener("resize",()=>{if(DATA)chart()});
 
-const FSELF=[["visit","دخلوا الموقع"],["view","شافوا تصميم"],["start","بدأوا يصمموا"],["pay","وصلوا للدفع"],["order","رفعوا الإيصال"],["approved","اتقبل الطلب"]];
+const FSELF=[["visit","دخلوا الموقع"],["view","شافوا تصميم"],["start","بدأوا يصمموا"],["pay","وصلوا للدفع"],["order","بعتوا الطلب بالإيصال"],["approved","اتقبل الطلب"]];
 const FPREP=[["visit","فتحوا لينك الدفع"],["pay","وصلوا للدفع"],["order","رفعوا الإيصال"],["approved","اتقبل الطلب"]];
 function funnel(){const steps=FTAB==="self"?FSELF:FPREP,v=DATA.funnel[FTAB]||[],top=Math.max(1,v[0]||0);
   $$("stFunnel").innerHTML=steps.map((s,i)=>{const n=+v[i]||0,prev=i?(+v[i-1]||0):0,drop=i&&prev?Math.round((prev-n)/prev*100):0;
@@ -157,10 +157,24 @@ function sources(){const s=DATA.sources||[],camps=DATA.campaigns||[],oads=DATA.o
   $$("stUtm").innerHTML=`للحملات الجاية: حطي في إعدادات الإعلان (URL parameters) السطر ده عشان يتفرق إنستجرام عن فيسبوك ويظهر اسم الحملة والإعلان:<br><code dir="ltr" style="font-size:.72rem;word-break:break-all">utm_source={{site_source_name}}&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&campaign_id={{campaign.id}}&adset_id={{adset.id}}&ad_id={{ad.id}}</code>`;}
 $$("stSrc").addEventListener("click",e=>{const r=e.target.closest("tr[data-s]");if(!r)return;SRCOPEN=SRCOPEN===r.dataset.s?null:r.dataset.s;sources()});
 
-function designs(){const d=(DATA.designs||[]).slice().sort((a,b)=>DSORT==="conv"?(PCT(b.a,b.views)-PCT(a.a,a.views)):(+b[DSORT]||0)-(+a[DSORT]||0));
+const fhCatalog={"blp":["blush-promise","Blush Promise"],"aib":["amore-in-bloom","Amore in Bloom"],"hsh":["rose-keepsake","Rose Keepsake"],"vlt":["velvet-letter","Velvet Letter"],"xqbh1yg":["lace-veil","Lace Veil"],"rvl":["rose-veil","Rose Veil"],"ivs":["ivory-sonata","Ivory Sonata"],"lav":["lavender-vows","Lavender Vows"],"smn":["sage-moon","Sage Moon"],"xuvqh22":["blush-garden","Blush Garden"],"rlc":["royal-lace","Royal Lace"],"mbx":["the-music-box","The Music Box"],"ghv":["golden-harvest","Golden Harvest"],"ica":["ivory-calla","Ivory Calla"],"hop":["heart-of-pearl","Heart of Pearl"],"llt":["the-lace-letter","The Lace Letter"],"bsw":["blush-swan","Blush Swan"],"yqt":["ruby-velvet","Ruby Velvet"],"tsn":["terracotta-sunset","Terracotta Sunset"],"ilr":["ivory-lace-royal","Ivory Lace Royal"],"pgt":["palace-gate","Palace Gate"],"sgm":["sage-meadow","Sage Meadow"],"sgp":["sage-amp-peony","Sage & Peony"],"bbl":["burgundy-bloom","Burgundy Bloom"],"snd":["sunset-doors","Sunset Doors"],"swp":["swan-palace","Swan Palace"],"enp":["enchanted-palace","Enchanted Palace"],"olg":["olive-grove","Olive Grove"],"sga":["sage-arch","Sage Arch"],"gdc":["golden-calla","Golden Calla"],"azl":["azure-lake","Azure Lake"],"ilt":["ivory-lantern","Ivory Lantern"],"pls":["pearl-amp-silk","Pearl & Silk"],"bhy":["blue-hydrangea","Blue Hydrangea"],"uws":["the-unwritten-story","The Unwritten Story"],"bgd":["blushing-garden","Blushing Garden"],"olv":["olive-lace","Olive Lace"],"brd":["bordeaux","Bordeaux"],"gld":["golden-scroll","Golden Scroll"],"ivy":["ivory-lily","Ivory Lily"],"swn":["once-upon-a-time","Once Upon a Time"],"bab":["rose-gate","Rose Gate"],"royal":["rose-palace","Rose Palace"],"garden":["rose-garden","Rose Garden"],"velvet":["royal-velvet","Royal Velvet"],"fyk":["satin-bow","Satin Bow"]};
+function fhRank(){
+ const root=$$("fhRank");if(!root)return;
+ const records=(DATA.designs||[]).map(x=>{
+ const item=Object.entries(fhCatalog).find(([k,v])=>[k,...v].includes(x.tpl));
+ return item?{id:item[1][0],name:item[1][1],count:Number(x.a)||0}:null
+ }).filter(x=>x&&x.count>0).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
+ const top=records.filter((x,i)=>records.findIndex(y=>y.id===x.id)===i).slice(0,4);
+ const title=document.createElement("b");title.textContent="الأكثر طلبًا · الطلبات المقبولة في الفترة المختارة";root.replaceChildren(title);
+ if(!top.length){root.append(" — لسه مفيش مبيعات مؤكدة لتصميمات الكتالوج");return}
+ const ol=document.createElement("ol");top.forEach(x=>{const li=document.createElement("li");li.textContent=x.name+" · "+N(x.count);ol.appendChild(li)});root.append(ol);
+ const link=document.createElement("a");link.href="/?picks="+top.map(x=>x.id).join(",")+"#designs";link.textContent="افتحي مجموعة التصميمات من غير أرقام المبيعات";link.target="_blank";link.rel="noopener";root.append(link);
+ const btn=document.createElement("button");btn.type="button";btn.textContent="نسخ ترتيب التصميمات للنشر";btn.style.cssText="display:block;margin-top:10px;padding:10px;border-radius:18px;background:#662337;color:white";btn.onclick=async()=>{const v=JSON.stringify({from:range().f,to:range().t,ids:top.map(x=>x.id)});try{await navigator.clipboard.writeText(v);btn.textContent="اتنسخ الترتيب من غير بيانات عملاء"}catch{prompt("انسخي الترتيب",v)}};root.append(btn)
+}
+function designs(){fhRank();const d=(DATA.designs||[]).slice().sort((a,b)=>DSORT==="conv"?(PCT(b.a,b.views)-PCT(a.a,a.views)):(+b[DSORT]||0)-(+a[DSORT]||0));
   const cols=[["tpl","التصميم"],["views","شافوه"],["starts","بدأوا"],["pays","وصلوا للدفع"],["a","اتباع"],["s","مبيعات"],["conv","تحويل"]];
   $$("stDes").innerHTML=`<tr>${cols.map(c=>`<th data-k="${c[0]}"${DSORT===c[0]?' class="on"':""}>${c[1]}</th>`).join("")}</tr>`+
-    (d.length?d.slice(0,30).map(x=>`<tr><td>${esc(x.tpl)}</td><td class="n">${N(x.views)}</td><td class="n">${N(x.starts)}</td><td class="n">${N(x.pays)}</td><td class="n">${N(x.a)}</td><td class="n">${N(x.s)}</td><td class="n">${x.views?AR(PCT(x.a,x.views))+"٪":"—"}</td></tr>`).join("")
+    (d.length?d.map(x=>`<tr><td>${esc(x.tpl)}</td><td class="n">${N(x.views)}</td><td class="n">${N(x.starts)}</td><td class="n">${N(x.pays)}</td><td class="n">${N(x.a)}</td><td class="n">${N(x.s)}</td><td class="n">${x.views?AR(PCT(x.a,x.views))+"٪":"—"}</td></tr>`).join("")
      :`<tr><td colspan="7" style="padding:10px;color:#8a6b6f">لسه مفيش بيانات في الفترة دي</td></tr>`);}
 $$("stDes").addEventListener("click",e=>{const th=e.target.closest("th");if(!th||th.dataset.k==="tpl")return;DSORT=th.dataset.k;designs()});
 

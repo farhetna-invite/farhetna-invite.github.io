@@ -1329,7 +1329,7 @@ var sbNow=/[#&?](s|i|d|k|e|code|edit)=|[#&]prep\b/.test(h);try{sbNow=sbNow||!!lo
 var sb=function(){add("js/supabase-2.120.0.min.js",function(){dispatchEvent(new Event("farhetna:sb"))})};
 if(sbNow)sb();else later(sb);
 try{var q=new URLSearchParams(L.search).get("lang");lg=(q==="en"||q==="ar")?q:(localStorage.getItem("farhetna_lang")||"")}catch(e){}
-var i18n=function(){add("i18n.js?v=fh26");add("i18n-studio.js?v=3")};
+var i18n=function(){add("i18n.js?v=fh27");add("i18n-studio.js?v=3")};
 if(lg==="en")i18n();else later(i18n);})();</script>
 <style>
 .editcode{display:block;margin:-8px auto 18px;background:none;border:0;color:#6d1f2f;font-weight:700;font-size:.95rem;text-decoration:underline;cursor:pointer}
@@ -1462,9 +1462,9 @@ body.inviting .stbar{display:none}
 </style>
 <script src="geo.js?v=2" defer></script>
 <script src="live-edit.js?v=ed9" defer></script>
-<script src="js/studio-app.js?v=fh26" defer></script>
+<script src="js/studio-app.js?v=fh27" defer></script>
 
-<script src="fa.js" defer></script>
+<script src="fa.js?v=fh27" defer></script>
 <script src="stats.js?v=4" defer></script>
 <script src="assist.js?v=3" defer></script><script src="tour.js?v=flow3a" defer></script>
 <style id="wzcss">/* ===== wizard (beta) ===== */
@@ -1565,7 +1565,12 @@ body:has(#tpls .tpl[data-k="bbl"][aria-pressed="true"]) #builder label[for="mono
 body:has(#tpls .tpl[data-k="bbl"][aria-pressed="true"]) #builder label[for="mono"]::before{content:"حروف الختم بالعربي أو الإنجليزي (اختياري) · زي ع و ع أو A & A · سيبيها فاضية للبجعة";font-size:15px;line-height:1.7}
 body:has(#tpls .tpl[data-k="bbl"][aria-pressed="true"]) #builder #mono{unicode-bidi:plaintext}
 </style>
-</head>
+<style>
+#acctMdl .minv .a>*{display:grid;place-items:center;min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#myList .minv{overflow-wrap:anywhere}#myList .minv .l{direction:ltr;white-space:normal}
+#getMdl #albumExtra summary{white-space:normal;display:block}
+@media(max-width:420px){#wzNext{min-width:0;line-height:1.4;white-space:normal;padding:4px 8px;font-size:15px}#wzPrev{width:75px}#acctMdl nav{font-size:14px}}
+</style></head>
 <body><script>/* load pictures only when needed, then quietly fetch the rest once the page is ready */
 (function(){var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{rootMargin:"900px 0px"}):null;
 function show(sv){sv.querySelectorAll("image[data-lz]").forEach(function(im){var u=im.getAttribute("data-lz");if(u&&im.getAttribute("href")!==u)im.setAttribute("href",u)})}
