@@ -427,7 +427,7 @@ function status(){const b=$("statusBox");if(!P){b.innerHTML="";return}const s=P.
   if(s==="pending")h='<div class="status pending">⏳ طلبك وصل وبنراجع التحويل. تقدري تكمّلي تعديل لحد ما المجلة تتنشر.</div>';
   else if(s==="active"&&EDITABLE)h=`<div class="status active">✅ مجلتك منشورة. تقدري تعدّلي لحد ${dd(P.editUntil)}، وأي تعديل بيظهر في نفس اللينك.</div>`;
   else if(s==="active")h='<div class="status locked">🔒 مدة التعديل خلصت. المجلة متاحة للمشاهدة على نفس اللينك.</div>';
-  else if(s==="rejected")h='<div class="status pending" style="background:#fbeeee;color:#7a2e2e">❌ ما لقيناش التحويل ده. مجلتك محفوظة زي ما هي: راجعي التحويل وابعتي صورته تاني تحت، أو <a href="https://wa.me/201004017383" style="text-decoration:underline">كلّمينا على واتساب</a>.</div>';
+  else if(s==="rejected")h='<div class="status pending" style="background:#fbeeee;color:#7a2e2e">❌ ما لقيناش التحويل ده. مجلتك محفوظة زي ما هي: راجعي التحويل وابعتي صورته تاني تحت، أو <a href="https://wa.me/201280067110" style="text-decoration:underline">كلّمينا على واتساب</a>.</div>';
   b.innerHTML=h;$("orderCard").hidden=s==="active"||s==="pending";$("liveCard").hidden=s!=="active";
   if(s==="active"){const u=C.site+"/magazine/view.html#"+P.slug;$("liveLink").textContent=u.replace("https://","");$("liveOpen").href=u;
     $("liveWa").href="https://wa.me/?text="+encodeURIComponent(`عملتلك حاجة صغيرة 💌\n${u}`)}

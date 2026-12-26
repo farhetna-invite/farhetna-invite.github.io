@@ -3,7 +3,7 @@
    WhatsApp opens a chat the customer sends herself. Leaving a number needs a separate, explicit consent (and is switched on only with the privacy policy). */
 (function(){"use strict";
 var LEADS_ON=!!window.FARHETNA_LEADS;                       /* turned on together with the privacy policy */
-var WA="201004017383";
+var WA="201280067110";
 var H=location.hash||"";
 try{if(sessionStorage.getItem("fp")||localStorage.getItem("farhetna_staff")==="1")return}catch(e){return}
 if(/[#&](s|i|e|code|edit)=|[#&]prep\b/.test(H))return;

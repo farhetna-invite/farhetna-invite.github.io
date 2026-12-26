@@ -74,7 +74,7 @@
       w.querySelector("select").onchange=function(e){FG.setCountry(e.target.value)}},
     /* note for visitors outside Egypt until card payments are live */
     cardNote:function(host,where){if(!abroad||!host||host.querySelector(".fg-cn"))return;var d=document.createElement("p");d.className="fg-cn";
-      d.innerHTML='💳 بتدفعي من برا مصر؟ الدفع بالكارت جاي قريب. لحد ما يتفعّل، <a href="https://wa.me/201004017383" target="_blank" rel="noopener">كلّمينا على واتساب</a> ونظبطلك الدفع.';
+      d.innerHTML='💳 بتدفعي من برا مصر؟ الدفع بالكارت جاي قريب. لحد ما يتفعّل، <a href="https://wa.me/201280067110" target="_blank" rel="noopener">كلّمينا على واتساب</a> ونظبطلك الدفع.';
       host.insertAdjacentElement(where||"afterbegin",d)},
     /* goes into the order's source record so the admin sees where it came from */
     info:function(){return cur?{country:code,abroad:abroad,currency:row[2]}:{country:code,abroad:abroad}}

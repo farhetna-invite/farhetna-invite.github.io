@@ -31,7 +31,7 @@ var TE={
   bye:"تقدري ترجعي للجولة في أي وقت من «✨ ساعديني» فوق",need:"لسه محتاجة مساعدة؟ إحنا معاكي على واتساب 🤍",wa:"💬 كلّمينا واتساب",ok:"تمام",sent:"طلبك وصل 🎉 هنراجع التحويل ونفعّل دعوتك",
   waMsg:"أهلاً فرحتنا 🤍 أنا بصمم دعوتي ومحتاجة مساعدة:"};
 var T=EN?TE:TA;
-var WA="201004017383";
+var WA="201280067110";
 function $(i){return document.getElementById(i)}
 function q(s){return document.querySelector(s)}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
