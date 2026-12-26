@@ -6,11 +6,11 @@ const $=id=>document.getElementById(id);
 const CFG={
   sbUrl:"https://fjoyqftndulavcjcxaya.supabase.co",
   sbKey:"sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui",
-  whatsapp:"201280067110",
+  whatsapp:"201004017383",
   price:"٢٩٩ جنيه",
   pricePremium:"٢٩٩ جنيه",
   premium:["lav","hsh","blp","smn","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","mbx","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
-  instapay:"01280067110",vcash:"01280067110",
+  instapay:"01280067110",vcash:"01004017383",
   site:"https://farhetnainvite.com/",
   pixel:"" // رقم Meta Pixel (فيسبوك/إنستجرام) لما يبقى عندك
 };
@@ -1373,7 +1373,7 @@ $("linkBtn").onclick=()=>{const o=collect();
   if(window.FG&&FG.abroad){const k=CFG.premium.includes(o.tpl)?"premium":"basic",pp=$("payPrice");
     const row=pp.closest(".stp");
     if(!$("fgCard")){const d=document.createElement("div");d.id="fgCard";d.className="stp";d.style.cssText="font-size:13px;opacity:.85";
-      d.innerHTML='💳 بتدفعي من برا مصر؟ الدفع بالكارت جاي قريب. لحد ما يتفعّل، <a href="https://wa.me/201280067110" target="_blank" rel="noopener" style="text-decoration:underline">كلّمينا على واتساب</a> ونظبطلك الدفع.';
+      d.innerHTML='💳 بتدفعي من برا مصر؟ الدفع بالكارت جاي قريب. لحد ما يتفعّل، <a href="https://wa.me/201004017383" target="_blank" rel="noopener" style="text-decoration:underline">كلّمينا على واتساب</a> ونظبطلك الدفع.';
       pp.closest(".stp").insertAdjacentElement("beforebegin",d)}}
   if(edit.code){$("slugWrap").hidden=true;$("codeIn").value=edit.code;$("orderBox").hidden=true;$("codeBox").hidden=true;
     $("getSub").textContent="هتتحفظ التعديلات على نفس اللينك: "+CFG.site+edit.slug;$("saveBtn").textContent="حفظ التعديلات 💾";useCode=true;}
@@ -1479,7 +1479,7 @@ $("saveBtn").onclick=async()=>{
   }catch(e){const m=(e&&e.message)||"";
     /* the order may have reached us before the connection dropped: a retry then says "link taken" — tell her it probably went through, instead of letting her send it again under another name */
     let tried=null;try{tried=sessionStorage.getItem("farhetna_try")}catch(x){}
-    if(viaOrder&&/slug_taken/.test(m+((e&&e.details)||""))&&tried===slug){err.innerHTML='غالبًا طلبك وصلنا فعلًا قبل ما النت يقطع 🤍 ماتبعتيهوش تاني باسم لينك تاني. ابعتيلنا على <a href="https://wa.me/201280067110?text='+encodeURIComponent("أهلاً فرحتنا 🤍 بعت طلب باسم اللينك "+slug+" والنت قطع، ممكن تأكدولي وصل؟")+'" target="_blank" rel="noopener">واتساب</a> ونأكدلك في دقايق.';return}
+    if(viaOrder&&/slug_taken/.test(m+((e&&e.details)||""))&&tried===slug){err.innerHTML='غالبًا طلبك وصلنا فعلًا قبل ما النت يقطع 🤍 ماتبعتيهوش تاني باسم لينك تاني. ابعتيلنا على <a href="https://wa.me/201004017383?text='+encodeURIComponent("أهلاً فرحتنا 🤍 بعت طلب باسم اللينك "+slug+" والنت قطع، ممكن تأكدولي وصل؟")+'" target="_blank" rel="noopener">واتساب</a> ونأكدلك في دقايق.';return}
     if(viaOrder&&/fetch|network|load failed|timeout|aborted|canceling statement/i.test(m+" "+((e&&e.details)||"")))try{sessionStorage.setItem("farhetna_try",slug)}catch(x){}
     err.textContent=m==="stale"?"ماحفظناش 🤍 افتحي دعوتك تاني بالكود عشان تشوفي آخر نسخة، وبعدين عدّلي.":m==="photo"?"الصور ماترفعتش، جربي تاني أو صور أقل":m==="song"?("الأغنية ماترفعتش 😕 جربي تاني، ولو فضلت كده ابعتيلنا صورة الرسالة دي على واتساب"+(e.detail?" ("+e.detail+")":"")):m.includes("bad_receipt")?"صورة التحويل مش واضحة، جربي سكرين شوت تاني":errOf(e);}
   finally{btn.disabled=false;btn.textContent=old;}
