@@ -1357,7 +1357,7 @@ function waLink(t){return `https://wa.me/${CFG.whatsapp}?text=${encodeURICompone
 function errOf(e){const m=(e&&(e.message||e.details||""))+"";try{if(window.farhetnaStat)farhetnaStat("err",{i:Object.keys(MSG).find(k=>m.includes(k))||("net:"+m.replace(/[^A-Za-z_ :.-]/g,"").slice(0,40))})}catch(_){}for(const k in MSG)if(m.includes(k))return MSG[k];return MSG.net;}
 function payload(o){const d=Object.assign({},o);const src=edit.src||(window.farhetnaAttribution?window.farhetnaAttribution():(window.farhetnaSource&&window.farhetnaSource()));if(src)d._src=src;if(d.music==="custom"){d.songUrl=edit.songUrl||null;if(!d.songUrl)d.music="piano";}return d;}
 let receiptData=null,useCode=false,receiptSeq=0;
-function setMode(code){useCode=code;if($("cartSummary"))checkoutSummary(collect());$("orderBox").hidden=code;$("codeBox").hidden=!code;
+function setMode(code){useCode=code;resetReminder();if($("cartSummary"))checkoutSummary(collect());$("orderBox").hidden=code;$("codeBox").hidden=!code;
   $("saveBtn").textContent=edit.code?"حفظ التعديلات 💾":(code?"تفعيل ونشر الدعوة 💌":"تأكيد الطلب");}
 $("haveCode").onclick=()=>setMode(true);$("noCode").onclick=()=>{setMode(false);if(!edit.code&&!PREP.tok)px("InitiateCheckout",evData(collect()),{once:"ic:"+state.tpl})};
 /* outside Egypt: the abroad price (charged in EGP) */
@@ -1413,7 +1413,7 @@ function checkoutSummary(o){
  $("summaryNames").textContent=[o.groom,o.bride].filter(Boolean).join(" · ");
  $("summaryDate").textContent=o.date;
 }
-function leadGate(){
+function leadGate(){resetReminder();
   $("getMdlT").textContent="تأكيد الطلب";
   const field=$("slugIn");
   if(!field.value)field.value="invite-"+Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,"0")).join("");
@@ -1425,23 +1425,38 @@ contact.autocomplete="tel";
 contact.addEventListener("change",()=>{
   const raw=contact.value.trim(),d=leadNorm(raw);
   contact.value=raw.startsWith("+")&&!/^01\d{9}$/.test(d)?"+"+d:d;
-  if(!/[?&]test=1/.test(location.search)&&!PREP.tok&&!edit.code&&!useCode&&/^01\d{9}$/.test(d)&&leadPh()!==d&&!$("leadGo").disabled){
-    $("leadPh").value=d;$("leadGo").click()
-  }
+  rememberCheckout();
 });
-$("leadPh").addEventListener("input",()=>{$("leadErr").textContent=""});
-$("leadPh").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("leadGo").click()}});
-$("leadGo").onclick=async()=>{const ph=leadNorm($("leadPh").value),btn=$("leadGo");
-  if(!/^01\d{9}$/.test(ph)){$("leadErr").textContent="اكتبي رقم واتساب صحيح: ١١ رقم ويبدأ بـ 01، زي 01012345678";$("leadPh").focus();return}
-  btn.disabled=true;const old=btn.textContent;btn.textContent="⏳ لحظة…";
-  try{if(!SB)await sbReady(6000);
-    let link="";try{const t=dTok();if(t)link=draftLink(t);else{const r=await Promise.race([saveDraft(),new Promise((_,j)=>setTimeout(()=>j(new Error("slow")),7000))]);link=r&&r.link||""}}catch(e){}
-    if(SB){const r=await SB.rpc("save_pay_lead",{p_phone:ph,p_tpl:collect().tpl||null,p_link:link||null,p_vid:(window.farhetnaVid&&farhetnaVid())||null});
-      if(r.error)console.warn("FHLEAD",r.error.message||r.error)}
-  }catch(e){console.warn("FHLEAD",e&&e.message||e)}
-  /* whatever happens with the save, she always goes on to pay */
-  leadPh(ph);if(!$("phoneIn").value)$("phoneIn").value=ph;
-  btn.disabled=false;btn.textContent=old;$("leadBox").hidden=true;$("getForm").classList.remove("lead-on")};
+function reminderAllowed(){return !edit.code&&!PREP.tok&&!useCode&&(!NO_COUNT||/[?&]test=1/.test(location.search))}
+function resetReminder(){
+ const box=$("reminderBox");if(!box)return;
+ box.hidden=!reminderAllowed();box.open=false;
+ $("reminderConsent").checked=false;$("reminderNote").textContent="";
+}
+contact.addEventListener("input",resetReminder);
+async function requestReminder(){
+ const b=$("reminderGo"),note=$("reminderNote"),ph=leadNorm(contact.value),check=$("reminderConsent");
+ if(!reminderAllowed()||b.disabled)return;
+ if(!/^01[0125]\d{8}$/.test(ph)){note.textContent="اكتبي رقم واتساب مصري صحيح الأول.";return}
+ if(!check.checked){note.textContent="علّمي على الموافقة لو حابة التذكير.";return}
+ if(/[?&](test|qa|e2e)=/.test(location.search)){note.textContent="تجربة فقط، ما اتسجلش تذكير.";return}
+ const o=collect(),stamp="fh.remind:"+o.tpl;
+ try{if(Date.now()-Number(sessionStorage.getItem(stamp))<86400000){note.textContent="تم طلب التذكير. تقدري تكمّلي طلبك عادي.";return}}catch{}
+ const valid=()=>reminderAllowed()&&check.checked&&leadNorm(contact.value)===ph&&state.tpl===o.tpl&&!$("getForm").hidden&&$("getMdl").classList.contains("open");
+ b.disabled=true;note.textContent="بنحفظ دعوتك…";
+ try{
+ const saved=await saveDraft(true);
+ if(!valid()||!saved.token||!/^[A-Za-z0-9_-]{16,40}$/.test(saved.token))throw Error();
+ const vid=window.farhetnaVid?.()||null;
+ const row=await SB.rpc("save_pay_lead",{p_phone:ph,p_tpl:o.tpl,p_link:saved.link,p_vid:vid});
+ if(row.error||!valid())throw Error();
+ const r=await SB.rpc("request_help",{p:{phone:ph,name:"",msg:"طلب تذكير واحد على واتساب لاستكمال الدعوة",consent:true,consent_text:check.labels[0].textContent.trim(),vid,tpl:o.tpl,step:"pay",price:egpOf(o),kind:"pay",draft:saved.token}});
+ if(r.error||r.data===false||r.data?.ok===false)throw Error();
+ try{sessionStorage.setItem(stamp,String(Date.now()))}catch{}
+ if(valid()){note.textContent="تم طلب التذكير. تقدري تكمّلي طلبك عادي.";check.checked=false}
+ }catch{note.textContent="ماقدرناش نأكد التذكير. تقدري تكمّلي الطلب عادي."}
+ finally{b.disabled=false}
+}
 $("slugIn").addEventListener("input",e=>{e.target.value=e.target.value.toLowerCase().replace(/[\s_]+/g,"-").replace(/[^a-z0-9-]/g,"");});
 function shrinkImage(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
   const m=1100,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
@@ -1674,14 +1689,14 @@ body.prep-staff{padding-top:96px}`;document.head.appendChild(css);
 const DTOK_KEY="farhetna_draft_tok";
 function dTok(v){try{if(v===undefined)return localStorage.getItem(DTOK_KEY)||"";if(v)localStorage.setItem(DTOK_KEY,v);else localStorage.removeItem(DTOK_KEY)}catch(e){return""}}
 function draftLink(t){return location.origin+location.pathname+"#d="+t}
-async function saveDraft(){
+async function saveDraft(snapshot=false){snapshot=snapshot===true;
   if(!SB)await sbReady(8000);if(!SB)throw new Error("offline");const o=collect();if(!o.tpl)throw new Error("tpl");
   const folder="d-"+Array.from(crypto.getRandomValues(new Uint8Array(9)),x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("");
   await uploadSong(folder);await uploadPhotos(folder);
   const d=payload(collect());delete d._src;
   let st="";try{st=window.farhetnaWzCur?farhetnaWzCur():""}catch(e){}
-  const r=await SB.rpc("save_draft",{p_token:dTok()||null,p_data:d,p_step:st||null,p_vid:(window.farhetnaVid&&farhetnaVid())||null});
-  if(r.error)throw r.error;dTok(r.data.token);
+  const r=await SB.rpc("save_draft",{p_token:snapshot?null:dTok()||null,p_data:d,p_step:st||null,p_vid:(window.farhetnaVid&&farhetnaVid())||null});
+  if(r.error)throw r.error;if(!snapshot)dTok(r.data.token);
   try{window.farhetnaStat&&farhetnaStat("save",{tpl:o.tpl})}catch(e){}
   return{token:r.data.token,link:draftLink(r.data.token)};}
 window.farhetnaSaveDraft=saveDraft;
@@ -2142,8 +2157,9 @@ addEventListener("pagehide",rememberCheckout);
 new MutationObserver(()=>{if(!$("getMdl").classList.contains("open")&&!$("getForm").hidden)stage("CheckoutClosed")}).observe($("getMdl"),{attributes:true,attributeFilter:["class"]});
 for(const k of ["copyNum","copyVc"])$(k)?.addEventListener("click",()=>stage("TransferDetailsClick",k==="copyNum"?"instapay":"wallet"));
 
-const who=el("div","wz-who");who.append(el("label","",'اسمك <em class="rq">مطلوب</em>'),$("nameIn"),el("label","",'رقم واتساب <em class="rq">مطلوب</em><small> لمتابعة طلبك حتى لو لسه مكمّلتيش الدفع</small>'),$("phoneIn"));
-ob.insertBefore(who,pay);stps[2].remove();stps[3].remove();
+const who=el("div","wz-who");who.append(el("label","",'اسمك <em class="rq">مطلوب</em>'),$("nameIn"),el("label","",'<span>رقم واتساب لمتابعة الطلب</span> <em class="rq">مطلوب</em>'),$("phoneIn"));
+const reminder=el("details","",'<summary>فكّريني أكمل دعوتي لاحقًا (اختياري)</summary><label for="reminderConsent"><input type="checkbox" autocomplete="off" id="reminderConsent"><span>أوافق إن فرحتنا تحفظ مسودة دعوتي وتبعتلي رابط استكمالها على واتساب مرة واحدة لو ماكمّلتش الطلب. الرابط يسمح بتعديل الدعوة.</span></label><a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a><button type="button" id="reminderGo">اطلبي التذكير</button><div id="reminderNote" role="status"></div>');
+reminder.id="reminderBox";who.append(reminder);ob.insertBefore(who,pay);$("reminderGo").onclick=requestReminder;stps[2].remove();stps[3].remove();
 stps[0].querySelector("i").textContent="١";stps[1].querySelector("i").textContent="٢";
 pay.insertBefore(el("h4","","الدفع"),pay.firstChild);
 $("codeBox").after(el("p","wz-after","<b>بعد التأكيد:</b> هيظهرلك على طول <b>لينك دعوتك</b> تبعتيه لضيوفك، و<b>كود التعديل</b> تعدّلي بيه في أي وقت. بنراجع التحويل وبعدها الدعوة بتتفعّل."));

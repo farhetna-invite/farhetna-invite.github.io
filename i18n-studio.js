@@ -2,7 +2,7 @@
    Loaded by studio.html only; registers into i18n.js. What the bride types, and the invitation itself, are never translated. */
 (function(){"use strict";
 if(!window.FarhetnaLang||!FarhetnaLang.add)return;
-var D={
+var D={"فكّريني أكمل دعوتي لاحقًا (اختياري)":"Remind me later (optional)","أوافق إن فرحتنا تحفظ مسودة دعوتي وتبعتلي رابط استكمالها على واتساب مرة واحدة لو ماكمّلتش الطلب. الرابط يسمح بتعديل الدعوة.":"I agree to save my draft and receive one WhatsApp reminder with an editable link if I do not finish ordering.","اطلبي التذكير":"Request reminder","رقم واتساب لمتابعة الطلب":"WhatsApp number for your order","اكتبي رقم واتساب مصري صحيح الأول.":"Enter a valid Egyptian WhatsApp number first.","علّمي على الموافقة لو حابة التذكير.":"Tick the consent box to request a reminder.","تجربة فقط، ما اتسجلش تذكير.":"Test only. No reminder was requested.","بنحفظ دعوتك…":"Saving your invitation…","تم طلب التذكير. تقدري تكمّلي طلبك عادي.":"Reminder requested. You can still complete your order.","ماقدرناش نأكد التذكير. تقدري تكمّلي الطلب عادي.":"Could not confirm the reminder. You can still order.",
 "الجولة الإرشادية":"Guided tour",
 "النجوم واللمعات وبتلات الورد فوق الصورة":"Stars, sparkles and rose petals over the picture",
 /* ---- steps & headers ---- */

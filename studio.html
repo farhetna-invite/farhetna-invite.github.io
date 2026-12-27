@@ -1329,7 +1329,7 @@ var sbNow=/[#&?](s|i|d|k|e|code|edit)=|[#&]prep\b/.test(h);try{sbNow=sbNow||!!lo
 var sb=function(){add("js/supabase-2.120.0.min.js",function(){dispatchEvent(new Event("farhetna:sb"))})};
 if(sbNow)sb();else later(sb);
 try{var q=new URLSearchParams(L.search).get("lang");lg=(q==="en"||q==="ar")?q:(localStorage.getItem("farhetna_lang")||"")}catch(e){}
-var i18n=function(){add("i18n.js?v=fh28");add("i18n-studio.js?v=3")};
+var i18n=function(){add("i18n.js?v=fh28");add("i18n-studio.js?v=4")};
 if(lg==="en")i18n();else later(i18n);})();</script>
 <style>
 .editcode{display:block;margin:-8px auto 18px;background:none;border:0;color:#6d1f2f;font-weight:700;font-size:.95rem;text-decoration:underline;cursor:pointer}
@@ -1462,7 +1462,7 @@ body.inviting .stbar{display:none}
 </style>
 <script src="geo.js?v=2" defer></script>
 <script src="live-edit.js?v=ed9" defer></script>
-<script src="js/studio-app.js?v=fh30" defer></script>
+<script src="js/studio-app.js?v=fh31" defer></script>
 
 <script src="fa.js?v=fh30" defer></script>
 <script src="stats.js?v=4" defer></script>
@@ -1575,6 +1575,12 @@ body:has(#tpls .tpl[data-k="bbl"][aria-pressed="true"]) #builder #mono{unicode-b
 #cartSummary .cartRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:3px 0;flex-wrap:wrap}
 #cartSummary .cartRow:nth-child(2),#cartSummary small{color:#755963;font-size:13px}
 #getMdl #cartSummary[hidden]{display:none!important}
+</style><style>
+#getMdl #reminderBox{font-size:14px;line-height:1.7;margin:10px 0;color:#692338}
+#reminderBox summary{cursor:pointer;padding:7px 0}
+#getMdl #reminderBox label{display:flex;align-items:flex-start;gap:9px;font-size:14px;font-weight:400;cursor:pointer}
+#getMdl #reminderConsent{width:19px;height:19px;margin:3px 0;appearance:auto;accent-color:#692338;flex:none}
+#reminderBox a{color:inherit}#reminderGo{color:#692338;background:#fff7ef;border:1px solid #cfaeab;padding:8px 14px;border-radius:30px;font:inherit;cursor:pointer;margin:8px}
 </style></head>
 <body><script>/* load pictures only when needed, then quietly fetch the rest once the page is ready */
 (function(){var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{rootMargin:"900px 0px"}):null;

@@ -69,7 +69,7 @@ const seg=document.createElement("div");seg.className="nv-seg";
 P.prepend(head,seg,home,moreMenu,back);
 
 const SEGS={orders:[["site","طلبات الموقع"],["prep","دعوات مجهزة"]],
- cust:[["leads","فرص البيع والمتابعة"],["unpaid","عرايس ماكمّلوش الدفع"],["reg","المسجلين"],["file","ملف العميلات"]],
+ cust:[["leads","فرص البيع والمتابعة"],["unpaid","طلبات غير مكتملة"],["reg","المسجلين"],["file","ملف العميلات"]],
  stats:[["sales","المبيعات"],["ads","الإعلانات"],["journey","رحلة الزوار"],["designs","التصميمات"]]};
 const DEF={orders:"site",cust:"leads",stats:"sales"};
 let T="home",S="";
