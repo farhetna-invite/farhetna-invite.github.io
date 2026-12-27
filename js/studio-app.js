@@ -2060,7 +2060,49 @@ steps.s4.appendChild(el("p","wz-cap","تقدري تعدّلي أي حاجة دل
 const extras=acc("set","كل التعديلات المتاحة","افتحي أي بند لتعديله، وبعدها شوفي المعاينة","op");
 extras.id="studioExtras";
 IN(extras).append(enAcc,venEnAcc,s3);
-s1.append(...s2.children,extras);
+s1.append(...s2.children);
+const formatting=acc("set","تنسيق الأسماء","الفواصل بين الأسماء وحروف الختم","op");
+IN(formatting).id="fhFormatFields";
+IN(extras).append(formatting);
+const sheet=document.createElement("dialog");
+sheet.id="fhSheet";sheet.setAttribute("aria-labelledby","fhSheetTitle");
+sheet.innerHTML='<header><button type="button" aria-label="إغلاق">×</button><strong id="fhSheetTitle"></strong><button type="button">رجوع</button></header><div class="sheetScroll"><div class="sheetList"></div></div><button type="button" class="sheetDone">حفظ الاختيار ✓</button>';
+const [dismiss,returnList,done]=sheet.querySelectorAll("button"),sheetBody=sheet.querySelector(".sheetScroll"),sheetList=sheet.querySelector(".sheetList");
+const panels=[lidPanel,aPh,aMus,aDress,aTxt,aRsvp,aProg,aGift,aSet,enAcc,venEnAcc,formatting];
+sheetBody.append(extras);s1.append(sheet);
+let pageY=0,oldOverflow="",opener;
+function closeSheet(){
+ if(!sheet.open)return;
+ sheet.close();document.documentElement.style.overflow=oldOverflow;
+ extras.open=false;panels.forEach(a=>a.open=false);
+ sheet.querySelectorAll(".fh-hint").forEach(n=>n.remove());
+ opener?.focus({preventScroll:true});window.scrollTo(0,pageY);
+}
+function showSheet(panel,fromList=false){
+ if(!sheet.open){
+ pageY=window.scrollY;opener=document.activeElement;oldOverflow=document.documentElement.style.overflow;
+ sheet.showModal();document.documentElement.style.overflow="hidden";
+ }
+ const menu=panel===extras;
+ sheet.querySelector("strong").textContent=menu?"إضافات أخرى":panel.querySelector(".t b").textContent;
+ returnList.hidden=menu||!fromList;done.hidden=menu;sheetList.hidden=!menu;
+ sheet.querySelectorAll(".fh-hint").forEach(n=>n.remove());
+ extras.open=!menu;
+ panels.forEach(a=>{a.open=a===panel;a.classList.toggle("sheetOff",a!==panel)});
+ if(menu){
+ sheetList.replaceChildren();
+ panels.filter(a=>available(a)&&(a!==formatting||available($("sepBox")))).forEach(a=>{
+ const b=document.createElement("button");b.type="button";b.textContent=a.querySelector(".t b").textContent;
+ b.onclick=()=>showSheet(a,true);sheetList.append(b);
+ });
+ }
+ dismiss.focus({preventScroll:true});sheetBody.scrollTop=0;
+}
+returnList.onclick=()=>showSheet(extras);
+dismiss.onclick=closeSheet;
+done.onclick=()=>{save();closeSheet()};
+sheet.oncancel=e=>{e.preventDefault();closeSheet()};
+sheet.onclick=e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)closeSheet()};
 const shortcuts=el("div","fh-shortcuts");
 const guide=document.createElement("details");
 guide.className="fh-guide";
@@ -2078,15 +2120,17 @@ function explain(msg){
 }
 function showField(node,msg){
  if(!available(node)){explain("الاختيار ده مش متاح في التصميم الحالي. تقدري تجربي تصميم تاني أو تسألينا على واتساب من «مساعدة» فوق.");return}
+ const target=panels.find(a=>a===node||a.contains(node));
+ if(target)showSheet(target);
  guide.open=false;
  for(let n=node;n&&n!==s1;n=n.parentElement)if(n.tagName==="DETAILS")n.open=true;
  requestAnimationFrame(()=>{
  const focus=node.tagName==="DETAILS"?node.querySelector("summary"):node.querySelector("input")||node;
- if(!focus.getClientRects().length){guide.open=true;explain("الخيار ده مش ظاهر في التصميم الحالي. اسألينا من «مساعدة» فوق.");return}
+ if(!(node.tagName==="DETAILS"?node:focus).getClientRects().length){closeSheet();guide.open=true;explain("الخيار ده مش ظاهر في التصميم الحالي. اسألينا من «مساعدة» فوق.");return}
  const anchor=node.tagName==="DETAILS"?IN(node):node;
  s1.querySelectorAll(".fh-hint").forEach(n=>n.remove());
  const hint=document.createElement("div");hint.className="fh-hint";hint.setAttribute("role","status");hint.textContent=msg;
- const back=document.createElement("button");back.type="button";back.textContent="سؤال تاني؟";back.onclick=()=>{hint.remove();guide.open=true;guide.querySelector("summary").focus();guide.scrollIntoView({block:"center"})};hint.append(back);
+ const back=document.createElement("button");back.type="button";back.textContent="سؤال تاني؟";back.onclick=()=>{closeSheet();hint.remove();guide.open=true;guide.querySelector("summary").focus();guide.scrollIntoView({block:"center"})};hint.append(back);
  if(anchor===node)node.before(hint);else anchor.prepend(hint);
  hint.scrollIntoView({block:"center"});
  });
@@ -2105,7 +2149,7 @@ guide.ontoggle=()=>{if(!guide.open)answer.textContent=""};
 
 let lastKeys="";
 function quickEdit(){if(guide.dataset.tpl!==state.tpl){guide.dataset.tpl=state.tpl;guide.open=false;answer.textContent="";s1.querySelectorAll(".fh-hint").forEach(n=>n.remove())}
- const list=[[lidPanel,"صورة الغطاء"],[aPh,state.tpl==="hsh"?"صورة أو فيديو":"الصور"],[aMus,"المزيكا"],[aDress,"الدريس كود"],[aTxt,"نص الدعوة"],[extras,"كل الإضافات"]].filter(([a])=>!a.hidden&&!a.classList.contains("fh-nos"));
+ const list=[[lidPanel,"صورة الغطاء"],[aPh,state.tpl==="hsh"?"صورة أو فيديو":"الصور"],[aMus,"المزيكا"],[aDress,"الدريس كود"],[aTxt,"نص الدعوة"],[extras,"إضافات أخرى"]].filter(([a])=>!a.hidden&&!a.classList.contains("fh-nos"));
  const key=list.map(x=>x[1]).join("/");
  if(key===lastKeys)return;
  lastKeys=key;
@@ -2113,7 +2157,7 @@ function quickEdit(){if(guide.dataset.tpl!==state.tpl){guide.dataset.tpl=state.t
  const tip=document.createElement("small");tip.textContent="اختياري · دوسي على اللي حابة تغيّريه في التصميم ده";shortcuts.append(tip);
  list.forEach(([a,label])=>{
  const b=document.createElement("button");b.type="button";b.textContent=label;
- b.onclick=()=>{extras.open=true;a.open=true;requestAnimationFrame(()=>{const t=a.querySelector("summary");t.focus({preventScroll:true});t.scrollIntoView({block:"center"})})};
+ b.setAttribute("aria-haspopup","dialog");b.onclick=()=>showSheet(a);
  shortcuts.append(b)});
 }
 tagReq("addr",false);
@@ -2172,7 +2216,7 @@ const NEXT={tpl:"التالي: حكايتكم",s1:"التالي: تفاصيل ا
 function check(){const ok=okStep(cur),nb=$("wzNext");if(cur==="s1"){const m=need(cur).find(e=>!e.value.trim());const label=m?"كمّلي "+({groom:"الاسم الأول",bride:"الاسم التاني",date:"تاريخ المناسبة",time:"الساعة",venue:"مكان المناسبة"}[m.id]||"البيانات"):"شوفي دعوتك";if(nb.textContent!==label)nb.textContent=label}nb.classList.toggle("dis",!ok);nb.setAttribute("aria-disabled",String(!ok))}
 function go(s,noScroll){
   const jump=s==="s2"?$("date"):s==="s3"?extras:null;
-  if(jump){s="s1";if(jump===extras)extras.open=true}
+  if(jump){s="s1";if(jump===extras)requestAnimationFrame(()=>showSheet(extras))}
   cur=s;STEPS.forEach(k=>steps[k].hidden=k!==s);const i=s==="tpl"?0:s==="s4"?2:1;
   prog.hidden=s==="tpl";mini.hidden=s==="tpl"||s==="s4";$("wzHome").style.visibility=s==="tpl"?"hidden":"";
   prog.querySelectorAll(".bars i").forEach((b,j)=>b.className=j<i-1?"done":j===i-1?"on":"");
@@ -2276,7 +2320,7 @@ window.__test={showInvite,collect,state};
     const box=document.createElement("div");box.id="sepBox";box.className="wedOnly";
     box.innerHTML='<label>الفاصل بين أسامي العروسين</label>'+chips("sepN")+'<label>الفاصل بين حروف الختم</label>'+chips("sepS")+'<p class="hint">مثال: «ك م» بدل «ك و م». لو سبتيه «زي التصميم» هيفضل زي ما هو.</p>';
     const extra=document.querySelector("#studioExtras > .in");
-    if(extra)extra.prepend(box);else row.insertAdjacentElement("afterend",box);
+    if(document.getElementById("fhFormatFields"))document.getElementById("fhFormatFields").append(box);else if(extra)extra.prepend(box);else row.insertAdjacentElement("afterend",box);
     box.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;e.preventDefault();const k=b.parentElement.dataset.sep;ST()[k]=b.dataset.v==="d"?null:b.dataset.v;sync();
       try{m.dispatchEvent(new Event("input",{bubbles:true}))}catch(_){}});sync()}
   mk();document.addEventListener("DOMContentLoaded",mk);setTimeout(mk,1500);setTimeout(mk,4000);})();
