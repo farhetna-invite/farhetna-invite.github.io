@@ -39,16 +39,20 @@ function render(){
  const links=Array.from(document.querySelectorAll('a.dc-ord'));
  for(const [k,d] of list){
  const link=links.find(a=>['#t='+k,'#cd='+k].includes(a.hash));if(!link)continue;
- const row=el('div'),img=link.closest('article')?.querySelector('img'),copy=el('div');
- if(img){const pic=el('img');pic.src=img.currentSrc||img.src;pic.alt='';row.append(pic)}
- copy.append(el('strong',link.dataset.design||k));
- const resume=el('button',t('كمّلي تصميم دعوتك','Continue designing'));resume.type='button';
+ const label=link.dataset.design||k;
+ const resume=el('button');resume.type='button';
+ const img=link.closest('article')?.querySelector('img'),src=img?.dataset.dsrc||img?.currentSrc||img?.src;
+ if(src){const pic=el('img');pic.src=src;pic.alt='';resume.append(pic)}
  resume.onclick=()=>{const latest=read();const next=latest?.tpl===k?latest:read(prefix+k);if(!next){render();return}if(activate(next))location.href='studio.html?v=drafts1'+(en()?'&lang=en':'')};
- copy.append(resume);row.append(copy);
- if(root.hidden){root.hidden=false;root.append(el('h2',t('دعوتك لسه مستنياكي','Your saved invitations')));root.append(row)}else{let more=root.querySelector('details');if(!more){more=el('details');more.append(el('summary',t('مسوداتك التانية','Other drafts')));root.append(more)}more.append(row)}
+ if(root.hidden){
+ root.hidden=false;resume.className='cta';resume.append(t('كمّلي تصميم دعوتك','Continue designing'));resume.setAttribute('aria-label',resume.textContent+' · '+label);root.append(resume);
+ const browse=el('a',t('شوفي تصميمات تانية','Explore other designs'));browse.href='#designs';root.append(browse)
+ }else{
+ let more=root.querySelector('details');if(!more){more=el('details');more.append(el('summary',t('مسوداتك السابقة','Previous drafts')));root.append(more)}
+ resume.append(label);more.append(resume)
  }
- const shortcut=document.getElementById('fhShortcut');if(shortcut){shortcut.hidden=root.hidden;shortcut.textContent=t('كمّلي تصميم دعوتك','Continue designing')}
- if(!root.hidden){const browse=el('a',t('شوفي تصميمات تانية','Explore other designs'));browse.href='#designs';root.append(browse)}
+ }
+ const start=document.getElementById('fhStart');if(start)start.hidden=!root.hidden;
 }
 if(document.getElementById('fhResume')){render();addEventListener('pageshow',render);addEventListener('storage',render);new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']})}
 return {save(d){const active=read();if(active&&active.tpl!==d.tpl&&valid(d.tpl)&&read(prefix+d.tpl)){localStorage.setItem(prefix+d.tpl,JSON.stringify(d));return}localStorage.setItem(key,JSON.stringify(d))},choose,get pending(){return pending},clear(){const d=read();if(d)localStorage.removeItem(prefix+d.tpl)}}

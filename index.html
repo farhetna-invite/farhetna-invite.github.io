@@ -965,13 +965,13 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
     </div>
 
     <div class="copy">
-      <h1><span>أول لمحة من فرحتكم… تبدأ هنا</span></h1>
+      <h1><span><bdi class="arTxt">حكايتكم تبدأ هنا</bdi><bdi class="enTxt">Your story starts here</bdi></span></h1>
       <div class="div" aria-hidden="true"><i></i><svg viewBox="0 0 56 26"><path d="M6 22C18 16 32 10 50 4"/><path class="lf" d="M18 17c-2-5 0-9 5-10-1 4-2 8-5 10z"/><path class="lf" d="M21 15c4-3 9-2 11 1-4 2-8 2-11-1z"/><path class="lf" d="M30 11c-1-5 2-8 6-9-1 4-3 7-6 9z"/><path class="lf" d="M33 10c4-2 9-1 10 2-4 1-7 1-10-2z"/><path class="lf" d="M42 6c1-4 4-5 7-5-1 3-4 5-7 5z"/></svg><i></i></div>
-      <p><span>دعوة تفاعلية بأساميكم وصوركم وأغنيتكم، تشاركوها مع كل حبايبكم بلينك واحد.</span></p>
+      <p><span><bdi class="arTxt">دعوة تفاعلية بأساميكم وصوركم، بلينك واحد.</bdi><bdi class="enTxt">Your names and photos in one interactive invitation.</bdi></span></p>
       <div class="pr8"><svg class="sp l" viewBox="0 0 56 26" aria-hidden="true"><path d="M6 13h44M14 13c4-6 10-8 16-7M14 13c4 6 10 8 16 7M30 13c3-4 8-5 12-4M30 13c3 4 8 5 12 4"/></svg><div class="fr" data-fg><small>تبدأ من</small><b>٢٩٩ جنيه</b></div><svg class="sp r" viewBox="0 0 56 26" aria-hidden="true"><path d="M6 13h44M14 13c4-6 10-8 16-7M14 13c4 6 10 8 16 7M30 13c3-4 8-5 12-4M30 13c3 4 8 5 12 4"/></svg></div>
-      <div class="eye8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>جرّبي بأساميكم مجانًا قبل الدفع</div>
-      <a class="cta" href="#designs">صمّمي دعوتك مجانًا<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg></a>
-      <a href="#fhResume" id="fhShortcut" hidden style="font:600 15px Cairo,system-ui;color:#702536;text-decoration:underline;padding:6px"></a><a class="cta2" href="#howVideo" id="howBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شوفي طريقة التصميم</a>
+      
+      <a id="fhStart" class="cta" href="#designs"><bdi class="arTxt">صمّمي دعوتك مجانًا</bdi><bdi class="enTxt">Design yours for free</bdi><svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg></a>
+      <div id="fhResume" hidden></div>
       
       
     </div>
@@ -1018,15 +1018,18 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
 </section>
 
 <style>
-#fhResume,.fhChoice{box-sizing:border-box;width:min(92%,430px);margin:22px auto;text-align:center;background:#fffaf4;color:#652532;border:1px solid #e6cfbf;border-radius:24px;padding:18px;font:16px/1.6 Cairo,system-ui,sans-serif}
-.fhChoice{margin:auto;max-height:90vh}.fhChoice::backdrop{background:#30171bc2}
-#fhResume h2,.fhChoice h2{font:700 20px/1.6 Cairo,system-ui,sans-serif;margin:0 0 10px}
-#fhResume div{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 0}#fhResume div div{flex-direction:column;gap:4px}#fhResume strong{font:24px Georgia,serif}
-#fhResume img{width:72px;height:94px;object-fit:cover;border-radius:12px}
-#fhResume button,.fhChoice button{border:none;border-radius:28px;background:#712336;color:white;font:inherit;padding:9px 18px;cursor:pointer}
-.fhChoice button{display:block;width:100%;margin-top:10px}.fhChoice button+button{color:#652532;background:#f6e9df}.fhChoice button:last-child{background:transparent}
-#fhResume a,#fhResume summary{cursor:pointer;color:inherit;display:block;padding:8px;text-decoration:underline}#fhResume{scroll-margin-top:100px}#fhShortcut[hidden],#fhResume[hidden]{display:none}
-</style><aside id="fhResume" hidden></aside><script defer src="/js/fh-drafts.js?v=1"></script><section class="dz" id="designs" aria-labelledby="dzTitle">
+ .hero .copy{padding-top:calc(796 * var(--u))!important;padding-inline:6%;padding-bottom:24px}
+.hero .copy p{max-width:27em;text-wrap:balance;word-spacing:normal}
+#fhResume[hidden],#fhStart[hidden]{display:none!important}
+#fhResume{width:100%;color:#662437;font:600 15px/1.5 Cairo,system-ui}
+#fhResume .cta{margin-inline:auto;padding:0 12px;gap:10px;max-width:100%;border:0;font-size:clamp(16px,4.4vw,20px);animation:none;cursor:pointer}
+#fhResume img{width:31px;height:37px;object-fit:cover;border-radius:7px}
+#fhResume a,#fhResume summary{display:inline-block;cursor:pointer;color:inherit;padding:10px 6px;text-decoration:underline;text-underline-offset:4px}
+#fhResume details{margin:auto;max-width:330px}
+#fhResume summary{padding-top:2px;font-weight:400}
+#fhResume details button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff9f1;border:1px solid #dbc9b8;color:#602438;margin:5px 0;border-radius:16px;padding:7px;font:19px Georgia,serif;cursor:pointer}
+#howBtn{animation:none}
+</style><script defer src="/js/fh-drafts.js?v=2"></script><section class="dz" id="designs" aria-labelledby="dzTitle">
   <span id="signature" class="anc" aria-hidden="true"></span>
   <img loading="lazy" decoding="async" class="col-shadow" fetchpriority="low" src="home-c-shadow.webp" alt="" aria-hidden="true">
   <div class="dz-head rv2">
@@ -1461,7 +1464,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
     </article>
   </div>
   <button type="button" class="dz-more" id="dzMore">شوفي كل التصاميم<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
-  <img fetchpriority="low" class="col-band" src="home-c-band.webp" alt="" aria-hidden="true" loading="lazy">
+  <div style="text-align:center;position:relative;margin:6px auto 12px"><a class="cta2" href="#howVideo" id="howBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg><bdi class="arTxt">شوفي طريقة التصميم</bdi><bdi class="enTxt">Watch the tutorial</bdi></a></div><img fetchpriority="low" class="col-band" src="home-c-band.webp" alt="" aria-hidden="true" loading="lazy">
 </section>
 <section class="ben8" aria-label="مميزات فرحتنا"><div class="card8 row3"><div><i><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></i><b>تخصيص كامل<br>لتفاصيل فرحك</b></div><div><i><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></i><b>شوفي دعوتك<br>قبل الدفع</b></div><div><i><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></svg></i><b>دعوة رقمية<br>برابط واحد</b></div></div></section>
 <section class="st8" id="stepsHome" aria-labelledby="st8T"><h2 class="h8" id="st8T">اختاري تصميمك وكمّلي في ٣ خطوات</h2><ol class="card8 row4"><li><i><svg viewBox="0 0 24 24"><rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/><path d="M8 14l2.5-3 2.5 3 1.5-2 1.5 2"/></svg></i><b>اختاري<br>التصميم</b></li><li><i><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></i><b>١. ضيفي<br>تفاصيل فرحك</b></li><li><i><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></i><b>٢. شوفي<br>دعوتك</b></li><li><i><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M11 10.5l1.8 1.8 3.2-3.3"/></svg></i><b>٣. أكدي<br>الطلب</b></li></ol></section>
