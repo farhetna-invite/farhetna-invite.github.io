@@ -120,7 +120,7 @@ const TRACKS=[
   {id:"entrance",name:"دخلة ملكية",sub:"كمنجات فخمة",src:"music-entrance.mp3"},
   {id:"harp",name:"هارب حالم",sub:"ناعمة وحالمة",src:"music-harp.mp3"},
   {id:"box",name:"صندوق موسيقى",sub:"تهويدة رقيقة",src:"music-box.mp3"},
-  {id:"custom",name:"ارفعي أغنيتك",sub:"ملف من الموبايل"}
+  {id:"custom",name:"ارفعي أغنيتك من موبايلك",sub:"اختاري ملف صوت من «الملفات»"}
 ];
 /* Signature designs live in their own folders; the studio passes the couple's details to them */
 const SIG={llt:{dir:"lace-letter",name:"The Lace Letter",th:"lace-letter/closed.webp",price:299},aib:{dir:"amore-in-bloom",name:"Amore in Bloom",th:"amore-in-bloom/cover.webp",price:299},lav:{dir:"lavender-vows",name:"Lavender Vows",th:"lavender-vows/cover.webp",price:299},hsh:{dir:"rose-keepsake",name:"Rose Keepsake",th:"rose-keepsake/0.webp"},rlc:{dir:"royal-lace",name:"Royal Lace",th:"custom/royal/f.webp"},bbl:{dir:"burgundy-bloom",name:"Burgundy Bloom",th:"home-t-bloom.webp"},ilr:{dir:"ivory-lace-royal",name:"Ivory Lace Royal",th:"home-t-ivoryroyal.webp"},
@@ -281,7 +281,7 @@ function mkTpl(k,first){
 TRACKS.forEach(t=>{
   const d=document.createElement("div");d.className="trk";d.dataset.k=t.id;
   d.innerHTML=`<button class="nm">${t.name}${t.sub?`<small>${t.sub}</small>`:""}</button>`+((t.id!=="none"&&t.id!=="custom"&&t.id!=="design")?`<button class="play" aria-label="اسمعي">▶</button>`:"");
-  d.querySelector(".nm").onclick=()=>{state.music=t.id;drawBuilder();save();};
+  d.querySelector(".nm").onclick=()=>{if(t.id==="custom"&&(!customUrl||state.music==="custom")){$("audioFile").click();return}Music.stop();state.music=t.id;drawBuilder();save();};
   const pb=d.querySelector(".play");
   if(pb)pb.onclick=()=>{ if(Music.playing===t.id){Music.stop();}else{Music.play(t.id);} drawBuilder(); };
   $("tracks").appendChild(d);
@@ -297,8 +297,8 @@ $("audioFile").onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   /* no "accept" filter: iPhone greys out audio files saved without an extension, so the file is checked here instead */
   const u=URL.createObjectURL(f),a=new Audio();a.preload="metadata";
-  a.onloadedmetadata=()=>{if(customUrl&&/^blob:/.test(customUrl))URL.revokeObjectURL(customUrl);customUrl=u;customFile=f;edit.songUrl=null;$("upName").textContent="✔ "+f.name;songKeep(f);};
-  a.onerror=()=>{URL.revokeObjectURL(u);e.target.value="";$("upName").textContent="الملف ده مش أغنية أو مش بيشتغل، جربي ملف mp3 أو m4a";};
+  a.onloadedmetadata=()=>{if(customUrl&&/^blob:/.test(customUrl))URL.revokeObjectURL(customUrl);customUrl=u;customFile=f;edit.songUrl=null;$("upName").textContent="✔ "+f.name;songKeep(f);Music.stop();state.music="custom";drawBuilder();save();};
+  a.onerror=()=>{URL.revokeObjectURL(u);e.target.value="";$("uploadBox").classList.add("show");$("upName").textContent="الملف ده مش أغنية أو مش بيشتغل، جربي ملف mp3 أو m4a";};
   a.src=u;
 };
 let bdMode=null;
@@ -1939,13 +1939,21 @@ sync();})();
     [["poem",POEM],["closing",CLOSE]].forEach(([id,L])=>{const show=L.includes(t)&&!$(id).hidden;const lb=document.querySelector('label[for="'+id+'"]');
       const off=!L.includes(t);$(id).style.display=off?"none":"";if(lb)lb.style.display=off?"none":"";});
     grid.classList.toggle("coll",!gridOpen);tg.hidden=gridOpen;
-    const vis=[...tr.querySelectorAll(".trk")].filter(d=>!d.hidden);let n=0;
-    vis.forEach(d=>{const k=d.dataset.k;const keep=k===state.music||k==="custom"||(n<5&&k!=="custom");if(k!=="custom"&&k!==state.music&&n<5)n++;d.classList.toggle("more",!keep);});
-    tr.classList.toggle("all",trkAll);tm.hidden=trkAll||!vis.some(d=>d.classList.contains("more"));}
-  const db=drawBuilder;drawBuilder=function(){db.apply(this,arguments);try{rel()}catch(e){}};
+    const library=[...tr.querySelectorAll(".trk")].filter(d=>!["custom","design","none"].includes(d.dataset.k));
+    const selected=library.find(d=>d.dataset.k===state.music);
+    library.forEach(d=>d.classList.add("more"));
+    tr.classList.toggle("all",trkAll);tm.hidden=!library.some(d=>!d.hidden);
+    tm.setAttribute("aria-expanded",String(trkAll));
+    tm.textContent="مكتبة فرحتنا"+(selected?" · "+selected.querySelector(".nm").firstChild.textContent:"")+(trkAll?" ▴":" ▾");
+    const sub=tr.querySelector('[data-k="custom"] small');
+    if(sub)sub.textContent=customUrl&&state.music!=="custom"?"استخدمي ملفك السابق أو غيّريه":"اختاري ملف صوت من «الملفات»";
+  }
+  tr.prepend(tr.querySelector('[data-k="custom"]'),$("uploadBox"),tr.querySelector('[data-k="design"]'),tr.querySelector('[data-k="none"]'),tm);
+  $("upName").setAttribute("role","status");
+    const db=drawBuilder;drawBuilder=function(){db.apply(this,arguments);try{rel()}catch(e){}};
   grid.addEventListener("click",e=>{if(e.target.closest(".tpl")&&gridOpen){gridOpen=false;setTimeout(()=>{rel();grid.closest("section").scrollIntoView({behavior:"smooth",block:"start"});},0);}});
   tg.onclick=()=>{gridOpen=true;rel();};
-  tm.onclick=()=>{trkAll=true;rel();};
+  tm.onclick=()=>{trkAll=!trkAll;if(!trkAll)Music.stop();rel();};
   const dl=$("dfyLink");dl.addEventListener("click",()=>{const nm=(TPL[state.tpl]||{}).name||"";
     const m="أهلاً فرحتنا 🤍\nعايزة تعملولي الدعوة.\nالتصميم: "+nm+"\nاسم العريس:\nاسم العروسة:\nالمناسبة (فرح / خطوبة / كتب كتاب):\nالتاريخ والساعة:\nالقاعة والعنوان:\nلينك اللوكيشن (لو موجود):";
     dl.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(m);});
@@ -2073,7 +2081,7 @@ sheetBody.append(extras);s1.append(sheet);
 let pageY=0,oldOverflow="",opener;
 function closeSheet(){
  if(!sheet.open)return;
- sheet.close();document.documentElement.style.overflow=oldOverflow;
+ if(aMus.open)Music.stop();sheet.close();document.documentElement.style.overflow=oldOverflow;
  extras.open=false;panels.forEach(a=>a.open=false);
  sheet.querySelectorAll(".fh-hint").forEach(n=>n.remove());
  opener?.focus({preventScroll:true});window.scrollTo(0,pageY);
@@ -2084,6 +2092,7 @@ function showSheet(panel,fromList=false){
  sheet.showModal();document.documentElement.style.overflow="hidden";
  }
  const menu=panel===extras;
+ if($("trkMore").getAttribute("aria-expanded")==="true")$("trkMore").click();
  sheet.querySelector("strong").textContent=menu?"إضافات أخرى":panel.querySelector(".t b").textContent;
  returnList.hidden=menu||!fromList;done.hidden=menu;sheetList.hidden=!menu;
  sheet.querySelectorAll(".fh-hint").forEach(n=>n.remove());
@@ -2137,7 +2146,7 @@ function showField(node,msg){
 }
 function question(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>{answer.textContent="";fn()};questions.append(b)}
 question("إزاي أضيف صورنا؟",()=>showField(available(lidPanel)?lidPanel:aPh,available(lidPanel)?"اختاري صورتكم لغطاء العلبة، وبعدها راجعي المعاينة.":"دوسي على مكان الصورة واختاريها من موبايلك، وبعدها راجعي المعاينة."));
-question("إزاي أغيّر الأغنية؟",()=>showField(aMus,"اختاري من المزيكا الموجودة أو دوسي «ارفعي أغنيتك» لاختيار ملف من موبايلك."));
+question("إزاي أغيّر الأغنية؟",()=>showField(aMus,"دوسي «ارفعي أغنيتك من موبايلك» أو اختاري مقطوعة من مكتبة فرحتنا."));
 question("ينفع أضيف أسماء الأهل؟",()=>showField($("pBride").closest(".row"),"اكتبي أسماء الأهل في الخانات دي وراجعي ترتيبهم في المعاينة."));
 question("ينفع أشيل قسم؟",()=>{
  const rows=[...s1.querySelectorAll('label.sw2')].filter(l=>available(l)&&l.querySelector('input[id^="h_"]:not(:disabled)')&&l.id!=="fxSw");
