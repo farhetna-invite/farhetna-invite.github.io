@@ -1510,9 +1510,12 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
 #ugc figure{flex:0 0 calc((100% - 42px)/4);margin:0;scroll-snap-align:start;min-width:0}
 #ugc video{display:block;background:#241417;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;border-radius:20px;border:1px solid #ddcaba;box-sizing:border-box}
 #ugc figcaption{padding-top:8px;font-size:15px}#ugc time{font:13px Georgia;color:#82665b}
-#feedback #realStories{display:grid;grid-template-rows:auto auto;grid-template-columns:78%;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:thin;scrollbar-color:#c6a293 transparent;padding-bottom:14px;margin-bottom:16px}
-#feedback #realStories[hidden]{display:none}#realStories h2{grid-column:1/2;position:sticky;inset-inline-start:11%;width:100%;margin:0}
-#feedback #realStories blockquote{grid-row:2;margin:0;display:grid;align-items:center;scroll-snap-align:start;border:1px solid #e9d8ca;min-height:116px}
+#feedback #realStories[hidden]{display:none}
+.reviewRail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c6a293 transparent;padding:12px 0;margin-bottom:18px}
+#realStories .reviewShot{flex:0 0 85%;min-width:0;margin:0;scroll-snap-align:start;border:1px solid #e9d8ca;background:#fffdfa;color:#722c40;border-radius:20px;padding:12px;font:inherit;cursor:zoom-in}
+.reviewShot img{display:block;width:100%;height:clamp(145px,44vw,230px);object-fit:contain;margin-bottom:10px}
+.reviewZoom{margin:auto;width:min(94vw,760px);box-sizing:border-box;border:none;border-radius:20px;padding:12px;text-align:center}
+.reviewZoom::backdrop{background:#29131bcc}.reviewZoom img{width:100%;max-height:70vh;object-fit:contain}.reviewZoom button{margin-top:12px;border:0;border-radius:30px;padding:10px 24px;background:#722c40;color:white;font:inherit}
 @media(max-width:780px){#ugc figure{flex-basis:min(70vw,264px)}}
 </style>
 <section id="ugc" aria-labelledby="ugcTitle">
@@ -1676,7 +1679,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
 })();
 </script>
 
-<script src="js/collection-20261226.js?v=3" defer></script>
+<script src="js/collection-20261226.js?v=4" defer></script>
 
 <script>
 (()=>{const els=document.querySelectorAll(".feat .rvf");if(!("IntersectionObserver"in window)){els.forEach(e=>e.classList.add("in"));return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))})();

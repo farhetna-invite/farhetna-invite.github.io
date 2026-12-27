@@ -25,10 +25,17 @@ function stories(){
  }
  }
  const root=$('realStories');root.replaceChildren();
- const entries=approvedReviews.filter(r=>r.verified&&r.consent&&r.text).concat(['جربت وتحفه تسلم ايدك','بس هيا جميله جداً معموله ب حُب وحمستيني للفرح😭❤️❤️❤️','يسلم يديكي عنجد بيجننن','يا حبيبتي انتي شكرا كتير'].map(text=>({text})));
+ const entries=[{photo:3,text:'جربت وتحفه تسلم ايدك، دي تحفه هعيط بجد'},{photo:5,text:'حقيقي الانفتيشن جميله وانتم اسلوبكم جميل وحاجه يعني حلوه جداً شكراً جداً'},{photo:2,text:'كتير حلو البيبي يسلم يديكي عنجد بيجننن، شكرا كتير'},{photo:1,text:'يا حبيبتي انتي شكرا كتير يلك عنجد بيجنننن'}].concat(approvedReviews.filter(r=>r.verified&&r.consent&&r.text));
  root.hidden=!entries.length;
  if(entries.length){const heading=document.createElement('h2');heading.textContent=t('فرحتهم مع فرحتنا','Their Farhetna stories');root.append(heading);
- for(const r of entries){const q=document.createElement('blockquote');q.lang="ar";q.dir="rtl";q.textContent="«"+r.text+"»";root.append(q)}}
+ const rail=document.createElement('div');rail.className='reviewRail';rail.tabIndex=0;rail.setAttribute('aria-label',t('رسائل العرايس','Customer messages'));root.append(rail);
+ for(const r of entries){
+ const q=document.createElement(r.photo?'button':'blockquote');q.className='reviewShot';rail.append(q);
+ if(!r.photo){q.textContent=r.text;continue}
+ q.type='button';const img=new Image();img.alt=r.text;img.lang='ar';img.loading='lazy';img.src='/stories/review'+r.photo+'.webp';q.append(img);
+ const label=document.createElement('span');label.textContent=(r.photo===5?t('إنستجرام','Instagram'):t('واتساب','WhatsApp'))+t(' · كبّري الرسالة',' · Enlarge');q.append(label);
+ q.onclick=()=>{const dlg=document.createElement('dialog');dlg.className='reviewZoom';dlg.setAttribute('aria-label',label.textContent);const big=img.cloneNode();big.loading='eager';const close=document.createElement('button');close.type='button';close.textContent=t('إغلاق ×','Close ×');dlg.append(big,close);document.body.append(dlg);dlg.onclick=()=>dlg.close();dlg.onclose=()=>dlg.remove();dlg.showModal()};
+ }}
 }
 function reviewHref(){
  const consent=$('feedbackConsent').checked;
