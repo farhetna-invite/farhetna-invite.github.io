@@ -140,7 +140,12 @@ function funnel(){const steps=FTAB==="self"?FSELF:FPREP,v=DATA.funnel[FTAB]||[],
     return`<div class="st-row${click?" c":""}" data-st="${s[0]}"><span>${s[1]}</span><div class="bar${i>=4||(FTAB==="prep"&&i>=2)?" g":""}"><i style="width:${Math.max(n?2:0,n/top*100)}%"></i></div><span class="n">${N(n)}${i?`<small>${drop>0?"−"+AR(drop)+"٪ خرجوا":""}</small>`:""}</span></div>`}).join("")
     +`<p class="st-sub">كل مرحلة بتتحسب للي عدّى بيها فعلًا بس. «رفعوا الإيصال» و«اتقبل» من الطلبات نفسها.${FTAB==="self"?" دوسي على أي مرحلة تشوفي الزوار اللي وقفوا عندها.":""}</p>`;
   const worst=FTAB==="self"?[1,2,3,4].map(i=>({i,d:(v[i-1]||0)-(v[i]||0),p:v[i-1]?((v[i-1]-v[i])/v[i-1]):0})).filter(x=>x.d>0).sort((a,b)=>b.p-a.p)[0]:null;
-  if(worst)$$("stFunnel").insertAdjacentHTML("beforeend",`<p class="st-sub" style="color:#9b1c1c">أكبر خروج: بين «${FSELF[worst.i-1][1]}» و«${FSELF[worst.i][1]}» (${AR(Math.round(worst.p*100))}٪)</p>`);}
+  if(FTAB==="self"&&+v[3]>0){
+ const paid=+v[5]||0,ordered=+v[4]||0,reached=+v[3];
+ const summary=document.createElement("p");summary.className="st-sub";summary.style.cssText="padding:12px;border-radius:14px;background:#f8f1e9";
+ summary.textContent="من "+AR(reached)+" وصلوا للدفع، "+AR(ordered)+" بعتوا الطلب و"+AR(paid)+" اتقبلوا."+(ordered<=reached?" نسبة إرسال الطلب للدفع "+AR(Math.round(100*ordered/reached))+"٪.":"")+" الفرق بين الأعداد مش دليل على سبب الخروج. راجعي الطلبات قيد المراجعة قبل تقييم المبيعات.";
+ $("stFunnel").append(summary)}
+ if(worst)$("stFunnel").insertAdjacentHTML("beforeend",`<p class="st-sub" style="color:#9b1c1c">أكبر انخفاض نسبي قبل إرسال الطلب بين «${FSELF[worst.i-1][1]}» و«${FSELF[worst.i][1]}» (${AR(Math.round(worst.p*100))}٪)</p>`);}
 $$("stFt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;FTAB=b.dataset.f;document.querySelectorAll("#stFt button").forEach(x=>x.classList.toggle("on",x===b));if(DATA)funnel()});
 $$("stFunnel").addEventListener("click",e=>{const r=e.target.closest(".st-row.c");if(!r)return;stage(r.dataset.st,FTAB==="prep")});
 $$("stOutA").onclick=()=>stage("start",false,"بدأوا يصمموا وخرجوا قبل الدفع");

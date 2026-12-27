@@ -1333,7 +1333,7 @@ $("previewBtn").onclick=()=>{const o=collect();
   if(!o.groom||(!o.bride&&!/اختياري/.test(($("lBride")||{}).textContent||""))){toast("اكتبي اسم العريس والعروسة الأول");return;}
   if(demo)setTimeout(()=>toast("دي معاينة بأسامي تجريبية، اكتبي تفاصيلك تحت ✏️"),400);
   if(o.music==="custom"&&!customUrl)toast("لسه ما اخترتيش ملف الأغنية");
-  Music.stop();drawBuilder();showInvite(o,true);};
+  Music.stop();drawBuilder();showInvite(o,true);stage("InvitePreview");};
 /* ---------------- get link / save (Supabase) ---------------- */
 const slugOk=v=>/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(v);
 const MSG={bad_code:"الكود ده مش صحيح، اتأكدي منه",bad_slug:"اسم اللينك لازم يكون ٣ حروف على الأقل، إنجليزي وأرقام و - بس",slug_taken:"اسم اللينك ده محجوز، جربي اسم تاني",too_big:"البيانات كتير، قللي الكلام شوية",net:"في مشكلة في الاتصال، جربي تاني"};
@@ -1357,9 +1357,9 @@ function waLink(t){return `https://wa.me/${CFG.whatsapp}?text=${encodeURICompone
 function errOf(e){const m=(e&&(e.message||e.details||""))+"";try{if(window.farhetnaStat)farhetnaStat("err",{i:Object.keys(MSG).find(k=>m.includes(k))||("net:"+m.replace(/[^A-Za-z_ :.-]/g,"").slice(0,40))})}catch(_){}for(const k in MSG)if(m.includes(k))return MSG[k];return MSG.net;}
 function payload(o){const d=Object.assign({},o);const src=edit.src||(window.farhetnaAttribution?window.farhetnaAttribution():(window.farhetnaSource&&window.farhetnaSource()));if(src)d._src=src;if(d.music==="custom"){d.songUrl=edit.songUrl||null;if(!d.songUrl)d.music="piano";}return d;}
 let receiptData=null,useCode=false,receiptSeq=0;
-function setMode(code){useCode=code;if($("albumExtra"))albumOffer(collect());$("orderBox").hidden=code;$("codeBox").hidden=!code;
+function setMode(code){useCode=code;if($("cartSummary"))checkoutSummary(collect());$("orderBox").hidden=code;$("codeBox").hidden=!code;
   $("saveBtn").textContent=edit.code?"حفظ التعديلات 💾":(code?"تفعيل ونشر الدعوة 💌":"تأكيد الطلب");}
-$("haveCode").onclick=()=>setMode(true);$("noCode").onclick=()=>setMode(false);
+$("haveCode").onclick=()=>setMode(true);$("noCode").onclick=()=>{setMode(false);if(!edit.code&&!PREP.tok)px("InitiateCheckout",evData(collect()),{once:"ic:"+state.tpl})};
 /* outside Egypt: the abroad price (charged in EGP) */
 if(window.FG&&FG.abroad){CFG.price=FG.label("basic");CFG.pricePremium=FG.label("premium");}
 function priceOf(o){if(o.tpl==="ssg"||o.tpl==="ssb")return window.FG&&FG.abroad?FG.label("sebouStory"):"١٩٩ جنيه";if(isRb(o.tpl))return window.FG&&FG.abroad?FG.label("milestone"):"٢٤٩ جنيه";if(isKid(o.tpl))return window.FG&&FG.abroad?FG.label("birthday"):"١٤٩ جنيه";const cp=SIG[o.tpl]&&SIG[o.tpl].price;if(cp&&!(window.FG&&FG.abroad))return String(cp).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])+" جنيه";/* a catalog design shows the price set for it in the admin */
@@ -1368,7 +1368,7 @@ $("linkBtn").onclick=()=>{const o=collect();
   if(!o.groom||(!o.bride&&!/اختياري/.test(($("lBride")||{}).textContent||""))){toast("اكتبي اسم العريس والعروسة الأول");return;}
   if(!o.date){toast("اختاري تاريخ المناسبة الأول 📅");$("date").scrollIntoView({behavior:"smooth",block:"center"});return;}
   /* editing an invitation she already has is not a new checkout: nothing to Meta, nothing to the stats */
-  if(!edit.code)px("InitiateCheckout",evData(o),{once:"ic:"+o.tpl});
+  if(!edit.code&&!/[#&?]code\b/.test(location.hash+location.search))px("InitiateCheckout",evData(o),{once:"ic:"+o.tpl});
   $("getForm").hidden=false;$("getDone").hidden=true;$("getErr").textContent="";
   $("payPrice").textContent=priceOf(o);$("payNum").textContent=CFG.instapay;
   if(window.FG&&FG.abroad){const k=CFG.premium.includes(o.tpl)?"premium":"basic",pp=$("payPrice");
@@ -1378,8 +1378,8 @@ $("linkBtn").onclick=()=>{const o=collect();
       pp.closest(".stp").insertAdjacentElement("beforebegin",d)}}
   if(edit.code){$("getMdlT").textContent="حفظ التعديلات";$("slugWrap").hidden=true;$("codeIn").value=edit.code;$("orderBox").hidden=true;$("codeBox").hidden=true;
     $("getSub").textContent="هتتحفظ التعديلات على نفس اللينك: "+CFG.site+edit.slug;$("saveBtn").textContent="حفظ التعديلات 💾";useCode=true;}
-  else{$("slugWrap").hidden=false;$("getSub").textContent="الخطوة ٣ من ٣ · "+priceOf(o)+" · اكتبي بياناتك وحوّلي بإحدى الطريقتين وارفعي الإيصال.";setMode(false);leadGate();albumOffer(o);}
-  openM("getMdl");};
+  else{$("slugWrap").hidden=false;$("getSub").textContent="الخطوة ٣ من ٣ · اكتبي بياناتك وحوّلي بإحدى الطريقتين وارفعي الإيصال.";setMode(false);restoreCheckout(o);leadGate();checkoutSummary(o);save();}
+  openM("getMdl");rememberCheckout();};
 /* ===== «عرايس ماكمّلوش الدفع»: before the payment methods, one field: her WhatsApp number.
    Saved as «لسه مادفعتش» with her design and a link back to her invitation; it turns «دفعت» on the server by itself
    when her order (receipt) arrives. No Meta event here: InitiateCheckout / Purchase stay exactly as they were. ===== */
@@ -1387,13 +1387,31 @@ const LEAD_KEY="farhetna_lead_ph";
 function leadPh(v){try{if(v===undefined)return sessionStorage.getItem(LEAD_KEY)||"";sessionStorage.setItem(LEAD_KEY,v)}catch(e){return""}}
 function leadNorm(v){let d=String(v||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/\D/g,"");
   if(/^20(1\d{9})$/.test(d))d="0"+d.slice(2);if(/^0020(1\d{9})$/.test(d))d="0"+d.slice(4);return d}
-function albumOffer(o){
- const wrap=$("albumExtra"),price=egpOf(o);
- wrap.hidden=!!(edit.code||PREP.tok||useCode||isKid(o.tpl)||window.FG&&FG.abroad||!price);
+function checkoutKey(o){return "fh.checkout2."+o.tpl}
+function rememberCheckout(){
+ if(edit.code||PREP.tok||useCode||$("getForm").hidden||!$("getMdl").classList.contains("open"))return;
+ try{const o=collect();sessionStorage.setItem(checkoutKey(o),JSON.stringify({time:Date.now(),name:$("nameIn").value,phone:$("phoneIn").value,slug:$("slugIn").value,receipt:!!receiptData}))}catch{}
+}
+function restoreCheckout(o){
+ if(edit.code||PREP.tok)return;
+ let d;try{d=JSON.parse(sessionStorage.getItem(checkoutKey(o)));if(!d||Date.now()-d.time>7200000){sessionStorage.removeItem(checkoutKey(o));d=null}}catch{}
+ if(d){$("nameIn").value=d.name||"";$("phoneIn").value=d.phone||"";if(d.slug)$("slugIn").value=d.slug;
+ if(d.receipt&&!receiptData)$("rcptTxt").textContent="ارفعي الإيصال تاني لحماية خصوصيتك، من غير ما تحوّلي تاني"}
+}
+function stage(event,reason){
+ if(edit.code||PREP.tok||useCode||NO_COUNT||/[?&](test|e2e)=/.test(location.search))return;
+ const o={tpl:state.tpl},data=evData(o);
+ if(reason)data.stage=reason;
+ px(event,data,{once:"flow:"+o.tpl+":"+event+":"+(reason||"")})
+}
+function checkoutSummary(o){
+ const wrap=$("cartSummary");if(!wrap)return;
+ wrap.hidden=!!(edit.code||PREP.tok||useCode);
  if(wrap.hidden)return;
- $("albumTotal").textContent=(price+249).toLocaleString("ar-EG")+" جنيه";
- $("albumBase").textContent=priceOf(o);
- $("albumAsk").href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("حابة أضيف ألبوم الذكريات بـ٢٤٩ جنيه مع دعوة "+evData(o).content_name+"، إيه خطوات تأكيد الإضافة؟");
+ $("cartPrice").textContent=priceOf(o);
+ $("summaryDesign").textContent=evData(o).content_name;
+ $("summaryNames").textContent=[o.groom,o.bride].filter(Boolean).join(" · ");
+ $("summaryDate").textContent=o.date;
 }
 function leadGate(){
   $("getMdlT").textContent="تأكيد الطلب";
@@ -1429,8 +1447,8 @@ function shrinkImage(file){return new Promise((res,rej)=>{const r=new FileReader
   const m=1100,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
   c.getContext("2d").drawImage(im,0,0,c.width,c.height);let q=.75,d=c.toDataURL("image/jpeg",q);while(d.length>600000&&q>.35){q-=.1;d=c.toDataURL("image/jpeg",q);}res(d);};im.src=r.result;};r.readAsDataURL(file);});}
 $("rcptIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;const seq=++receiptSeq;receiptData=null;$("rcptPrev").hidden=true;$("rcptLbl").classList.remove("ok");$("rcptTxt").textContent="بيتجهز…";
-  try{const nextReceipt=await shrinkImage(f);if(seq!==receiptSeq)return;receiptData=nextReceipt;if(!edit.code&&!useCode&&!/[?&]test=1/.test(location.search))px("ReceiptSelected",evData(collect()),{once:"receipt:"+state.tpl});$("rcptPrev").src=receiptData;$("rcptPrev").hidden=false;$("rcptTxt").textContent="✓ الصورة جاهزة، اضغطي تأكيد الطلب لإرسالها";$("rcptLbl").classList.add("ok");}
-  catch(err){if(seq!==receiptSeq)return;receiptData=null;$("rcptTxt").textContent="الصورة دي مش شغالة، جربي سكرين شوت تاني";}};
+  try{const nextReceipt=await shrinkImage(f);if(seq!==receiptSeq)return;receiptData=nextReceipt;rememberCheckout();if(!PREP.tok&&!edit.code&&!useCode&&!/[?&]test=1/.test(location.search))px("ReceiptSelected",evData(collect()),{once:"receipt:"+state.tpl});$("rcptPrev").src=receiptData;$("rcptPrev").hidden=false;$("rcptTxt").textContent="✓ الصورة جاهزة، اضغطي تأكيد الطلب لإرسالها";$("rcptLbl").classList.add("ok");}
+  catch(err){if(seq!==receiptSeq)return;receiptData=null;stage("CheckoutIssue","receipt_read");$("rcptTxt").textContent="الصورة دي مش شغالة، جربي سكرين شوت تاني";}};
 async function uploadSong(slug){
   const o=collect();if(!(o.music==="custom"&&customFile))return;
   const nm=(customFile.name||"").toLowerCase(),tp=(customFile.type||"").toLowerCase();
@@ -1451,6 +1469,15 @@ async function uploadSong(slug){
   }
   const er=new Error("song");er.detail=((last&&(last.message||last.error||last.statusCode))||"")+"";throw er;}
 function showDone(slug,code,orderNo){
+  $("afterAlbum")?.remove();
+  if(!PREP.tok&&orderNo){
+   try{sessionStorage.removeItem(checkoutKey(collect()));sessionStorage.removeItem(LEAD_KEY)}catch{}
+   if(!isKid(state.tpl)&&!(window.FG&&FG.abroad)){
+    const n=document.createElement("details");n.id="afterAlbum";n.style.cssText="margin:20px 0 8px;padding:14px;border-radius:16px;background:#fff9ef;font-size:14px;line-height:1.8";
+    n.innerHTML='<summary style="cursor:pointer">حابة تجمعي صور ضيوفك؟ ♡</summary><p>ألبوم الذكريات إضافة اختيارية بـ٢٤٩ جنيه. ضيوفك يرفعوا الصور والفيديوهات بكارت QR. طلب دعوتك اتبعت ومش محتاج أي دفع إضافي لتفعيله بعد مراجعة التحويل.</p><a href="/memories/" target="_blank" rel="noopener">شوفي فكرة الألبوم</a> · ';
+    const a=document.createElement("a");a.textContent="اسألي عن الإضافة على واتساب";a.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("حابة أعرف خطوات إضافة ألبوم الذكريات بـ٢٤٩ جنيه لطلب F-"+orderNo);a.target="_blank";a.rel="noopener";n.append(a);$("getDone").append(n)
+   }
+  }
   ++receiptSeq;receiptData=null;$("rcptIn").value="";$("rcptPrev").hidden=true;$("rcptPrev").removeAttribute("src");$("rcptLbl").classList.remove("ok");$("rcptTxt").textContent="اختاري صورة التحويل";
   const o=collect(),link=CFG.site+slug;
   $("qrCardBtn").onclick=()=>qrCard(o,link,slug);
@@ -1475,6 +1502,7 @@ $("saveBtn").onclick=async()=>{
   btn.disabled=true;const old=btn.textContent;btn.textContent="بيتحفظ…";
   try{
     if(viaOrder){
+      stage("OrderSubmit");
       await uploadSong(slug);await uploadPhotos(slug);
       const args={p_slug:slug,p_data:payload(collect()),p_receipt:receiptData,p_phone:$("phoneIn").value.trim(),p_price:priceOf(o)};
       let r=await SB.rpc("create_order",Object.assign({p_name:$("nameIn").value.trim()},args));
@@ -1847,7 +1875,7 @@ $("gpBtn").onclick=async()=>{const gw=$("gpWrap"),btn=$("gpBtn");if(gw.dataset.o
   catch(e){gw.innerHTML='<p class="err" style="text-align:center">في مشكلة في الاتصال، جربي تاني</p>';}};
 /* start over: an empty invitation (clears the draft kept on this phone) */
 function freshStart(){if(!confirm((window.FarhetnaLang?FarhetnaLang.t:String)("هتمسحي كل الكلام والصور اللي في الصفحة وتبدئي دعوة جديدة فاضية. الدعوات اللي اتبعتت قبل كده مش هتتأثر. تكمّلي؟")))return;
-  try{localStorage.removeItem("da3wati2");sessionStorage.removeItem("farhetna_preview");sessionStorage.removeItem("wz_step")}catch(e){}location.replace(location.pathname)}
+  try{localStorage.removeItem("da3wati2");sessionStorage.removeItem(LEAD_KEY);Object.keys(sessionStorage).filter(k=>k.startsWith("fh.checkout2.")).forEach(k=>sessionStorage.removeItem(k));sessionStorage.removeItem("farhetna_preview");sessionStorage.removeItem("wz_step")}catch(e){}location.replace(location.pathname)}
 $("freshBtn").onclick=freshStart;
 (function(){let d=null;try{d=JSON.parse(localStorage.getItem("da3wati2")||"null")}catch(e){}
   const has=!!(d&&((d.groom||"").trim()||(d.bride||"").trim()||(d.photos&&(d.photos.hero||(d.photos.album||[]).length))))||/[#&](p|s|c)=/.test(location.hash);
@@ -2079,7 +2107,7 @@ function go(s,noScroll){
   prog.querySelectorAll(".bars i").forEach((b,j)=>b.className=j<i-1?"done":j===i-1?"on":"");
   prog.querySelectorAll(".lbl span").forEach((b,j)=>{b.className=j<i-1?"done":j===i-1?"on":"";b.textContent=LBL[j]+(j<i-1?" ✓":"")});
   $("wzPrev").hidden=s==="tpl"||s==="s1";$("wzNext").textContent=s==="s1"?"شوفي دعوتك":s==="s4"?(edit.code?"حفظ التعديلات": "احصلي على دعوتك بـ "+priceOf(collect())):NEXT[s];$("wzNext").classList.toggle("go",s==="s4");
-  if(s==="s4"){buildSum();if(!edit.code&&!PREP.tok&&!TEST)px("InvitePreview",evData(collect()),{once:"invitepreview:"+state.tpl})}try{sessionStorage.setItem("wz_step",s)}catch(e){}check();vis();if(!noScroll)scrollTo(0,0);if(jump)requestAnimationFrame(()=>jump.scrollIntoView({block:"center"}));}
+  if(s==="s4"){buildSum();if(!edit.code&&!PREP.tok&&!TEST)stage("InviteSummary")}try{sessionStorage.setItem("wz_step",s)}catch(e){}check();vis();if(!noScroll)scrollTo(0,0);if(jump)requestAnimationFrame(()=>jump.scrollIntoView({block:"center"}));}
 $("wzNext").onclick=()=>{if(!okStep(cur)){const e=need(cur).find(x=>!x.value.trim());if(e){need(cur).filter(x=>!x.value.trim()).forEach(x=>showErr(x,"الخانة دي مطلوبة"));e.scrollIntoView({block:"center",behavior:"smooth"})}return}
   if(cur==="s4"){$("linkBtn").click();return}go(cur==="tpl"?"s1":"s4")};
 $("wzPrev").onclick=()=>go("s1");
@@ -2107,8 +2135,13 @@ new MutationObserver(()=>{const sv=$("sigView"),on=(sv&&sv.classList.contains("o
 
 /* ---------- order sheet: link → your details → payment ---------- */
 const ob=$("orderBox"),pay=ob.querySelector(".pay");const stps=[...pay.querySelectorAll(".stp")];
-const offer=el("details","ac",'<summary style="padding:12px;cursor:pointer">ألبوم ذكريات الضيوف · إضافة اختيارية بـ٢٤٩ جنيه</summary><div style="padding:0 14px 14px;line-height:1.8">ضيوفك يرفعوا صورهم وفيديوهاتهم من كارت QR. <a href="/memories/" target="_blank" rel="noopener">جرّبي الألبوم</a><br>إجمالي الدعوة والألبوم <b id="albumTotal"></b>.<br>حوّلي هنا قيمة الدعوة بس <b id="albumBase"></b>. طلب الألبوم ودفعه منفصلين على واتساب.<br><a id="albumAsk" target="_blank" rel="noopener" style="display:block;padding:9px;color:#fff;background:#642035;border-radius:25px;text-align:center">اطلبي الإضافة على واتساب</a></div>');
-offer.id="albumExtra";offer.hidden=true;ob.append(offer);
+const offer=el("div","",'<div class="cartRow"><b id="summaryDesign" dir="auto"></b><b id="cartPrice"></b></div><div class="cartRow"><span id="summaryNames" dir="auto"></span><bdi id="summaryDate"></bdi></div>');
+offer.id="cartSummary";offer.hidden=true;ob.prepend(offer);
+for(const k of ["nameIn","phoneIn","slugIn"])$(k).addEventListener("input",rememberCheckout);
+addEventListener("pagehide",rememberCheckout);
+new MutationObserver(()=>{if(!$("getMdl").classList.contains("open")&&!$("getForm").hidden)stage("CheckoutClosed")}).observe($("getMdl"),{attributes:true,attributeFilter:["class"]});
+for(const k of ["copyNum","copyVc"])$(k)?.addEventListener("click",()=>stage("TransferDetailsClick",k==="copyNum"?"instapay":"wallet"));
+
 const who=el("div","wz-who");who.append(el("label","",'اسمك <em class="rq">مطلوب</em>'),$("nameIn"),el("label","",'رقم واتساب <em class="rq">مطلوب</em><small> لمتابعة طلبك حتى لو لسه مكمّلتيش الدفع</small>'),$("phoneIn"));
 ob.insertBefore(who,pay);stps[2].remove();stps[3].remove();
 stps[0].querySelector("i").textContent="١";stps[1].querySelector("i").textContent="٢";
@@ -2126,6 +2159,7 @@ $("slugIn").addEventListener("blur",()=>{if(!$("slugIn").value&&!edit.code&&!use
 const ge=$("getErr");
 new MutationObserver(()=>{const t=ge.textContent.trim();document.querySelectorAll("#getMdl .ferr").forEach(e=>e.remove());document.querySelectorAll("#getMdl .bad").forEach(e=>e.classList.remove("bad"));
   if(!t){ge.classList.remove("moved");return}
+  stage("CheckoutIssue",/صورة التحويل/.test(t)?"receipt":/اسمك/.test(t)?"name":/موبايل/.test(t)?"phone":/اللينك/.test(t)?"link":"submit");
   let f=null;if(/صورة التحويل/.test(t))f=$("rcptLbl");else if(/اسمك/.test(t))f=$("nameIn");else if(/موبايل/.test(t))f=$("phoneIn");else if(/كود التفعيل/.test(t))f=$("codeIn");else if(/اللينك|الاسم ده|حروف|slug/i.test(t)&&!$("slugWrap").hidden)f=$("slugIn").closest(".slugrow");
   if(f&&linkDetails.contains(f))linkDetails.open=true; if(f&&f.offsetParent!==null){const e=el("div","ferr","⚠ "+t);f.insertAdjacentElement("afterend",e);f.classList.add("bad");ge.classList.add("moved");f.scrollIntoView({block:"center",behavior:"smooth"})}else ge.classList.remove("moved")}).observe(ge,{childList:true,characterData:true,subtree:true});
 
