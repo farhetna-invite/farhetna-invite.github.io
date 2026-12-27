@@ -286,8 +286,8 @@ function translateBP(){
  if($('reply')?.dataset.status)showReply($('reply').dataset.status);
  el(6,'small').textContent=[g[0],b[0]].filter(Boolean).join(tr(' & ',' و '));
  if(MAR){el(6,'small').hidden=true;const dv=el(6,'.divider');if(dv)dv.hidden=true}
- if(MAR&&!window.__marHeart){window.__marHeart=1;const h=el(0,'h1'),fix=()=>h.querySelectorAll('i').forEach(i=>{const t=i.textContent,n=t.replace(/(\u2764|\u2665|\u{1F5A4})[\uFE0E\uFE0F]?/gu,'\u2665\uFE0E');if(n!==t)i.textContent=n;i.style.color='inherit';i.style.fontVariantEmoji='text'});
-  fix();new MutationObserver(fix).observe(h,{childList:true,subtree:true,characterData:true});
+ if(MAR&&!window.__marHeart){window.__marHeart=1;const RX=/(\u2764|\u2665|\u{1F5A4}|\u{1F90E})[\uFE0E\uFE0F]?/gu,fix=()=>{const w=document.createTreeWalker(story,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue,v=t.replace(RX,'\u2665\uFE0E');if(v!==t){n.nodeValue=v;const p=n.parentElement;if(p){p.style.fontVariantEmoji='text';if(p.tagName==='I')p.style.color='inherit'}}}};
+  fix();new MutationObserver(fix).observe(story,{childList:true,subtree:true,characterData:true});
   const sameFont=()=>{const e=el(0,'em'),d=el(0,'.date');if(e&&d)d.style.setProperty('font-family',getComputedStyle(e).fontFamily,'important')};[0,400,1500,4000].forEach(t=>setTimeout(sameFont,t))}   /* the cover date in the same letters as the words above it */   /* her heart in the names' colour, never the red emoji */
  set(6,'h2','And so, our forever begins…','وهنا تبدأ حكايتنا…');
  el(6,'.ar').textContent=value('closing','Your presence makes our joy complete.','بوجودكم تكتمل فرحتنا');
