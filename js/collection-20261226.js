@@ -8,14 +8,27 @@ function save(k,a){try{localStorage.setItem('fh-'+k,JSON.stringify(a))}catch{}}
 let fav=read('fav'),seen=read('seen'),mode='all',expanded=false;
 const shared=[...new Set((new URLSearchParams(location.search).get('picks')||'').split(',').filter(x=>all.includes(x)))];
 let custom=shared,quiz=false;
-const publishedRanking=null,approvedReviews=[];
+const publishedRanking={from:'2026-11-28',to:'2026-12-27',ids:['burgundy-bloom','velvet-letter','palace-gate','royal-lace']},approvedReviews=[];
 const best=publishedRanking&&Date.parse(publishedRanking.to)>Date.now()-31*86400000?[...new Set(publishedRanking.ids.filter(v=>all.includes(v)))].slice(0,4):[];
 function stories(){
+ const picks=$('mostOrdered');picks.hidden=!best.length;
+ if(best.length){
+ picks.replaceChildren();
+ const title=document.createElement('h3'),dates=document.createElement('p'),row=document.createElement('div');
+ title.textContent=t('اختيارات عرايس فرحتنا','Farhetna brides’ picks');
+ dates.textContent=t('الأكثر طلبًا من ٢٨ نوفمبر إلى ٢٧ ديسمبر ٢٠٢٦','Most ordered from 28 Nov to 27 Dec 2026');
+ picks.append(title,dates,row);
+ for(const key of best){
+ const card=cards.find(c=>id(c)===key),link=card.querySelector('.dc-img').cloneNode(false),img=card.querySelector('.dc-img img').cloneNode();
+ link.removeAttribute('class');link.removeAttribute('aria-label');img.src=img.dataset.dsrc||img.src;img.removeAttribute('data-dsrc');
+ link.append(img,name(card));link.onclick=()=>save('seen',[key,...seen.filter(x=>x!==key)].slice(0,12));row.append(link)
+ }
+ }
  const root=$('realStories');root.replaceChildren();
- const entries=approvedReviews.filter(r=>r.verified&&r.consent&&r.text);
+ const entries=approvedReviews.filter(r=>r.verified&&r.consent&&r.text).concat(['جربت وتحفه تسلم ايدك','بس هيا جميله جداً معموله ب حُب وحمستيني للفرح😭❤️❤️❤️','يسلم يديكي عنجد بيجننن','يا حبيبتي انتي شكرا كتير'].map(text=>({text})));
  root.hidden=!entries.length;
  if(entries.length){const heading=document.createElement('h2');heading.textContent=t('فرحتهم مع فرحتنا','Their Farhetna stories');root.append(heading);
- for(const r of entries){const q=document.createElement('blockquote');q.textContent=r.text;root.append(q)}}
+ for(const r of entries){const q=document.createElement('blockquote');q.lang="ar";q.dir="rtl";q.textContent="«"+r.text+"»";root.append(q)}}
 }
 function reviewHref(){
  const consent=$('feedbackConsent').checked;
