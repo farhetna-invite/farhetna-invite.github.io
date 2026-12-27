@@ -14,7 +14,9 @@
    Fast path: fetch the invitation here and jump straight to its design page,
    without loading the big order page first. Anything unusual falls back to studio.html, which handles every case. */
 (function () {
-  var slug = location.pathname.replace(/^\/+|\/+$/g, "").split("/")[0].toLowerCase();
+  var named = location.pathname.match(/^\/[a-z0-9][a-z0-9-]{1,38}[a-z0-9]\/~([a-z0-9][a-z0-9-]{1,38}[a-z0-9])\/?$/i);
+  var auto = location.pathname.match(/^\/[a-z0-9][a-z0-9-]{1,38}[a-z0-9]\/([a-f0-9]{12})\/?$/i);
+  var slug = auto ? "invite-"+auto[1].toLowerCase() : named ? named[1].toLowerCase() : location.pathname.replace(/^\/+|\/+$/g, "").split("/")[0].toLowerCase();
   if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(slug)) { location.replace("/"); return; }
   var slow = "/studio.html#s=" + slug;
   /* design key -> folder (copied from SIG in studio.html; a design missing here just takes the slow path) */

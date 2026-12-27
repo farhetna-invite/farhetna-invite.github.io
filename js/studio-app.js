@@ -388,7 +388,7 @@ const COR="sa/0b58d57b93.webp";document.querySelectorAll("[data-cor]").forEach(i
 const HERO="sa/f947b8e06b.webp",ROSE="sa/3ca57caa79.webp";
 const DRESS=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0","#7a1c2e","#1f2c4d","#d4af5f","#1d1b1c"];
 function dualLang(k){return ["vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(k)}
-function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};if(state.tpl==="mbx")o.photos={hero:null,album:[],box:lid?{...lid}:null};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(o.tpl!=="llt"||!o.rsvpNote)delete o.rsvpNote;if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";if(sel.dataset.manual==="1"&&sel.value!=="auto")o.langChosen=true;if(state.sepN!=null)o.sepN=state.sepN;if(state.sepS!=null)o.sepS=state.sepS;o.edv=1;
+function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};if(state.tpl==="mbx")o.photos={hero:null,album:[],box:lid?{...lid}:null};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(edit.code&&edit.slug&&$("guestNameBox")&&!$("guestNameBox").hidden){const n=$("guestNameInput").value.trim().toLowerCase();if(n)o.guestName=n}if(o.tpl!=="llt"||!o.rsvpNote)delete o.rsvpNote;if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";if(sel.dataset.manual==="1"&&sel.value!=="auto")o.langChosen=true;if(state.sepN!=null)o.sepN=state.sepN;if(state.sepS!=null)o.sepS=state.sepS;o.edv=1;
 if(dualLang(o.tpl)){
 o.langAuto=sel.value==="auto";const names=o.bride+" "+o.groom;
 if(o.langAuto)o.invLang=/[ء-ي]/.test(names)?"ar":/[a-z]/i.test(names)||o.brideEn&&o.groomEn?"en":document.documentElement.lang==="en"?"en":"ar";
@@ -1235,7 +1235,7 @@ function canSaveEdits(){return !!edit.code}
 function confirmSavedText(sent,stored){
  if(!stored)return false;
  const cleaned=x=>String(x??"").trim();
- if(!["notes","closing","rsvpNote","intro","invLang"].every(k=>cleaned(sent[k])===cleaned(stored[k])))return false;
+ if(!["guestName","notes","closing","rsvpNote","intro","invLang"].every(k=>cleaned(sent[k])===cleaned(stored[k])))return false;
  return ["t","te"].every(k=>Object.entries(sent.look?.[k]||{}).every(([key,v])=>stored.look?.[k]?.[key]===v));
 }
 async function saveEditsNow(){
@@ -1363,7 +1363,7 @@ async function qrCard(o,link,slug){const b=$("qrCardBtn"),t0=b.textContent;b.tex
   }catch(e){toast("ما قدرناش نجهّز الكارت، جرّبي تاني")}finally{b.textContent=t0;b.disabled=false}}
 function waLink(t){return `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;}
 function errOf(e){const m=(e&&(e.message||e.details||""))+"";try{if(window.farhetnaStat)farhetnaStat("err",{i:Object.keys(MSG).find(k=>m.includes(k))||("net:"+m.replace(/[^A-Za-z_ :.-]/g,"").slice(0,40))})}catch(_){}for(const k in MSG)if(m.includes(k))return MSG[k];return MSG.net;}
-function payload(o){const d=Object.assign({},o);const src=edit.src||(window.farhetnaAttribution?window.farhetnaAttribution():(window.farhetnaSource&&window.farhetnaSource()));if(src)d._src=src;if(d.music==="custom"){d.songUrl=edit.songUrl||null;if(!d.songUrl)d.music="piano";}return d;}
+function payload(o){if(o.guestName&&!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(o.guestName))throw Error("bad_slug");const d=Object.assign({},o);const src=edit.src||(window.farhetnaAttribution?window.farhetnaAttribution():(window.farhetnaSource&&window.farhetnaSource()));if(src)d._src=src;if(d.music==="custom"){d.songUrl=edit.songUrl||null;if(!d.songUrl)d.music="piano";}return d;}
 let receiptData=null,useCode=false,receiptSeq=0;
 function setMode(code){useCode=code;resetReminder();if($("cartSummary"))checkoutSummary(collect());$("orderBox").hidden=code;$("codeBox").hidden=!code;
   $("saveBtn").textContent=edit.code?"حفظ التعديلات 💾":(code?"تفعيل ونشر الدعوة 💌":"تأكيد الطلب");}
@@ -1385,7 +1385,7 @@ $("linkBtn").onclick=()=>{const o=collect();
       d.innerHTML='💳 بتدفعي من برا مصر؟ الدفع بالكارت جاي قريب. لحد ما يتفعّل، <a href="https://wa.me/201004017383" target="_blank" rel="noopener" style="text-decoration:underline">كلّمينا على واتساب</a> ونظبطلك الدفع.';
       pp.closest(".stp").insertAdjacentElement("beforebegin",d)}}
   if(edit.code){$("getMdlT").textContent="حفظ التعديلات";$("slugWrap").hidden=true;$("codeIn").value=edit.code;$("orderBox").hidden=true;$("codeBox").hidden=true;
-    $("getSub").textContent="هتتحفظ التعديلات على نفس اللينك: "+CFG.site+edit.slug;$("saveBtn").textContent="حفظ التعديلات 💾";useCode=true;}
+    $("getSub").textContent="لينك المشاركة بعد الحفظ: "+namedGuestLink(edit.slug,o.guestName);$("saveBtn").textContent="حفظ التعديلات 💾";useCode=true;}
   else{$("slugWrap").hidden=false;$("getSub").textContent="الخطوة ٣ من ٣ · اكتبي بياناتك وحوّلي بإحدى الطريقتين وارفعي الإيصال.";setMode(false);restoreCheckout(o);leadGate();checkoutSummary(o);save();}
   openM("getMdl");if(!edit.code&&!PREP.tok&&!useCode&&!/[#&?]code\b/.test(location.hash+location.search))px("InitiateCheckout",evData(o),{once:"ic:"+o.tpl});rememberCheckout();};
 /* ===== «عرايس ماكمّلوش الدفع»: before the payment methods, one field: her WhatsApp number.
@@ -1491,6 +1491,24 @@ async function uploadSong(slug){
       last=last||up.error;}catch(e){last=last||e;}
   }
   const er=new Error("song");er.detail=((last&&(last.message||last.error||last.statusCode))||"")+"";throw er;}
+function namedGuestLink(slug,name){
+ return CFG.site+(/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(name||"")?name+"/"+(/^invite-[a-f0-9]{12}$/.test(slug)?slug.slice(7):"~"+slug):slug);
+}
+function showLinkEditor(d){
+ const root=$("guestNameBox"),field=$("guestNameInput");
+ if(!root){edit.guestName=d.guestName||"";return}root.hidden=false;field.value=d.guestName||"";
+ root.open=false;
+ function refresh(){
+ const name=field.value.trim().toLowerCase();
+ const ok=!name||/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(name);
+ $("guestNamePreview").textContent=ok?namedGuestLink(edit.slug,name):"اكتبي من ٣ لـ٤٠ حرف إنجليزي أو رقم، والشرطة بين الكلمات بس";
+ $("guestNameSave").disabled=!ok;
+ field.setAttribute("aria-invalid",String(!ok));
+ }
+ field.oninput=()=>{field.value=field.value.toLowerCase().replace(/\s+/g,"-");refresh()};
+ $("guestNameSave").onclick=()=>{field.value=field.value.trim().toLowerCase();refresh();if(!$("guestNameSave").disabled)$("linkBtn").click()};
+ refresh();
+}
 function shareNames(o){return !isKid(o.tpl||state.tpl)&&o.groom&&o.bride?"\n"+(o.order==="bride"?[o.bride,o.groom]:[o.groom,o.bride]).join(" & "):""}
 function showDone(slug,code,orderNo){
   $("afterAlbum")?.remove();
@@ -1503,7 +1521,7 @@ function showDone(slug,code,orderNo){
    }
   }
   ++receiptSeq;receiptData=null;$("rcptIn").value="";$("rcptPrev").hidden=true;$("rcptPrev").removeAttribute("src");$("rcptLbl").classList.remove("ok");$("rcptTxt").textContent="اختاري صورة التحويل";
-  const o=collect(),link=CFG.site+slug;
+  const o=collect(),link=namedGuestLink(slug,o.guestName);if(!orderNo&&edit.code)showLinkEditor(o);
   $("qrCardBtn").onclick=()=>qrCard(o,link,slug);
   $("finalLink").textContent=link;
   $("shareFinal").href=`https://wa.me/?text=${encodeURIComponent(`يسعدنا دعوتكم لـ${o.kind||"فرحنا"} 🤍${shareNames(o)}\n${link}`)}`;
@@ -1771,7 +1789,7 @@ async function loadCode(raw){
   try{const r=await SB.rpc("load_by_code",{p_code:code});if(r.error)throw r.error;
     if(!r.data){const c=await SB.rpc("check_code",{p_code:code,p_slug:null});
       err.textContent=(c.data==="bad_code")?MSG.bad_code:"الكود ده لسه ما اتفعّلش. اعملي دعوتك واضغطي «شاركي الدعوة» واكتبيه هناك";return;}
-    const d=r.data.data||{};edit.laceVersion=d.laceVersion;fill(d);edit.src=d._src||null;edit.code=code;edit.slug=r.data.slug;edit.songUrl=d.songUrl||null;$("gpBox").hidden=false;$("gpBtn").hidden=$("gpWrap").hidden=!["ivy","sgm"].includes(d.tpl);$("vcBtn").hidden=$("vcWrap").hidden=d.tpl!=="sgm";["gpWrap","rsWrap","vcWrap"].forEach(id=>{$(id).innerHTML="";delete $(id).dataset.open;});
+    const d=r.data.data||{};edit.laceVersion=d.laceVersion;fill(d);edit.src=d._src||null;edit.code=code;edit.slug=r.data.slug;showLinkEditor(d);edit.songUrl=d.songUrl||null;$("gpBox").hidden=false;$("gpBtn").hidden=$("gpWrap").hidden=!["ivy","sgm"].includes(d.tpl);$("vcBtn").hidden=$("vcWrap").hidden=d.tpl!=="sgm";["gpWrap","rsWrap","vcWrap"].forEach(id=>{$(id).innerHTML="";delete $(id).dataset.open;});
     if(edit.songUrl){customUrl=edit.songUrl;$("upName").textContent="✔ أغنيتك محفوظة";}
     edit.stamp=null;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
     drawBuilder();closeM("editMdl");toast("اتفتحت دعوتك، عدّلي واضغطي «حفظ التعديلات» 💌");
@@ -1827,16 +1845,20 @@ async function openAccount(){if(!USER){openAuth(null,openAccount);return;}
       if(x.tpl==="ivy")a.appendChild(gp);
       a.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px";
       const action=(label,fn)=>{const el=document.createElement("button");el.className="e";el.type="button";el.textContent=label;el.onclick=fn;a.append(el)};
-      action("نسخ اللينك",async()=>{try{await navigator.clipboard.writeText(CFG.site+x.slug);toast("اتنسخ اللينك")}catch{prompt("انسخي اللينك",CFG.site+x.slug)}});
+      action("نسخ اللينك",async()=>{try{await navigator.clipboard.writeText(l.textContent);toast("اتنسخ اللينك")}catch{prompt("انسخي اللينك",l.textContent)}});
       const detail=document.createElement("div");detail.hidden=true;
       const view=document.createElement("a");view.href=CFG.site+encodeURIComponent(x.slug);view.target="_blank";view.rel="noopener";view.className="g";view.textContent="افتحي الدعوة";a.append(view);
       if(x.status==="active"){const review=document.createElement("a");review.href="/#feedback";review.className="g";review.target="_blank";review.rel="noopener";review.textContent="قيّمي تجربتك";a.append(review)}
       if(x.code){
-        action("ردود الحضور",async()=>{detail.hidden=!detail.hidden;if(detail.hidden)return;
+        if(!x.status||x.status==="active"){
+ action("تعديل اسم اللينك",async()=>{closeM("acctMdl");await loadCode(x.code);if(edit.slug===x.slug){const panel=$("guestNameBox");panel.open=true;panel.scrollIntoView({block:"center"});$("guestNameInput").focus()}});
+ SB.rpc("get_invite",{p_slug:x.slug}).then(res=>{if(!res.data?.guestName)return;const url=namedGuestLink(x.slug,res.data.guestName);l.textContent=url;view.href=url;w.href="https://wa.me/?text="+encodeURIComponent("يسعدنا دعوتكم 🤍"+shareNames(x)+"\n"+url)}).catch(()=>{});
+ }
+ action("ردود الحضور",async()=>{detail.hidden=!detail.hidden;if(detail.hidden)return;
           detail.textContent="بنحمّل الردود…";
           try{const res=await SB.rpc("rsvps_by_code",{p_code:x.code});if(res.error)throw res.error;
           if(res.data?.length)rsdRender(detail,res.data,esc2);else detail.textContent="لسه مفيش ردود"}catch{detail.textContent="تعذر تحميل الردود، جربي تاني"}});
-        if(!isKid(x.tpl)&&(!x.status||x.status==="active"))action("كارت QR",async()=>{try{const res=await SB.rpc("load_by_code",{p_code:x.code});if(res.error||!res.data?.data)throw Error();await qrCard(res.data.data,CFG.site+x.slug,x.slug)}catch{toast("تعذر تجهيز الكارت")}});
+        if(!isKid(x.tpl)&&(!x.status||x.status==="active"))action("كارت QR",async()=>{try{const res=await SB.rpc("load_by_code",{p_code:x.code});if(res.error||!res.data?.data)throw Error();await qrCard(res.data.data,namedGuestLink(x.slug,res.data.data.guestName),x.slug)}catch{toast("تعذر تجهيز الكارت")}});
       }
       d.append(t,l,a,gw,detail);
       function dateLine(date){
@@ -1912,7 +1934,7 @@ $("freshBtn").onclick=freshStart;
 (function(){let d=null;try{d=JSON.parse(localStorage.getItem("da3wati2")||"null")}catch(e){}
   const has=!!(d&&((d.groom||"").trim()||(d.bride||"").trim()||(d.photos&&(d.photos.hero||(d.photos.album||[]).length))))||/[#&](p|s|c)=/.test(location.hash);
   if(has){$("freshBtn").hidden=false;document.querySelector(".frSep").hidden=false}})();
-$("newInvBtn").onclick=()=>{closeM("acctMdl");edit.code=null;edit.slug=null;edit.songUrl=null;edit.src=null;$("slugIn").value="";$("linkBtn").textContent="شاركي الدعوة 💌";try{updNote()}catch(e){}window.scrollTo({top:0,behavior:"smooth"});toast("اختاري التصميم وابدئي 💌");};
+$("newInvBtn").onclick=()=>{closeM("acctMdl");$("guestNameBox").hidden=true;edit.code=null;edit.slug=null;edit.songUrl=null;edit.src=null;$("slugIn").value="";$("linkBtn").textContent="شاركي الدعوة 💌";try{updNote()}catch(e){}window.scrollTo({top:0,behavior:"smooth"});toast("اختاري التصميم وابدئي 💌");};
 $("logoutBtn").onclick=async()=>{try{await SB.auth.signOut();}catch(e){}USER=null;showUser();closeM("acctMdl");toast("خرجتي من حسابك");};
 sbReady().then(()=>{if(SB&&!/[#&](i|s)=/.test(location.hash)){SB.auth.getSession().then(r=>{USER=r.data&&r.data.session?r.data.session.user:null;showUser();if(new URLSearchParams(location.search).get("my")==="1"&&!location.hash)openAccount();if(USER){try{if(!sessionStorage.getItem("fh_cs")){sessionStorage.setItem("fh_cs","1");setTimeout(()=>custSync({}),4000);stA({i:"price:studio"})}}catch(e){}}}).catch(()=>{});
   SB.auth.onAuthStateChange((ev,ses)=>{USER=ses?ses.user:null;showUser();});}});
@@ -2037,7 +2059,7 @@ const lk=B.querySelector(".lk7");if(lk)steps.tpl.appendChild(lk);
 /* ---------- step 1 ---------- */
 head("s1","الخطوة ١ من ٣","اصنعي دعوتك","اكتبي أساميكم وميعاد ومكان المناسبة");{const b=document.createElement("button");b.type="button";b.className="wz-fresh";b.textContent="🧹 ابدئي دعوة جديدة فاضية";b.onclick=()=>freshStart();steps.s1.querySelector(".wz-h").appendChild(b)}
 const s1=el("div","wz-body");steps.s1.appendChild(s1);
-const kl=B.querySelector('label[for="kind"]');s1.appendChild(kl);s1.appendChild($("kindChips"));s1.appendChild($("kind"));s1.appendChild($("ilWrap"));s1.appendChild($("hlWrap"));
+const kl=B.querySelector('label[for="kind"]');s1.appendChild(kl);s1.appendChild($("kindChips"));s1.appendChild($("kind"));s1.appendChild($("ilWrap"));const linkPanel=document.createElement("details");linkPanel.id="guestNameBox";linkPanel.hidden=true;linkPanel.style.cssText="margin:14px 0;background:#fffaf4;border-radius:16px;padding:12px;border:1px solid #d9bfb2";linkPanel.innerHTML='<summary style="cursor:pointer;color:#742139;font-weight:bold">تعديل اسم اللينك</summary><label for="guestNameInput">اسم لينك المشاركة بالإنجليزي</label><input id="guestNameInput" dir="ltr" maxlength="40" autocapitalize="off" placeholder="your-names"><div style="overflow-wrap:anywhere;margin:10px 0" dir="auto" id="guestNamePreview" aria-live="polite"></div><small>الجزء الأخير ثابت عشان يميّز دعوتك. اللينك القديم هيفضل شغال. امسحي الاسم للرجوع للأصلي.</small><button type="button" class="btn primary" id="guestNameSave">متابعة لحفظ التعديلات</button>';s1.appendChild(linkPanel);if(edit.code)showLinkEditor(edit);s1.appendChild($("hlWrap"));
 const nameRow=$("groom").closest(".row");s1.appendChild(nameRow);
 const enAcc=acc("en","الأسامي بالإنجليزي","بتظهر لما الضيف يختار English","op");enAcc.querySelector(".ic").innerHTML=IC.en;
 const ivy=$("ivyBox");const enNames=$("brideEn").closest(".row");IN(enAcc).appendChild(enNames);put(IN(enAcc),"mono");
@@ -2332,7 +2354,7 @@ const slugEdit=document.createElement("button");
 slugEdit.type="button";slugEdit.textContent="تعديل اسم اللينك";
 slugEdit.style.cssText="background:#702338;color:white;border:0;border-radius:24px;padding:9px 16px;margin:6px 0;font:inherit;cursor:pointer";
 slugEdit.onclick=()=>{$("slugIn").focus();$("slugIn").select()};
-$("slugWrap").append(slugEdit,document.createTextNode("  اختياري · اللينك بيثبت بعد الطلب"));
+$("slugWrap").append(slugEdit,document.createTextNode("  اختياري · تقدري تضيفي اسم للمشاركة بعد التفعيل"));
 $("slugIn").addEventListener("blur",()=>{if(!$("slugIn").value&&!edit.code&&!useCode)leadGate()});
 /* errors next to the field they belong to */
 const ge=$("getErr");
