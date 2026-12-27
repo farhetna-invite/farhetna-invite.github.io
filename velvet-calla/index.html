@@ -114,6 +114,10 @@ html[dir=rtl] .txt>.w{clip-path:inset(-30% -12% -30% -12%)}
 .mono.ar{font-family:'Aref Ruqaa',serif;font-size:9em}
 .dress .sw{display:flex;justify-content:center;gap:18px;margin:16px 0 6px}
 .dress .sw i{width:54px;height:54px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 6px 14px -6px rgba(40,10,15,.55);display:block}
+.prog .ev{display:flex;gap:14px;align-items:baseline;justify-content:center;text-align:start;margin:14px auto 0;max-width:300px}
+.prog .ev b{font:500 15px/1.4 'Cinzel',serif;letter-spacing:.06em;color:#8a6a4a;white-space:nowrap;min-width:74px;text-align:end}
+.prog .ev span{flex:1;font-size:18px;line-height:1.45}.prog .ev small{display:block;font-size:14px;opacity:.75}
+html[lang=ar] .prog .ev b{font-family:'Tajawal',sans-serif;letter-spacing:0;font-size:16px}
 </style>
 </head>
 <body>
@@ -169,6 +173,12 @@ html[dir=rtl] .txt>.w{clip-path:inset(-30% -12% -30% -12%)}
     <div class="big" style="margin-top:6px">Guest arrival 4 PM</div>
     <a class="btn solid" target="_blank" rel="noopener" href="https://maps.google.com?q=5FWR+C24%20The%20Glass%20house,%20Rd%2010,%20Gamaiet%20Ahmed%20Orabi,%20Obour,%20Al-Qalyubia%20Governorate%206363020&amp;ftid=0x14581b001aab9f59:0xce6be05ba003dca3">OPEN IN MAPS</a><br>
     <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mohamed%20%26%20Yara%27s%20Wedding&amp;dates=20270127T140000Z/20270127T200000Z&amp;location=The%20Glass%20House%2C%20Obour&amp;details=You%20are%20cordially%20invited%20%E2%99%A1">SAVE THE DATE</a>
+  </section>
+
+  <section class="card prog" id="prog" hidden>
+    <div class="cap">The day</div>
+    <div class="script">Programme</div>
+    <div id="pgL"></div>
   </section>
 
   <section class="card dress" id="dress" hidden>
@@ -237,6 +247,15 @@ html[dir=rtl] .txt>.w{clip-path:inset(-30% -12% -30% -12%)}
   const mb=qa('.venue .btn');if(Y2.map)mb[0].href=Y2.map;else{mb[0].remove();const br=q('.venue br');if(br)br.remove()}
   const z=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   mb[1].href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(gEn+' & '+bEn+(eng?"'s Engagement":"'s Wedding"))+'&dates='+z(Y2.T)+'/'+z(Y2.T+6*36e5)+'&location='+encodeURIComponent(vEn)+'&details='+encodeURIComponent('You are cordially invited ♡');
+  /* the programme the couple wrote (one line each: "7:00 م - Church … @ place"); nothing shows without one */
+  const PG=String(d.program||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).slice(0,8).map(l=>{
+    const m=l.match(/^([0-9٠-٩]{1,2}(?:[:.][0-9٠-٩]{2})?\s*(?:صباحًا|صباحا|مساءً|مساء|ص|م|am|pm|AM|PM)?)\s*[-–—|:]?\s*(.*)$/);
+    let t='',r=l;if(m&&m[2]){t=m[1].trim();r=m[2]}const at=r.split(/\s+@\s+/);return{t,n:at[0],w:at[1]||''}});
+  const en=x=>x.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\s*(مساءً|مساء|م)$/,' PM').replace(/\s*(صباحًا|صباحا|ص)$/,' AM');
+  const ara=x=>ar(x).replace(/\s*pm$/i,' م').replace(/\s*am$/i,' ص');
+  Y2.pg=PG;Y2.pgEn=PG.map(e=>({t:en(e.t),n:e.n,w:e.w}));Y2.pgAr=PG.map(e=>({t:ara(e.t),n:e.n,w:e.w}));
+  const pgHtml=L=>L.map(e=>'<div class="ev"><b>'+esc(e.t)+'</b><span>'+esc(e.n)+(e.w?'<small>'+esc(e.w)+'</small>':'')+'</span></div>').join('');
+  Y2.pgHtml=pgHtml;if(PG.length){q('#prog').hidden=false;q('#pgL').innerHTML=pgHtml(Y2.pgEn)}
   /* dress code: the colours and the note the couple chose in the studio (nothing shows if they chose none) */
   const dc=(d.dress||[]).filter(c=>/^#[0-9a-f]{3,8}$/i.test(c)).slice(0,6),dnA=d.dressNote||'',dnE=d.dressEn||(lat(d.dressNote)?d.dressNote:'');
   Y2.dress=dc;Y2.dnA=dnA;Y2.dnE=dnE;
@@ -253,14 +272,17 @@ html[dir=rtl] .txt>.w{clip-path:inset(-30% -12% -30% -12%)}
 /* EN / ع: the same invitation in Arabic. The page opens in English; ع or #fl=ar switches. */
 (function(){
   const Y=window.YD,ea=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const AR=[['.t1','بكل الحب<br>ندعوكم لحضور<br>'+(Y.eng?'حفل خطوبة':'حفل زفاف')],['.t2.a',ea(Y.gAr)],['.t2:not(.a)','و'+ea(Y.bAr)],['.t3',Y.dateAr],
+  /* English names stay joined with « & » (never « و »), and read left to right */
+  const LN=/[A-Za-z]/.test(Y.gAr+Y.bAr)&&!/[\u0600-\u06FF]/.test(Y.gAr+Y.bAr),both=LN?'<span dir="ltr">'+ea(Y.gAr)+' &amp; '+ea(Y.bAr)+'</span>':ea(Y.gAr)+' و'+ea(Y.bAr);
+  const AR=[['.t1','بكل الحب<br>ندعوكم لحضور<br>'+(Y.eng?'حفل خطوبة':'حفل زفاف')],['.t2.a',LN?'<span dir="ltr">'+ea(Y.gAr)+' &amp;</span>':ea(Y.gAr)],['.t2:not(.a)',LN?ea(Y.bAr):'و'+ea(Y.bAr)],['.t3',Y.dateAr],
    ['.t4',ea(Y.vAr)],['.t5','استقبال الضيوف '+Y.tAr],['.hint span','اضغط لفتح الدعوة'],['.down','اسحب لأسفل<i>⌄</i>'],
    ['#cd .cap','العد التنازلي'],['#cd .script','لبداية حكايتنا'],['#cd .big',Y.dateNumAr],
-   ['.count small',['يوم','ساعة','دقيقة','ثانية']],['.photo .script',ea(Y.gAr)+' و'+ea(Y.bAr)],['.photo .cap','قلبان · وحكاية واحدة'],
+   ['.count small',['يوم','ساعة','دقيقة','ثانية']],['.photo .script',both],['.photo .cap','قلبان · وحكاية واحدة'],
    ['.venue .cap',['الحفل',Y.dateLongAr]],['.venue .script',ea(Y.vAr)],['.venue .text',ea(Y.aAr)],
    ['.venue .big','استقبال الضيوف '+Y.tAr],['.venue .btn',Y.map?['افتح الخريطة','احفظ الموعد']:['احفظ الموعد']],
+   ['#prog .cap','يوم الفرح'],['#prog .script','برنامج الفرح'],['#pgL',Y.pgHtml(Y.pgAr)],
    ['#dress .cap','نتمنى أن يكون لبسكم'],['#dress .script','الدريس كود'],['#dTx',ea(Y.dnA)],
-   ['#rsvp>.cap','مع الحب'],['#rsvp>.script',ea(Y.gAr)+' و'+ea(Y.bAr)],['#rsvp>.text','وجودكم أجمل ما في يومنا.<br>يسعدنا أن تخبرونا بحضوركم.'],
+   ['#rsvp>.cap','مع الحب'],['#rsvp>.script',both],['#rsvp>.text','وجودكم أجمل ما في يومنا.<br>يسعدنا أن تخبرونا بحضوركم.'],
    ['.yn button',['سأحضر بكل سرور','أعتذر عن الحضور']],['#gc span','عدد الضيوف'],['#rB','إرسال الرد'],['#rD .script','شكرًا لكم'],['#rAg','تغيير ردي'],
    ['footer','صُنعت بحب من <a href="https://farhetnainvite.com/" target="_blank" rel="noopener">فرحتنا</a>']];
   const PH={rN:['Your name','اسمك'],rM:['A note for the couple (optional)','كلمة للعروسين (اختياري)']};
@@ -272,7 +294,7 @@ html[dir=rtl] .txt>.w{clip-path:inset(-30% -12% -30% -12%)}
     Object.keys(PH).forEach(id=>{const el=document.getElementById(id);if(el)el.placeholder=PH[id][ar?1:0]});
     const c=document.querySelector('.count');if(c)c.dir=ar?'rtl':'ltr';
     const vt=document.querySelector('.venue .text');if(vt)vt.hidden=!vt.textContent.trim();const dt=document.getElementById('dTx');if(dt)dt.hidden=!dt.textContent.trim();
-    const t=document.querySelector('.txt');if(t){if(t.dataset.en==null)t.dataset.en=t.getAttribute('aria-label')||'';t.setAttribute('aria-label',ar?'بكل الحب ندعوكم لحضور '+(Y.eng?'حفل خطوبة ':'حفل زفاف ')+Y.gAr+' و'+Y.bAr+'، '+Y.dateLongAr+'، '+Y.vAr+'، استقبال الضيوف '+Y.tAr:t.dataset.en)}
+    const t=document.querySelector('.txt');if(t){if(t.dataset.en==null)t.dataset.en=t.getAttribute('aria-label')||'';t.setAttribute('aria-label',ar?'بكل الحب ندعوكم لحضور '+(Y.eng?'حفل خطوبة ':'حفل زفاف ')+(LN?Y.gAr+' & '+Y.bAr:Y.gAr+' و'+Y.bAr)+'، '+Y.dateLongAr+'، '+Y.vAr+'، استقبال الضيوف '+Y.tAr:t.dataset.en)}
     const b=document.getElementById('lg');b.textContent=ar?'EN':'ع';b.setAttribute('aria-label',ar?'English':'العربية');
     const rB=document.getElementById('rB');if(rB&&!rB.disabled)rB.textContent=ar?'إرسال الرد':'SEND REPLY';
     window.dispatchEvent(new Event('ym:lang'))}

@@ -2284,7 +2284,7 @@ function vis(){const tp=state.tpl;H($("lltReply"),tp!=="llt");["groom","date","t
   /* boxes a design does not show: hidden here so the bride never fills something guests won't see (review 25 Dec 2026) */
   {const NS={par:["vcl","azl","bbl","bgd","bhy","bsw","ghv","hop","ilr","ivs","rbm","rbw","sga","sgm","tsn","yqt"],
      notes:["vcl","azl","bbl","bgd","bhy","blp","enp","gdc","ilr","ilt","ivs","pls","rlc","rvl","sgm","swp","tsn","vlt","yqt"],
-     prog:["vcl","enp","gdc","hop","snd","swp","tsn"],
+     prog:["enp","gdc","hop","snd","swp","tsn"],
      gift:["vcl","llt","azl","bbl","bgd","bhy","blp","bsw","enp","gdc","hop","hsh","ica","ilr","ilt","ivs","mbx","olg","pgt","pls","rbm","rbw","rlc","rvl","sga","sgm","sgp","smn","snd","swp","yqt"]};
    const nx=(e,k)=>{if(e)e.classList.toggle("fh-nos",NS[k].includes(tp))};
    nx($("pBride")&&$("pBride").closest(".row"),"par");nx($("notes")&&($("notes").closest("label")||$("notes")),"notes");nx(aProg,"prog");nx(aGift,"gift");
