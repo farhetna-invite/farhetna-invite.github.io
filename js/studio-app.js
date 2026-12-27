@@ -9,7 +9,7 @@ const CFG={
   whatsapp:"201004017383",
   price:"٢٩٩ جنيه",
   pricePremium:"٢٩٩ جنيه",
-  premium:["llt","aib","lav","hsh","blp","smn","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","mbx","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
+  premium:["llt","aib","lav","hsh","blp","vcl","smn","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","mbx","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
   instapay:"01280067110",vcash:"01004017383",
   site:"https://farhetnainvite.com/",
   pixel:"" // رقم Meta Pixel (فيسبوك/إنستجرام) لما يبقى عندك
@@ -137,6 +137,7 @@ const SIG={llt:{dir:"lace-letter",name:"The Lace Letter",th:"lace-letter/closed.
   ghv:{dir:"golden-harvest",name:"Golden Harvest",th:"golden-harvest/thumb.webp"},
   rvl:{dir:"rose-veil",name:"Rose Veil",th:"rose-veil/4287.webp?v=6"},
   blp:{dir:"blush-promise",name:"Blush Promise",th:"blush-promise/closed.webp",price:299},
+  vcl:{dir:"velvet-calla",name:"Velvet Calla",th:"velvet-calla/thumb.webp",price:299},
   smn:{dir:"sage-moon",name:"Sage Moon",th:"sage-moon/thumb.webp?v=2"},   ivs:{dir:"ivory-sonata",name:"Ivory Sonata",th:"ivory-sonata/start.webp",price:299},
   mbx:{price:399,dir:"music-box",name:"The Music Box",th:"music-box/thumb.webp?v=2"},
   sgp:{dir:"sage-peony",name:"Sage & Peony",th:"home-t-sage.webp"},
@@ -169,7 +170,7 @@ const SIG_PALS={vlt:[P("#f6e9dc","#6d1f2f","#4a0f1c","#8a2c3f","#fbf4ea","#3a1a2
   hop:[P("#ede2d1","#435466","#425265","#ac9573","#f3f1ee","#435466","#a99a83","#aea79d")],
   ghv:[P("#eed8ac","#996b32","#674520","#c79651","#fff9ee","#58371f","#ab8249","#877364")],
   rvl:[P("#f6d3ce","#7d8857","#56603a","#e8b4b8","#fbefe6","#4a4436","#c9828a","#8a7a6c")],
-  aib:[P("#f4efe8","#ae8c79","#514334","#cb8e84","#fffcf5","#984f43","#bb9853","#788974")], lav:[P("#f1eae4","#ae8c99","#473843","#cdc0d2","#fffaf7","#694f61","#bb9853","#8b7683")], hsh:[P("#f3e4d2","#bb9582","#553128","#d7aba2","#fffdf8","#61402f","#90603e","#955d5c")],blp:[P("#faf5ec","#949c80","#474d33","#d7aba2","#fffdf8","#474d33","#90603e","#955d5c")],
+  aib:[P("#f4efe8","#ae8c79","#514334","#cb8e84","#fffcf5","#984f43","#bb9853","#788974")], lav:[P("#f1eae4","#ae8c99","#473843","#cdc0d2","#fffaf7","#694f61","#bb9853","#8b7683")], hsh:[P("#f3e4d2","#bb9582","#553128","#d7aba2","#fffdf8","#61402f","#90603e","#955d5c")],blp:[P("#faf5ec","#949c80","#474d33","#d7aba2","#fffdf8","#474d33","#90603e","#955d5c")],vcl:[P("#f1e8dc","#6c6d38","#4b1420","#c9a0a6","#fffaf3","#5a2a2e","#b08d57","#5f6b32")],
   smn:[P("#f4efe2","#7f8c6a","#3d4936","#e7b8b4","#fbf8ee","#4a5541","#c9a96b","#8a957a")],   ivs:[P("#efeeeb","#ad884a","#493e36","#cfaaa8","#fbf8f2","#493e36","#83612e","#acb39c")],
   mbx:[P("#f1e7d8","#b58257","#754327","#e7b3b1","#fbf7ef","#5e382c","#c98a90","#896b56")],
   sgp:[P("#f1e7d8","#8fa58a","#4f6449","#e7b3b1","#fbf7ef","#3e463a","#c98a90","#7d8577")],
@@ -256,7 +257,7 @@ function thumb(k){
   return `<svg class="thumb" viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice">${art}</svg>`;
 }
 cdReg("xqbh1yg",{name:"Lace Veil",thumb:"cards/lace-veil-white-thumb.webp"});
-["aib","lav","hsh","blp","smn","llt","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","mbx","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
+["aib","lav","hsh","blp","vcl","smn","llt","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","mbx","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
 $("tpls").addEventListener("click",e=>{const k=e.target.closest(".tpl")?.dataset.k;if(k&&k!==state.tpl&&!edit.slug&&!edit.code&&!PREP.tok&&window.FhDrafts?.choose(k,true)){e.stopImmediatePropagation();e.preventDefault()}},true);
 function mkTpl(k,first){
   const b=document.createElement("button");b.className="tpl"+(isKid(k)?" bdt":"");b.dataset.k=k;if(isBd(k))b.dataset.g="bd";if(isSb(k))b.dataset.g="sb";if(isRb(k))b.dataset.g="rb";
@@ -2264,10 +2265,10 @@ function vis(){const tp=state.tpl;H($("lltReply"),tp!=="llt");["groom","date","t
   H(aDress,tp!=="olv"&&!["dressPick","dressNote","dressLadies","dressEn"].some(i=>{const e=$(i);return e&&!e.hidden&&!e.closest("[hidden]")}));
   [...aSet.querySelectorAll(".sw2"),...aRsvp.querySelectorAll(".sw2")].forEach(l=>H(l,l.querySelector("input[id^=h_ol]")?tp!=="olv":$("secBox").hidden));H($("fxSw"),tp!=="enp");
   /* boxes a design does not show: hidden here so the bride never fills something guests won't see (review 25 Dec 2026) */
-  {const NS={par:["azl","bbl","bgd","bhy","bsw","ghv","hop","ilr","ivs","rbm","rbw","sga","sgm","tsn","yqt"],
-     notes:["azl","bbl","bgd","bhy","blp","enp","gdc","ilr","ilt","ivs","pls","rlc","rvl","sgm","swp","tsn","vlt","yqt"],
-     prog:["enp","gdc","hop","snd","swp","tsn"],
-     gift:["llt","azl","bbl","bgd","bhy","blp","bsw","enp","gdc","hop","hsh","ica","ilr","ilt","ivs","mbx","olg","pgt","pls","rbm","rbw","rlc","rvl","sga","sgm","sgp","smn","snd","swp","yqt"]};
+  {const NS={par:["vcl","azl","bbl","bgd","bhy","bsw","ghv","hop","ilr","ivs","rbm","rbw","sga","sgm","tsn","yqt"],
+     notes:["vcl","azl","bbl","bgd","bhy","blp","enp","gdc","ilr","ilt","ivs","pls","rlc","rvl","sgm","swp","tsn","vlt","yqt"],
+     prog:["vcl","enp","gdc","hop","snd","swp","tsn"],
+     gift:["vcl","llt","azl","bbl","bgd","bhy","blp","bsw","enp","gdc","hop","hsh","ica","ilr","ilt","ivs","mbx","olg","pgt","pls","rbm","rbw","rlc","rvl","sga","sgm","sgp","smn","snd","swp","yqt"]};
    const nx=(e,k)=>{if(e)e.classList.toggle("fh-nos",NS[k].includes(tp))};
    nx($("pBride")&&$("pBride").closest(".row"),"par");nx($("notes")&&($("notes").closest("label")||$("notes")),"notes");nx(aProg,"prog");nx(aGift,"gift");
    /* Blush Promise has no photos box (where the parents' names live), so its parents' names move to the text box */
