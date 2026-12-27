@@ -201,7 +201,9 @@ html[dir=rtl] .txt>.w{clip-path:inset(-30% -12% -30% -12%)}
   const o=window.__fhRaw||null,AD='٠١٢٣٤٥٦٧٨٩',ar=n=>String(n).replace(/\d/g,x=>AD[x]);
   const S={groom:'محمد',bride:'يارا',groomEn:'Mohamed',brideEn:'Yara',date:'2027-01-27',time:'16:00',venue:'ذا جلاس هاوس',venueEn:'The Glass House',addr:'العبور، القليوبية',addrEn:'Obour · Al-Qalyubia',kind:'حفل زفاف',
     map:'https://maps.google.com?q=5FWR+C24%20The%20Glass%20house,%20Rd%2010,%20Gamaiet%20Ahmed%20Orabi,%20Obour,%20Al-Qalyubia%20Governorate%206363020&ftid=0x14581b001aab9f59:0xce6be05ba003dca3'};
-  const real=!!(o&&!o._demo),d=o||S,slug=String(d._slug||'').toLowerCase(),yara=slug==='yara-mohamed';
+  const real=!!(o&&!o._demo),d=o||S,slug=String(d._slug||'').toLowerCase();
+  /* Yara & Mohamed: their own envelope and hall picture, on the guest link and in the studio's edit preview (which has no slug) */
+  const yara=slug==='yara-mohamed'||(!slug&&!!o&&d.date==='2027-01-27'&&/glass house/i.test(d.venueEn||d.venue||'')&&/^yara/i.test(d.brideEn||'')&&/^mohamed/i.test(d.groomEn||''));
   const lat=x=>/[A-Za-z]/.test(x||'')&&!/[\u0600-\u06FF]/.test(x||'');
   const gAr=d.groom||d.groomEn||'',bAr=d.bride||d.brideEn||'',gEn=d.groomEn||(lat(d.groom)?d.groom:'')||d.groom||'',bEn=d.brideEn||(lat(d.bride)?d.bride:'')||d.bride||'';
   const dt=/^\d{4}-\d{2}-\d{2}$/.test(d.date||'')?d.date:'',tm=/^\d{1,2}:\d{2}$/.test(d.time||'')?d.time:'19:00';
