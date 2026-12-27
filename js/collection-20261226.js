@@ -11,18 +11,11 @@ let custom=shared,quiz=false;
 const publishedRanking={from:'2026-11-28',to:'2026-12-27',ids:['burgundy-bloom','velvet-letter','palace-gate','royal-lace']},approvedReviews=[];
 const best=publishedRanking&&Date.parse(publishedRanking.to)>Date.now()-31*86400000?[...new Set(publishedRanking.ids.filter(v=>all.includes(v)))].slice(0,4):[];
 function stories(){
- const picks=$('mostOrdered');picks.hidden=!best.length;
- if(best.length){
- picks.replaceChildren();
- const title=document.createElement('h3'),dates=document.createElement('p'),row=document.createElement('div');
- title.textContent=t('اختيارات عرايس فرحتنا','Farhetna brides’ picks');
- dates.textContent=t('الأكثر طلبًا من ٢٨ نوفمبر إلى ٢٧ ديسمبر ٢٠٢٦','Most ordered from 28 Nov to 27 Dec 2026');
- picks.append(title,dates,row);
- for(const key of best){
- const card=cards.find(c=>id(c)===key),link=card.querySelector('.dc-img').cloneNode(false),img=card.querySelector('.dc-img img').cloneNode();
- link.removeAttribute('class');link.removeAttribute('aria-label');img.src=img.dataset.dsrc||img.src;img.removeAttribute('data-dsrc');
- link.append(img,name(card));link.onclick=()=>save('seen',[key,...seen.filter(x=>x!==key)].slice(0,12));row.append(link)
- }
+ for(const c of cards){
+ if(!best.includes(id(c)))continue;
+ let badge=c.querySelector('.topOrder');
+ if(!badge){badge=document.createElement('span');badge.className='topOrder';c.classList.add('hasOrder');c.append(badge)}
+ badge.textContent=t('الأكثر طلبًا','Most ordered')
  }
  const root=$('realStories');root.replaceChildren();
  const entries=[{photo:3,text:'جربت وتحفه تسلم ايدك، دي تحفه هعيط بجد'},{photo:5,text:'حقيقي الانفتيشن جميله وانتم اسلوبكم جميل وحاجه يعني حلوه جداً شكراً جداً'},{photo:2,text:'كتير حلو البيبي يسلم يديكي عنجد بيجننن، شكرا كتير'},{photo:1,text:'يا حبيبتي انتي شكرا كتير يلك عنجد بيجنننن'}].concat(approvedReviews.filter(r=>r.verified&&r.consent&&r.text));
@@ -43,7 +36,7 @@ function reviewHref(){
  $('reviewLink').href='https://wa.me/201004017383?text='+encodeURIComponent(message)
 }
 $('feedbackConsent').onchange=reviewHref;
-const groups=[['all','الكل','All'],['edit','اختياراتنا','Our picks'],['fav','المفضلة','Saved'],['seen','شوفتيها قبل كده','Recently seen']];
+const groups=[['all','الكل','All'],['fav','المفضلة','Saved'],['seen','شوفتيها قبل كده','Recently seen']];
 if(best.length)groups.splice(1,0,['best','الأكثر طلبًا','Most ordered']);
 const styles=['رومانسي','ملكي','دانتيل','ناعم','مختلف','كلاسيك'],stylesEn=['Romantic','Royal','Lace','Soft','Unique','Classic'];
 const colors=['وردي','عاجي وذهبي','أخضر','نبيتي','أزرق وموف','دافئ'],colorsEn=['Blush','Ivory & gold','Green','Burgundy','Blue & lilac','Warm'];
@@ -52,19 +45,29 @@ const toolbar=$('pickBar'),filter=$('pickStyle'),color=$('pickColor'),note=$('pi
 function opts(el,labels,title){const old=el.value;el.replaceChildren(new Option(title,''),...labels.map((v,i)=>new Option(v,i)));el.value=old}
 function labels(){stories();reviewHref();
  opts(filter,en()?stylesEn:styles,t('الستايل','Style'));opts(color,en()?colorsEn:colors,t('اللون','Colour'));
- $('pickQuiz').textContent=t('✧ اكتشفي دعوة أحلامك','✧ Find your dream invitation');$('pickShare').textContent=t('شاركي المفضلة','Share favourites');
+ $('clearStyle').textContent=t('مسح','Clear');$('pickShare').textContent=t('شاركي المفضلة','Share favourites');
  toolbar.replaceChildren();
  for(const [v,a,b] of [...groups,...(custom.length?[['custom',quiz?'ترشيحاتك':'اختيارات مشتركة',quiz?'Matches':'Shared']]:[])]){
  const btn=document.createElement('button');btn.textContent=t(a,b)+(v==='fav'?' · '+fav.length:'');btn.dataset.mode=v;
  btn.onclick=()=>{mode=v;filter.value=color.value='';expanded=false;paint()};toolbar.append(btn)}
  paint()
 }
+const panel=$('filtersPanel'),refine=$('refine');
+refine.onclick=()=>{panel.hidden=!panel.hidden;refine.setAttribute('aria-expanded',String(!panel.hidden))};
+$('clearStyle').onclick=()=>{filter.value=color.value='';expanded=false;paint()};
 function paint(){
- const list={best,fav,seen,custom,edit:['blush-promise','sage-moon','the-music-box','the-lace-letter']}[mode]||all;
+ const n=Number(!!filter.value)+Number(!!color.value);
+ refine.classList.toggle('active',!!n);
+ refine.querySelector('span').textContent=t('فلترة','Filter')+(n?' · '+n.toLocaleString(en()?'en':'ar-EG'):'');
+ $('clearStyle').disabled=!n;
+
+ const list={best,fav,seen,custom}[mode]||all;
  const show=cards.filter(c=>list.includes(id(c))&&(!filter.value||c.dataset.look.includes(filter.value))&&(!color.value||c.dataset.hue===color.value)).sort((a,b)=>list.indexOf(id(a))-list.indexOf(id(b)));
  cards.forEach(c=>{const n=show.indexOf(c);c.hidden=n<0||(!expanded&&n>=12);c.style.order=n;c.style.setProperty('--i','0');c.classList.add('in');
  const heart=c.querySelector('.saveDesign'),on=fav.includes(id(c));heart.setAttribute('aria-pressed',on);heart.setAttribute('aria-label',(on?t('إزالة من المفضلة','Unsave'):t('إضافة للمفضلة','Save'))+' '+name(c));heart.textContent=on?'♥':'♡'});
  toolbar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ const selected=toolbar.querySelector('[aria-pressed=true]');
+ if(selected){const box=toolbar.getBoundingClientRect(),b=selected.getBoundingClientRect();if(b.left<box.left-1||b.right>box.right+1)toolbar.scrollLeft+=b.left+b.width/2-box.left-box.width/2}
  $('pickShare').hidden=!fav.length||mode!=='fav';
  more.hidden=show.length<=12||expanded;more.textContent=t('شوفي كل التصاميم','View all')+' ('+show.length.toLocaleString(en()?'en':'ar-EG')+')';
  note.textContent=show.length?'':mode==='fav'&&!fav.length?t('المسي القلب على أي تصميم عشان تحفظيه هنا.','Tap a heart to save a design.'):mode==='seen'&&!seen.length?t('افتحي أي دعوة وهتلاقيها هنا.','Open a sample to see it here.'):t('جربي لون أو ستايل تاني.','Try another colour or style.');
@@ -126,14 +129,13 @@ function begin(i){
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;title.focus({preventScroll:true})
 }
 function launch(){answers=[];begin(0)}
-$('pickQuiz').onclick=launch;
+
 $('dreamLaunch').onclick=launch;
 function restoreDream(){try{const a=history.state?.fhAnswers;if(!shared.length&&Array.isArray(a)&&a.length===3&&a.every((v,i)=>words()[i][v])){answers=a;begin(3);return}}catch{}if(location.hash==='#dream'&&!dialog.open)launch()}
 addEventListener('pageshow',restoreDream);
 addEventListener('hashchange',()=>{if(location.hash==='#dream')launch()});
 dialog.addEventListener('close',()=>{if(location.hash==='#dream'||history.state?.fhAnswers)history.replaceState({...history.state,fhAnswers:null},'',location.pathname+location.search+'#designs')});
 if(shared.length)mode='custom';
-document.querySelectorAll('.fhReel a').forEach(a=>a.addEventListener('click',()=>{const x=a.getAttribute('aria-label');if(all.includes(x))save('seen',[x,...seen.filter(y=>y!==x)].slice(0,12))}));
 labels();sec.querySelectorAll('.rv2').forEach(e=>e.classList.add('in'));
 new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']});
 window.addEventListener('pageshow',()=>{fav=read('fav');seen=read('seen');labels()});
