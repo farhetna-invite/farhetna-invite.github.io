@@ -52,8 +52,8 @@ function begin(){
 /* studio steps arrive through the same calls that feed the pixel (but do not depend on it) */
 window.farhetnaStat=function(ev,d){try{d=d||{};var t=(d.content_ids&&d.content_ids[0])||d.tpl||tpl;
   if(ev==="ViewContent"&&t){tpl=t;step="view";push("view",t)}
-  else if(ev==="InitiateCheckout"&&t){tpl=t;step="pay";push("pay",t)}
-  else if(ev==="Lead"&&t){step="sent";push("sent",t)}
+  else if(ev==="InitiateCheckout"&&t){tpl=t;step="pay";var key="fst_pay:"+t,attempt=(sid||session())+":"+(ss("fst_attempt")||"0");if(ss(key)!==attempt){push("pay",t);ss(key,attempt)}}
+  else if(ev==="Lead"&&t){step="sent";push("sent",t);ss("fst_attempt",rid())}
   else if(ev==="err"){push("err",null,String(d.i||"x").slice(0,30))}
   else if(ev==="help"){push("help",t)}
   else if(ev==="save"&&t){push("save",t)}
