@@ -94,6 +94,8 @@ section .ar{white-space:pre-line}
 const $=id=>document.getElementById(id),film=$('film'),song=$('song'),story=$('story'),scenes=[...story.children];
 const art=new Image();art.src='open.webp';
 const raw=window.__fhRaw, data=raw&&window.farhetnaData('blp'), live=window.farhetnaMode==='live';
+/* Ammar & Mariam (Mariam's own request, 27 Dec): the cover first, then the parents' card without its last line; no initials or ornament on the closing card. Also in the studio's edit preview, which has no slug. */
+const MAR=!!raw&&(/^ammarandmariam$/i.test(raw._slug||'')||(!raw._slug&&String(raw.groom||'').trim()==='عمار'&&String(raw.bride||'').trim()==='مريم'&&String(raw.date||'')==='2027-03-10'));
 const allPages=scenes.slice();
 let arabic=(new URLSearchParams(location.search).get('lang')||raw?.__fl||raw?.invLang||(data&&!raw.groomEn?'ar':'en'))==='ar';
 const digits=x=>arabic?String(x).replace(/[0-9]/g,n=>'٠١٢٣٤٥٦٧٨٩'[n]):String(x);
@@ -137,7 +139,7 @@ if(data){
  textAt(5,'small','RSVP');scenes[5].querySelector('small:last-child').hidden=live;
  if(hide.includes('rsvp'))removeScene(5);
  if(muted)song.removeAttribute('src');else if(data.music)song.src=data.music;
- if(String(raw.pGroom||'').trim()||String(raw.pBride||'').trim()){const ps=document.createElement('section');ps.className='parsec';ps.innerHTML=scenes[0].querySelector('svg').outerHTML;story.insertBefore(ps,story.firstChild);scenes[0].classList.add('withpar')} /* parents' names: a card of their own before the cover */
+ if(String(raw.pGroom||'').trim()||String(raw.pBride||'').trim()){const ps=document.createElement('section');ps.className='parsec';ps.innerHTML=scenes[0].querySelector('svg').outerHTML;story.insertBefore(ps,MAR?scenes[0].nextSibling:story.firstChild);scenes[0].classList.add('withpar')} /* parents' names: a card of their own before the cover */
  scenes.splice(0,scenes.length,...story.children);
 }
 const shades=data?(raw.dress||[]).filter(c=>/^#[a-f0-9]{3,8}$/i.test(c)):['#9ba184','#d7aba2','#cfbd95','#955d5c'];
@@ -244,7 +246,7 @@ function translateBP(){
    const mid=mk('span','mid');if(dd)mid.append(mk('b','',String(dd.getDate())),mk('em','',mon),mk('em','',String(dd.getFullYear())));
    dt.append(mk('span','side',day?tr(day,'يوم '+day):''),mid,mk('span','side',tm));
    const vn=raw&&(ar?raw.venue:(raw.venueEn||raw.venue))||'';
-   pl.replaceChildren(mk('div','p1',tr('Together with their families','يتشرف كلٌّ من')),row,mk('div','p3',tr('invite you to the '+kd+' of their children','بدعوتكم لحضور '+kd+' أبنائنا')),mk('div','star','✦'),nm,dt,...(vn?[mk('div','vn',vn)]:[]),mk('div','cl',tr('Your presence completes our joy','بحضوركم تكتمل فرحتنا')));
+   pl.replaceChildren(mk('div','p1',tr('Together with their families','يتشرف كلٌّ من')),row,mk('div','p3',tr('invite you to the '+kd+' of their children','بدعوتكم لحضور '+kd+' أبنائنا')),mk('div','star','✦'),nm,dt,...(vn?[mk('div','vn',vn)]:[]),...(MAR?[]:[mk('div','cl',tr('Your presence completes our joy','بحضوركم تكتمل فرحتنا'))]));
   }else if(pl)pl.remove()} /* parents' names only when the couple wrote them: the first card then follows Salma's layout */
  set(1,'small','With love','بكل الحب');set(1,'h2','Our Promise','وعدنا');
  el(1,'.ar').textContent=value('intro','On the day we seal our promise with a ring, join us as we write the first pages of our story.','في يومٍ نُلبس فيه الوعدَ خاتمًا،\nيسعدنا أن تكونوا معنا\nلنحتفل بخطوبتنا، ونكتب معًا\nأولى صفحات حكايتنا.');
@@ -283,6 +285,7 @@ function translateBP(){
  set(5,'small:last-child','Preview · Replies are not sent','معاينة · الردود لا تُرسل');
  if($('reply')?.dataset.status)showReply($('reply').dataset.status);
  el(6,'small').textContent=[g[0],b[0]].filter(Boolean).join(tr(' & ',' و '));
+ if(MAR){el(6,'small').hidden=true;const dv=el(6,'.divider');if(dv)dv.hidden=true}
  set(6,'h2','And so, our forever begins…','وهنا تبدأ حكايتنا…');
  el(6,'.ar').textContent=value('closing','Your presence makes our joy complete.','بوجودكم تكتمل فرحتنا');
  set(6,'button','Close the invitation','إغلاق الدعوة');
