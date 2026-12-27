@@ -1503,6 +1503,28 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
   <div class="facts rv5"><div class="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-2.6-3.6-4-5.6-4a4 4 0 0 0 0 8c2 0 3.6-1.4 5.6-4zm0 0c2 2.6 3.6 4 5.6 4a4 4 0 0 0 0-8c-2 0-3.6 1.4-5.6 4z"/></svg><b>ضيوف بلا حدود</b><span>لينك واحد لكل ضيوفك</span></div><div class="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>تعدّلي بنفسك</b><span>لحد يوم الفرح، واللينك ما بيتغيرش</span></div><div class="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><b>تتفعّل في دقايق</b><span>بعد مراجعة تحويل InstaPay</span></div><div class="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.4 2.4L15.5 10"/></svg><b>لينك خاص باسمكم</b><span>تبعتيه على واتساب أو انستجرام</span></div></div>
   <img fetchpriority="low" class="pkg-band" src="home-s5-band.webp" alt="" aria-hidden="true" loading="lazy">
 </section>
+<style>
+#ugc{max-width:1020px;margin:48px auto 22px;text-align:center;color:#602437;scroll-margin-top:90px;padding:0 16px}
+#ugc h2{font-size:clamp(24px,5vw,35px);margin:5px 0}#ugc p{margin:0 0 18px;font-size:14px;color:#745859}
+#ugc .films{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:thin;scrollbar-color:#c6a293 transparent;padding:4px 1px 14px}
+#ugc figure{flex:0 0 calc((100% - 42px)/4);margin:0;scroll-snap-align:start;min-width:0}
+#ugc video{display:block;background:#241417;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;border-radius:20px;border:1px solid #ddcaba;box-sizing:border-box}
+#ugc figcaption{padding-top:8px;font-size:15px}#ugc time{font:13px Georgia;color:#82665b}
+#feedback #realStories{display:grid;grid-template-rows:auto auto;grid-template-columns:78%;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:thin;scrollbar-color:#c6a293 transparent;padding-bottom:14px;margin-bottom:16px}
+#feedback #realStories[hidden]{display:none}#realStories h2{grid-column:1/2;position:sticky;inset-inline-start:11%;width:100%;margin:0}
+#feedback #realStories blockquote{grid-row:2;margin:0;display:grid;align-items:center;scroll-snap-align:start;border:1px solid #e9d8ca;min-height:116px}
+@media(max-width:780px){#ugc figure{flex-basis:min(70vw,264px)}}
+</style>
+<section id="ugc" aria-labelledby="ugcTitle">
+<h2 id="ugcTitle"><span class="arTxt">اكتشفي تجربة فرحتنا</span><span class="enTxt">Discover Farhetna</span></h2>
+<p><span class="arTxt">فيديوهات إعلانية من صُنّاع المحتوى · اسحبي واختاري فيديو</span><span class="enTxt">Promotional videos by creators · Swipe to explore</span></p>
+<div class="films" tabindex="0">
+<figure><video controls playsinline preload="none" poster="/films/fh2.webp" src="/films/fh2.mp4" aria-labelledby="film2"></video><figcaption id="film2"><span class="arTxt">تفاصيل وردية</span><span class="enTxt">Blush details</span> · <time dir="ltr">0:42</time></figcaption></figure>
+<figure><video controls playsinline preload="none" poster="/films/fh4.webp" src="/films/fh4.mp4" aria-labelledby="film4"></video><figcaption id="film4"><span class="arTxt">دعوة بالبرجندي</span><span class="enTxt">Burgundy invitation</span> · <time dir="ltr">0:49</time></figcaption></figure>
+<figure><video controls playsinline preload="none" poster="/films/fh1.webp" src="/films/fh1.mp4" aria-labelledby="film1"></video><figcaption id="film1"><span class="arTxt">من التصميم للدعوة</span><span class="enTxt">From design to invitation</span> · <time dir="ltr">0:39</time></figcaption></figure>
+<figure><video controls playsinline preload="none" poster="/films/fh3.webp" src="/films/fh3.mp4" aria-labelledby="film3"></video><figcaption id="film3"><span class="arTxt">جولة في فرحتنا</span><span class="enTxt">A tour of Farhetna</span> · <time dir="ltr">0:33</time></figcaption></figure>
+</div></section>
+<script>(()=>{const films=[...document.querySelectorAll('#ugc video')];for(const v of films)v.addEventListener('play',()=>films.forEach(other=>{if(other!==v)other.pause()}));document.addEventListener('visibilitychange',()=>{if(document.hidden)films.forEach(v=>v.pause())})})();</script>
 <section id="feedback" style="max-width:580px;margin:30px auto;padding:20px 16px;text-align:center;color:#582031;scroll-margin-top:82px">
 <div id="realStories" hidden></div>
 <details class="fhFeedback"><summary><span class="arTxt">جرّبتي فرحتنا؟ احكيلنا عن تجربتك ♡</span><span class="enTxt">Used Farhetna? Share your experience ♡</span></summary>
