@@ -2094,10 +2094,10 @@ const sayings={
 "عيد ميلاد":["سنة جديدة تبدأ بشمعة وضحكة منكم. شاركونا عيد الميلاد.","نحتفل بعامٍ مضى وأمنياتٍ تنتظرنا. يسعدنا حضوركم عيد الميلاد.","أجمل هدية في عيد الميلاد أن نجتمع بمن نحب. ننتظركم.","لنجعل من عيد الميلاد ذكرى نضحك كلما تذكّرناها.","تعالوا نضيء الشموع ونحتفل بعيد الميلاد معًا."],
 "سبوع":["كبرت عيلتنا، وزادت فرحتنا. شاركونا السبوع.","صوت صغير ملأ بيتنا حياة. ننتظركم في السبوع.","أسبوع من الحب، وعمر من الدعوات. يسعدنا حضوركم السبوع.","ندعوكم للاحتفال بأصغر فرد في عيلتنا في يوم السبوع.","أول فرحة نحتفل بها مع صغيرنا، نحب أن تكون معكم. تنوّرونا في السبوع."]
 };
-const introField=$("intro"),choices=document.createElement("details"),familyBtn=document.createElement("button");
+const introField=IN(aTxt).querySelector("#intro"),choices=document.createElement("details"),familyBtn=document.createElement("button");
 choices.className="fhWords";choices.innerHTML="<summary>اختاري من عبارات جاهزة</summary><div></div>";introField.before(choices);
 familyBtn.type="button";familyBtn.className="fhFamily";
-const familyRow=$("pBride").closest(".row");
+let familyRow=IN(aPh).querySelector("#pBride")?.closest(".row")||$("pBride")?.closest(".row")||document.createElement("div");
 function familyOpen(open){
  familyRow.classList.toggle("familyClosed",!open);
  familyBtn.textContent=open?"طيّ خانات الأهل −":"إضافة أسماء الأهل +";
@@ -2117,7 +2117,7 @@ function prepareWords(panel){
  const field=$(id),lb=IN(aTxt).querySelector('label[for="'+id+'"]');
  if(lb){lb.hidden=field.hidden||field.style.display==="none";if(id==="closing")lb.textContent="كلمة الختام (اختياري)"}
  }
- familyBtn.remove();familyRow.classList.remove("familyClosed","familyStack");
+ familyBtn.remove();familyRow= $("pBride")?.closest(".row")||familyRow;familyRow.classList.remove("familyClosed","familyStack");
  if(panel.contains(familyRow)&&available(familyRow)&&!isRb(state.tpl)){
  familyRow.before(familyBtn);familyRow.classList.add("familyStack");familyOpen(!!($("pBride").value.trim()||$("pGroom").value.trim()));
  }
