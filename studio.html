@@ -1462,7 +1462,16 @@ body.inviting .stbar{display:none}
 </style>
 <script src="geo.js?v=2" defer></script>
 <script src="live-edit.js?v=ed9" defer></script>
-<script src="js/studio-app.js?v=fh31" defer></script>
+<style>
+#fhResume,.fhChoice{box-sizing:border-box;width:min(92%,430px);margin:22px auto;text-align:center;background:#fffaf4;color:#652532;border:1px solid #e6cfbf;border-radius:24px;padding:18px;font:16px/1.6 Cairo,system-ui,sans-serif}
+.fhChoice{margin:auto;max-height:90vh}.fhChoice::backdrop{background:#30171bc2}
+#fhResume h2,.fhChoice h2{font:700 20px/1.6 Cairo,system-ui,sans-serif;margin:0 0 10px}
+#fhResume div{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 0}#fhResume div div{flex-direction:column;gap:4px}#fhResume strong{font:24px Georgia,serif}
+#fhResume img{width:72px;height:94px;object-fit:cover;border-radius:12px}
+#fhResume button,.fhChoice button{border:none;border-radius:28px;background:#712336;color:white;font:inherit;padding:9px 18px;cursor:pointer}
+.fhChoice button{display:block;width:100%;margin-top:10px}.fhChoice button+button{color:#652532;background:#f6e9df}.fhChoice button:last-child{background:transparent}
+#fhResume a,#fhResume summary{cursor:pointer;color:inherit;display:block;padding:8px;text-decoration:underline}#fhResume[hidden]{display:none}
+</style><script defer src="/js/fh-drafts.js?v=1"></script><script src="js/studio-app.js?v=fh32" defer></script>
 
 <script src="fa.js?v=fh30" defer></script>
 <script src="stats.js?v=4" defer></script>

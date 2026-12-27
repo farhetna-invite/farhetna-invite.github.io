@@ -974,7 +974,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
       <div class="pr8"><svg class="sp l" viewBox="0 0 56 26" aria-hidden="true"><path d="M6 13h44M14 13c4-6 10-8 16-7M14 13c4 6 10 8 16 7M30 13c3-4 8-5 12-4M30 13c3 4 8 5 12 4"/></svg><div class="fr" data-fg><small>تبدأ من</small><b>٢٩٩ جنيه</b></div><svg class="sp r" viewBox="0 0 56 26" aria-hidden="true"><path d="M6 13h44M14 13c4-6 10-8 16-7M14 13c4 6 10 8 16 7M30 13c3-4 8-5 12-4M30 13c3 4 8 5 12 4"/></svg></div>
       <div class="eye8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>جرّبي بأساميكم مجانًا قبل الدفع</div>
       <a class="cta" href="#designs">صمّمي دعوتك مجانًا<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg></a>
-      <a class="cta2" href="#howVideo" id="howBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شوفي طريقة التصميم</a>
+      <a href="#fhResume" id="fhShortcut" hidden style="font:600 15px Cairo,system-ui;color:#702536;text-decoration:underline;padding:6px"></a><a class="cta2" href="#howVideo" id="howBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شوفي طريقة التصميم</a>
       
       
     </div>
@@ -1020,7 +1020,16 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
   </div>
 </section>
 
-<section class="dz" id="designs" aria-labelledby="dzTitle">
+<style>
+#fhResume,.fhChoice{box-sizing:border-box;width:min(92%,430px);margin:22px auto;text-align:center;background:#fffaf4;color:#652532;border:1px solid #e6cfbf;border-radius:24px;padding:18px;font:16px/1.6 Cairo,system-ui,sans-serif}
+.fhChoice{margin:auto;max-height:90vh}.fhChoice::backdrop{background:#30171bc2}
+#fhResume h2,.fhChoice h2{font:700 20px/1.6 Cairo,system-ui,sans-serif;margin:0 0 10px}
+#fhResume div{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 0}#fhResume div div{flex-direction:column;gap:4px}#fhResume strong{font:24px Georgia,serif}
+#fhResume img{width:72px;height:94px;object-fit:cover;border-radius:12px}
+#fhResume button,.fhChoice button{border:none;border-radius:28px;background:#712336;color:white;font:inherit;padding:9px 18px;cursor:pointer}
+.fhChoice button{display:block;width:100%;margin-top:10px}.fhChoice button+button{color:#652532;background:#f6e9df}.fhChoice button:last-child{background:transparent}
+#fhResume a,#fhResume summary{cursor:pointer;color:inherit;display:block;padding:8px;text-decoration:underline}#fhResume{scroll-margin-top:100px}#fhShortcut[hidden],#fhResume[hidden]{display:none}
+</style><aside id="fhResume" hidden></aside><script defer src="/js/fh-drafts.js?v=1"></script><section class="dz" id="designs" aria-labelledby="dzTitle">
   <span id="signature" class="anc" aria-hidden="true"></span>
   <img loading="lazy" decoding="async" class="col-shadow" fetchpriority="low" src="home-c-shadow.webp" alt="" aria-hidden="true">
   <div class="dz-head rv2">
@@ -1036,11 +1045,11 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
       <a class="dc-img bp-pair" href="blush-promise/" data-track="ViewContent" data-design="Blush Promise" aria-label="جربي دعوة Blush Promise"><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" src="blush-promise/closed.webp" alt="" width="512" height="910"></span><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" src="blush-promise/open.webp" alt="" width="512" height="910"><span class="bp-letter" dir="ltr"><small>OUR ENGAGEMENT</small>Omar<i>&amp;</i>Laila<small>16 · 04 · 2027</small></span></span><span class="pv8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شاهدي التصميم</span><span class="dc-new">جديد</span></a>
       <div class="dc-b"><h3 dir="ltr">Blush Promise</h3><p>دعوة خطوبة بشريطة وردية وختم زيتوني</p>
       <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-      <div class="dc-btns"><a class="dc-try" href="blush-promise/" data-track="ViewContent" data-design="Blush Promise">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=blp" data-design="Blush Promise" data-price="299">اختاري التصميم ده</a></div></div>
+      <div class="dc-btns"><a class="dc-try" href="blush-promise/" data-track="ViewContent" data-design="Blush Promise">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=blp" data-design="Blush Promise" data-price="299">اختاري التصميم ده</a></div></div>
     </article>
     <article data-pick="amore-in-bloom" data-look="0" data-hue="2" data-opening="0" id="amore-in-bloom" class="dc" data-tier="299" style="--i:0">
       <a class="dc-img bp-pair" href="amore-in-bloom/index.html?v=am1" data-track="ViewContent" data-design="Amore in Bloom" aria-label="جربي دعوة Amore in Bloom"><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:fill" src="amore-in-bloom/cover.webp" alt="" width="650" height="1154"></span><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:fill" src="amore-in-bloom/arch.webp" alt="" width="650" height="1154"></span><span class="pv8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شاهدي التصميم</span><span class="dc-new">جديد</span></a>
-      <div class="dc-b"><h3 dir="ltr">Amore in Bloom</h3><p>ظرف دانتيل وحديقة ورود ونافورة متحركة</p><div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div><div class="dc-btns"><a class="dc-try" href="amore-in-bloom/index.html?v=am1" data-track="ViewContent" data-design="Amore in Bloom">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=aib" data-design="Amore in Bloom" data-price="299">اختاري التصميم ده</a></div></div>
+      <div class="dc-b"><h3 dir="ltr">Amore in Bloom</h3><p>ظرف دانتيل وحديقة ورود ونافورة متحركة</p><div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div><div class="dc-btns"><a class="dc-try" href="amore-in-bloom/index.html?v=am1" data-track="ViewContent" data-design="Amore in Bloom">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=aib" data-design="Amore in Bloom" data-price="299">اختاري التصميم ده</a></div></div>
     </article>
     <article data-pick="velvet-calla" data-look="5" data-hue="2" data-opening="0" id="velvet-calla" class="dc" data-tier="299" style="--i:0">
       <a class="dc-img bp-pair" href="yara-mohamed/?demo=1" data-track="ViewContent" data-design="Velvet Calla" aria-label="جربي دعوة Velvet Calla"><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" src="yara-mohamed/ym-th1.webp" style="object-fit:cover;height:100%;width:100%;background:#2a0b14" alt="" width="650" height="1154"></span><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" src="yara-mohamed/ym-th2.webp" style="object-fit:cover;height:100%;width:100%;background:#2a0b14" alt="" width="650" height="1154"></span><span class="pv8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شاهدي التصميم</span><span class="dc-new">جديد</span></a>
@@ -1048,7 +1057,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
     </article>
     <article data-pick="rose-keepsake" data-look="2" data-hue="0" data-opening="0" id="rose-keepsake" class="dc" data-tier="299" style="--i:0">
       <a class="dc-img bp-pair" href="rose-keepsake/index.html?v=hs1" data-track="ViewContent" data-design="Rose Keepsake" aria-label="جربي دعوة Rose Keepsake"><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" src="rose-keepsake/0.webp" alt="" width="650" height="1154"></span><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" src="rose-keepsake/frame.webp" alt="" width="650" height="1154"><img loading="lazy" decoding="async" src="rose-keepsake/p0.webp" alt="" style="position:absolute;left:22%;top:23%;width:58%;height:54%;border-radius:50%;object-fit:cover"></span><span class="pv8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شاهدي التصميم</span><span class="dc-new">جديد</span></a>
-      <div class="dc-b"><h3 dir="ltr">Rose Keepsake</h3><p>دانتيل وردي وألبوم صور</p><div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div><div class="dc-btns"><a class="dc-try" href="rose-keepsake/index.html?v=hs1" data-track="ViewContent" data-design="Rose Keepsake">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=hsh" data-design="Rose Keepsake" data-price="299">اختاري التصميم ده</a></div></div>
+      <div class="dc-b"><h3 dir="ltr">Rose Keepsake</h3><p>دانتيل وردي وألبوم صور</p><div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div><div class="dc-btns"><a class="dc-try" href="rose-keepsake/index.html?v=hs1" data-track="ViewContent" data-design="Rose Keepsake">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=hsh" data-design="Rose Keepsake" data-price="299">اختاري التصميم ده</a></div></div>
     </article>
     <article data-pick="velvet-letter" data-look="5" data-hue="3" data-opening="0" class="dc" data-tier="350" style="--i:0">
       <a class="dc-img" href="velvet-letter/index.html" data-track="ViewContent" data-design="Velvet Letter" aria-label="جربي دعوة Velvet Letter"><img fetchpriority="low" data-dsrc="cards/velvet-letter.webp?v=wine7" alt="" width="640" height="680" loading="lazy" decoding="async"><span class="pv8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شاهدي التصميم</span><span class="dc-new">جديد</span></a>
@@ -1056,7 +1065,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Velvet Letter</h3>
         <p>ظرف قطيفة بختم شمع بيتفتح بالنور الدهبي وصورتكم بتطلع منه</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="velvet-letter/index.html" data-track="ViewContent" data-design="Velvet Letter">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=vlt" data-design="Velvet Letter" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="velvet-letter/index.html" data-track="ViewContent" data-design="Velvet Letter">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=vlt" data-design="Velvet Letter" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="lace-veil" data-look="2" data-hue="1" data-opening="0" class="dc" data-tier="350" style="--i:0">
@@ -1065,7 +1074,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Lace Veil</h3>
         <p>دانتيل أبيض على بلاش رقيق وختم لؤلؤي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="custom/lace-veil-v6.html?v=bp14" data-track="ViewContent" data-design="Lace Veil">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=xqbh1yg" data-design="Lace Veil" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="custom/lace-veil-v6.html?v=bp14" data-track="ViewContent" data-design="Lace Veil">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=xqbh1yg" data-design="Lace Veil" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="rose-veil" data-look="0" data-hue="0" data-opening="0" class="dc" data-tier="350" style="--i:0">
@@ -1074,16 +1083,16 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Rose Veil</h3>
         <p>ظرف وردي بختم القلب وثريا كريستال</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="rose-veil/index.html?v=4" data-track="ViewContent" data-design="Rose Veil">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=rvl" data-design="Rose Veil" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="rose-veil/index.html?v=4" data-track="ViewContent" data-design="Rose Veil">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=rvl" data-design="Rose Veil" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="ivory-sonata" data-look="3" data-hue="1" data-opening="0" id="ivory-sonata" class="dc" data-tier="299" style="--i:0">
       <a class="dc-img bp-pair" href="ivory-sonata/index.html?v=169c052" data-track="ViewContent" data-design="Ivory Sonata" aria-label="جربي دعوة Ivory Sonata"><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" src="ivory-sonata/start.webp" alt="" width="650" height="1154"></span><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" src="ivory-sonata/card-photo.webp?v=1" alt="" width="650" height="1154"></span><span class="pv8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شاهدي التصميم</span><span class="dc-new">جديد</span></a>
-      <div class="dc-b"><h3 dir="ltr">Ivory Sonata</h3><p>عاجي فاخر بزهور منحوتة ولمسات ذهبية</p><div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div><div class="dc-btns"><a class="dc-try" href="ivory-sonata/index.html?v=169c052" data-track="ViewContent" data-design="Ivory Sonata">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=ivs" data-design="Ivory Sonata" data-price="299">اختاري التصميم ده</a></div></div>
+      <div class="dc-b"><h3 dir="ltr">Ivory Sonata</h3><p>عاجي فاخر بزهور منحوتة ولمسات ذهبية</p><div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div><div class="dc-btns"><a class="dc-try" href="ivory-sonata/index.html?v=169c052" data-track="ViewContent" data-design="Ivory Sonata">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=ivs" data-design="Ivory Sonata" data-price="299">اختاري التصميم ده</a></div></div>
     </article>
     <article data-pick="lavender-vows" data-look="3" data-hue="4" data-opening="0" id="lavender-vows" class="dc" data-tier="299" style="--i:0">
       <a class="dc-img bp-pair" href="lavender-vows/index.html?v=lv3" data-track="ViewContent" data-design="Lavender Vows" aria-label="جربي دعوة Lavender Vows"><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" src="lavender-vows/cover.webp" style="object-fit:fill;height:100%;width:100%" alt="" width="650" height="1154"></span><span class="bp-device" aria-hidden="true"><span style="display:block;position:relative;overflow:hidden;height:100%;border-radius:6cqw;background:#f4eee7"><img loading="lazy" decoding="async" src="lavender-vows/inside.webp" alt="" style="width:100%;height:100%;object-fit:fill;clip-path:polygon(0 0,71% 0,71% 11%,100% 11%,100% 43%,74% 43%,74% 49%,100% 49%,100% 67%,0 67%)"><span dir="ltr" style="position:absolute;left:0;right:0;top:69%;text-align:center;color:#514038;font:italic 4cqw/1.2 Georgia">رفيق<br>وسهر</span></span></span><span class="pv8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شاهدي التصميم</span><span class="dc-new">جديد</span></a>
-      <div class="dc-b"><h3 dir="ltr">Lavender Vows</h3><p>خزامى ودبل ذهبية وألبوم صور</p><div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div><div class="dc-btns"><a class="dc-try" href="lavender-vows/index.html?v=lv3" data-track="ViewContent" data-design="Lavender Vows">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=lav" data-design="Lavender Vows" data-price="299">اختاري التصميم ده</a></div></div>
+      <div class="dc-b"><h3 dir="ltr">Lavender Vows</h3><p>خزامى ودبل ذهبية وألبوم صور</p><div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div><div class="dc-btns"><a class="dc-try" href="lavender-vows/index.html?v=lv3" data-track="ViewContent" data-design="Lavender Vows">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=lav" data-design="Lavender Vows" data-price="299">اختاري التصميم ده</a></div></div>
     </article>
     <article data-pick="sage-moon" data-look="3" data-hue="2" data-opening="0" class="dc" data-tier="299" style="--i:0">
       <a class="dc-img bp-pair twin sage-moon" href="sage-moon/index.html" data-track="ViewContent" data-design="Sage Moon" aria-label="جربي دعوة Sage Moon"><span class="bp-device" aria-hidden="true"><span class="phoneArt"><img loading="lazy" decoding="async" src="cards/sage-linen.webp" alt=""></span></span><span class="bp-device" aria-hidden="true"><span class="phoneArt"><img loading="lazy" decoding="async" src="sage-moon/img/sm-arch.webp" alt=""><span class="phoneNames">Yusuf &amp; Amira<small>17 · 04 · 2027</small></span></span></span><span class="pv8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شاهدي التصميم</span></a>
@@ -1091,7 +1100,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Sage Moon</h3>
         <p>ظرف أخضر ساج بختم القمر، وقوس الورد والقمر في السما</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="sage-moon/index.html" data-track="ViewContent" data-design="Sage Moon">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=smn" data-design="Sage Moon" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="sage-moon/index.html" data-track="ViewContent" data-design="Sage Moon">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=smn" data-design="Sage Moon" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="blush-garden" data-look="0" data-hue="0" data-opening="2" class="dc" data-tier="350" style="--i:0">
@@ -1100,7 +1109,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Blush Garden</h3>
         <p>بابين بيتفتحوا على ورد وختم روز</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="custom/garden-atelier.html?v=rose2" data-track="ViewContent" data-design="Blush Garden">جربي</a><a class="dc-ord" href="studio.html?v=fh27#cd=xuvqh22" data-design="Blush Garden" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="custom/garden-atelier.html?v=rose2" data-track="ViewContent" data-design="Blush Garden">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#cd=xuvqh22" data-design="Blush Garden" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="royal-lace" data-look="2" data-hue="1" data-opening="0" class="dc" data-tier="350" style="--i:0">
@@ -1109,7 +1118,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Royal Lace</h3>
         <p>ظرف دانتيل لؤلؤي، وحروفكما باللون النبيتي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="royal-lace/index.html" data-track="ViewContent" data-design="Royal Lace">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=rlc" data-design="Royal Lace" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="royal-lace/index.html" data-track="ViewContent" data-design="Royal Lace">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=rlc" data-design="Royal Lace" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="the-music-box" data-look="4" data-hue="1" data-opening="3" class="dc" data-tier="350" style="--i:0">
@@ -1118,7 +1127,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">The Music Box</h3>
         <p>علبة موسيقى مع رقصة العروسين وصورتكم على الغطاء</p>
         <div class="dc-p" data-fg><b>٣٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="music-box/index.html?v=silk3" data-track="ViewContent" data-design="The Music Box">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=mbx" data-design="The Music Box" data-price="399">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="music-box/index.html?v=silk3" data-track="ViewContent" data-design="The Music Box">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=mbx" data-design="The Music Box" data-price="399">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="golden-harvest" data-look="5" data-hue="1" data-opening="2" class="dc" data-tier="350" style="--i:0">
@@ -1127,7 +1136,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Golden Harvest</h3>
         <p>بابان من العاج يفتحهما ختم السنابل</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="golden-harvest/index.html" data-track="ViewContent" data-design="Golden Harvest">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=ghv" data-design="Golden Harvest" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="golden-harvest/index.html" data-track="ViewContent" data-design="Golden Harvest">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=ghv" data-design="Golden Harvest" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="ivory-calla" data-look="3" data-hue="1" data-opening="2" class="dc" data-tier="350" style="--i:0">
@@ -1136,7 +1145,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Ivory Calla</h3>
         <p>بابان من زهور الكالا يفتحان على صورتكما في برواز ذهبي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="ivory-calla/index.html" data-track="ViewContent" data-design="Ivory Calla">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=ica" data-design="Ivory Calla" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="ivory-calla/index.html" data-track="ViewContent" data-design="Ivory Calla">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=ica" data-design="Ivory Calla" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="heart-of-pearl" data-look="0" data-hue="1" data-opening="1" class="dc" data-tier="350" style="--i:0">
@@ -1145,12 +1154,12 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Heart of Pearl</h3>
         <p>ختم قلب لؤلؤي وفيونكة ساتان تنفتح على ورد بارز</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="heart-of-pearl/index.html?v=original6" data-track="ViewContent" data-design="Heart of Pearl">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=hop" data-design="Heart of Pearl" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="heart-of-pearl/index.html?v=original6" data-track="ViewContent" data-design="Heart of Pearl">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=hop" data-design="Heart of Pearl" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="the-lace-letter" data-look="2" data-hue="0" data-opening="0" class="dc" data-tier="299" style="--i:0">
       <a class="dc-img bp-pair" href="lace-letter/index.html?v=couture2" data-track="ViewContent" data-design="The Lace Letter" aria-label="جربي دعوة The Lace Letter"><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" src="lace-letter/closed.webp" alt="" width="512" height="910"></span><span class="bp-device" aria-hidden="true"><img loading="lazy" decoding="async" src="lace-letter/couture.webp" alt="" width="512" height="910"><span class="bp-letter" dir="ltr" style="color:#67434b;left:14%;width:57%;right:auto"><small>OUR WEDDING</small>Adam<i>&amp;</i>Nour<small>16 · 04 · 2027</small></span></span><span class="pv8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شاهدي التصميم</span><span class="dc-new">جديد</span></a>
-      <div class="dc-b"><h3 dir="ltr">The Lace Letter</h3><p>دعوة دانتيل عاجي وورق وردي معتّق</p><div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div><div class="dc-btns"><a class="dc-try" href="lace-letter/index.html?v=couture2" data-track="ViewContent" data-design="The Lace Letter">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=llt" data-design="The Lace Letter" data-price="299">اختاري التصميم ده</a></div></div>
+      <div class="dc-b"><h3 dir="ltr">The Lace Letter</h3><p>دعوة دانتيل عاجي وورق وردي معتّق</p><div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div><div class="dc-btns"><a class="dc-try" href="lace-letter/index.html?v=couture2" data-track="ViewContent" data-design="The Lace Letter">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=llt" data-design="The Lace Letter" data-price="299">اختاري التصميم ده</a></div></div>
     </article>
     <article data-pick="blush-swan" data-look="0" data-hue="0" data-opening="3" class="dc" data-tier="350" style="--i:0">
       <a class="dc-img" href="blush-swan/index.html?v=ivory1" data-track="ViewContent" data-design="Blush Swan" aria-label="جربي دعوة Blush Swan"><img fetchpriority="low" data-dsrc="cards/blush-swan.webp?v=ivory1" alt="" width="640" height="680" loading="lazy" decoding="async"><span class="pv8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>شاهدي التصميم</span><span class="dc-new">جديد</span></a>
@@ -1158,7 +1167,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Blush Swan</h3>
         <p>بحيرة بينك وبجعتين وكل حاجة بلمسة</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="blush-swan/index.html?v=ivory1" data-track="ViewContent" data-design="Blush Swan">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=bsw" data-design="Blush Swan" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="blush-swan/index.html?v=ivory1" data-track="ViewContent" data-design="Blush Swan">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=bsw" data-design="Blush Swan" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="ruby-velvet" data-look="1" data-hue="3" data-opening="1" class="dc" data-tier="350" style="--i:0">
@@ -1167,7 +1176,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Ruby Velvet</h3>
         <p>علبة قطيفة بفيونكة ساتان بتتفك وكارت زجاج</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="yaqout/index.html" data-track="ViewContent" data-design="Ruby Velvet">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=yqt" data-design="Ruby Velvet" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="yaqout/index.html" data-track="ViewContent" data-design="Ruby Velvet">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=yqt" data-design="Ruby Velvet" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="terracotta-sunset" data-look="3" data-hue="5" data-opening="0" class="dc" data-tier="350" style="--i:3">
@@ -1176,7 +1185,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Terracotta Sunset</h3>
         <p>غروب دافي بألوان التراكوتا</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="terracotta-sunset/index.html" data-track="ViewContent" data-design="Terracotta Sunset">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=tsn" data-design="Terracotta Sunset" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="terracotta-sunset/index.html" data-track="ViewContent" data-design="Terracotta Sunset">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=tsn" data-design="Terracotta Sunset" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="ivory-lace-royal" data-look="2" data-hue="1" data-opening="0" class="dc" data-tier="350" style="--i:7">
@@ -1185,7 +1194,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Ivory Lace Royal</h3>
         <p>دانتيل عاجي ملكي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="ivory-lace-royal/index.html" data-track="ViewContent" data-design="Ivory Lace Royal">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=ilr" data-design="Ivory Lace Royal" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="ivory-lace-royal/index.html" data-track="ViewContent" data-design="Ivory Lace Royal">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=ilr" data-design="Ivory Lace Royal" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="palace-gate" data-look="1" data-hue="1" data-opening="2" class="dc" data-tier="350" style="--i:0">
@@ -1194,7 +1203,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Palace Gate</h3>
         <p>ظرف بختم البسملة بيتفتح على قصر ونجفة</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="palace-gate/index.html" data-track="ViewContent" data-design="Palace Gate">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=pgt" data-design="Palace Gate" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="palace-gate/index.html" data-track="ViewContent" data-design="Palace Gate">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=pgt" data-design="Palace Gate" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="sage-meadow" data-look="3" data-hue="2" data-opening="3" class="dc" data-tier="350" style="--i:4">
@@ -1203,7 +1212,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Sage Meadow</h3>
         <p>كولاج صوركم على التلال</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="sage-meadow/index.html" data-track="ViewContent" data-design="Sage Meadow">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=sgm" data-design="Sage Meadow" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="sage-meadow/index.html" data-track="ViewContent" data-design="Sage Meadow">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=sgm" data-design="Sage Meadow" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="sage-amp-peony" data-look="0" data-hue="0" data-opening="0" class="dc" data-tier="350" style="--i:5">
@@ -1212,7 +1221,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Sage &amp; Peony</h3>
         <p>ظرف بيوني بختم وردي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="sage-peony/index.html" data-track="ViewContent" data-design="Sage &amp; Peony">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=sgp" data-design="Sage &amp; Peony" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="sage-peony/index.html" data-track="ViewContent" data-design="Sage &amp; Peony">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=sgp" data-design="Sage &amp; Peony" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="burgundy-bloom" data-look="5" data-hue="3" data-opening="0" class="dc" data-tier="350" style="--i:6">
@@ -1221,7 +1230,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Burgundy Bloom</h3>
         <p>ختم عاجي على عنابي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="burgundy-bloom/index.html" data-track="ViewContent" data-design="Burgundy Bloom">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=bbl" data-design="Burgundy Bloom" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="burgundy-bloom/index.html" data-track="ViewContent" data-design="Burgundy Bloom">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=bbl" data-design="Burgundy Bloom" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="sunset-doors" data-look="0" data-hue="5" data-opening="2" class="dc" data-tier="350" style="--i:0">
@@ -1230,7 +1239,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Sunset Doors</h3>
         <p>باب بفيونكة بيتفتح على تراس الغروب وإطار دهبي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="sunset-doors/index.html" data-track="ViewContent" data-design="Sunset Doors">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=snd" data-design="Sunset Doors" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="sunset-doors/index.html" data-track="ViewContent" data-design="Sunset Doors">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=snd" data-design="Sunset Doors" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="swan-palace" data-look="1" data-hue="0" data-opening="3" class="dc" data-tier="350" style="--i:0">
@@ -1239,7 +1248,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Swan Palace</h3>
         <p>ظرف المروحة بختم البجعتين، وقصر ونافورة</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="swan-palace/index.html" data-track="ViewContent" data-design="Swan Palace">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=swp" data-design="Swan Palace" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="swan-palace/index.html" data-track="ViewContent" data-design="Swan Palace">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=swp" data-design="Swan Palace" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="enchanted-palace" data-look="1" data-hue="3" data-opening="0" class="dc" data-tier="350" style="--i:0">
@@ -1248,7 +1257,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Enchanted Palace</h3>
         <p>ظرف قطيفة بيتفتح على قصر وأقزام بتتحرك</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="enchanted-palace/index.html" data-track="ViewContent" data-design="Enchanted Palace">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=enp" data-design="Enchanted Palace" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="enchanted-palace/index.html" data-track="ViewContent" data-design="Enchanted Palace">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=enp" data-design="Enchanted Palace" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="olive-grove" data-look="5" data-hue="2" data-opening="0" class="dc" data-tier="350" style="--i:0">
@@ -1257,7 +1266,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Olive Grove</h3>
         <p>ظرف بختم الشجرة وطابع ريفي بالزيتون والشموع</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="olive-grove/index.html" data-track="ViewContent" data-design="Olive Grove">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=olg" data-design="Olive Grove" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="olive-grove/index.html" data-track="ViewContent" data-design="Olive Grove">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=olg" data-design="Olive Grove" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="sage-arch" data-look="4" data-hue="2" data-opening="2" class="dc" data-tier="350" style="--i:0">
@@ -1266,7 +1275,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Sage Arch</h3>
         <p>كارت بيتفتح على مسرح بستاير</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="sage-arch/index.html" data-track="ViewContent" data-design="Sage Arch">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=sga" data-design="Sage Arch" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="sage-arch/index.html" data-track="ViewContent" data-design="Sage Arch">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=sga" data-design="Sage Arch" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="golden-calla" data-look="5" data-hue="1" data-opening="2" class="dc" data-tier="350" style="--i:0">
@@ -1275,7 +1284,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Golden Calla</h3>
         <p>أبواب كالا وختم دهبي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="golden-calla/index.html" data-track="ViewContent" data-design="Golden Calla">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=gdc" data-design="Golden Calla" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="golden-calla/index.html" data-track="ViewContent" data-design="Golden Calla">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=gdc" data-design="Golden Calla" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="azure-lake" data-look="3" data-hue="4" data-opening="3" class="dc" data-tier="350" style="--i:1">
@@ -1284,7 +1293,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Azure Lake</h3>
         <p>بحيرة وتاريخ بيتكشف بالخدش</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="azure-lake/index.html" data-track="ViewContent" data-design="Azure Lake">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=azl" data-design="Azure Lake" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="azure-lake/index.html" data-track="ViewContent" data-design="Azure Lake">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=azl" data-design="Azure Lake" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="ivory-lantern" data-look="5" data-hue="1" data-opening="3" class="dc" data-tier="350" style="--i:2">
@@ -1293,7 +1302,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Ivory Lantern</h3>
         <p>ممر فوانيس وحكايتكم</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="ivory-lantern/index.html" data-track="ViewContent" data-design="Ivory Lantern">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=ilt" data-design="Ivory Lantern" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="ivory-lantern/index.html" data-track="ViewContent" data-design="Ivory Lantern">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=ilt" data-design="Ivory Lantern" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="pearl-amp-silk" data-look="5" data-hue="1" data-opening="3" class="dc more" data-tier="350" style="--i:0">
@@ -1302,7 +1311,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Pearl &amp; Silk</h3>
         <p>لؤلؤ وحرير بقفل دهبي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="pearl-silk/index.html" data-track="ViewContent" data-design="Pearl &amp; Silk">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=pls" data-design="Pearl &amp; Silk" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="pearl-silk/index.html" data-track="ViewContent" data-design="Pearl &amp; Silk">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=pls" data-design="Pearl &amp; Silk" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="blue-hydrangea" data-look="3" data-hue="4" data-opening="0" class="dc more" data-tier="350" style="--i:1">
@@ -1311,7 +1320,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Blue Hydrangea</h3>
         <p>هيدرانجيا زرقا وختم عاجي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="blue-hydrangea/index.html" data-track="ViewContent" data-design="Blue Hydrangea">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=bhy" data-design="Blue Hydrangea" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="blue-hydrangea/index.html" data-track="ViewContent" data-design="Blue Hydrangea">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=bhy" data-design="Blue Hydrangea" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="the-unwritten-story" data-look="4" data-hue="5" data-opening="3" class="dc more" data-tier="350" style="--i:2">
@@ -1320,7 +1329,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">The Unwritten Story</h3>
         <p>حكاية بتبدأ بلمسة نور</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="unwritten-story/index.html" data-track="ViewContent" data-design="The Unwritten Story">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=uws" data-design="The Unwritten Story" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="unwritten-story/index.html" data-track="ViewContent" data-design="The Unwritten Story">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=uws" data-design="The Unwritten Story" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="blushing-garden" data-look="0" data-hue="2" data-opening="0" class="dc more" data-tier="350" style="--i:3">
@@ -1329,7 +1338,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Blushing Garden</h3>
         <p>ظرف أخضر بختم وردي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="blushing-garden/index.html" data-track="ViewContent" data-design="Blushing Garden">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=bgd" data-design="Blushing Garden" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="blushing-garden/index.html" data-track="ViewContent" data-design="Blushing Garden">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=bgd" data-design="Blushing Garden" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="olive-lace" data-look="2" data-hue="2" data-opening="0" class="dc more" data-tier="350" style="--i:4">
@@ -1338,7 +1347,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Olive Lace</h3>
         <p>ظرف زيتوني بدانتيل</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAib2x2IiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2LnZhNmKIiwgImJyaWRlIjogItmK2KfYs9mF2YrZhiIsICJncm9vbUVuIjogIkFsaSIsICJicmlkZUVuIjogIllhc21pbmUiLCAiZGF0ZSI6ICIyMDI3LTA4LTE0IiwgInRpbWUiOiAiMTc6MDAiLCAidmVudWUiOiAi2YLYtdixINin2YTYrdiv2YrZgtipIiwgImFkZHIiOiAi2KfZhNi02YrYriDYstin2YrYryIsICJ2ZW51ZUVuIjogIlRoZSBHYXJkZW4gRXN0YXRlLCBTaGVpa2ggWmF5ZWQiLCAiZHJlc3NFbiI6ICJHYXJkZW4gZm9ybWFsIGluIHNvZnQgbmV1dHJhbCB0b25lcyIsICJ3YSI6ICIyMDEyODAwNjcxMTAiLCAiZHJlc3MiOiBbXX0" data-track="ViewContent" data-design="Olive Lace">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=olv" data-design="Olive Lace" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAib2x2IiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2LnZhNmKIiwgImJyaWRlIjogItmK2KfYs9mF2YrZhiIsICJncm9vbUVuIjogIkFsaSIsICJicmlkZUVuIjogIllhc21pbmUiLCAiZGF0ZSI6ICIyMDI3LTA4LTE0IiwgInRpbWUiOiAiMTc6MDAiLCAidmVudWUiOiAi2YLYtdixINin2YTYrdiv2YrZgtipIiwgImFkZHIiOiAi2KfZhNi02YrYriDYstin2YrYryIsICJ2ZW51ZUVuIjogIlRoZSBHYXJkZW4gRXN0YXRlLCBTaGVpa2ggWmF5ZWQiLCAiZHJlc3NFbiI6ICJHYXJkZW4gZm9ybWFsIGluIHNvZnQgbmV1dHJhbCB0b25lcyIsICJ3YSI6ICIyMDEyODAwNjcxMTAiLCAiZHJlc3MiOiBbXX0" data-track="ViewContent" data-design="Olive Lace">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=olv" data-design="Olive Lace" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="bordeaux" data-look="5" data-hue="3" data-opening="0" class="dc more" data-tier="350" style="--i:5">
@@ -1347,7 +1356,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Bordeaux</h3>
         <p>ورق عتيق على عنابي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAiYnJkIiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2LnZhdixIiwgImJyaWRlIjogItmE2YrZhNmJIiwgImdyb29tRW4iOiAiT21hciIsICJicmlkZUVuIjogIkxhaWxhIiwgImRhdGUiOiAiMjAyNy0wOC0yNCIsICJ0aW1lIjogIjE5OjAwIiwgInZlbnVlIjogItmB2YbYr9mCINiz2KfZhtiqINix2YrYrNmK2LMiLCAiYWRkciI6ICLZg9mI2LHZhtmK2LQg2KfZhNmG2YrZhNiMINin2YTZgtin2YfYsdipIiwgInZlbnVlRW4iOiAiVGhlIFN0LiBSZWdpcywgQ29ybmljaGUgRWwgTmlsLCBDYWlybyIsICJkcmVzc0VuIjogIkZvcm1hbCBhdHRpcmUiLCAid2EiOiAiMjAxMjgwMDY3MTEwIiwgImdpZnQiOiAiSW5zdGFQYXk6IDAxMjgwMDY3MTEwIiwgImRyZXNzIjogW119" data-track="ViewContent" data-design="Bordeaux">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=brd" data-design="Bordeaux" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAiYnJkIiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2LnZhdixIiwgImJyaWRlIjogItmE2YrZhNmJIiwgImdyb29tRW4iOiAiT21hciIsICJicmlkZUVuIjogIkxhaWxhIiwgImRhdGUiOiAiMjAyNy0wOC0yNCIsICJ0aW1lIjogIjE5OjAwIiwgInZlbnVlIjogItmB2YbYr9mCINiz2KfZhtiqINix2YrYrNmK2LMiLCAiYWRkciI6ICLZg9mI2LHZhtmK2LQg2KfZhNmG2YrZhNiMINin2YTZgtin2YfYsdipIiwgInZlbnVlRW4iOiAiVGhlIFN0LiBSZWdpcywgQ29ybmljaGUgRWwgTmlsLCBDYWlybyIsICJkcmVzc0VuIjogIkZvcm1hbCBhdHRpcmUiLCAid2EiOiAiMjAxMjgwMDY3MTEwIiwgImdpZnQiOiAiSW5zdGFQYXk6IDAxMjgwMDY3MTEwIiwgImRyZXNzIjogW119" data-track="ViewContent" data-design="Bordeaux">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=brd" data-design="Bordeaux" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="golden-scroll" data-look="4" data-hue="1" data-opening="3" class="dc more" data-tier="350" style="--i:6">
@@ -1356,7 +1365,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Golden Scroll</h3>
         <p>لفافة دهبي فخمة</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAiZ2xkIiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2KLYr9mFIiwgImJyaWRlIjogItiy2YrZhtipIiwgImdyb29tRW4iOiAiQWRhbSIsICJicmlkZUVuIjogIlplaW5hIiwgIm1vbm8iOiAiWiZBIiwgImRhdGUiOiAiMjAyNy0wNS0wOCIsICJ0aW1lIjogIjE5OjAwIiwgInZlbnVlIjogItmB2YbYr9mCINin2YTZhdin2LPYqSIsICJhZGRyIjogItin2YTYudin2LXZhdipINin2YTYpdiv2KfYsdmK2KkiLCAidmVudWVFbiI6ICJBbCBNYXNhIEhvdGVsLCBOZXcgQ2FwaXRhbCIsICJkcmVzc0VuIjogIkJsYWNrIFRpZSIsICJ3YSI6ICIyMDEyODAwNjcxMTAiLCAiZHJlc3MiOiBbXX0" data-track="ViewContent" data-design="Golden Scroll">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=gld" data-design="Golden Scroll" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAiZ2xkIiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2KLYr9mFIiwgImJyaWRlIjogItiy2YrZhtipIiwgImdyb29tRW4iOiAiQWRhbSIsICJicmlkZUVuIjogIlplaW5hIiwgIm1vbm8iOiAiWiZBIiwgImRhdGUiOiAiMjAyNy0wNS0wOCIsICJ0aW1lIjogIjE5OjAwIiwgInZlbnVlIjogItmB2YbYr9mCINin2YTZhdin2LPYqSIsICJhZGRyIjogItin2YTYudin2LXZhdipINin2YTYpdiv2KfYsdmK2KkiLCAidmVudWVFbiI6ICJBbCBNYXNhIEhvdGVsLCBOZXcgQ2FwaXRhbCIsICJkcmVzc0VuIjogIkJsYWNrIFRpZSIsICJ3YSI6ICIyMDEyODAwNjcxMTAiLCAiZHJlc3MiOiBbXX0" data-track="ViewContent" data-design="Golden Scroll">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=gld" data-design="Golden Scroll" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="ivory-lily" data-look="3" data-hue="1" data-opening="0" class="dc more" data-tier="350" style="--i:7">
@@ -1365,7 +1374,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Ivory Lily</h3>
         <p>ظرف عاجي بورد الليليوم</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAiaXZ5IiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2YPYsdmK2YUiLCAiYnJpZGUiOiAi2YbZiNixIiwgImdyb29tRW4iOiAiS2FyaW0iLCAiYnJpZGVFbiI6ICJOb3VyIiwgIm1vbm8iOiAiTiZLIiwgImtpbmQiOiAi2K3ZgdmEINiy2YHYp9mBIiwgImRhdGUiOiAiMjAyNy0wMS0xNSIsICJ0aW1lIjogIjE4OjAwIiwgInZlbnVlIjogIlJvc2UgR2FyZGVuIEhhbGwiLCAiYWRkciI6ICJOZXcgQ2Fpcm8sIEVneXB0IiwgInZlbnVlRW4iOiAiUm9zZSBHYXJkZW4gSGFsbCwgTmV3IENhaXJvIiwgImRyZXNzRW4iOiAiU29tZXRoaW5nIHdoaXRlIG9yIGJlaWdlIiwgIndhIjogIjIwMTI4MDA2NzExMCJ9" data-track="ViewContent" data-design="Ivory Lily">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=ivy" data-design="Ivory Lily" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAiaXZ5IiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2YPYsdmK2YUiLCAiYnJpZGUiOiAi2YbZiNixIiwgImdyb29tRW4iOiAiS2FyaW0iLCAiYnJpZGVFbiI6ICJOb3VyIiwgIm1vbm8iOiAiTiZLIiwgImtpbmQiOiAi2K3ZgdmEINiy2YHYp9mBIiwgImRhdGUiOiAiMjAyNy0wMS0xNSIsICJ0aW1lIjogIjE4OjAwIiwgInZlbnVlIjogIlJvc2UgR2FyZGVuIEhhbGwiLCAiYWRkciI6ICJOZXcgQ2Fpcm8sIEVneXB0IiwgInZlbnVlRW4iOiAiUm9zZSBHYXJkZW4gSGFsbCwgTmV3IENhaXJvIiwgImRyZXNzRW4iOiAiU29tZXRoaW5nIHdoaXRlIG9yIGJlaWdlIiwgIndhIjogIjIwMTI4MDA2NzExMCJ9" data-track="ViewContent" data-design="Ivory Lily">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=ivy" data-design="Ivory Lily" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     
@@ -1375,7 +1384,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Once Upon a Time</h3>
         <p>حكاية البجع على البحيرة</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAic3duIiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2LPZhNmK2YUiLCAiYnJpZGUiOiAi2YHYsdmK2K_YqSIsICJncm9vbUVuIjogIlNlbGltIiwgImJyaWRlRW4iOiAiRmFyaWRhIiwgImRhdGUiOiAiMjAyNy0xMi0zMSIsICJ0aW1lIjogIjE3OjAwIiwgInZlbnVlIjogIk1haXNvbiBkZSBSb3NlIiwgImFkZHIiOiAiTmV3IENhaXJvIiwgInZlbnVlRW4iOiAiTWFpc29uIGRlIFJvc2UsIE5ldyBDYWlybyIsICJkcmVzc0VuIjogIkdhcmRlbiBGb3JtYWwiLCAid2EiOiAiMjAxMjgwMDY3MTEwIiwgInByb2dyYW0iOiAiQ2VyZW1vbnkgwrcgNTowMCBQTVxuRGlubmVyIFJlY2VwdGlvbiDCtyA3OjAwIFBNIiwgIm1vbm8iOiAiIn0" data-track="ViewContent" data-design="Once Upon a Time">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=swn" data-design="Once Upon a Time" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAic3duIiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2LPZhNmK2YUiLCAiYnJpZGUiOiAi2YHYsdmK2K_YqSIsICJncm9vbUVuIjogIlNlbGltIiwgImJyaWRlRW4iOiAiRmFyaWRhIiwgImRhdGUiOiAiMjAyNy0xMi0zMSIsICJ0aW1lIjogIjE3OjAwIiwgInZlbnVlIjogIk1haXNvbiBkZSBSb3NlIiwgImFkZHIiOiAiTmV3IENhaXJvIiwgInZlbnVlRW4iOiAiTWFpc29uIGRlIFJvc2UsIE5ldyBDYWlybyIsICJkcmVzc0VuIjogIkdhcmRlbiBGb3JtYWwiLCAid2EiOiAiMjAxMjgwMDY3MTEwIiwgInByb2dyYW0iOiAiQ2VyZW1vbnkgwrcgNTowMCBQTVxuRGlubmVyIFJlY2VwdGlvbiDCtyA3OjAwIFBNIiwgIm1vbm8iOiAiIn0" data-track="ViewContent" data-design="Once Upon a Time">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=swn" data-design="Once Upon a Time" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="rose-gate" data-look="0" data-hue="0" data-opening="2" class="dc more" data-tier="250" style="--i:2">
@@ -1384,7 +1393,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Rose Gate</h3>
         <p>باب ورد وفوانيس</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAiYmFiIiwgInBhbCI6IDAsICJtdXNpYyI6ICJ6YWZmYSIsICJncm9vbSI6ICLZhdin2LLZhiIsICJicmlkZSI6ICLZh9mG2KciLCAibW9ubyI6ICJIJk0iLCAia2luZCI6ICLYrdmB2YQg2LLZgdin2YEiLCAiZGF0ZSI6ICIyMDI3LTA0LTE1IiwgInRpbWUiOiAiMTk6MDAiLCAidmVudWUiOiAi2YHZhtiv2YIg2K_ZiNiz2YrYqiIsICJhZGRyIjogItin2YTYqtis2YXYuSDYp9mE2K7Yp9mF2LPYjCDYp9mE2YLYp9mH2LHYqSIsICJtYXAiOiAiIiwgIndhIjogIjIwMTI4MDA2NzExMCIsICJwcm9ncmFtIjogIjU6MDAg2YUgLSDZg9iq2Kgg2KfZhNmD2KrYp9ioXG43OjAwINmFIC0g2KfZhNin2LPYqtmC2KjYp9mEXG44OjAwINmFIC0g2KfZhNmB2LHYrSIsICJwQnJpZGUiOiAi2KfZhNij2LPYqtin2LAg2KPYrdmF2K8g2YjYp9mE2LPZitiv2Kkg2YXZhtmJIiwgInBHcm9vbSI6ICLYp9mE2KPYs9iq2KfYsCDZhdit2YXZiNivINmI2KfZhNiz2YrYr9ipINmH2KfZhNipIiwgImRyZXNzIjogWyIjZjNlNWMwIiwgIiM5ZGIzOWIiXSwgImRyZXNzTm90ZSI6ICLYo9mE2YjYp9mGINmH2KfYr9mK2Kkg2YjYqNin2LPYqtmK2YQiLCAiZ2lmdCI6ICLZiNis2YjYr9mD2YUg2YfZiCDYo9is2YXZhCDZh9iv2YrYqSIsICJub3RlcyI6ICIiLCAiaW50cm8iOiAiIiwgInN0b3J5IjogIiIsICJwb2VtIjogIiIsICJjbG9zaW5nIjogIiJ9" data-track="ViewContent" data-design="Rose Gate">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=bab" data-design="Rose Gate" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAiYmFiIiwgInBhbCI6IDAsICJtdXNpYyI6ICJ6YWZmYSIsICJncm9vbSI6ICLZhdin2LLZhiIsICJicmlkZSI6ICLZh9mG2KciLCAibW9ubyI6ICJIJk0iLCAia2luZCI6ICLYrdmB2YQg2LLZgdin2YEiLCAiZGF0ZSI6ICIyMDI3LTA0LTE1IiwgInRpbWUiOiAiMTk6MDAiLCAidmVudWUiOiAi2YHZhtiv2YIg2K_ZiNiz2YrYqiIsICJhZGRyIjogItin2YTYqtis2YXYuSDYp9mE2K7Yp9mF2LPYjCDYp9mE2YLYp9mH2LHYqSIsICJtYXAiOiAiIiwgIndhIjogIjIwMTI4MDA2NzExMCIsICJwcm9ncmFtIjogIjU6MDAg2YUgLSDZg9iq2Kgg2KfZhNmD2KrYp9ioXG43OjAwINmFIC0g2KfZhNin2LPYqtmC2KjYp9mEXG44OjAwINmFIC0g2KfZhNmB2LHYrSIsICJwQnJpZGUiOiAi2KfZhNij2LPYqtin2LAg2KPYrdmF2K8g2YjYp9mE2LPZitiv2Kkg2YXZhtmJIiwgInBHcm9vbSI6ICLYp9mE2KPYs9iq2KfYsCDZhdit2YXZiNivINmI2KfZhNiz2YrYr9ipINmH2KfZhNipIiwgImRyZXNzIjogWyIjZjNlNWMwIiwgIiM5ZGIzOWIiXSwgImRyZXNzTm90ZSI6ICLYo9mE2YjYp9mGINmH2KfYr9mK2Kkg2YjYqNin2LPYqtmK2YQiLCAiZ2lmdCI6ICLZiNis2YjYr9mD2YUg2YfZiCDYo9is2YXZhCDZh9iv2YrYqSIsICJub3RlcyI6ICIiLCAiaW50cm8iOiAiIiwgInN0b3J5IjogIiIsICJwb2VtIjogIiIsICJjbG9zaW5nIjogIiJ9" data-track="ViewContent" data-design="Rose Gate">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=bab" data-design="Rose Gate" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="rose-palace" data-look="1" data-hue="3" data-opening="2" class="dc more" data-tier="250" style="--i:3">
@@ -1393,7 +1402,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Rose Palace</h3>
         <p>قصر الورد بختم أحمر</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJwYWwiOiAwLCAia2luZCI6ICLYrdmB2YQg2LLZgdin2YEiLCAiaW50cm8iOiAi2YrYqti02LHZgSDYo9mH2YQg2KfZhNi52LHZiNiz2YrZhiDYqNiv2LnZiNiq2YPZhSDZhNmF2LTYp9ix2YPYqtmH2YUg2YHYsdit2KrZh9mFXG7ZiNis2YjYr9mD2YUg2YrZg9mF2ZHZhCDZgdix2K3YqtmG2KciLCAiZGF0ZSI6ICIyMDI3LTA0LTE1IiwgInRpbWUiOiAiMjA6MDAiLCAibWFwIjogIiIsICJ3YSI6ICIiLCAiZHJlc3NOb3RlIjogIiIsICJub3RlcyI6ICIiLCAiZ2lmdCI6ICIiLCAibW9ubyI6ICJTJlkiLCAicG9lbSI6ICIiLCAiY2xvc2luZyI6ICIiLCAicHJvZ3JhbSI6ICI4OjAwINmFIC0g2K_YrtmI2YQg2KfZhNi52LHZiNiz2YrZhlxuOTowMCDZhSAtINiq2YLYr9mK2YUg2KfZhNi52LTYp9ihIiwgImRyZXNzIjogW10sICJtdXNpYyI6ICJwaWFubyIsICJncm9vbSI6ICLZitit2YrZiSIsICJicmlkZSI6ICLYs9in2LHYqSIsICJ2ZW51ZSI6ICLZgdmG2K_ZgiDYr9mI2LPZitiqIiwgImFkZHIiOiAi2KfZhNiq2KzZhdi5INin2YTYrtin2YXYs9iMINin2YTZgtin2YfYsdipIiwgInRwbCI6ICJyb3lhbCJ9" data-track="ViewContent" data-design="Rose Palace">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=royal" data-design="Rose Palace" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJwYWwiOiAwLCAia2luZCI6ICLYrdmB2YQg2LLZgdin2YEiLCAiaW50cm8iOiAi2YrYqti02LHZgSDYo9mH2YQg2KfZhNi52LHZiNiz2YrZhiDYqNiv2LnZiNiq2YPZhSDZhNmF2LTYp9ix2YPYqtmH2YUg2YHYsdit2KrZh9mFXG7ZiNis2YjYr9mD2YUg2YrZg9mF2ZHZhCDZgdix2K3YqtmG2KciLCAiZGF0ZSI6ICIyMDI3LTA0LTE1IiwgInRpbWUiOiAiMjA6MDAiLCAibWFwIjogIiIsICJ3YSI6ICIiLCAiZHJlc3NOb3RlIjogIiIsICJub3RlcyI6ICIiLCAiZ2lmdCI6ICIiLCAibW9ubyI6ICJTJlkiLCAicG9lbSI6ICIiLCAiY2xvc2luZyI6ICIiLCAicHJvZ3JhbSI6ICI4OjAwINmFIC0g2K_YrtmI2YQg2KfZhNi52LHZiNiz2YrZhlxuOTowMCDZhSAtINiq2YLYr9mK2YUg2KfZhNi52LTYp9ihIiwgImRyZXNzIjogW10sICJtdXNpYyI6ICJwaWFubyIsICJncm9vbSI6ICLZitit2YrZiSIsICJicmlkZSI6ICLYs9in2LHYqSIsICJ2ZW51ZSI6ICLZgdmG2K_ZgiDYr9mI2LPZitiqIiwgImFkZHIiOiAi2KfZhNiq2KzZhdi5INin2YTYrtin2YXYs9iMINin2YTZgtin2YfYsdipIiwgInRwbCI6ICJyb3lhbCJ9" data-track="ViewContent" data-design="Rose Palace">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=royal" data-design="Rose Palace" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="rose-garden" data-look="0" data-hue="0" data-opening="2" class="dc more" data-tier="250" style="--i:4">
@@ -1402,7 +1411,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Rose Garden</h3>
         <p>حديقة ورد بختم أحمر</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJwYWwiOjAsImtpbmQiOiLYrdmB2YQg2LLZgdin2YEiLCJpbnRybyI6ItmK2KrYtNix2YEg2KPZh9mEINin2YTYudix2YjYs9mK2YYg2KjYr9i52YjYqtmD2YUg2YTZhdi02KfYsdmD2KrZh9mFINmB2LHYrdiq2YfZhVxu2YjYrNmI2K_Zg9mFINmK2YPZhdmR2YQg2YHYsdit2KrZhtinIiwiZGF0ZSI6IjIwMjctMDQtMTUiLCJ0aW1lIjoiMjA6MDAiLCJtYXAiOiIiLCJ3YSI6IiIsImRyZXNzTm90ZSI6Itij2YTZiNin2YYg2YfYp9iv2YrYqSDZiNio2KfYs9iq2YrZhCIsIm5vdGVzIjoiIiwiZ2lmdCI6ItmI2KzZiNiv2YPZhSDZh9mIINij2KzZhdmEINmH2K_ZitipIiwibW9ubyI6IiIsInBvZW0iOiIiLCJjbG9zaW5nIjoiIiwicHJvZ3JhbSI6Ijc6MDAg2YUgLSDYp9iz2KrZgtio2KfZhCDYp9mE2LbZitmI2YFcbjg6MDAg2YUgLSDZg9iq2Kgg2KfZhNmD2KrYp9ioXG45OjMwINmFIC0g2KfZhNi52LTYp9ihIiwiZHJlc3MiOlsiIzlkYjM5YiIsIiNlOGI0YjgiLCIjYTdjN2U3Il0sIm11c2ljIjoicGlhbm8iLCJncm9vbSI6ItmK2YjYs9mBIiwiYnJpZGUiOiLZhdix2YrZhSIsInZlbnVlIjoi2YLYp9i52Kkg2KfZhNmK2KfYs9mF2YrZhiIsImFkZHIiOiLYp9mE2LTZitiuINiy2KfZitiv2Iwg2KfZhNis2YrYstipIiwidHBsIjoiZ2FyZGVuIn0" data-track="ViewContent" data-design="Rose Garden">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=garden" data-design="Rose Garden" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJwYWwiOjAsImtpbmQiOiLYrdmB2YQg2LLZgdin2YEiLCJpbnRybyI6ItmK2KrYtNix2YEg2KPZh9mEINin2YTYudix2YjYs9mK2YYg2KjYr9i52YjYqtmD2YUg2YTZhdi02KfYsdmD2KrZh9mFINmB2LHYrdiq2YfZhVxu2YjYrNmI2K_Zg9mFINmK2YPZhdmR2YQg2YHYsdit2KrZhtinIiwiZGF0ZSI6IjIwMjctMDQtMTUiLCJ0aW1lIjoiMjA6MDAiLCJtYXAiOiIiLCJ3YSI6IiIsImRyZXNzTm90ZSI6Itij2YTZiNin2YYg2YfYp9iv2YrYqSDZiNio2KfYs9iq2YrZhCIsIm5vdGVzIjoiIiwiZ2lmdCI6ItmI2KzZiNiv2YPZhSDZh9mIINij2KzZhdmEINmH2K_ZitipIiwibW9ubyI6IiIsInBvZW0iOiIiLCJjbG9zaW5nIjoiIiwicHJvZ3JhbSI6Ijc6MDAg2YUgLSDYp9iz2KrZgtio2KfZhCDYp9mE2LbZitmI2YFcbjg6MDAg2YUgLSDZg9iq2Kgg2KfZhNmD2KrYp9ioXG45OjMwINmFIC0g2KfZhNi52LTYp9ihIiwiZHJlc3MiOlsiIzlkYjM5YiIsIiNlOGI0YjgiLCIjYTdjN2U3Il0sIm11c2ljIjoicGlhbm8iLCJncm9vbSI6ItmK2YjYs9mBIiwiYnJpZGUiOiLZhdix2YrZhSIsInZlbnVlIjoi2YLYp9i52Kkg2KfZhNmK2KfYs9mF2YrZhiIsImFkZHIiOiLYp9mE2LTZitiuINiy2KfZitiv2Iwg2KfZhNis2YrYstipIiwidHBsIjoiZ2FyZGVuIn0" data-track="ViewContent" data-design="Rose Garden">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=garden" data-design="Rose Garden" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="royal-velvet" data-look="1" data-hue="3" data-opening="0" class="dc more" data-tier="250" style="--i:5">
@@ -1411,7 +1420,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Royal Velvet</h3>
         <p>قطيفة عنابي وختم دهبي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJwYWwiOjAsImtpbmQiOiLYrdmB2YQg2LLZgdin2YEiLCJpbnRybyI6ItmK2KrYtNix2YEg2KPZh9mEINin2YTYudix2YjYs9mK2YYg2KjYr9i52YjYqtmD2YUg2YTZhdi02KfYsdmD2KrZh9mFINmB2LHYrdiq2YfZhVxu2YjYrNmI2K_Zg9mFINmK2YPZhdmR2YQg2YHYsdit2KrZhtinIiwiZGF0ZSI6IjIwMjctMDQtMTUiLCJ0aW1lIjoiMjA6MDAiLCJtYXAiOiIiLCJ3YSI6IiIsImRyZXNzTm90ZSI6IiIsIm5vdGVzIjoiIiwiZ2lmdCI6IiIsIm1vbm8iOiIiLCJwb2VtIjoiIiwiY2xvc2luZyI6IiIsInByb2dyYW0iOiI4OjAwINmFIC0g2KfYs9iq2YLYqNin2YQg2KfZhNi22YrZiNmBXG45OjAwINmFIC0g2K_YrtmI2YQg2KfZhNi52LHZiNiz2YrZhiIsImRyZXNzIjpbXSwibXVzaWMiOiJvdWQiLCJncm9vbSI6Itiy2YrYp9ivIiwiYnJpZGUiOiLZhNmK2YTZiSIsInZlbnVlIjoi2YHZhtiv2YIg2KfZhNmF2KfYs9ipIiwiYWRkciI6ItmF2K_ZitmG2Kkg2YbYtdix2Iwg2KfZhNmC2KfZh9ix2KkiLCJ0cGwiOiJ2ZWx2ZXQifQ" data-track="ViewContent" data-design="Royal Velvet">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=velvet" data-design="Royal Velvet" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJwYWwiOjAsImtpbmQiOiLYrdmB2YQg2LLZgdin2YEiLCJpbnRybyI6ItmK2KrYtNix2YEg2KPZh9mEINin2YTYudix2YjYs9mK2YYg2KjYr9i52YjYqtmD2YUg2YTZhdi02KfYsdmD2KrZh9mFINmB2LHYrdiq2YfZhVxu2YjYrNmI2K_Zg9mFINmK2YPZhdmR2YQg2YHYsdit2KrZhtinIiwiZGF0ZSI6IjIwMjctMDQtMTUiLCJ0aW1lIjoiMjA6MDAiLCJtYXAiOiIiLCJ3YSI6IiIsImRyZXNzTm90ZSI6IiIsIm5vdGVzIjoiIiwiZ2lmdCI6IiIsIm1vbm8iOiIiLCJwb2VtIjoiIiwiY2xvc2luZyI6IiIsInByb2dyYW0iOiI4OjAwINmFIC0g2KfYs9iq2YLYqNin2YQg2KfZhNi22YrZiNmBXG45OjAwINmFIC0g2K_YrtmI2YQg2KfZhNi52LHZiNiz2YrZhiIsImRyZXNzIjpbXSwibXVzaWMiOiJvdWQiLCJncm9vbSI6Itiy2YrYp9ivIiwiYnJpZGUiOiLZhNmK2YTZiSIsInZlbnVlIjoi2YHZhtiv2YIg2KfZhNmF2KfYs9ipIiwiYWRkciI6ItmF2K_ZitmG2Kkg2YbYtdix2Iwg2KfZhNmC2KfZh9ix2KkiLCJ0cGwiOiJ2ZWx2ZXQifQ" data-track="ViewContent" data-design="Royal Velvet">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=velvet" data-design="Royal Velvet" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
     <article data-pick="satin-bow" data-look="0" data-hue="0" data-opening="1" class="dc more" data-tier="250" style="--i:6">
@@ -1420,7 +1429,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
         <h3 dir="ltr">Satin Bow</h3>
         <p>فيونكة ساتان وردي</p>
         <div class="dc-p" data-fg><b>٢٩٩</b> جنيه</div>
-        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAiZnlrIiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2LnYqNiv2KfZhNix2K3ZhdmGIiwgImJyaWRlIjogItix2YLZitipIiwgImtpbmQiOiAi2LnZgtivINmC2LHYp9mGIiwgImRhdGUiOiAiMjAyNy0wNC0xNSIsICJ0aW1lIjogIjE5OjAwIiwgInZlbnVlIjogItmB2YbYr9mCINiv2YjYs9mK2KoiLCAiYWRkciI6ICLYp9mE2KrYrNmF2Lkg2KfZhNiu2KfZhdiz2Iwg2KfZhNmC2KfZh9ix2KkiLCAid2EiOiAiMjAxMjgwMDY3MTEwIiwgIm1hcCI6ICIiLCAicHJvZ3JhbSI6ICIiLCAiaW50cm8iOiAiIiwgImNsb3NpbmciOiAiIiwgIm1vbm8iOiAiIiwgImRyZXNzIjogW119" data-track="ViewContent" data-design="Satin Bow">جربي</a><a class="dc-ord" href="studio.html?v=fh27#t=fyk" data-design="Satin Bow" data-price="299">اختاري التصميم ده</a></div>
+        <div class="dc-btns"><a class="dc-try" href="studio.html#i=eyJ0cGwiOiAiZnlrIiwgInBhbCI6IDAsICJtdXNpYyI6ICJicmlkYWwiLCAiZ3Jvb20iOiAi2LnYqNiv2KfZhNix2K3ZhdmGIiwgImJyaWRlIjogItix2YLZitipIiwgImtpbmQiOiAi2LnZgtivINmC2LHYp9mGIiwgImRhdGUiOiAiMjAyNy0wNC0xNSIsICJ0aW1lIjogIjE5OjAwIiwgInZlbnVlIjogItmB2YbYr9mCINiv2YjYs9mK2KoiLCAiYWRkciI6ICLYp9mE2KrYrNmF2Lkg2KfZhNiu2KfZhdiz2Iwg2KfZhNmC2KfZh9ix2KkiLCAid2EiOiAiMjAxMjgwMDY3MTEwIiwgIm1hcCI6ICIiLCAicHJvZ3JhbSI6ICIiLCAiaW50cm8iOiAiIiwgImNsb3NpbmciOiAiIiwgIm1vbm8iOiAiIiwgImRyZXNzIjogW119" data-track="ViewContent" data-design="Satin Bow">جربي</a><a class="dc-ord" href="studio.html?v=drafts1#t=fyk" data-design="Satin Bow" data-price="299">اختاري التصميم ده</a></div>
       </div>
     </article>
   </div>
