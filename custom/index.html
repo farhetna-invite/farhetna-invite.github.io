@@ -130,7 +130,12 @@ function start(spec){
   /* dots + hint */
   if(pages.length>1){var dots=document.createElement("div");dots.id="cdDots";dots.innerHTML=pages.map(function(){return"<i></i>"}).join("");document.body.appendChild(dots);
     var hint=document.createElement("div");hint.id="cdHint";hint.textContent=tr==="slide"?"اسحبي للجنب ‹":"اسحبي لفوق ︿";document.body.appendChild(hint)}
-  function show(i){if(i<0||i>=secs.length||i===cur)return;cur=i;
+  document.addEventListener("fh-order",function(){
+ var next=Array.from(M.children).filter(function(x){return x.matches("section,[data-fl-add]")&&!x.dataset.flH&&!x.hidden});
+ if(!next.length||next.length===secs.length&&next.every(function(x,j){return x===secs[j]}))return;
+ var active=cur>=0;secs=next;cur=-1;if(io)io.disconnect();secs.forEach(function(s,j){s.dataset.i=j;if(io)io.observe(s)});if(dots)dots.innerHTML=secs.map(function(){return "<i></i>"}).join("");M.scrollTop=0;if(active)show(0);
+});
+function show(i){if(i<0||i>=secs.length||i===cur)return;cur=i;
     secs.forEach(function(s,j){s.classList.toggle("on",j===i);s.classList.toggle("before",j>i);s.classList.toggle("after",j<i);
       s.querySelectorAll("video.cd-bg,video.cd-img").forEach(function(v){if(Math.abs(j-i)<=1){if(v.preload!=="auto")v.preload="auto"}if(j===i){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})});
     secs[i].classList.remove("cd-wait");

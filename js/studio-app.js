@@ -1223,7 +1223,10 @@ function lookChanged(l,ch){state.look=l;if(ch&&FIELDS.includes(ch.field)&&$(ch.f
   if(dTok()){clearTimeout(window.__lkSv);T("⏳ بنحفظ التعديل…");window.__lkSv=setTimeout(async()=>{try{await saveDraft();T("✓ اتحفظ التعديل · هتلاقيه من أي جهاز")}catch(e){T("⚠️ التعديل ماتحفظش، اتأكدي من النت وجربي تاني")}},700);return}
   T(okLocal?"✓ اتحفظ التعديل على الموبايل ده · لو هتكمّلي من جهاز تاني دوسي «💾 احفظي دعوتك»":"⚠️ التعديل ماتحفظش على الموبايل ده، دوسي «💾 احفظي دعوتك» عشان يتحفظ");}
 function liveLook(o,fromBuilder){const L=window.FarhetnaLook;if(!L)return;const root=$("invite");
-  const src=o.look||{};LK.t=Object.assign({},src.t||{});LK.s=Object.assign({},src.s||{});LK.b=Object.assign({},src.b||{});LK.h=Object.assign({},src.h||{});LK.hs=(src.hs||[]).slice();LK.add=(src.add||[]).slice();LK.ord=(src.ord||[]).slice();LK.te=Object.assign({},src.te||{});LK.af=(src.af||[]).slice();try{Object.defineProperty(LK,"__hide",{value:(o.hide||[]).filter(k=>k==="cd"||k==="map"||k==="rsvp"),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__fields",{value:Object.fromEntries(["intro","story","poem","dressNote","gift","notes","closing"].filter(k=>typeof o[k]==="string"&&o[k].trim()).map(k=>[k,o[k]])),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__lang",{value:o.invLang==="en"?"en":"ar",enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__native",{value:true,enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__toggle",{value:!fromBuilder,enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__namemap",{value:Object.fromEntries([[o.groom,o.groomEn],[o.bride,o.brideEn],[o.venue,o.venueEn]].filter(x=>x[0]&&x[1]&&x[0]!==x[1]&&o.invLang==="en").map(x=>[x[0].trim(),x[1].trim()])),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__sep",{value:{n:o.sepN,s:o.sepS},enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__names",{value:[o.groom,o.bride,o.groomEn,o.brideEn].filter(Boolean),enumerable:false,writable:true,configurable:true})}catch(e){}
+  root.querySelectorAll("[data-fl-classic]").forEach(x=>x.removeAttribute("data-fl-classic"));
+ const group=$(({royal:"ryl",garden:"gdn"})[o.tpl]||(["brd","lav","gld","olv","ivy","fyk","bab"].includes(o.tpl)?o.tpl:"details"));
+ if(group&&root.contains(group)){group.dataset.flClassic="1";Array.from(group.children).forEach(x=>{if(x.matches("div,section,article")&&!x.matches(".opening,.opener,#cover,[data-fl-fixed]")&&getComputedStyle(x).position!=="fixed"&&(x.textContent.trim()||x.querySelector("img")))x.dataset.flSec="1"})}
+ const src=o.look||{};LK.t=Object.assign({},src.t||{});LK.s=Object.assign({},src.s||{});LK.b=Object.assign({},src.b||{});LK.h=Object.assign({},src.h||{});LK.hs=(src.hs||[]).slice();LK.add=(src.add||[]).slice();LK.ord=(src.ord||[]).slice();LK.te=Object.assign({},src.te||{});LK.af=(src.af||[]).slice();try{Object.defineProperty(LK,"__hide",{value:(o.hide||[]).filter(k=>k==="cd"||k==="map"||k==="rsvp"),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__fields",{value:Object.fromEntries(["intro","story","poem","dressNote","gift","notes","closing"].filter(k=>typeof o[k]==="string"&&o[k].trim()).map(k=>[k,o[k]])),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__lang",{value:o.invLang==="en"?"en":"ar",enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__native",{value:true,enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__toggle",{value:!fromBuilder,enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__namemap",{value:Object.fromEntries([[o.groom,o.groomEn],[o.bride,o.brideEn],[o.venue,o.venueEn]].filter(x=>x[0]&&x[1]&&x[0]!==x[1]&&o.invLang==="en").map(x=>[x[0].trim(),x[1].trim()])),enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__sep",{value:{n:o.sepN,s:o.sepS},enumerable:false,writable:true,configurable:true});Object.defineProperty(LK,"__names",{value:[o.groom,o.bride,o.groomEn,o.brideEn].filter(Boolean),enumerable:false,writable:true,configurable:true})}catch(e){}
   Object.keys(LKF).forEach(k=>delete LKF[k]);LK_FIELDS.forEach(k=>{if(typeof o[k]==="string"&&o[k].trim())LKF[k]=o[k]});
   if(!lkRun)lkRun=L.watch(root,LK);else lkRun();
   if(fromBuilder){if(!lkEd)lkEd=L.editor(root,LK,{fields:LKF,upload:lookUpload,onChange:lookChanged,onSave:saveEditsNow,canSave:canSaveEdits,onMode:v=>document.body.classList.toggle("fl-editing",v)});lkEd.show(true);}else if(lkEd)lkEd.show(false);}
@@ -1234,6 +1237,7 @@ async function lookUpload(blob,type){if(!SB)await sbReady(8000);if(!SB)throw new
    "Saved" is said only after the server has it: the saved invitation is read back and compared. */
 function canSaveEdits(){return !!edit.code}
 function confirmSavedText(sent,stored){
+ if(["ord","hs"].some(k=>JSON.stringify(sent.look?.[k]||[])!==JSON.stringify(stored?.look?.[k]||[])))return false;
  if(!stored)return false;
  const cleaned=x=>String(x??"").trim();
  if(!["guestName","notes","closing","rsvpNote","intro","invLang"].every(k=>cleaned(sent[k])===cleaned(stored[k])))return false;
@@ -2234,7 +2238,7 @@ guide.ontoggle=()=>{if(!guide.open)answer.textContent=""};
 let lastKeys="";
 function quickEdit(){if(guide.dataset.tpl!==state.tpl){guide.dataset.tpl=state.tpl;guide.open=false;answer.textContent="";s1.querySelectorAll(".fh-hint").forEach(n=>n.remove())}
  const list=[[lidPanel,"صورة الغطاء"],[aPh,state.tpl==="hsh"?"صورة أو فيديو":"الصور"],[aMus,"المزيكا"],[aDress,"الدريس كود"],[aTxt,"نصوص الدعوة"],[extras,"إضافات أخرى"]].filter(([a])=>!a.hidden&&!a.classList.contains("fh-nos"));
- const key=list.map(x=>x[1]).join("/");
+ const key=state.tpl+":"+list.map(x=>x[1]).join("/");
  if(key===lastKeys)return;
  lastKeys=key;
  shortcuts.textContent="";
@@ -2243,6 +2247,19 @@ function quickEdit(){if(guide.dataset.tpl!==state.tpl){guide.dataset.tpl=state.t
  const b=document.createElement("button");b.type="button";b.textContent=label;
  b.setAttribute("aria-haspopup","dialog");b.onclick=()=>showSheet(a);
  shortcuts.append(b)});
+ const order=document.createElement("button");order.type="button";order.style.cssText="width:100%;font-weight:bold;min-height:44px";order.textContent="↕ ترتيب صفحات الدعوة";
+ order.onclick=()=>{
+ const o=collect();for(const id of ["groom","bride","venue","date","time"])if(!o[id])o[id]=$(id).dataset.demo||"";
+ if(!o.groom)o.groom="العريس";if(!o.bride)o.bride="العروسة";
+ Music.stop();drawBuilder();showInvite(o,true);
+ let tries=0;const wait=setInterval(()=>{
+ if(++tries>90){clearInterval(wait);toast("افتحي عدّلي على الدعوة ثم ترتيب الصفحات");return}
+ const ov=$("sigView"),d=ov?.classList.contains("on")?ov.querySelector("iframe")?.contentDocument:document;
+ const open=d?.getElementById("flBtn"),pages=d?.getElementById("flMhd");
+ if(!pages||!open||d.querySelector("#cdMain:empty"))return;
+ clearInterval(wait);if(!open.classList.contains("on"))open.click();pages.click()
+ },150)
+ };shortcuts.append(order);
 }
 tagReq("addr",false);
 prog.querySelectorAll(".bars,.lbl").forEach(e=>e.style.gridTemplateColumns="repeat(3,1fr)");

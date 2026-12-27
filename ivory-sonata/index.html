@@ -67,6 +67,11 @@ function render(){document.documentElement.lang=en?'en':'ar';document.documentEl
 let names=en?(data.groomEn||data.groom||'Farid')+' & '+(data.brideEn||data.bride||'Mariam'):(data.groom||'فريد')+' و'+(data.bride||'مريم');document.title=names+' | Ivory Sonata';for(let e of all('h1')){e.textContent=names;e.style.fontSize='';let n=parseFloat(getComputedStyle(e).fontSize);while(n>19&&e.offsetHeight>n*1.9)e.style.fontSize=(--n)+'px'}
 for(let e of all('time'))e.textContent=new Date(date+'T12:00:00').toLocaleDateString(en?'en-GB':'ar-EG',{day:'numeric',month:'long',year:'numeric'});const live=!!window.__fhRaw;let place=en?(data.venueEn||data.venue||(live?'':'Dusit Thani LakeView Cairo')):(data.venue||(live?'':'دوسيت تاني ليك فيو القاهرة'));$('#place').textContent=place;$('#map').href=/^https?:\/\//i.test(data.map||'')?data.map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place);$('input').placeholder=en?'Your name':'اسمك';$('#answer').textContent=window.farhetnaMode==='live'?'':en?'Preview only · No reply will be sent':'معاينة فقط · لن يُرسل الرد';nav();tick()}
 function tick(){let t=Math.max(0,Math.floor((target-Date.now())/1000));$('#count').textContent=t?[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60].map(v=>String(v).padStart(2,'0')).join(' : '):'';$('#units').hidden=!t}
+document.addEventListener("fh-order",function(){
+ var next=Array.from(document.querySelector("main").children).filter(function(x){return x.matches("section,[data-fl-add]")&&!x.dataset.flH&&!x.hidden});
+ if(!next.length||next.length===pages.length&&next.every(function(x,j){return x===pages[j]}))return;
+ pages.splice(0,pages.length,...next);i=0;nav();
+});
 function nav(){pages.forEach((p,j)=>{p.className=j<i?'up':j===i?'on':'';p.inert=!opened||i!==j;p.setAttribute("aria-hidden",String(p.inert))});$('#back').disabled=!i;$('#next').disabled=i===pages.length-1;$('#hint').textContent=i?(i+1)+' / '+pages.length:en?'Swipe up':'اسحبوا لأعلى'}
 function go(n){if(!opened||n<0||n>pages.length-1||Date.now()<lock)return;lock=Date.now()+580;i=n;nav()}
 function reveal(){if(opened)return;opened=true;cover.classList.add('fade');setTimeout(()=>cover.hidden=true,600);$('footer').hidden=false;nav();$('#blessing').classList.add('written')}

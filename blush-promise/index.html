@@ -184,6 +184,11 @@ film.onended=()=>{reveal();if(art.complete&&art.naturalWidth)still()};
 $('music').onclick=()=>song.paused?play():song.pause();
 song.onplaying=()=>$('music').textContent='♫';song.onpause=()=>$('music').textContent='♪̸';
 let page=0,until=0,origin=null;
+document.addEventListener("fh-order",function(){
+ var next=Array.from(story.children).filter(function(x){return x.matches("section,[data-fl-add]")&&!x.dataset.flH&&!x.hidden});
+ if(!next.length||next.length===scenes.length&&next.every(function(x,j){return x===scenes[j]}))return;
+ scenes.forEach(x=>x.classList.remove("show"));scenes.splice(0,scenes.length,...next);showPage(0);
+});
 function showPage(n){
  page=n;
  scenes.forEach((el,i)=>{el.inert=i!==n;el.classList.toggle('show',i===n);el.setAttribute('aria-hidden',String(i!==n))});

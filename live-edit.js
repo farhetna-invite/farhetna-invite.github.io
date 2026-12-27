@@ -100,7 +100,7 @@ function emptyish(sec,names){var n=0,c=0,bad=false;texts(sec,function(t){if(bad)
 /* ---------- sections the bride adds, the order she picks, and studio details a design has no place for ---------- */
 var ADDED=new Map();
 function visText(el){var o=[];texts(el,function(t){if(vis(t.parentNode))o.push(trim(t.nodeValue))});return o.join(" ")}
-function pageSecs(root){return [].filter.call(root.querySelectorAll(SECSEL),function(s){return !ui(s)&&!s.parentElement.closest(SECSEL)&&!s.matches(".cd-page")})}
+function pageSecs(root){if(root.id==="invite"){var base=root.querySelector("[data-fl-classic]");return base?Array.from(base.children).filter(function(x){return x.hasAttribute("data-fl-sec")&&!x.hidden}):[]}return [].filter.call(root.querySelectorAll(SECSEL),function(s){return !ui(s)&&!s.parentElement.closest(SECSEL)&&!s.matches(".cd-page,#cover,#opener,#introVideo,#gate,.opener,.opening,[data-fl-fixed]")})}
 function styleOf(src,dst,win,keys){if(!src)return;var cs=win.getComputedStyle(src);keys.forEach(function(k){dst.style.setProperty(k,cs.getPropertyValue(k))})}
 var TXK=["font-family","font-size","font-weight","font-style","color","letter-spacing","line-height","text-align","text-transform","text-shadow","-webkit-text-fill-color","background-image","-webkit-background-clip","background-clip"];
 function refSec(secs,names){var best=null;secs.forEach(function(s){if(best||!vis(s))return;var h=s.querySelector("h2,h3"),p=s.querySelector("p");if(h&&p&&!emptyish(s,null)&&!(names||[]).some(function(n){return n&&visText(s).indexOf(n)>-1}))best=s});return best||secs.filter(vis)[1]||secs[0]||null}
@@ -165,10 +165,10 @@ function addRun(root,look){
     ADDED.set(a.id,el)});
   ADDED.forEach(function(el,id){if(!keep.has(id)){el.remove();ADDED.delete(id)}});
   /* the order the bride picked (only sections that sit side by side under the same parent move) */
-  var ord=look.ord||[];if(ord.length){var all=pageSecs(root),byK={};all.forEach(function(s){byK[secKey(s)]=s});
+  var ord=look.ord||[];if(ord.length&&!root._flInitial)root._flInitial=pageSecs(root).filter(x=>!x.dataset.flAdd).map(secKey);if(!ord.length&&root._flInitial){ord=root._flInitial;root._flInitial=null}if(ord.length){var all=pageSecs(root),byK={};all.forEach(function(s){byK[secKey(s)]=s});
     var par=null,list=ord.map(function(k){return byK[k]}).filter(Boolean);if(list.length>1){par=list[0].parentNode;list=list.filter(function(s){return s.parentNode===par});
       var slots=all.filter(function(s){return s.parentNode===par&&list.indexOf(s)>-1});
-      var marks=slots.map(function(s){var m=doc.createComment("fl");par.insertBefore(m,s);return m});
+      if(slots.length!==list.length||slots.every(function(x,i){return x===list[i]}))return;var marks=slots.map(function(s){var m=doc.createComment("fl");par.insertBefore(m,s);return m});
       list.forEach(function(s,i){if(marks[i]&&marks[i].nextSibling!==s)par.insertBefore(s,marks[i].nextSibling)});marks.forEach(function(m){m.remove()})}}
 }
 
@@ -366,7 +366,9 @@ function guard(el,to,win){
   setTimeout(function(){if(v.readyState<2&&!v.error)back()},9000)}
 
 function apply(root,look){
-  if(!root||!look)return;var doc=root.ownerDocument||root,t=look.t||{},s=look.s||{};
+  if(!root||!look)return;
+  if(![].concat(look.ord||[],look.hs||[]).some(function(k){return /^t:/.test(k)}))pageSecs(root).forEach(function(x,j){if(!x.id&&!x.dataset.flSk&&!x.dataset.flAdd)x.dataset.flSk="@page:"+j});
+  var doc=root.ownerDocument||root,t=look.t||{},s=look.s||{};
   /* while the bride is still choosing, show her draft on top of what is saved */
   try{if(look.b&&(Object.keys(look.b).length||root.querySelector("[data-fl-b]")))applyPics(root,look.b);else if(root.querySelector&&root.querySelector("[data-fl-b]"))applyPics(root,{})}catch(e){}
   var dr=look.__draft;if(dr){t=Object.assign({},t);s=Object.assign({},s);if(dr.t!==(dr.b||dr.k))t[dr.k]=dr.t;else delete t[dr.k];s[dr.k]=dr.s}
@@ -383,6 +385,7 @@ function apply(root,look){
   try{sepRun(root,look)}catch(e){}
   try{langBtn(root,look)}catch(e){}
   try{hideRun(root,look)}catch(e){}
+  if(look.ord?.length||look.hs?.length||look.add?.length||root._flSorted){root._flSorted=true;doc.dispatchEvent(new CustomEvent("fh-order"))}
 }
 /* keep applying while the design draws itself (countdowns, late text, language switch) */
 function watch(root,look){
@@ -437,7 +440,7 @@ function editor(root,look,opts){
   '#flSheet .ok{background:#1e6b34;color:#fff}#flSheet .rs{background:#f3e3dd;color:#6d1f2f}#flSheet .cx{background:#eee;color:#555}';
   doc.head.appendChild(css);
   var btn=doc.createElement("button");btn.type="button";btn.id="flBtn";btn.className="fl-ui";btn.textContent="✏️ عدّلي على الدعوة";
-  var bar=doc.createElement("div");bar.id="flBar";bar.className="fl-ui";bar.innerHTML='<div id="flBarT">دوسي على أي كلام في الدعوة (الأسامي، الختم، الجملة…) وغيّريه ✨</div><div class="sw"><button type="button" id="flMtx" class="on">✏️ الكلام</button><button type="button" id="flMbg">🖼️ الصور والخلفيات</button><button type="button" id="flMhd">🗂️ الأقسام</button></div>';
+  var bar=doc.createElement("div");bar.id="flBar";bar.className="fl-ui";bar.innerHTML='<div id="flBarT">دوسي على أي كلام في الدعوة (الأسامي، الختم، الجملة…) وغيّريه ✨</div><div class="sw"><button type="button" id="flMtx" class="on">✏️ الكلام</button><button type="button" id="flMbg">🖼️ الصور والخلفيات</button><button type="button" id="flMhd">ترتيب الصفحات</button></div>';
   var hl=doc.createElement("div");hl.id="flHidL";hl.className="fl-ui";
   var sh=doc.createElement("div");sh.id="flSheet";sh.className="fl-ui";
   sh.innerHTML='<h4>✏️ عدّلي الكلام ده</h4><textarea id="flTx" dir="auto"></textarea>'+
@@ -447,7 +450,7 @@ function editor(root,look,opts){
     '<div class="lb">المكان</div><div class="sz"><button type="button" id="flMv" style="width:auto;padding:0 14px;font-size:15px">✥ حرّكيه بإيدك</button><button type="button" id="flMv0" style="width:auto;padding:0 12px;font-size:13px">مكانه الأصلي</button></div>'+
     '<div class="lb">الحجم</div><div class="sz"><button type="button" id="flM">−</button><b id="flZ">100%</b><button type="button" id="flP">+</button><button type="button" id="flW" style="width:auto;padding:0 12px;font-size:13px">↔️ في سطر واحد</button></div>'+
     '<div class="acts"><button type="button" class="ok" id="flOk">حفظ ✓</button><button type="button" class="rs" id="flRs">رجّعيه للأصل</button><button type="button" class="cx" id="flCx">إلغاء</button></div>'+
-    '<div class="acts"><button type="button" class="hd" id="flHide">🙈 اخفي الجملة دي</button><button type="button" class="hd" id="flHideS">🙈 اخفي القسم كله</button></div>';
+    '<div class="acts"><button type="button" class="hd" id="flHide">اخفي الجملة دي</button><button type="button" class="hd" id="flHideS">اخفي القسم كله</button></div>';
   var mv=doc.createElement("div");mv.id="flMove";mv.className="fl-ui";
   mv.innerHTML='<span>اسحبي بصباعك في أي حتة على الشاشة، والكلام هيتحرك معاكِ ✥</span><button type="button" id="flMvOk">تم ✓</button>';
   var pm=doc.createElement("div");pm.id="flPan";pm.className="fl-ui";
@@ -599,7 +602,7 @@ function editor(root,look,opts){
   function drawHid(){
     look.add=look.add||[];look.ord=look.ord||[];
     var secs=pageSecs(root),keys=secs.map(secKey);
-    hl.innerHTML='<h4>🗂️ أقسام الدعوة</h4><p>رتّبي الأقسام بالأسهم، أو اخفيها، أو ضيفي قسم جديد بشكل التصميم.</p><div id="flSecL"></div>'+
+    hl.innerHTML='<h4>ترتيب صفحات الدعوة</h4><p>اسحبي من المقبض أو استخدمي الأسهم. اضغطي على اسم الصفحة لنقلها للأول أو الآخر. الافتتاحية ثابتة.</p><div id="flSecL"></div>'+
       '<div id="flMiss"></div><button type="button" class="full" id="flAddB">➕ ضيفي قسم جديد</button><div id="flAddF" hidden style="margin-top:10px">'+
       '<input id="flAT" placeholder="عنوان القسم (اختياري)" style="width:100%;box-sizing:border-box;border:1.5px solid #d9c3b7;border-radius:12px;padding:10px;font:inherit;margin-bottom:8px">'+
       '<textarea id="flAB" placeholder="الكلام" style="width:100%;box-sizing:border-box;min-height:70px;border:1.5px solid #d9c3b7;border-radius:12px;padding:10px;font:inherit;margin-bottom:8px"></textarea>'+
@@ -609,16 +612,62 @@ function editor(root,look,opts){
       (Object.keys(look.h).length?'<h4 style="margin-top:14px">✏️ جمل مخفية</h4><div id="flHidI"></div>':'')+
       '<button type="button" class="full rst" id="flReset">↺ رجوع لشكل التصميم الأصلي</button><button type="button" class="full cx" id="flHidX">قفل</button>';
     var box=$("flSecL");
+    if(!keys.length)box.textContent="مفيش صفحات قابلة للنقل في التصميم ده حالياً.";
+    var eye='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/>';
+    function describe(sec,i){
+      var text=trim(sec.textContent).replace(/[\u064B-\u065F]/g,""),v=(sec.id+" "+sec.className+" "+text.slice(0,110)).toLowerCase();
+      var rules=[[/rsvp|respond|حضور|تشاركونا|join us/,"تأكيد الحضور"],[/dress|ألوان|الزي|لبس|أناقت|الأنيقة/,"الدريس كود"],[/gallery|album|ألبوم|صورنا/,"ألبوم الصور"],[/gift|هدايا|هدية/,"الهدايا"],[/timeline|program|برنامج|تفاصيل يوم|إيقاع/,"برنامج اليوم"],[/venue|location|مكان|خريطة|map|القاعة/,"مكان الحفل"],[/countdown|العد التنازلي/,"العد التنازلي"],[/save the date|calendar|احفظوا|موعد|تاريخ/,"تاريخ المناسبة"],[/blessing|بسم الله|من آياته/,"الافتتاحية المكتوبة"],[/family|parents|يتشرف|يتشرفان|السيد|أهل العرو/,"أهل العروسين"],[/closing|forever|ختام|تكتمل|إغلاق/,"كلمة الختام"],[/our story|حكايتنا|قصتنا/,"حكايتنا"],[/invitation|promise|ندعوكم|دعوتكم|يدعوكم|ضيوفنا/,"كلمة الدعوة"]];
+      if(sec.querySelector("input[name],#guest,form"))return "تأكيد الحضور";
+      if(sec.querySelector("a[href*='maps']"))return "مكان الحفل";
+      if(sec.querySelector(".cal,#cal"))return "تاريخ المناسبة";
+      if(sec.querySelector(".photo,.cd-img")&&!sec.querySelector("form")&&text.length<85)return "صورة العروسين";
+      for(var pair of rules)if(pair[0].test(v))return pair[1];
+      if(sec.querySelector("h1")||/زفاف|خطوبة|wedding|engagement/.test(v))return "أسماء العروسين";
+      if(sec.querySelector("img,video"))return "صورة العروسين";
+      return trim(sec.querySelector("h2,h3")?.textContent||"").slice(0,23)||"صفحة "+(i+1)
+    }
+    function shift(from,to){
+      if(from===to||to<0||to>=keys.length)return;
+      if(secs[from].parentNode!==secs[to].parentNode||new Set(keys).size!==keys.length){win.alert("الصفحة دي مرتبطة بجزء ثابت في التصميم");return}
+      var order=keys.slice();order.splice(to,0,order.splice(from,1)[0]);look.ord=order;apply(root,look);emit(null);drawHid();
+      $("flSecL").children[to]?.scrollIntoView({block:"nearest"})
+    }
     secs.forEach(function(sec,i){var k=keys[i],hidden=look.hs.indexOf(k)>-1,isAdd=sec.dataset.flAdd,a=isAdd?look.add.filter(function(x){return x.id===sec.dataset.flAdd})[0]:null;
       var d=doc.createElement("div");d.className="it";var sp=doc.createElement("span");
-      var nm=trim(visText(sec)).slice(0,34)||trim(sec.textContent).slice(0,34)||("قسم "+(i+1));sp.textContent=(isAdd?"➕ ":"")+(hidden?"🙈 ":"")+nm;if(hidden)sp.style.opacity=".55";
-      function btn(t,f){var b=doc.createElement("button");b.type="button";b.textContent=t;b.style.cssText="padding:7px 9px;background:#fff;color:#6d1f2f;border:1.5px solid #e2cfc4";b.onclick=function(e){e.stopPropagation();f()};d.appendChild(b);return b}
-      d.appendChild(sp);
-      if(i>0)btn("↑",function(){move(i,-1)});if(i<secs.length-1)btn("↓",function(){move(i,1)});
-      btn(hidden?"👁️":"🙈",function(){if(hidden)look.hs=look.hs.filter(function(x){return x!==k});else look.hs.push(k);apply(root,look);emit(null);drawHid()});
+      var nm=isAdd?(a?.title||"قسم مضاف"):describe(sec,i);
+      d.style.cssText="gap:5px;flex-wrap:wrap;direction:rtl";
+      function btn(t,f){var b=doc.createElement("button");b.type="button";b.textContent=t;b.style.cssText="padding:6px;min-width:33px;min-height:37px;background:#fff;color:#6d1f2f;border:1px solid #e2cfc4";b.onclick=function(e){e.stopPropagation();f()};d.appendChild(b);return b}
+      var grip=btn("⠿",function(){});grip.setAttribute("aria-label","اسحبي لتحريك "+nm);grip.style.cssText+=";touch-action:none;cursor:grab;font-size:20px;border:0;background:none;min-width:23px";
+      var target=i;
+      function endDrag(e){e.stopPropagation();d.style.opacity="";Array.from(box.children).forEach(x=>x.style.boxShadow="");if(e.type==="pointerup")shift(i,target);target=i}
+      grip.onpointerdown=function(e){e.stopPropagation();target=i;grip.setPointerCapture(e.pointerId);d.style.opacity=".55"};
+      grip.onpointermove=function(e){if(!grip.hasPointerCapture(e.pointerId))return;e.stopPropagation();
+        var r=hl.getBoundingClientRect();if(e.clientY<r.top+48)hl.scrollTop-=12;if(e.clientY>r.bottom-75)hl.scrollTop+=12;
+        var dist=Infinity;Array.from(box.children).forEach(function(row,j){var z=row.getBoundingClientRect(),v=Math.abs(e.clientY-z.top-z.height/2);if(v<dist){dist=v;target=j}row.style.boxShadow=""});
+        box.children[target].style.boxShadow="inset 0 "+(target<i?2:-2)+"px #762639"};
+      grip.onpointerup=grip.onpointercancel=endDrag;
+      var title=btn("",function(){actions.hidden=!actions.hidden;title.setAttribute("aria-expanded",String(!actions.hidden))});
+      title.style.cssText="display:flex;align-items:center;gap:6px;flex:1;min-width:88px;background:transparent;color:#55202b;padding:2px;text-align:right;font-size:13px";
+      var pic=sec.querySelector("img.photo,img.cd-img,img:not([hidden]),video"),src=pic&&(pic.poster||pic.currentSrc||pic.getAttribute("src")||pic.dataset.src);
+      if(!src){var bg=win.getComputedStyle(sec).backgroundImage.match(/url\(["']?([^"')]+)/);src=bg&&bg[1]}
+      var thumb=doc.createElement("i");thumb.style.cssText="display:grid;place-items:center;flex:none;width:29px;height:40px;border-radius:6px;background:#f1e4da center/cover;font-style:normal;box-shadow:0 0 0 1px #e7d6c5";thumb.textContent=i+1;
+      if(src&&!/\.(mp4|mov|webm)(\?|$)/i.test(src)){thumb.style.backgroundImage="url("+JSON.stringify(src)+")";thumb.textContent=""}
+      sp.textContent=nm+(hidden?" (مخفية)":"")+" ‹";sp.style.whiteSpace="normal";title.append(thumb,sp);
+      if(i>0)btn("↑",function(){shift(i,i-1)}).setAttribute("aria-label","طلّعي "+nm);
+      if(i<secs.length-1)btn("↓",function(){shift(i,i+1)}).setAttribute("aria-label","نزّلي "+nm);
+      var toggle=btn("",function(){if(hidden)look.hs=look.hs.filter(function(x){return x!==k});else{if(keys.filter(x=>!look.hs.includes(x)).length<2)return win.alert("لازم تسيبي صفحة واحدة ظاهرة");look.hs.push(k)}apply(root,look);emit(null);drawHid()});
+      toggle.innerHTML=eye+(hidden?'<path d="M3 3L21 21"/>':'')+'</svg>';toggle.setAttribute("aria-label",(hidden?"إظهار ":"إخفاء ")+nm);
+      var actions=doc.createElement("div");actions.style.width="100%";actions.hidden=true;
+      if(i)actions.append(btn("اجعليها أول صفحة",function(){shift(i,0)}));
+      if(i<keys.length-1)actions.append(btn("انقليها للآخر",function(){shift(i,keys.length-1)}));
+      actions.append(btn(hidden?"إظهار الصفحة":"إخفاء الصفحة",function(){toggle.click()}));d.append(actions);
       if(a){btn("✏️",function(){openAdd(a)});btn("🗑️",function(){if(!win.confirm("نمسح القسم ده؟"))return;look.add=look.add.filter(function(x){return x!==a});apply(root,look);emit(null);drawHid()})}
       box.appendChild(d)});
-    function move(i,dir){var ord=keys.slice();var t=ord[i];ord[i]=ord[i+dir];ord[i+dir]=t;look.ord=ord;apply(root,look);emit(null);drawHid()}
+    var done=doc.createElement("button");done.type="button";done.className="full";done.textContent="حفظ الترتيب ومعاينة الدعوة";done.style.cssText="position:sticky;bottom:0;background:#702338;z-index:2;padding:13px";box.after(done);
+    done.onclick=async function(e){e.stopPropagation();done.disabled=true;emit(null);try{
+      if(opts.canSave&&await opts.canSave()){var r=await opts.onSave();if(!r?.ok){win.alert(r?.msg||"تعذر الحفظ");return}}
+      hl.classList.remove("on");setOn(false);
+    }finally{done.disabled=false}}
     var hbox=$("flHidI");if(hbox)Object.keys(look.h).forEach(function(k){var d=doc.createElement("div");d.className="it";var sp=doc.createElement("span");sp.textContent="«"+k.slice(0,40)+"»";
       var b=doc.createElement("button");b.type="button";b.textContent="رجّعيه";b.onclick=function(e){e.stopPropagation();delete look.h[k];apply(root,look);emit(null);drawHid()};d.appendChild(sp);d.appendChild(b);hbox.appendChild(d)});
     if(hbox)Object.keys(look.b||{}).forEach(function(k){if(!look.b[k]||!look.b[k].h)return;var d=doc.createElement("div");d.className="it";var im=doc.createElement("img");im.src=k;im.alt="";im.style.cssText="width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none";
@@ -641,7 +690,7 @@ function editor(root,look,opts){
     $("flReset").onclick=function(e){e.stopPropagation();
       if(!win.confirm("هنرجّع شكل التصميم زي ما كان: الكلام اللي اتغير، والخطوط والألوان، والحاجات المخفية، وترتيب الأقسام، والأقسام اللي ضفتيها.\nبياناتك وصورك وموسيقتك هتفضل زي ما هي.\nنكمّل؟"))return;
       look.t={};look.s={};look.h={};look.hs=[];look.add=[];look.ord=[];delete look.te;delete look.af;apply(root,look);emit(null);drawHid()}}
-  $("flMhd").onclick=function(e){e.stopPropagation();close();closePic();drawHid();hl.classList.add("on")};
+  $("flMhd").onclick=function(e){e.stopPropagation();close();closePic();drawHid();hl.classList.add("on");hl.scrollTop=0};
   function emit(ch){try{var c=JSON.parse(JSON.stringify(look));if(c.b)for(var q in c.b){if(c.b[q]&&/^blob:/.test(c.b[q].u||""))delete c.b[q]}opts.onChange&&opts.onChange(c,ch)}catch(e){}}
   /* «💾 حفظ التعديلات» at the end of the invitation, in the preview only (guests never get the editor) */
   var svB=null,svOk=false;
