@@ -183,7 +183,7 @@ main.couture #cue{left:24%;bottom:10.8%}
 </main><a id="customize" href="../studio.html?v=fh26#t=llt" style="position:fixed;bottom:15px;right:15px;z-index:60;background:#fff9f0dd;color:#67434b;padding:7px 14px;border-radius:24px;text-decoration:none;font:14px Amiri,serif">خصّصي دعوتك</a><a href="../#designs" id="back">‹ التصاميم</a>
 <audio id="song" preload="auto" src="../blush-promise/promise.mp3" loop></audio>
 <button id="music" aria-label="Music" hidden>♫</button>
-<script src="../inv-data.js?v=llt3"></script><script>
+<script src="../inv-data.js?v=llt4"></script><script>
 const $=id=>document.getElementById(id),song=$('song'),story=$('story'),scenes=[...story.children];
 const art=new Image();art.src='open.webp';const letterArt=new Image();letterArt.src='couture.webp';const pocketArt=new Image();pocketArt.src='pocket.webp';
 const raw=window.__fhRaw, data=raw&&window.farhetnaData('smn'), live=window.farhetnaMode==='live';
@@ -354,7 +354,13 @@ function translateBP(){
  set(5,'h2','Will you join us?','هل تشاركوننا فرحتنا؟');
  const guest=el(5,'input');guest.placeholder=tr('Your name','الاسم');guest.setAttribute('aria-label',guest.placeholder);
  set(5,'#yes','With joy','سأحضر بكل حب');set(5,'#no','Regrets','أعتذر عن الحضور');
- set(5,'small:last-child','Preview · Replies are not sent','معاينة · الردود لا تُرسل');
+ const footer=el(5,'small:last-child');
+ const old=raw?.look?.t||{};
+ const note=raw?.rsvpNote||old['معاينة · الردود لا تُرسل']||old['Preview · Replies are not sent']||'';
+ footer.hidden=live&&!note;
+ footer.textContent=note||tr('Preview · Replies are not sent','معاينة · الردود لا تُرسل');
+ footer.dir='auto';
+ if(note){footer.style.whiteSpace='pre-line';footer.style.overflowWrap='anywhere';footer.style.letterSpacing='normal'}
  if($('reply')?.dataset.status)showReply($('reply').dataset.status);
  el(6,'small').textContent=[g[0],b[0]].filter(Boolean).join(' · ');
  set(6,'h2','And so, our forever begins…','وهنا تبدأ حكايتنا…');

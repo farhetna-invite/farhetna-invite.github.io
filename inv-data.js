@@ -351,13 +351,13 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
   var look=raw.look&&typeof raw.look==="object"?raw.look:{t:{},s:{}};
   /* the studio switches (countdown / map / RSVP) and the couple's names, used by the shared hiding in live-edit.js */
   try{Object.defineProperty(look,"__hide",{value:sw,enumerable:false,writable:true});Object.defineProperty(look,"__fields",{value:fl,enumerable:false,writable:true});var NATIVE=["llt","blp","smn","ivs","rlc","bbl","pls","bgd","yqt","pgt","swp","ghv","rvl","mbx","sgp","sgm","ilt","tsn","gdc","sga","bsw","xqbh1yg"],tpl=raw.tpl||"",nat=NATIVE.indexOf(tpl)>-1||/^x[a-z0-9]{6}$/.test(tpl);
-  var lg=raw.__fl||(raw.invLang==="en"?"en":(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"&&nat?"en":"ar"));if(!raw.__fl){try{var ss=sessionStorage.getItem("fl_lang");if(ss&&!nat)lg=ss}catch(e){}}
+  var lg=raw.__fl||(raw.invLang==="en"?"en":(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"&&nat?"en":"ar"));if(!raw.__fl&&!raw.langChosen){try{var ss=sessionStorage.getItem("fl_lang");if(ss&&!nat)lg=ss}catch(e){}}
   var nm={};if(raw.groom&&raw.groomEn&&raw.groom!==raw.groomEn)nm[raw.groom.trim()]=raw.groomEn.trim();if(raw.bride&&raw.brideEn&&raw.bride!==raw.brideEn)nm[raw.bride.trim()]=raw.brideEn.trim();if(raw.venue&&raw.venueEn)nm[raw.venue.trim()]=raw.venueEn.trim();
   Object.defineProperty(look,"__lang",{value:lg,enumerable:false,writable:true});Object.defineProperty(look,"__native",{value:nat,enumerable:false,writable:true});Object.defineProperty(look,"__toggle",{value:!edit,enumerable:false,writable:true});Object.defineProperty(look,"__namemap",{value:nm,enumerable:false,writable:true});
   Object.defineProperty(look,"__sep",{value:{n:raw.sepN,s:raw.sepS},enumerable:false,writable:true});Object.defineProperty(look,"__en",{value:raw.invLang==="en"||!!(raw.groomEn&&raw.brideEn&&raw.invLang!=="ar"),enumerable:false,writable:true});Object.defineProperty(look,"__names",{value:[raw.groom,raw.bride,raw.groomEn,raw.brideEn].filter(Boolean),enumerable:false,writable:true})}catch(e){}
   /* a picture saved before its upload finished keeps a local blob: link that only works on the phone that picked it; drop it so the design's own picture shows */
   if(look.b&&!edit){for(var bk in look.b){var bv=look.b[bk];if(!bv||(!bv.u&&!bv.h&&bv.x==null&&bv.y==null)||/^blob:/.test(bv.u||""))delete look.b[bk]}}
-  var F=["groom","bride","groomEn","brideEn","mono","intro","venue","addr","venueEn","closing","poem","bism","notes","dressNote","gift","story","kind"];
+  var F=["rsvpNote","groom","bride","groomEn","brideEn","mono","intro","venue","addr","venueEn","closing","poem","bism","notes","dressNote","gift","story","kind"];
   function go(){var L=window.FarhetnaLook;if(!L)return;
     L.watch(document.body,look);
     if(edit){var fields={};F.forEach(function(k){if(typeof raw[k]==="string"&&raw[k].trim())fields[k]=raw[k]});

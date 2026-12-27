@@ -335,7 +335,7 @@ function updNote(){{const b=$("p7Price");if(b){const P=priceOf({tpl:state.tpl}),
 new MutationObserver(()=>{try{updNote()}catch(e){}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 function drawBuilder(){{const w=$("hlWrap");if(w)w.hidden=state.tpl!=="vlt"}
   {const il=$("invLang"),auto=il.querySelector('[value="auto"]');if(auto){auto.disabled=auto.hidden=!dualLang(state.tpl);if(auto.disabled&&il.value==="auto")il.value=document.documentElement.lang==="en"?"en":"ar";if(!auto.disabled&&!il.dataset.set)il.value="auto"}}
-  {const g=isBd(state.tpl)?"bd":isSb(state.tpl)?"sb":isRb(state.tpl)?"rb":"wed";$("ilWrap").hidden=!(g==="bd"||g==="sb"||g==="rb"||["vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(state.tpl));$("cdxWrap").hidden=!CD_RE.test(state.tpl||"");$("colWrap").hidden=true} /* per design, not only when the group changes */
+  {const g=isBd(state.tpl)?"bd":isSb(state.tpl)?"sb":isRb(state.tpl)?"rb":"wed";$("ilWrap").hidden=false;$("cdxWrap").hidden=!CD_RE.test(state.tpl||"");$("colWrap").hidden=true} /* per design, not only when the group changes */
   try{updNote()}catch(e){}
   document.querySelectorAll(".tpl").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===state.tpl));
   const pals=$("pals");pals.innerHTML="";
@@ -353,7 +353,7 @@ function drawBuilder(){{const w=$("hlWrap");if(w)w.hidden=state.tpl!=="vlt"}
 /* ---------------- data ---------------- */
 const OL_KEYS=["olDress","olProg","olCd","olMap","olRsvp"];
 const HIDE_KEYS=[...OL_KEYS,"cd","map","rsvp","extra","fx"];
-const FIELDS=["bism","groom","bride","kind","intro","date","time","venue","addr","map","wa","program","dressNote","notes","gift","mono","poem","closing","story","pBride","pGroom","brideEn","groomEn","venueEn","dressEn","witnesses","band","ipay","ipayName","ipayLink","dressLadies","dressGents","cdFx","cdScr","cdCol","heroLabel"];
+const FIELDS=["rsvpNote","bism","groom","bride","kind","intro","date","time","venue","addr","map","wa","program","dressNote","notes","gift","mono","poem","closing","story","pBride","pGroom","brideEn","groomEn","venueEn","dressEn","witnesses","band","ipay","ipayName","ipayLink","dressLadies","dressGents","cdFx","cdScr","cdCol","heroLabel"];
 /* ---- garden art helpers ---- */
 function gFlower(x,y,r,c){let s="";for(let k=0;k<6;k++){const a=k*60*Math.PI/180;s+=`<ellipse cx="${(x+Math.cos(a)*r*.55).toFixed(1)}" cy="${(y+Math.sin(a)*r*.55).toFixed(1)}" rx="${r*.55}" ry="${r*.42}" transform="rotate(${k*60} ${(x+Math.cos(a)*r*.55).toFixed(1)} ${(y+Math.sin(a)*r*.55).toFixed(1)})" fill="${c}" opacity=".92"/>`;}
   return s+`<circle cx="${x}" cy="${y}" r="${r*.42}" fill="${c}" stroke="rgba(150,80,70,.25)"/><circle cx="${x}" cy="${y}" r="${r*.18}" fill="rgba(170,110,80,.5)"/>`;}
@@ -388,15 +388,15 @@ const COR="sa/0b58d57b93.webp";document.querySelectorAll("[data-cor]").forEach(i
 const HERO="sa/f947b8e06b.webp",ROSE="sa/3ca57caa79.webp";
 const DRESS=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0","#7a1c2e","#1f2c4d","#d4af5f","#1d1b1c"];
 function dualLang(k){return ["vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(k)}
-function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};if(state.tpl==="mbx")o.photos={hero:null,album:[],box:lid?{...lid}:null};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";if(state.sepN!=null)o.sepN=state.sepN;if(state.sepS!=null)o.sepS=state.sepS;o.edv=1;
+function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};if(state.tpl==="mbx")o.photos={hero:null,album:[],box:lid?{...lid}:null};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(o.tpl!=="llt"||!o.rsvpNote)delete o.rsvpNote;if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";if(sel.dataset.manual==="1"&&sel.value!=="auto")o.langChosen=true;if(state.sepN!=null)o.sepN=state.sepN;if(state.sepS!=null)o.sepS=state.sepS;o.edv=1;
 if(dualLang(o.tpl)){
 o.langAuto=sel.value==="auto";const names=o.bride+" "+o.groom;
 if(o.langAuto)o.invLang=/[ء-ي]/.test(names)?"ar":/[a-z]/i.test(names)||o.brideEn&&o.groomEn?"en":document.documentElement.lang==="en"?"en":"ar";
 if(o.invLang==="en"&&o.intro.trim()===$("intro").defaultValue.trim()&&/^بكل الحب والفرح/.test(o.intro))o.intro="";
 }if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length||Object.keys(state.look.h||{}).length||(state.look.hs||[]).length||(state.look.add||[]).length||Object.keys(state.look.te||{}).length||(state.look.af||[]).length||(state.look.ord||[]).length))o.look=state.look;return o;}
-function fill(o){setLid(o.tpl==="mbx"?o.photos?.box:null);state.sepN=o.sepN!=null?o.sepN:null;state.sepS=o.sepS!=null?o.sepS:null;try{window.__fhSepSync&&__fhSepSync()}catch(e){}FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;if(o.invLang){$("invLang").value=o.langAuto?"auto":o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
+function fill(o){setLid(o.tpl==="mbx"?o.photos?.box:null);state.sepN=o.sepN!=null?o.sepN:null;state.sepS=o.sepS!=null?o.sepS:null;try{window.__fhSepSync&&__fhSepSync()}catch(e){}FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];else if(f==="rsvpNote")$(f).value="";});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;$("invLang").dataset.manual=o.langChosen?"1":"";if(o.invLang){$("invLang").value=o.langAuto?"auto":o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,4);drawPhotos();}}
 function save(){if(window.FhDrafts?.pending)return;try{const o=collect();if(o.tpl==="mbx"){if(!/^https:/.test(o.photos.box?.src||""))o.photos.box=null}else o.photos={hero:/^http/.test(PH.hero||"")?PH.hero:null,album:PH.album.filter(u=>/^http/.test(u))};if(window.FhDrafts)FhDrafts.save(o);else localStorage.setItem("da3wati2",JSON.stringify(o))}catch(e){}}
-FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"&&!dualLang(state.tpl)){il.value="en";save()}},0);$("bism").addEventListener("change",save);
+FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.manual="1";$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"&&!dualLang(state.tpl)){il.value="en";save()}},0);$("bism").addEventListener("change",save);
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800);}
@@ -1202,13 +1202,14 @@ $("opGld").addEventListener("click",function(){if(this.classList.contains("open"
   const fl=$("gsFall");this.appendChild(fl);setTimeout(()=>this.classList.add("gs-show"),3400);
   setTimeout(()=>{$("gld").insertBefore(fl,$("gld").firstChild);},8000);reveal(7900,"opGld");});
 function sigOpen(o,fromBuilder){
+  const languagePart=o.langChosen&&/^(ar|en)$/.test(o.invLang)?"&fl="+o.invLang:"";
   const d=Object.assign({},o);if(INV_SLUG)d._slug=INV_SLUG;else if(edit.slug&&CD_RE.test(d.tpl||""))d._slug=edit.slug;/* edit link: preview the version her invitation uses */if(d.music==="custom"&&!d.songUrl&&edit.songUrl)d.songUrl=edit.songUrl;if(fromBuilder&&d.music==="custom"&&!d.songUrl&&customUrl)d.songUrl=customUrl;
   if(fromBuilder){try{sessionStorage.setItem("farhetna_preview",JSON.stringify(d))}catch(e){toast("الصور كبيرة على المعاينة، جربي صور أقل");return}
     let ov=$("sigView");if(!ov){ov=document.createElement("div");ov.id="sigView";ov.innerHTML='<iframe title="معاينة الدعوة" allow="autoplay"></iframe><button type="button" class="sigBack">→ رجوع للتعديل</button>';document.body.appendChild(ov);
       ov.querySelector(".sigBack").onclick=()=>{document.body.classList.remove("fl-editing");ov.classList.remove("on");ov.querySelector("iframe").src="about:blank";document.body.style.overflow=""};}
-    ov.querySelector("iframe").src=(o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html?v=white11":SIG[o.tpl].dir+"/index.html")+"#k=preview";ov.classList.add("on");document.body.style.overflow="hidden";return;}
+    ov.querySelector("iframe").src=(o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html?v=white11":SIG[o.tpl].dir+"/index.html")+"#k=preview"+languagePart;ov.classList.add("on");document.body.style.overflow="hidden";return;}
   const j=JSON.stringify(d),b=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  location.replace((o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html":SIG[o.tpl].dir+"/index.html")+"?t="+Math.floor(Date.now()/60000)+"#d="+b);
+  location.replace((o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html":SIG[o.tpl].dir+"/index.html")+"?t="+Math.floor(Date.now()/60000)+"#d="+b+languagePart);
 }
 /* ===== المحرر المباشر: العروسة تدوس على أي كلام في الدعوة وتغيّره (كلام/خط/لون/حجم) ===== */
 const LK={t:{},s:{}},LKF={};let lkEd=null,lkRun=null;
@@ -1231,6 +1232,12 @@ async function lookUpload(blob,type){if(!SB)await sbReady(8000);if(!SB)throw new
 /* «💾 حفظ التعديلات» inside the preview: the bride's invitation is saved on the server, on the same guest link.
    "Saved" is said only after the server has it: the saved invitation is read back and compared. */
 function canSaveEdits(){return !!edit.code}
+function confirmSavedText(sent,stored){
+ if(!stored)return false;
+ const cleaned=x=>String(x??"").trim();
+ if(!["notes","closing","rsvpNote","intro","invLang"].every(k=>cleaned(sent[k])===cleaned(stored[k])))return false;
+ return ["t","te"].every(k=>Object.entries(sent.look?.[k]||{}).every(([key,v])=>stored.look?.[k]?.[key]===v));
+}
 async function saveEditsNow(){
   if(!edit.code)return{ok:false,msg:"احفظي دعوتك الأول من الاستوديو"};
   try{
@@ -1249,7 +1256,7 @@ async function saveEditsNow(){
     const g=await SB.rpc("get_invite",{p_slug:edit.slug});if(g.error||!g.data)throw new Error("verify");
     const pick=o=>{const l=(o&&o.look)||{};return JSON.stringify({t:l.t||{},s:l.s||{},h:l.h||{},hs:l.hs||[],add:(l.add||[]).length,b:Object.keys(l.b||{}).length,venue:o&&o.venue,music:o&&o.music})};
     if(data.tpl==="mbx"&&["src","x","y","zoom"].some(k=>g.data.photos?.box?.[k]!==data.photos?.box?.[k]))throw Error("verify");
-    if(pick(g.data)!==pick(data))throw new Error("verify");
+    if(!confirmSavedText(data,g.data)||pick(g.data)!==pick(data))throw new Error("verify");
     try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
     window.__fhDirty=false;try{toast("تم حفظ تعديلاتك بنجاح 🤍")}catch(e){}
     return{ok:true}
@@ -1537,8 +1544,16 @@ $("saveBtn").onclick=async()=>{
       if(edit.code&&edit.stamp){let now=null;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)now=st.data||null}catch(e){}
         if(now&&now!==edit.stamp&&!confirm("في تعديلات أحدث اتحفظت لدعوتك من جهاز أو صفحة تانية بعد ما فتحتي هنا.\nلو حفظتي دلوقتي، التعديلات الأحدث دي هتتمسح.\n\nالأحسن: دوسي «إلغاء» وافتحي دعوتك تاني بالكود عشان تشوفي آخر نسخة.\nتحفظي برضه؟"))throw new Error("stale");}
       await uploadSong(finalSlug);await uploadPhotos(finalSlug);
-      const sv=await SB.rpc("save_invite",{p_code:code,p_slug:finalSlug,p_data:payload(collect())});
-      if(sv.error)throw sv.error;window.__fhDirty=false;
+      const sentData=payload(collect());
+      const sv=await SB.rpc("save_invite",{p_code:code,p_slug:finalSlug,p_data:sentData});
+      if(sv.error)throw sv.error;
+      if(edit.code){
+       const checkSaved=await SB.rpc("get_invite",{p_slug:sv.data||finalSlug});
+       if(checkSaved.error||!confirmSavedText(sentData,checkSaved.data)){
+        $("getErr").textContent="ماقدرناش نتأكد إن آخر تعديل اتحفظ. سيبي الصفحة مفتوحة وراجعي اللينك أو كلمينا.";return;
+       }
+      }
+      window.__fhDirty=false;
       edit.laceVersion=state.tpl==="xqbh1yg"?6:null;edit.code=code;edit.slug=sv.data;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
       showDone(sv.data,code,null);
     }
@@ -2021,11 +2036,11 @@ const lk=B.querySelector(".lk7");if(lk)steps.tpl.appendChild(lk);
 /* ---------- step 1 ---------- */
 head("s1","الخطوة ١ من ٣","اصنعي دعوتك","اكتبي أساميكم وميعاد ومكان المناسبة");{const b=document.createElement("button");b.type="button";b.className="wz-fresh";b.textContent="🧹 ابدئي دعوة جديدة فاضية";b.onclick=()=>freshStart();steps.s1.querySelector(".wz-h").appendChild(b)}
 const s1=el("div","wz-body");steps.s1.appendChild(s1);
-const kl=B.querySelector('label[for="kind"]');s1.appendChild(kl);s1.appendChild($("kindChips"));s1.appendChild($("kind"));s1.appendChild($("hlWrap"));
+const kl=B.querySelector('label[for="kind"]');s1.appendChild(kl);s1.appendChild($("kindChips"));s1.appendChild($("kind"));s1.appendChild($("ilWrap"));s1.appendChild($("hlWrap"));
 const nameRow=$("groom").closest(".row");s1.appendChild(nameRow);
 const enAcc=acc("en","الأسامي بالإنجليزي","بتظهر لما الضيف يختار English","op");enAcc.querySelector(".ic").innerHTML=IC.en;
 const ivy=$("ivyBox");const enNames=$("brideEn").closest(".row");IN(enAcc).appendChild(enNames);put(IN(enAcc),"mono");
-s1.appendChild(enAcc);put(s1,$("ilWrap"),$("surpWrap"),$("colWrap"),$("cdxWrap"));
+s1.appendChild(enAcc);put(s1,$("surpWrap"),$("colWrap"),$("cdxWrap"));
 
 /* ---------- step 2 ---------- */
 head("s2","الخطوة ٢ من ٤ · فاضل خطوتين على دعوتك","تفاصيل اليوم","إمتى وفين؟ عشان ضيوفك يوصلولكم بسهولة");
@@ -2043,7 +2058,7 @@ const aTxt=acc("txt","نصوص الدعوة","مكتوبة حسب المناسب
 const mus=$("tracks").closest("section");const aMus=acc("mus","المزيكا","مزيكا التصميم أو أغنيتك انتي","auto");[...mus.children].filter(c=>c.tagName!=="H2").forEach(c=>IN(aMus).appendChild(c));
 const aDress=acc("dress","الدريس كود","ألوان اللبس اللي تحبيها لضيوفك","rec");put(IN(aDress),$("h_olDress").closest("label"),B.querySelector('#dressPick').previousElementSibling,$("dressPick"),"dressNote",$("azlExtra"),"dressEn");
 const aProg=acc("prog","برنامج الفرح","المواعيد والفقرات بالترتيب","op");put(IN(aProg),$("h_olProg").closest("label"),"program",$("iltExtra"));
-const aRsvp=acc("rsvp","تأكيد الحضور","الردود بتوصلك على واتساب","rec");put(IN(aRsvp),$("h_olRsvp").closest("label"),"wa",$("h_rsvp").closest("label"),$("h_extra").closest("label"));
+const aRsvp=acc("rsvp","تأكيد الحضور","الردود بتوصلك على واتساب","rec");put(IN(aRsvp),$("lltReply"),$("h_olRsvp").closest("label"),"wa",$("h_rsvp").closest("label"),$("h_extra").closest("label"));
 const bab=$("babBox");const aPh=acc("ph","صوركم وقصتكم","صوركم بتظهر جوه الدعوة","op");[...bab.children].filter(c=>c.tagName!=="H2"&&!/Extra$/.test(c.id)).forEach(c=>IN(aPh).appendChild(c));
 const lidPanel=acc("lid","صورتكم على غطاء العلبة","صورة ثابتة في إطار دهبي مع نفس الرقصة","op");
 document.body.appendChild(lidPanel);lidPanel.querySelector(".ic").textContent="♡";
@@ -2217,7 +2232,7 @@ B.querySelectorAll(":scope>section.card").forEach(s=>{if(!wrap.contains(s))s.cla
 /* ---------- visibility follows the template ---------- */
 const H=(e,v)=>{if(e&&e.hidden!==!!v)e.hidden=!!v};
 let visQ=0;function visSoon(){if(visQ)return;visQ=requestAnimationFrame(()=>{visQ=0;vis()})}
-function vis(){const tp=state.tpl;["groom","date","time","venue"].forEach(i=>tagReq(i,true));tagReq("bride",!/اختياري/.test(($("lBride")||{}).textContent||""));
+function vis(){const tp=state.tpl;H($("lltReply"),tp!=="llt");["groom","date","time","venue"].forEach(i=>tagReq(i,true));tagReq("bride",!/اختياري/.test(($("lBride")||{}).textContent||""));
   const en=!ivy.hidden,mOn=!$("mono").hidden;
   H(enAcc,!en&&!mOn);H(enNames,!en);H(venEnAcc,!en);take("dressEn").forEach(n=>H(n,!en));
   const et=en?"الأسامي بالإنجليزي":"حروف الختم بالإنجليزي",es=en?"بتظهر لما الضيف يختار English":"زي K&S · بتتكتب على الختم";if(enAcc.querySelector(".t b").textContent!==et){enAcc.querySelector(".t b").textContent=et;enAcc.querySelector(".t small").textContent=es}
