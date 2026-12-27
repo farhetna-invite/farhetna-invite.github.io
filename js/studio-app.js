@@ -2062,9 +2062,49 @@ extras.id="studioExtras";
 IN(extras).append(enAcc,venEnAcc,s3);
 s1.append(...s2.children,extras);
 const shortcuts=el("div","fh-shortcuts");
-nameRow.after(shortcuts);
+const guide=document.createElement("details");
+guide.className="fh-guide";
+guide.innerHTML='<summary>محتاجة مساعدة؟</summary><div></div><p role="status"></p>';
+nameRow.after(shortcuts,guide);
+const questions=guide.querySelector("div"),answer=guide.querySelector("p");
+function available(node){
+ if(!node||!s1.contains(node))return false;
+ for(let n=node;n&&n!==s1;n=n.parentElement)if(n.hidden||n.classList.contains("fh-nos")||n.style.display==="none")return false;
+ return true;
+}
+function explain(msg){
+ answer.textContent=msg;
+ answer.scrollIntoView({block:"nearest"});
+}
+function showField(node,msg){
+ if(!available(node)){explain("الاختيار ده مش متاح في التصميم الحالي. تقدري تجربي تصميم تاني أو تسألينا على واتساب من «مساعدة» فوق.");return}
+ guide.open=false;
+ for(let n=node;n&&n!==s1;n=n.parentElement)if(n.tagName==="DETAILS")n.open=true;
+ requestAnimationFrame(()=>{
+ const focus=node.tagName==="DETAILS"?node.querySelector("summary"):node.querySelector("input")||node;
+ if(!focus.getClientRects().length){guide.open=true;explain("الخيار ده مش ظاهر في التصميم الحالي. اسألينا من «مساعدة» فوق.");return}
+ const anchor=node.tagName==="DETAILS"?IN(node):node;
+ s1.querySelectorAll(".fh-hint").forEach(n=>n.remove());
+ const hint=document.createElement("div");hint.className="fh-hint";hint.setAttribute("role","status");hint.textContent=msg;
+ const back=document.createElement("button");back.type="button";back.textContent="سؤال تاني؟";back.onclick=()=>{hint.remove();guide.open=true;guide.querySelector("summary").focus();guide.scrollIntoView({block:"center"})};hint.append(back);
+ if(anchor===node)node.before(hint);else anchor.prepend(hint);
+ hint.scrollIntoView({block:"center"});
+ });
+}
+function question(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>{answer.textContent="";fn()};questions.append(b)}
+question("إزاي أضيف صورنا؟",()=>showField(available(lidPanel)?lidPanel:aPh,available(lidPanel)?"اختاري صورتكم لغطاء العلبة، وبعدها راجعي المعاينة.":"دوسي على مكان الصورة واختاريها من موبايلك، وبعدها راجعي المعاينة."));
+question("إزاي أغيّر الأغنية؟",()=>showField(aMus,"اختاري من المزيكا الموجودة أو دوسي «ارفعي أغنيتك» لاختيار ملف من موبايلك."));
+question("ينفع أضيف أسماء الأهل؟",()=>showField($("pBride").closest(".row"),"اكتبي أسماء الأهل في الخانات دي وراجعي ترتيبهم في المعاينة."));
+question("ينفع أشيل قسم؟",()=>{
+ const rows=[...s1.querySelectorAll('label.sw2')].filter(l=>available(l)&&l.querySelector('input[id^="h_"]:not(:disabled)')&&l.id!=="fxSw");
+ explain(rows.length?"اختاري البند عشان تروحي لزر إظهاره أو إخفائه.":"مفيش أزرار إخفاء متاحة هنا. اسألينا عن القسم اللي عايزة تشيليه من «مساعدة» فوق.");
+ rows.forEach(l=>{const b=document.createElement("button");b.type="button";b.textContent=l.textContent.trim();b.onclick=()=>showField(l,"اقفلي الزر ده لإخفاء البند، وشغّليه تاني لو حابة ترجّعيه.");answer.append(b)});
+});
+question("إزاي أستلم دعوتي؟",()=>explain("كمّلي البيانات واضغطي «شوفي دعوتك». بعد المعاينة اختاري «متابعة للدفع»، وارفعي صورة التحويل وأكدي الطلب. احتفظي باللينك وكود التعديل. الدعوة بتتفعّل بعد مراجعة التحويل، والتعديل متاح لحد يوم الفرح."));
+guide.ontoggle=()=>{if(!guide.open)answer.textContent=""};
+
 let lastKeys="";
-function quickEdit(){
+function quickEdit(){if(guide.dataset.tpl!==state.tpl){guide.dataset.tpl=state.tpl;guide.open=false;answer.textContent="";s1.querySelectorAll(".fh-hint").forEach(n=>n.remove())}
  const list=[[lidPanel,"صورة الغطاء"],[aPh,state.tpl==="hsh"?"صورة أو فيديو":"الصور"],[aMus,"المزيكا"],[aDress,"الدريس كود"],[aTxt,"نص الدعوة"],[extras,"كل الإضافات"]].filter(([a])=>!a.hidden&&!a.classList.contains("fh-nos"));
  const key=list.map(x=>x[1]).join("/");
  if(key===lastKeys)return;
