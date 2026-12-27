@@ -1491,6 +1491,7 @@ async function uploadSong(slug){
       last=last||up.error;}catch(e){last=last||e;}
   }
   const er=new Error("song");er.detail=((last&&(last.message||last.error||last.statusCode))||"")+"";throw er;}
+function shareNames(o){return !isKid(o.tpl||state.tpl)&&o.groom&&o.bride?"\n"+(o.order==="bride"?[o.bride,o.groom]:[o.groom,o.bride]).join(" & "):""}
 function showDone(slug,code,orderNo){
   $("afterAlbum")?.remove();
   if(!PREP.tok&&orderNo){
@@ -1505,7 +1506,7 @@ function showDone(slug,code,orderNo){
   const o=collect(),link=CFG.site+slug;
   $("qrCardBtn").onclick=()=>qrCard(o,link,slug);
   $("finalLink").textContent=link;
-  $("shareFinal").href=`https://wa.me/?text=${encodeURIComponent(`يسعدنا دعوتكم لـ${o.kind||"فرحنا"} 🤍\n${link}`)}`;
+  $("shareFinal").href=`https://wa.me/?text=${encodeURIComponent(`يسعدنا دعوتكم لـ${o.kind||"فرحنا"} 🤍${shareNames(o)}\n${link}`)}`;
   $("privCode").textContent=code;
   $("privWa").href=`https://wa.me/?text=${encodeURIComponent(`🔒 كود تعديل دعوتي من فرحتنا (متبعتهوش لحد):\n${code}\n\nللتعديل:\n${CFG.site}studio.html#e=${code}\n\nلينك الدعوة للضيوف:\n${link}`)}`;
   $("orderNo").hidden=!orderNo;$("pendNote").hidden=!orderNo;if(orderNo)$("orderNo").innerHTML=`رقم طلبك: <b>F-${orderNo}</b>`;
@@ -1820,8 +1821,8 @@ async function openAccount(){if(!USER){openAuth(null,openAccount);return;}
       const l=document.createElement("div");l.className="l";l.textContent=CFG.site+x.slug;
       const a=document.createElement("div");a.className="a";const e=document.createElement("button");e.className="e";e.textContent="عدّلي ✏️";
       e.onclick=()=>{closeM("acctMdl");$("editCodeIn").value=x.code||"";loadCode(x.code);};
-      const w=document.createElement("a");w.className="w";w.target="_blank";w.rel="noopener";w.textContent="شاركي";
-      w.href=`https://wa.me/?text=${encodeURIComponent("يسعدنا دعوتكم 🤍\n"+CFG.site+x.slug)}`;const gp=document.createElement("button");gp.className="g";gp.textContent="صور الضيوف 📸";a.append(e,w);
+      const w=document.createElement("a");w.className="w";w.target="_blank";w.rel="noopener";w.textContent="شاركي لينك الدعوة";
+      w.href=`https://wa.me/?text=${encodeURIComponent("يسعدنا دعوتكم 🤍"+shareNames(x)+"\n"+CFG.site+x.slug)}`;const gp=document.createElement("button");gp.className="g";gp.textContent="صور الضيوف 📸";a.append(e,w);
       const gw=document.createElement("div");gw.className="gpw";gp.onclick=()=>loadGuestPhotos(x.slug,gw,gp);
       if(x.tpl==="ivy")a.appendChild(gp);
       a.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px";
@@ -2327,9 +2328,11 @@ const wa=$("codeBox").nextElementSibling,waT=wa.innerHTML,syncWa=()=>{wa.innerHT
 /* activation code: hidden unless the customer came from a #code link */
 const HAS_CODE=/[#&?]code\b/.test(location.hash+location.search);H($("haveCode"),!HAS_CODE);
 if(HAS_CODE){const gm=$("getMdl");let done=0;new MutationObserver(()=>{if(!done&&gm.classList.contains("open")&&!edit.code){done=1;setMode(true)}}).observe(gm,{attributes:true,attributeFilter:["class"]})}
-const sl=$("slugWrap").querySelector("label");const linkDetails=el("details","",'<summary style="cursor:pointer;padding:10px 0">تعديل اسم اللينك التلقائي (اختياري)</summary>');
-$("slugWrap").append(linkDetails);
-linkDetails.append(sl,$("slugIn").closest(".slugrow"));
+const slugEdit=document.createElement("button");
+slugEdit.type="button";slugEdit.textContent="تعديل اسم اللينك";
+slugEdit.style.cssText="background:#702338;color:white;border:0;border-radius:24px;padding:9px 16px;margin:6px 0;font:inherit;cursor:pointer";
+slugEdit.onclick=()=>{$("slugIn").focus();$("slugIn").select()};
+$("slugWrap").append(slugEdit,document.createTextNode("  اختياري · اللينك بيثبت بعد الطلب"));
 $("slugIn").addEventListener("blur",()=>{if(!$("slugIn").value&&!edit.code&&!useCode)leadGate()});
 /* errors next to the field they belong to */
 const ge=$("getErr");
@@ -2337,7 +2340,7 @@ new MutationObserver(()=>{const t=ge.textContent.trim();document.querySelectorAl
   if(!t){ge.classList.remove("moved");return}
   stage("CheckoutIssue",/صورة التحويل/.test(t)?"receipt":/اسمك/.test(t)?"name":/موبايل/.test(t)?"phone":/اللينك/.test(t)?"link":"submit");
   let f=null;if(/صورة التحويل/.test(t))f=$("rcptLbl");else if(/اسمك/.test(t))f=$("nameIn");else if(/موبايل/.test(t))f=$("phoneIn");else if(/كود التفعيل/.test(t))f=$("codeIn");else if(/اللينك|الاسم ده|حروف|slug/i.test(t)&&!$("slugWrap").hidden)f=$("slugIn").closest(".slugrow");
-  if(f&&linkDetails.contains(f))linkDetails.open=true; if(f&&f.offsetParent!==null){const e=el("div","ferr","⚠ "+t);f.insertAdjacentElement("afterend",e);f.classList.add("bad");ge.classList.add("moved");f.scrollIntoView({block:"center",behavior:"smooth"})}else ge.classList.remove("moved")}).observe(ge,{childList:true,characterData:true,subtree:true});
+   if(f&&f.offsetParent!==null){const e=el("div","ferr","⚠ "+t);f.insertAdjacentElement("afterend",e);f.classList.add("bad");ge.classList.add("moved");f.scrollIntoView({block:"center",behavior:"smooth"})}else ge.classList.remove("moved")}).observe(ge,{childList:true,characterData:true,subtree:true});
 
 /* ---------- test mode (beta): the order is checked like the real one, but nothing is sent ---------- */
 const TEST=/[?&]test=1/.test(location.search);
