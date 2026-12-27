@@ -118,6 +118,7 @@ html[dir=rtl] .txt>.w{clip-path:inset(-30% -12% -30% -12%)}
 .prog .ev b{font:500 15px/1.4 'Cinzel',serif;letter-spacing:.06em;color:#8a6a4a;white-space:nowrap;min-width:74px;text-align:end}
 .prog .ev span{flex:1;font-size:18px;line-height:1.45}.prog .ev small{display:block;font-size:14px;opacity:.75}
 html[lang=ar] .prog .ev b{font-family:'Tajawal',sans-serif;letter-spacing:0;font-size:16px}
+.t4,.venue .script,.venue .text,.prog .ev span{unicode-bidi:plaintext}
 </style>
 </head>
 <body>
@@ -234,11 +235,11 @@ html[lang=ar] .prog .ev b{font-family:'Tajawal',sans-serif;letter-spacing:0;font
   else{const i1=(gEn||gAr).trim().charAt(0),i2=(bEn||bAr).trim().charAt(0),m=q('#mono');if(i1&&i2){m.innerHTML=esc(i1.toUpperCase())+'<small>&amp;</small>'+esc(i2.toUpperCase());if(!lat(i1+i2))m.classList.add('ar')}else m.remove()}
   /* English text, from the details */
   put('.t1','You are<br>cordially invited<br>to the '+(eng?'engagement':'wedding')+' of');
-  put('.t2.a',esc(gEn)+' and');put('.t2:not(.a)',esc(bEn));put('.t3',Y2.dateDot);put('.t4',esc(vEn.toUpperCase()));put('.t5','GUEST ARRIVAL '+tEn.replace(' ',''));
+  put('.t2.a',esc(gEn)+' and');put('.t2:not(.a)',esc(bEn));put('.t3',Y2.dateDot);put('.t4',esc(vEn.toUpperCase()));put('.t5',(yara?'GUEST ARRIVAL ':'AT ')+tEn.replace(' ',''));
   put('#cd .big',Y2.dateNum);qa('.photo .script,#rsvp>.script').forEach(e=>e.innerHTML=esc(gEn)+' &amp; '+esc(bEn));
-  put('.venue .script',esc(vEn));put('.venue .text',esc(aEn));qa('.venue .cap')[1].innerHTML=Y2.dateLongEn;put('.venue .big','Guest arrival '+tEn);
+  put('.venue .script',esc(vEn));put('.venue .text',esc(aEn));qa('.venue .cap')[1].innerHTML=Y2.dateLongEn;put('.venue .big',(yara?'Guest arrival ':'At ')+tEn);
   if(!aEn&&!aAr)q('.venue .text').hidden=true;
-  const tx=q('.txt');if(tx)tx.setAttribute('aria-label','You are cordially invited to the '+(eng?'engagement':'wedding')+' of '+gEn+' and '+bEn+', '+Y2.dateLongEn+', '+vEn+', guest arrival '+tEn);
+  const tx=q('.txt');if(tx)tx.setAttribute('aria-label','You are cordially invited to the '+(eng?'engagement':'wedding')+' of '+gEn+' and '+bEn+', '+Y2.dateLongEn+', '+vEn+', '+(yara?'guest arrival ':'at ')+tEn);
   /* the couple's photo: theirs, the sample on the demo, or no photo card */
   const al=(d.photos&&d.photos.album||[]).filter(u=>/^(https?:|data:|blob:)/.test(u||'')),ph=(d.photos&&/^(https?:|data:|blob:)/.test(d.photos.hero||'')?d.photos.hero:'')||al[0]||'';
   if(ph)q('.photo img').src=ph;else if(real&&!yara)q('.photo').remove();
@@ -275,11 +276,11 @@ html[lang=ar] .prog .ev b{font-family:'Tajawal',sans-serif;letter-spacing:0;font
   /* English names stay joined with « & » (never « و »), and read left to right */
   const LN=/[A-Za-z]/.test(Y.gAr+Y.bAr)&&!/[\u0600-\u06FF]/.test(Y.gAr+Y.bAr),both=LN?'<span dir="ltr">'+ea(Y.gAr)+' &amp; '+ea(Y.bAr)+'</span>':ea(Y.gAr)+' و'+ea(Y.bAr);
   const AR=[['.t1','بكل الحب<br>ندعوكم لحضور<br>'+(Y.eng?'حفل خطوبة':'حفل زفاف')],['.t2.a',LN?'<span dir="ltr">'+ea(Y.gAr)+' &amp;</span>':ea(Y.gAr)],['.t2:not(.a)',LN?ea(Y.bAr):'و'+ea(Y.bAr)],['.t3',Y.dateAr],
-   ['.t4',ea(Y.vAr)],['.t5','استقبال الضيوف '+Y.tAr],['.hint span','اضغط لفتح الدعوة'],['.down','اسحب لأسفل<i>⌄</i>'],
+   ['.t4',ea(Y.vAr)],['.t5',(Y.yara?'استقبال الضيوف ':'الساعة ')+Y.tAr],['.hint span','اضغط لفتح الدعوة'],['.down','اسحب لأسفل<i>⌄</i>'],
    ['#cd .cap','العد التنازلي'],['#cd .script','لبداية حكايتنا'],['#cd .big',Y.dateNumAr],
    ['.count small',['يوم','ساعة','دقيقة','ثانية']],['.photo .script',both],['.photo .cap','قلبان · وحكاية واحدة'],
    ['.venue .cap',['الحفل',Y.dateLongAr]],['.venue .script',ea(Y.vAr)],['.venue .text',ea(Y.aAr)],
-   ['.venue .big','استقبال الضيوف '+Y.tAr],['.venue .btn',Y.map?['افتح الخريطة','احفظ الموعد']:['احفظ الموعد']],
+   ['.venue .big',(Y.yara?'استقبال الضيوف ':'الساعة ')+Y.tAr],['.venue .btn',Y.map?['افتح الخريطة','احفظ الموعد']:['احفظ الموعد']],
    ['#prog .cap','يوم الفرح'],['#prog .script','برنامج الفرح'],['#pgL',Y.pgHtml(Y.pgAr)],
    ['#dress .cap','نتمنى أن يكون لبسكم'],['#dress .script','الدريس كود'],['#dTx',ea(Y.dnA)],
    ['#rsvp>.cap','مع الحب'],['#rsvp>.script',both],['#rsvp>.text','وجودكم أجمل ما في يومنا.<br>يسعدنا أن تخبرونا بحضوركم.'],
@@ -294,7 +295,7 @@ html[lang=ar] .prog .ev b{font-family:'Tajawal',sans-serif;letter-spacing:0;font
     Object.keys(PH).forEach(id=>{const el=document.getElementById(id);if(el)el.placeholder=PH[id][ar?1:0]});
     const c=document.querySelector('.count');if(c)c.dir=ar?'rtl':'ltr';
     const vt=document.querySelector('.venue .text');if(vt)vt.hidden=!vt.textContent.trim();const dt=document.getElementById('dTx');if(dt)dt.hidden=!dt.textContent.trim();
-    const t=document.querySelector('.txt');if(t){if(t.dataset.en==null)t.dataset.en=t.getAttribute('aria-label')||'';t.setAttribute('aria-label',ar?'بكل الحب ندعوكم لحضور '+(Y.eng?'حفل خطوبة ':'حفل زفاف ')+(LN?Y.gAr+' & '+Y.bAr:Y.gAr+' و'+Y.bAr)+'، '+Y.dateLongAr+'، '+Y.vAr+'، استقبال الضيوف '+Y.tAr:t.dataset.en)}
+    const t=document.querySelector('.txt');if(t){if(t.dataset.en==null)t.dataset.en=t.getAttribute('aria-label')||'';t.setAttribute('aria-label',ar?'بكل الحب ندعوكم لحضور '+(Y.eng?'حفل خطوبة ':'حفل زفاف ')+(LN?Y.gAr+' & '+Y.bAr:Y.gAr+' و'+Y.bAr)+'، '+Y.dateLongAr+'، '+Y.vAr+'، '+(Y.yara?'استقبال الضيوف ':'الساعة ')+Y.tAr:t.dataset.en)}
     const b=document.getElementById('lg');b.textContent=ar?'EN':'ع';b.setAttribute('aria-label',ar?'English':'العربية');
     const rB=document.getElementById('rB');if(rB&&!rB.disabled)rB.textContent=ar?'إرسال الرد':'SEND REPLY';
     window.dispatchEvent(new Event('ym:lang'))}
