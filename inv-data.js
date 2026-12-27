@@ -335,7 +335,7 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
     var st=document.createElement("style");st.textContent="#fhToast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:2147483001;background:rgba(40,20,25,.9);color:#fff;padding:10px 16px;border-radius:99px;font:14px system-ui,sans-serif;transition:.3s;pointer-events:none}#fhToast.on{opacity:1;transform:translate(-50%,0)}";document.head.appendChild(st);
     b.addEventListener("click",function(e){e.stopPropagation();e.preventDefault();
       var info=window.__fhRaw||{},live=window.farhetnaMode==="live"&&/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/i.test(info._slug||"");
-      var names=live&&info.groom&&info.bride&&/^(xuvqh22|bgd)$/.test(info.tpl)?(info.order==="bride"?[info.bride,info.groom]:[info.groom,info.bride]).join(" & "):"";
+      var names=live&&info.groom&&info.bride&&/^(xuvqh22|bgd|blp)$/.test(info.tpl)?(info.order==="bride"?[info.bride,info.groom]:[info.groom,info.bride]).join(" & "):"";
       var url=live?location.origin+"/"+info._slug:location.href,t=names||document.title.replace(/\s*[|·].*$/,"")||"دعوة";
       if(navigator.share){navigator.share({title:t,text:(en?"You're invited 🤍":"دعوة ليك 🤍")+(names?"\n"+names:""),url:url}).catch(function(){})}
       else{var done=function(){var x=document.getElementById("fhToast")||document.createElement("div");x.id="fhToast";x.textContent=en?"Link copied ✓":"اتنسخ لينك الدعوة ✓";document.body.appendChild(x);x.classList.add("on");setTimeout(function(){x.classList.remove("on")},1800)};
