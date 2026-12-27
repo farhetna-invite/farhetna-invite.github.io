@@ -1936,8 +1936,8 @@ sync();})();
   let gridOpen=!(draft||/[#&]t=/.test(location.hash)),trkAll=false;
   const tg=$("tplToggle"),grid=$("tpls"),tm=$("trkMore"),tr=$("tracks");
   function rel(){const t=state.tpl;
-    [["poem",POEM],["closing",CLOSE]].forEach(([id,L])=>{const show=L.includes(t)&&!$(id).hidden;const lb=document.querySelector('label[for="'+id+'"]');
-      const off=!L.includes(t);$(id).style.display=off?"none":"";if(lb)lb.style.display=off?"none":"";});
+    [["poem",POEM],["closing",CLOSE]].forEach(([id,L])=>{const show=L.includes(t)&&!$(id).hidden;const lb=$(id).parentElement.querySelector('label[for="'+id+'"]');
+      const off=!show;$(id).style.display=off?"none":"";if(lb)lb.style.display=off?"none":"";});
     grid.classList.toggle("coll",!gridOpen);tg.hidden=gridOpen;
     const library=[...tr.querySelectorAll(".trk")].filter(d=>!["custom","design","none"].includes(d.dataset.k));
     const selected=library.find(d=>d.dataset.k===state.music);
@@ -2039,7 +2039,7 @@ const venEnAcc=acc("en","اسم القاعة بالإنجليزي","للنسخة
 head("s3","الخطوة ٣ من ٤ · فاضل خطوة وتشوفي دعوتك","لمستكم","ضيفي اللي يعجبك… أو كمّلي على طول");
 steps.s3.appendChild(el("div","wz-note",'<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.6L19.5 10l-5.7 1.6L12 17l-1.8-5.4L4.5 10l5.7-1.4z"/></svg>كل حاجة هنا اختيارية، والدعوة جاهزة من غيرها'));
 const s3=el("div","wz-grp");steps.s3.appendChild(s3);
-const aTxt=acc("txt","كلمة الدعوة","مكتوبة حسب المناسبة · تقدري تعدّليها","auto");put(IN(aTxt),"intro","poem","closing",$("sgaExtra"));
+const aTxt=acc("txt","نصوص الدعوة","مكتوبة حسب المناسبة · تقدري تعدّليها","auto");put(IN(aTxt),"intro","poem","closing",$("sgaExtra"));
 const mus=$("tracks").closest("section");const aMus=acc("mus","المزيكا","مزيكا التصميم أو أغنيتك انتي","auto");[...mus.children].filter(c=>c.tagName!=="H2").forEach(c=>IN(aMus).appendChild(c));
 const aDress=acc("dress","الدريس كود","ألوان اللبس اللي تحبيها لضيوفك","rec");put(IN(aDress),$("h_olDress").closest("label"),B.querySelector('#dressPick').previousElementSibling,$("dressPick"),"dressNote",$("azlExtra"),"dressEn");
 const aProg=acc("prog","برنامج الفرح","المواعيد والفقرات بالترتيب","op");put(IN(aProg),$("h_olProg").closest("label"),"program",$("iltExtra"));
@@ -2086,6 +2086,42 @@ function closeSheet(){
  sheet.querySelectorAll(".fh-hint").forEach(n=>n.remove());
  opener?.focus({preventScroll:true});window.scrollTo(0,pageY);
 }
+const sayings={
+"حفل زفاف":["نبدأ عمرًا معًا، ويسعدنا أن تكونوا معنا في أول ليلة منه. ندعوكم لحفل زفافنا.","لنا في كل وجهٍ منكم ذكرى، ونحب أن نجمعها كلّها في ليلة زفافنا.","على المودّة والرحمة نبدأ بيتنا، ومعكم نحتفل بزفافنا.","ننتظر لحظة نلتفت فيها حولنا، فنرى كل من نحب في ليلة زفافنا. شاركونا فرحتنا.","دعونا نحفظ من يوم زفافنا ضحكاتكم، ونحمل معنا إلى بيتنا دعواتكم."],
+"حفل خطوبة":["لكل حكاية بداية، واخترنا أن نروي أول سطر من حكايتنا معكم. شاركونا فرحة خطوبتنا.","قلنا نعم، وبقي أن نسمعها فرحةً في أصواتكم. ندعوكم لحفل خطوبتنا.","بين أهلنا وأحبّتنا نعلن خطوبتنا، ونخطو معًا أولى خطوات العمر.","وعدٌ صغير بحياةٍ كاملة، وفرحة نحب أن نعيشها معكم. ننتظركم في خطوبتنا.","في يوم خطوبتنا، نحب أن تكونوا أول من يبارك لنا هذه البداية."],
+"عقد قران":["على بركة الله نعقد قراننا، ويسعدنا أن تشهدوا ميثاقنا وتباركوا بدايتنا.","في يومٍ نكتب فيه اسمينا معًا، نرجو أن تحيط بنا دعواتكم. شاركونا عقد قراننا.","نجتمع على خير، ونبدأ على خير، وندعوكم لحضور عقد قراننا.","نسأل الله أن يجعل بيننا مودّة ورحمة، ويشرّفنا حضوركم عقد قراننا.","بقلوبٍ مطمئنة نخطو إلى العهد، ومع أحبّتنا نحتفل بعقد قراننا."],
+"حفل حنة":["قبل الزفاف بليلة من الفرح، ننتظركم لنحتفل معًا بالحنّة.","ليلة الحنّة تحلو باللّمّة، وأحلى ما فيها ضحكاتكم.","نقش الحنّة يزول، وتبقى ذكرى ليلتنا معكم. شاركونا الفرحة.","تعالوا نملأ ليلة الحنّة غناءً وضحكًا وحكايات.","بين الورد والحنّة، ننتظركم في ليلة من ليالي العمر."],
+"عيد ميلاد":["سنة جديدة تبدأ بشمعة وضحكة منكم. شاركونا عيد الميلاد.","نحتفل بعامٍ مضى وأمنياتٍ تنتظرنا. يسعدنا حضوركم عيد الميلاد.","أجمل هدية في عيد الميلاد أن نجتمع بمن نحب. ننتظركم.","لنجعل من عيد الميلاد ذكرى نضحك كلما تذكّرناها.","تعالوا نضيء الشموع ونحتفل بعيد الميلاد معًا."],
+"سبوع":["كبرت عيلتنا، وزادت فرحتنا. شاركونا السبوع.","صوت صغير ملأ بيتنا حياة. ننتظركم في السبوع.","أسبوع من الحب، وعمر من الدعوات. يسعدنا حضوركم السبوع.","ندعوكم للاحتفال بأصغر فرد في عيلتنا في يوم السبوع.","أول فرحة نحتفل بها مع صغيرنا، نحب أن تكون معكم. تنوّرونا في السبوع."]
+};
+const introField=$("intro"),choices=document.createElement("details"),familyBtn=document.createElement("button");
+choices.className="fhWords";choices.innerHTML="<summary>اختاري من عبارات جاهزة</summary><div></div>";introField.before(choices);
+familyBtn.type="button";familyBtn.className="fhFamily";
+const familyRow=$("pBride").closest(".row");
+function familyOpen(open){
+ familyRow.classList.toggle("familyClosed",!open);
+ familyBtn.textContent=open?"طيّ خانات الأهل −":"إضافة أسماء الأهل +";
+ familyBtn.setAttribute("aria-expanded",String(open));
+}
+familyBtn.onclick=()=>familyOpen(familyRow.classList.contains("familyClosed"));
+function prepareWords(panel){
+ choices.open=false;
+ const items=sayings[isRb(state.tpl)?"":isBd(state.tpl)?"عيد ميلاد":isSb(state.tpl)?"سبوع":$("kind").value];
+ choices.hidden=!items||!available(introField);
+ const list=choices.querySelector("div");list.replaceChildren();
+ if(panel===aTxt&&items)items.forEach(line=>{
+ const b=document.createElement("button");b.type="button";b.textContent=line;
+ b.onclick=()=>{introField.value=line;introField.dispatchEvent(new Event("input",{bubbles:true}));introField.dispatchEvent(new Event("change",{bubbles:true}));choices.open=false;save();choices.querySelector("summary").focus({preventScroll:true});sheetBody.scrollTop=0};
+ list.append(b)});
+ for(const id of ["poem","closing"]){
+ const field=$(id),lb=IN(aTxt).querySelector('label[for="'+id+'"]');
+ if(lb){lb.hidden=field.hidden||field.style.display==="none";if(id==="closing")lb.textContent="كلمة الختام (اختياري)"}
+ }
+ familyBtn.remove();familyRow.classList.remove("familyClosed","familyStack");
+ if(panel.contains(familyRow)&&available(familyRow)&&!isRb(state.tpl)){
+ familyRow.before(familyBtn);familyRow.classList.add("familyStack");familyOpen(!!($("pBride").value.trim()||$("pGroom").value.trim()));
+ }
+}
 function showSheet(panel,fromList=false){
  if(!sheet.open){
  pageY=window.scrollY;opener=document.activeElement;oldOverflow=document.documentElement.style.overflow;
@@ -2105,7 +2141,7 @@ function showSheet(panel,fromList=false){
  b.onclick=()=>showSheet(a,true);sheetList.append(b);
  });
  }
- dismiss.focus({preventScroll:true});sheetBody.scrollTop=0;
+ prepareWords(panel);dismiss.focus({preventScroll:true});sheetBody.scrollTop=0;
 }
 returnList.onclick=()=>showSheet(extras);
 dismiss.onclick=closeSheet;
@@ -2130,7 +2166,7 @@ function explain(msg){
 function showField(node,msg){
  if(!available(node)){explain("الاختيار ده مش متاح في التصميم الحالي. تقدري تجربي تصميم تاني أو تسألينا على واتساب من «مساعدة» فوق.");return}
  const target=panels.find(a=>a===node||a.contains(node));
- if(target)showSheet(target);
+ if(target)showSheet(target);if(node===familyRow)familyOpen(true);
  guide.open=false;
  for(let n=node;n&&n!==s1;n=n.parentElement)if(n.tagName==="DETAILS")n.open=true;
  requestAnimationFrame(()=>{
@@ -2158,7 +2194,7 @@ guide.ontoggle=()=>{if(!guide.open)answer.textContent=""};
 
 let lastKeys="";
 function quickEdit(){if(guide.dataset.tpl!==state.tpl){guide.dataset.tpl=state.tpl;guide.open=false;answer.textContent="";s1.querySelectorAll(".fh-hint").forEach(n=>n.remove())}
- const list=[[lidPanel,"صورة الغطاء"],[aPh,state.tpl==="hsh"?"صورة أو فيديو":"الصور"],[aMus,"المزيكا"],[aDress,"الدريس كود"],[aTxt,"نص الدعوة"],[extras,"إضافات أخرى"]].filter(([a])=>!a.hidden&&!a.classList.contains("fh-nos"));
+ const list=[[lidPanel,"صورة الغطاء"],[aPh,state.tpl==="hsh"?"صورة أو فيديو":"الصور"],[aMus,"المزيكا"],[aDress,"الدريس كود"],[aTxt,"نصوص الدعوة"],[extras,"إضافات أخرى"]].filter(([a])=>!a.hidden&&!a.classList.contains("fh-nos"));
  const key=list.map(x=>x[1]).join("/");
  if(key===lastKeys)return;
  lastKeys=key;
