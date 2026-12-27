@@ -109,15 +109,16 @@ function begin(i){
  custom=picks.map(id);quiz=true;mode='custom';filter.value=color.value='';labels();
  let draft;try{draft=JSON.parse(localStorage.getItem('da3wati2'))}catch{}
  const existing=draft&&(draft.groom||draft.bride||draft.date||draft.venue);
+ const hasSaved=c=>{try{const k=c.querySelector('a.dc-ord').hash.split('=')[1];return !!((existing&&draft.tpl===k)||localStorage.getItem('fh.wedding.v1.'+k))}catch{return false}};
  const names=make('div','','dreamNames');
  const inputs=['groom','bride'].map((f,n)=>{const x=make('input');x.maxLength=45;x.placeholder=n?t('اسم العروسة','Bride’s name'):t('اسم العريس','Groom’s name');x.setAttribute('aria-label',x.placeholder);x.autocomplete='off';x.dir='auto';names.append(x);return x});
- pane.append(make('p',existing?t('مسودتك محفوظة. تقدري تجرّبي تصميم جديد بنفس البيانات.','Your draft is safe. Try another design with your details.'):t('جرّبيها بأساميكم لو حابة','Add your names to try a design (optional)'),'dreamWide'));
- if(!existing)pane.append(names);
+ pane.append(make('p',existing?t('مسودتك محفوظة. تقدري تجرّبي تصميم جديد بنفس البيانات.','Your draft is safe. Try another design with your details.'):t('الأسامي اختيارية للتصميمات الجديدة. مسوداتك هتفتح زي ما حفظتيها.','Optional names apply to new designs. Saved drafts open as they are.'),'dreamWide'));
+ if(!existing&&picks.some(c=>!hasSaved(c)))pane.append(names);
  for(const c of picks){
  const row=make('div','','dreamRow'),body=make('div'),why=matches(c).map((ok,n)=>ok?words()[n][answers[n]]:'').filter(Boolean);
  const link=c.querySelector('a.dc-ord'),u=new URL(link.href);if(en())u.searchParams.set('lang','en');
- const a=make('a',t('جرّبي التصميم','Try design'));a.href=u.href;
- a.onclick=()=>{try{sessionStorage.removeItem('fhQuizNames');const [groom,bride]=inputs.map(x=>x.value.trim());if(!existing&&(groom||bride))sessionStorage.setItem('fhQuizNames',JSON.stringify({groom,bride,target:u.hash,until:Date.now()+60000}));history.replaceState({...history.state,fhAnswers:answers},'',location.href)}catch{}};
+ const a=make('a',hasSaved(c)?t('كمّلي مسودتك','Resume draft'):t('جرّبي التصميم','Try design'));u.searchParams.set('v','quiz2');a.href=u.href;
+ a.onclick=()=>{try{sessionStorage.removeItem('fhQuizNames');const [groom,bride]=inputs.map(x=>x.value.trim());if(!existing&&!hasSaved(c)&&(groom||bride))sessionStorage.setItem('fhQuizNames',JSON.stringify({groom,bride,target:u.hash,until:Date.now()+60000}));history.replaceState({...history.state,fhAnswers:answers},'',location.href)}catch{}};
  body.append(make('strong',name(c)),make('small',why.join(' · ')),a);row.append(photo(c),body);pane.append(row)
  }
  pane.append(action(t('غيّري إجاباتك','Edit answers'),()=>begin(0)),action(t('شوفي الترشيحات','View matches'),()=>{dialog.close();toolbar.scrollIntoView({block:'center'})}))
