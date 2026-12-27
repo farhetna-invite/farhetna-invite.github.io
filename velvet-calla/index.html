@@ -119,6 +119,8 @@ html[dir=rtl] .txt>.w{clip-path:inset(-30% -12% -30% -12%)}
 .prog .ev span{flex:1;font-size:18px;line-height:1.45}.prog .ev small{display:block;font-size:14px;opacity:.75}
 html[lang=ar] .prog .ev b{font-family:'Tajawal',sans-serif;letter-spacing:0;font-size:16px}
 .t4,.venue .script,.venue .text,.prog .ev span{unicode-bidi:plaintext}
+.prog .pm{display:inline-block;margin-top:5px;font:500 12px/1 'Cinzel',serif;letter-spacing:.12em;color:#6b2a35;border:1px solid rgba(107,42,53,.45);border-radius:99px;padding:6px 12px;text-decoration:none}
+html[lang=ar] .prog .pm{font-family:'Tajawal',sans-serif;letter-spacing:0;font-size:13px}
 </style>
 </head>
 <body>
@@ -228,6 +230,8 @@ html[lang=ar] .prog .ev b{font-family:'Tajawal',sans-serif;letter-spacing:0;font
     dateDot:D+'.'+ME[M-1].toUpperCase()+'.'+Y,dateAr:ar(D)+' '+MA[M-1]+' '+ar(Y),dateLongEn:WE[day.getUTCDay()]+' · '+D+' '+ME[M-1]+' '+Y,dateLongAr:WA[day.getUTCDay()]+' · '+ar(D)+' '+MA[M-1]+' '+ar(Y),
     dateNum:String(D).padStart(2,'0')+' · '+String(M).padStart(2,'0')+' · '+Y,dateNumAr:ar(String(D).padStart(2,'0'))+' · '+ar(String(M).padStart(2,'0'))+' · '+ar(Y),
     tEn,tAr,vEn,vAr,aEn,aAr,eng,map:/^https?:\/\//.test(d.map||'')?d.map:'',T:Date.UTC(Y,M-1,D,h-2,mi)};
+  /* Kirolos & Sandra (her request, 27 Dec): the card starts with their names, without « You are cordially invited… » */
+  Y2.noT1=slug==='invite-fc174c5f0a6e'||(!slug&&!!o&&/^kirolos/i.test(d.groomEn||d.groom||'')&&/^sandra/i.test(d.brideEn||d.bride||'')&&d.date==='2027-01-16');
   window.YD=Y2;
   const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],put=(s,v)=>{const e=q(s);if(e)e.innerHTML=v},esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   /* the envelope: Yara's own pressed letters, or the couple's initials pressed into the paper */
@@ -235,6 +239,7 @@ html[lang=ar] .prog .ev b{font-family:'Tajawal',sans-serif;letter-spacing:0;font
   else{const i1=(gEn||gAr).trim().charAt(0),i2=(bEn||bAr).trim().charAt(0),m=q('#mono');if(i1&&i2){m.innerHTML=esc(i1.toUpperCase())+'<small>&amp;</small>'+esc(i2.toUpperCase());if(!lat(i1+i2))m.classList.add('ar')}else m.remove()}
   /* English text, from the details */
   put('.t1','You are<br>cordially invited<br>to the '+(eng?'engagement':'wedding')+' of');
+  if(Y2.noT1){q('.t1').style.display='none';q('.t2.a').style.marginTop='0'}
   put('.t2.a',esc(gEn)+' and');put('.t2:not(.a)',esc(bEn));put('.t3',Y2.dateDot);put('.t4',esc(vEn.toUpperCase()));put('.t5',(yara?'GUEST ARRIVAL ':'AT ')+tEn.replace(' ',''));
   put('#cd .big',Y2.dateNum);qa('.photo .script,#rsvp>.script').forEach(e=>e.innerHTML=esc(gEn)+' &amp; '+esc(bEn));
   put('.venue .script',esc(vEn));put('.venue .text',esc(aEn));qa('.venue .cap')[1].innerHTML=Y2.dateLongEn;put('.venue .big',(yara?'Guest arrival ':'At ')+tEn);
@@ -251,11 +256,11 @@ html[lang=ar] .prog .ev b{font-family:'Tajawal',sans-serif;letter-spacing:0;font
   /* the programme the couple wrote (one line each: "7:00 م - Church … @ place"); nothing shows without one */
   const PG=String(d.program||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).slice(0,8).map(l=>{
     const m=l.match(/^([0-9٠-٩]{1,2}(?:[:.][0-9٠-٩]{2})?\s*(?:صباحًا|صباحا|مساءً|مساء|ص|م|am|pm|AM|PM)?)\s*[-–—|:]?\s*(.*)$/);
-    let t='',r=l;if(m&&m[2]){t=m[1].trim();r=m[2]}const at=r.split(/\s+@\s+/);return{t,n:at[0],w:at[1]||''}});
+    let t='',r=l;if(m&&m[2]){t=m[1].trim();r=m[2]}const u=(r.match(/https?:\/\/\S+/)||[''])[0];r=r.replace(u,'').replace(/[\s|–—-]+$/,'').trim();const at=r.split(/\s+@\s+/);return{t,n:at[0],w:at[1]||'',u}});
   const en=x=>x.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\s*(مساءً|مساء|م)$/,' PM').replace(/\s*(صباحًا|صباحا|ص)$/,' AM');
   const ara=x=>ar(x).replace(/\s*pm$/i,' م').replace(/\s*am$/i,' ص');
-  Y2.pg=PG;Y2.pgEn=PG.map(e=>({t:en(e.t),n:e.n,w:e.w}));Y2.pgAr=PG.map(e=>({t:ara(e.t),n:e.n,w:e.w}));
-  const pgHtml=L=>L.map(e=>'<div class="ev"><b>'+esc(e.t)+'</b><span>'+esc(e.n)+(e.w?'<small>'+esc(e.w)+'</small>':'')+'</span></div>').join('');
+  Y2.pg=PG;Y2.pgEn=PG.map(e=>({t:en(e.t),n:e.n,w:e.w,u:e.u,m:'Map'}));Y2.pgAr=PG.map(e=>({t:ara(e.t),n:e.n,w:e.w,u:e.u,m:'الخريطة'}));
+  const pgHtml=L=>L.map(e=>'<div class="ev"><b>'+esc(e.t)+'</b><span>'+esc(e.n)+(e.w?'<small>'+esc(e.w)+'</small>':'')+(e.u?'<a class="pm" target="_blank" rel="noopener" href="'+esc(e.u)+'">'+e.m+' ↗</a>':'')+'</span></div>').join('');
   Y2.pgHtml=pgHtml;if(PG.length){q('#prog').hidden=false;q('#pgL').innerHTML=pgHtml(Y2.pgEn)}
   /* dress code: the colours and the note the couple chose in the studio (nothing shows if they chose none) */
   const dc=(d.dress||[]).filter(c=>/^#[0-9a-f]{3,8}$/i.test(c)).slice(0,6),dnA=d.dressNote||'',dnE=d.dressEn||(lat(d.dressNote)?d.dressNote:'');
