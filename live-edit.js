@@ -319,6 +319,7 @@ function vidFor(doc,u,cls){var v=doc.createElement("video");v.className=(cls||""
 function posPic(el,to){var ov=el.__flVid,has=to&&(to.x!=null||to.y!=null),pos=has?(+(to.x!=null?to.x:50)).toFixed(1)+"% "+(+(to.y!=null?to.y:50)).toFixed(1)+"%":"";
   var t=(el.nodeName==="IMG"||el.nodeName==="VIDEO")?"objectPosition":"backgroundPosition";
   if(el.dataset.flPos0==null){if(!has)return;el.dataset.flPos0=el.style[t]||""}
+  if(el.dataset.vinylCrop){el.style.transformOrigin=has?pos:"";el.style.transform=has?"scale("+Math.min(3,Math.max(1,Number(to.z)||1))+")":""}
   el.style[t]=has?pos:el.dataset.flPos0;if(ov)ov.style.objectPosition=has?pos:"";if(!has)delete el.dataset.flPos0}
 function applyPics(root,b){
   var doc=root.ownerDocument||root,keys=Object.keys(b||{}),win=doc.defaultView||window;
@@ -501,6 +502,7 @@ function editor(root,look,opts){
   /* a tap on words opens the editor; a tap anywhere else works as usual (so the invitation still opens) */
   function block(e){e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation()}
   doc.addEventListener("click",function(e){if(!on||ui(e.target))return;if(moving||panning){e.preventDefault();block(e);return}
+    if(e.target.dataset&&e.target.dataset.vinylCrop){var framePic=picOf(e.target,doc);e.preventDefault();block(e);openPic(framePic);if(!bgMode)$("flPicMv").click();return}
     if(bgMode){var pk=picAt(e);e.preventDefault();block(e);if(pk)openPic(pk);return}
     var n=nodeAt(e);if(!n)return;e.preventDefault();block(e);open(n)},true);
   /* ---- pictures mode ---- */
@@ -527,15 +529,31 @@ function editor(root,look,opts){
     var src=to.v?null:(to.u||(el.nodeName==="IMG"?(el.currentSrc||el.src):bgUrl(win.getComputedStyle(el))));
     (src?natural(src):Promise.resolve(el.__flVid?[el.__flVid.videoWidth,el.__flVid.videoHeight]:null)).then(function(nz){
       var w=el.offsetWidth,h=el.offsetHeight,ox=0,oy=0;if(nz&&nz[0]&&nz[1]){var sc=Math.max(w/nz[0],h/nz[1]);ox=nz[0]*sc-w;oy=nz[1]*sc-h}
-      panning={k:k,el:el,ox:ox,oy:oy,x:to.x!=null?to.x:50,y:to.y!=null?to.y:50,old:{x:to.x,y:to.y}};
-      pc.classList.remove("on");bar.classList.remove("on");pm.classList.add("on");doc.documentElement.style.touchAction="none";doc.body.style.touchAction="none"})};
-  function panSet(){var to=look.b[panning.k];if(!to)return;to.x=Math.round(panning.x*10)/10;to.y=Math.round(panning.y*10)/10;posPic(panning.el,to)}
+      if(el.dataset.vinylCrop&&el.naturalWidth){var ratio=Math.max(w/el.naturalWidth,h/el.naturalHeight);ox=el.naturalWidth*ratio-w;oy=el.naturalHeight*ratio-h}panning={k:k,el:el,ox:ox,oy:oy,x:to.x!=null?to.x:50,y:to.y!=null?to.y:50,old:{x:to.x,y:to.y}};
+      pc.classList.remove("on");bar.classList.remove("on");pm.classList.add("on");if(el.dataset.vinylCrop)vinylControls(panning);doc.documentElement.style.touchAction="none";doc.body.style.touchAction="none"})};
+  function vinylSize(){
+    var p=panning;if(!p||!p.vinyl)return;
+    p.ox=p.fullWidth*p.z-p.el.offsetWidth;p.oy=p.fullHeight*p.z-p.el.offsetHeight;
+  }
+  function vinylControls(p){
+    pm.classList.add("vinylPan");p.vinyl=true;
+    p.fullWidth=p.el.offsetWidth+p.ox;p.fullHeight=p.el.offsetHeight+p.oy;
+    p.z=Math.max(1,Math.min(3,+look.b[p.k].z||1));p.old.z=look.b[p.k].z;vinylSize();
+    ["x","y","z"].forEach(function(k,i){
+      var l=doc.createElement("label"),r=doc.createElement("input");l.textContent=["يمين وشمال","فوق وتحت","تكبير"][i];
+      r.type="range";r.min=i===2?"1":"0";r.max=i===2?"3":"100";r.step=i===2?"0.05":"0.1";r.value=p[k];r.dataset.axis=k;
+      r.oninput=function(){if(panning!==p)return;p[k]=+r.value;if((k==="x"&&p.ox<1)||(k==="y"&&p.oy<1))p.z=1.15;vinylSize();panSet()};
+      l.appendChild(r);pm.appendChild(l);
+    });
+    p.el.scrollIntoView({block:"center",inline:"nearest"});
+  }
+  function panSet(){var to=look.b[panning.k];if(!to)return;to.x=Math.round(panning.x*10)/10;to.y=Math.round(panning.y*10)/10;if(panning.vinyl){to.z=panning.z;pm.querySelectorAll("input[data-axis]").forEach(function(r){r.value=panning[r.dataset.axis]})}posPic(panning.el,to)}
   function panEnd(save){if(!panning)return;var to=look.b[panning.k];
-    if(!save&&to){if(panning.old.x==null)delete to.x;else to.x=panning.old.x;if(panning.old.y==null)delete to.y;else to.y=panning.old.y;posPic(panning.el,to)}
+    if(panning.vinyl){pm.classList.remove("vinylPan");pm.querySelectorAll("label").forEach(function(l){l.remove()});if(!save&&to)to.z=panning.old.z}if(!save&&to){if(panning.old.x==null)delete to.x;else to.x=panning.old.x;if(panning.old.y==null)delete to.y;else to.y=panning.old.y;posPic(panning.el,to)}
     if(to&&!to.u&&!to.h&&to.x==null&&to.y==null)delete look.b[panning.k];var el=panning.el;panning=null;plast=null;pm.classList.remove("on");bar.classList.add("on");doc.documentElement.style.touchAction="";doc.body.style.touchAction="";
     if(el)el.classList.remove("fl-pic");curPic=null;if(save)emit(null)}
   $("flPanOk").onclick=function(e){e.stopPropagation();panEnd(true)};
-  $("flPan0").onclick=function(e){e.stopPropagation();if(!panning)return;panning.x=50;panning.y=50;panSet()};
+  $("flPan0").onclick=function(e){e.stopPropagation();if(!panning)return;panning.x=50;panning.y=50;if(panning.vinyl){panning.z=1;vinylSize()}panSet()};
   function pdown(e){if(!panning||(e.target.closest&&e.target.closest("#flPan")))return;plast=pt(e);e.stopPropagation();if(e.cancelable)e.preventDefault()}
   function pmove(e){if(!panning||!plast)return;var q=pt(e),dx=q[0]-plast[0],dy=q[1]-plast[1];plast=q;
     /* dragging the photo down shows more of its top: like moving a real photo behind a frame */

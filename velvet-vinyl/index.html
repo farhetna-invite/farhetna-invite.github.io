@@ -40,6 +40,10 @@ body.unsealing #soundControl{visibility:hidden}
 #board #story.personal img{position:static;width:100%;height:100%;min-height:0;object-fit:cover}
 #board #story.plain{font:9cqw pen,Georgia;background:linear-gradient(white,#f7f1e8);opacity:1;outline:4px double #bfaa93;outline-offset:-10cqw}
 html:lang(ar) #board #story.plain{font-family:Georgia,serif}
+.personal .cropBox{display:block;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden}
+#board #story.personal img{display:block;max-width:none;min-width:0;user-select:none;-webkit-touch-callout:none}
+#flPan.vinylPan{flex-wrap:wrap;direction:rtl}#flPan.vinylPan label{display:flex;align-items:center;gap:8px;width:100%}#flPan.vinylPan input{margin:0;flex:1;padding:0;height:25px;direction:ltr;accent-color:#713344}
+#flPan.vinylPan span{font-size:12px}
 </style><body><main><button id=gate><span id=letter></span></button><button id=lang></button><div id=board><button id=disc aria-label="Music"><span>▶</span></button><button id=details aria-label="Details"></button><button id=reply aria-label="RSVP"></button><button id=story aria-label="Photos"></button></div><footer><h1 id=couple></h1><div id=day></div><p id=count></p><button id=more></button></footer></main>
 <script>
 const $=s=>document.querySelector(s),raw=window.__fhRaw,o=raw||{groom:'أنس',bride:'ميادة',groomEn:'Anas',brideEn:'Mayada',date:'2027-10-15',time:'18:00',venue:'دوسيت ثاني ليك فيو القاهرة',venueEn:'Dusit Thani LakeView Cairo',addr:'New Cairo, Egypt',map:'https://www.google.com/maps/search/?api=1&query=Dusit+Thani+LakeView+Cairo+Egypt',invLang:'en'},live=window.farhetnaMode==='live',en=(new URLSearchParams(location.search).get('lang')||o.__fl||o.invLang)==='en',t=(a,b)=>en?a:b,doc=document.documentElement;doc.lang=t('en','ar');if(!en)$('footer').dir='rtl';
@@ -82,7 +86,7 @@ if(raw){
  const holder=$('#story');holder.classList.add('personal');holder.replaceChildren();
  if(photos.length){
  for(const [i,id] of ['one','two'].entries()){
- const frame=add(holder,'span','',id),image=add(frame,'img');
+ const frame=add(holder,'span','',id),clip=add(frame,'span'),image=add(clip,'img');clip.className='cropBox';image.draggable=false;image.dataset.vinylCrop=id;image.dataset.flB='vvn-card-'+id;image.dataset.flFixed='1';
  image.alt='';image.src=photos[i]||photos[0];add(frame,'span',i?m.join(' + '):t('Our Love Story','حكايتنا'));
  }
  }else{holder.classList.add('plain');holder.textContent=showStory?t('Our Love Story','حكايتنا'):m.join(' · ');if(!showStory){holder.disabled=true;holder.setAttribute('aria-label',names)}}
@@ -158,4 +162,4 @@ for(let k of ['details','reply','story','more'])$('#'+k).onclick=()=>openPanel(k
 const links=add($('footer'),'nav');links.style.cssText='display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:10px 0 18px';
 for(const [key,label] of [['details',t('Details','التفاصيل')],['reply',t('RSVP','تأكيد الحضور')],['story',t('Our story','حكايتنا')]]){if((key==='reply'&&!canReply)||(key==='story'&&!showStory))continue;let link=add(links,'button',label);link.style.textDecoration='underline';link.onclick=()=>openPanel(key)}
 $('#more').hidden=true;add($('footer'),'small',t('Scroll for more ↓','كمّلوا لتحت ↓'));
-</script></body></html>
+</script><script defer src="../live-edit.js?v=vinylCrop1"></script></body></html>
