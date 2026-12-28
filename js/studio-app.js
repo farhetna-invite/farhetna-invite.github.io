@@ -388,7 +388,7 @@ let gArtDone=false;
 const COR="sa/0b58d57b93.webp";document.querySelectorAll("[data-cor]").forEach(i=>{i.loading="lazy";i.src=COR});
 const HERO="sa/f947b8e06b.webp",ROSE="sa/3ca57caa79.webp";
 const DRESS=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0","#7a1c2e","#1f2c4d","#d4af5f","#1d1b1c"];
-function dualLang(k){return ["vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(k)}
+function dualLang(k){return ["lqm","vlt","ghv","swp","rvl","bsw","rlc","bbl","xqbh1yg","olv"].includes(k)}
 function collect(){const o={tpl:state.tpl,pal:state.pal,music:state.music,dress:state.dress||[],photos:{hero:PH.hero||null,album:PH.album.slice()}};if(state.tpl==="mbx")o.photos={hero:null,album:[],box:lid?{...lid}:null};FIELDS.forEach(f=>o[f]=$(f).value.trim());if(edit.code&&edit.slug&&$("guestNameBox")&&!$("guestNameBox").hidden){const n=$("guestNameInput").value.trim().toLowerCase();if(n)o.guestName=n}if(o.tpl!=="llt"||!o.rsvpNote)delete o.rsvpNote;if(state.tpl==="xqbh1yg"&&(!edit.slug||edit.laceVersion===6))o.laceVersion=6;o.hide=HIDE_KEYS.filter(k=>(state.tpl==="olv"||!OL_KEYS.includes(k))&&!$("h_"+k).checked);o.surprise=$("surp").checked;const sel=$("invLang");o.invLang=sel.value||"ar";if(sel.dataset.manual==="1"&&sel.value!=="auto")o.langChosen=true;if(state.sepN!=null)o.sepN=state.sepN;if(state.sepS!=null)o.sepS=state.sepS;o.edv=1;
 if(dualLang(o.tpl)){
 o.langAuto=sel.value==="auto";const names=o.bride+" "+o.groom;
@@ -694,17 +694,18 @@ function setLid(value){lid=value||null;lidRefresh()}
 function vinylPhotosUI(){
  const label=$("lHero"),box=$("bHeroLbl");if(!label||!box)return;
  let clear=$("vvnClear");
- if(state.tpl==="vvn"){
+ if(["lqm","vvn"].includes(state.tpl)){
  if(!clear){clear=document.createElement("button");clear.type="button";clear.id="vvnClear";clear.textContent="حذف الصورة الرئيسية";clear.style.cssText="margin:8px 0;border:0;background:transparent;color:#854437;text-decoration:underline";box.after(clear);clear.onclick=()=>{PH.hero=null;$("bHeroIn").value="";$("bHeroPrev").removeAttribute("src");drawPhotos();save()}}
  label.textContent="الصورة الرئيسية للكارت الكبير (اختياري)";
  $("lAlb").textContent="الألبوم لحد ٤ صور. أول صورة فيه للكارت الصغير. لو اخترتي صورة واحدة هتظهر في الكارتين. تقدري تسيبي الكل فاضي لدعوة من غير صور.";
  }
- if(clear)clear.hidden=state.tpl!=="vvn"||!PH.hero
+ if(state.tpl==="lqm"){label.textContent="أول صورة في كتاب الصور (اختياري)";$("lAlb").textContent="ضيفي لحد ٤ صور كمان. السهم بيقدّم الصورة، و× بيحذفها. لو ما ضفتيش صور الكتاب مش هيظهر."}
+ if(clear)clear.hidden=!["vvn","lqm"].includes(state.tpl)||!PH.hero
 }
 function drawPhotos(){
  vinylPhotosUI();
   if(PH.hero){$("bHeroPrev").src=PH.hero;$("bHeroPrev").hidden=false;$("bHeroTxt").textContent="✔ اضغطي لو عايزة تغيّريها";}else{$("bHeroPrev").hidden=true;$("bHeroTxt").textContent="📷 اختاري صورة لكم";}
-  if(state.tpl==="hsh"){$("bHeroTxt").textContent=PH.hero?"تغيير الصورة أو الفيديو":"اختاري صورة أو فيديو للبرواز";if(/\.(mp4|mov|webm)$/i.test(PH.hero||"")){$("bHeroPrev").hidden=true;$("bHeroTxt").textContent="✓ تم رفع الفيديو · اضغطي للتغيير"}}const g=$("bAlbPrev");g.innerHTML="";PH.album.forEach((u,i)=>{const d=document.createElement("div");d.style.backgroundImage=`url("${u}")`;const x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","امسحي");x.onclick=e=>{e.preventDefault();PH.album.splice(i,1);drawPhotos();if(state.tpl==="vvn")save();};d.appendChild(x);if(state.tpl==="hsh"&&i){const b=document.createElement("button");b.type="button";b.style.cssText="bottom:0;top:auto;left:0;right:auto";b.textContent="↗";b.title="نقل الصورة للأمام";b.onclick=()=>{[PH.album[i],PH.album[i-1]]=[PH.album[i-1],PH.album[i]];drawPhotos();save()};d.append(b)}g.appendChild(d);});
+  if(state.tpl==="hsh"){$("bHeroTxt").textContent=PH.hero?"تغيير الصورة أو الفيديو":"اختاري صورة أو فيديو للبرواز";if(/\.(mp4|mov|webm)$/i.test(PH.hero||"")){$("bHeroPrev").hidden=true;$("bHeroTxt").textContent="✓ تم رفع الفيديو · اضغطي للتغيير"}}const g=$("bAlbPrev");g.innerHTML="";PH.album.forEach((u,i)=>{const d=document.createElement("div");d.style.backgroundImage=`url("${u}")`;const x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","امسحي");x.onclick=e=>{e.preventDefault();PH.album.splice(i,1);drawPhotos();if(["vvn","lqm"].includes(state.tpl))save();};d.appendChild(x);if(["hsh","lqm"].includes(state.tpl)&&i){const b=document.createElement("button");b.type="button";b.style.cssText="bottom:0;top:auto;left:0;right:auto";b.textContent="↗";b.title="نقل الصورة للأمام";b.onclick=()=>{[PH.album[i],PH.album[i-1]]=[PH.album[i-1],PH.album[i]];drawPhotos();save()};d.append(b)}g.appendChild(d);});
   $("bAlbTxt").textContent=PH.album.length?`✔ ${PH.album.length} صور (اضغطي لإضافة المزيد)`:"🖼️ اختاري الصور";}
 function shrinkPhoto(f,m){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
   const sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
@@ -2004,6 +2005,7 @@ setInterval(()=>{if(!B.hidden&&isEd())sync();},1500);
 sync();})();
 /* simpler studio: relevant fields, collapsed design grid, short music list, done-for-you link */
 (function(){
+  let lunarTip=$("lunarTip");if(!lunarTip){lunarTip=document.createElement("small");lunarTip.id="lunarTip";lunarTip.textContent="اكتبي كل فقرة في سطر. للغتين افصلي بينهما بعلامة | مثل ٧ م استقبال | 7 PM Welcome. ينفع كمان في المقدمة والختام والعنوان.";$("program").after(lunarTip)}lunarTip.hidden=state.tpl!=="lqm";
   const POEM=["royal"],CLOSE=["lqm","vvn","pec","llt","blp","smn","royal","bab","fyk","sga","bsw","pgt","snd","mbx","sgp","rvl"];
   let draft=false;try{draft=!!localStorage.getItem("da3wati2")}catch(e){}
   let gridOpen=!(draft||/[#&]t=/.test(location.hash)),trkAll=false;
