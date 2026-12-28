@@ -49,7 +49,7 @@ html[lang=en] #moments p{font:2.2cqw Arial,sans-serif;letter-spacing:.22em;text-
 <section id="venue"><svg width="29" height="33" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M16 33S4 21 4 14a12 12 0 0 1 24 0c0 7-12 19-12 19Z"/><circle cx="16" cy="14" r="4.5"/></svg><div id="place"></div><a id="map" target="_blank" rel="noopener"></a></section>
 <figure id="program"><img src="p3.webp"><h2></h2></figure><section id="more" hidden></section><section id="gifts"></section><section id="dress"></section>
 <form><h2></h2><input required maxlength="90"><select><option></option><option></option></select><input type="number" min="1" max="20" value="1" required><textarea maxlength="600"></textarea><button></button><output></output></form>
-<figure><img src="p4.webp"><figcaption id="last"></figcaption></figure><a id="order" href="../studio.html?v=lqm6#t=lqm"></a>
+<figure><img src="p4.webp"><figcaption id="last"></figcaption></figure><a id="order" href="../studio.html?v=lqm7#t=lqm"></a>
 <script>
 const $=s=>document.querySelector(s),raw=window.__fhRaw,o=raw||{groom:'نادر',bride:'فردوس',groomEn:'Nader',brideEn:'Firdous',date:'2027-10-15',time:'19:00',venue:'دوسيت ثاني ليك فيو',venueEn:'Dusit Thani LakeView',addr:'القاهرة الجديدة',map:'https://maps.google.com/?q=Dusit+Thani+LakeView+Cairo'},en=(new URLSearchParams(location.search).get('lang')||o.__fl||o.invLang)==='en',t=(a,b)=>en?b:a,hide=o.hide||[],d=document.documentElement;
 d.dir=t('rtl','ltr');d.lang=t('ar','en');
@@ -120,7 +120,7 @@ gate.onclick=()=>{
 };
 const pics=raw?[o.photos?.hero,...(o.photos?.album||[])].filter(v=>typeof v==='string'&&v):['demo0.webp','demo1.webp','demo2.webp'];
 const gallery=$('#moments'),rail=$('#rail'),strip=$('#strip'),total=pics.length;
-gallery.hidden=!total||hide.includes('album');
+gallery.hidden=true;/* owner 28 Dec 2026: no photos section in Moonlit Pearls */
 if(!gallery.hidden){
 put('#moments h2',t('لحظاتنا','Our Moments'));put('#moments p',t('معًا، دائمًا','Together, Always'));
 let ix=0,drag=null,busy=false;
