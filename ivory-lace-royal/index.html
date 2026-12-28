@@ -408,7 +408,7 @@ const D={
 };
 
 /* ===== data from the Farhetna studio (preview) ===== */
-(()=>{try{const L=window.farhetnaData&&farhetnaData("ilr");if(L){D.guestAlbum=false;Object.assign(D,L);const au=document.querySelector("audio");if(au&&D.music){if(D.music==="none")au.removeAttribute("src");else au.src=D.music}return}if(!/[?&]demo=1/.test(location.search))return;const x=JSON.parse(localStorage.getItem("farhetna_demo")||"null");if(!x)return;
+(()=>{try{const L=window.farhetnaData&&farhetnaData("ilr");if(L){D.guestAlbum=false;Object.assign(D,L);/* the groom's name first when the couple asks for it */const R0=window.__fhRaw||{};D.order=R0.order;D.wishOnly=!!R0.wishOnly;D.verse=!!R0.verse;if(D.order==="groom"){const g=D.groom;D.groom=D.bride;D.bride=g}const au=document.querySelector("audio");if(au&&D.music){if(D.music==="none")au.removeAttribute("src");else au.src=D.music}return}if(!/[?&]demo=1/.test(location.search))return;const x=JSON.parse(localStorage.getItem("farhetna_demo")||"null");if(!x)return;
   Object.keys(x).forEach(k=>{const v=x[k];if(v===""||v==null||(Array.isArray(v)&&!v.length))return;D[k]=v});
   if(D.music){const au=document.getElementById("aud");if(D.music==="none")au.removeAttribute("src");else au.src=D.music}
   const dm=document.querySelector(".demo");if(dm)dm.textContent="معاينة";}catch(e){}})();
@@ -518,11 +518,25 @@ if($("album")){
 if($("cd")){const tick=()=>{let s=Math.max(0,(when-Date.now())/1000|0);const d=s/86400|0;s-=d*86400;const h=s/3600|0;s-=h*3600;const m=s/60|0;s-=m*60;
   $("cdD").textContent=AR(d);$("cdH").textContent=AR(h);$("cdM").textContent=AR(m);$("cdS").textContent=AR(s)};tick();setInterval(tick,1000)}
 
+/* first page: Bismillah and the marriage verse above the names (when the couple asks for it) */
+if(D.verse&&$("lead")){$("lead").classList.add("verse");$("lead").innerHTML='<span class="bsm">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم<br>مِّنْ أَنفُسِكُمْ أَزْوَاجًا<br>لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم<br>مَّوَدَّةً وَرَحْمَةً';
+  const sb=document.querySelector("#hero .sub");if(sb)sb.remove();const am=document.querySelector("#names .amp");if(am)am.textContent="و";
+  const st=document.createElement("style");st.textContent="#lead.verse{font:400 calc(var(--k)*50)/1.75 var(--naskh);color:#9a7436;text-shadow:none}#lead.verse .bsm{display:block;font-size:1.12em;margin-bottom:calc(var(--k)*22)}";document.head.appendChild(st)}
 /* ===== RSVP ===== */
 let att="yes",cnt=1;
+/* congratulations only (no attendance, no count) when the couple asks for it */
+if(D.wishOnly&&$("rsvp")){const r=$("rsvp");r.querySelector("h2").textContent="تهنئة للعروسين";r.querySelector(".h2s").textContent="اكتبولنا تهنئتكم 🤍";
+  $("rAtt").previousElementSibling.remove();$("rAtt").remove();const st=$("rMinus").parentElement;st.previousElementSibling.remove();st.style.display="none";
+  r.querySelector('label[for="rMsg"]').textContent="تهنئتك";$("rMsg").placeholder="ألف مبروك…";r.querySelector('#rForm button[type=submit]').textContent="ابعت التهنئة";
+  $("rWa").lastChild.textContent="ابعت التهنئة للعروسين على واتساب";
+  document.querySelectorAll('a[href="#rsvp"]').forEach(a=>{a.lastChild.textContent="تهنئة للعروسين"});
+  const box=document.createElement("b");box.id="rAtt";box.hidden=true;document.body.appendChild(box)}
 $("rAtt").querySelectorAll("button").forEach(b=>b.onclick=()=>{att=b.dataset.v;$("rAtt").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
 $("rMinus").onclick=()=>{cnt=Math.max(1,cnt-1);$("rCount").textContent=AR(cnt)};$("rPlus").onclick=()=>{cnt=Math.min(10,cnt+1);$("rCount").textContent=AR(cnt)};$("rCount").textContent=AR(1);
 $("rForm").onsubmit=e=>{e.preventDefault();const n=$("rName").value.trim();if(n.length<2){$("rErr").textContent="من فضلك اكتب اسمك";return}$("rErr").textContent="";
+  if(D.wishOnly){const w=$("rMsg").value.trim();if(w.length<2){$("rErr").textContent="اكتب تهنئتك";return}
+    $("rWa").href=`https://wa.me/${D.wa}?text=${encodeURIComponent(`أهلاً ${D.bride} و${D.groom} 🤍\nأنا ${n}\n${w}`)}`;$("rOkT").textContent=`شكرًا يا ${n} 🤍 تهنئتك وصلت`;$("rsvp").classList.add("done");
+    if(window.farhetnaSaveRsvp)farhetnaSaveRsvp({name:n,yes:true,count:0,msg:"تهنئة: "+w});return}
   const msg=att==="yes"?`أهلاً ${D.bride} و${D.groom} 🤍\nأنا ${n}، هحضر الفرح بإذن الله${cnt>1?` (${cnt} أفراد)`:""}.${$("rMsg").value.trim()?"\n"+$("rMsg").value.trim():""}`:`أهلاً ${D.bride} و${D.groom} 🤍\nأنا ${n}، للأسف مش هقدر أحضر، ألف مبروك.${$("rMsg").value.trim()?"\n"+$("rMsg").value.trim():""}`;
   $("rWa").href=`https://wa.me/${D.wa}?text=${encodeURIComponent(msg)}`;
   $("rOkT").textContent=att==="yes"?`شكرًا يا ${n} 🤍 مستنيينك تنوّر فرحتنا`:`شكرًا يا ${n} 🤍 هنفتقدك`;
