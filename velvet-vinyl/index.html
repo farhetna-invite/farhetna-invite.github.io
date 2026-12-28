@@ -32,7 +32,15 @@ body.unsealing{overflow:hidden}
 body.unsealing #soundControl{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#gate{transition:none}}
 @media(prefers-reduced-motion:reduce){#letter,#letter.english #call,#letter.originalAM:after,.opened #board:after{animation-duration:.01s;animation-delay:0s}}
-.arabicFlowers{background:linear-gradient(transparent 8%,#302216 24% 72%,transparent 88%),url(calla-details.webp) center/cover;aspect-ratio:4/3;display:grid;align-content:center;padding:0 5%}.arabicFlowers h1{font-size:9cqw}.arabicFlowers div{font-size:4cqw}#part-details section img{width:84%}#part-details section h2{line-height:1.18;font-size:7.5cqw}html:lang(ar) #part-details section h2{font-size:6cqw}#date{inset:21.5% 14% 61% 52%}</style><body><main><button id=gate><span id=letter></span></button><button id=lang></button><div id=board><button id=disc aria-label="Music"><span>▶</span></button><button id=details aria-label="Details"></button><button id=reply aria-label="RSVP"></button><button id=story aria-label="Photos"></button></div><footer><h1 id=couple></h1><div id=day></div><p id=count></p><button id=more></button></footer></main>
+.arabicFlowers{background:linear-gradient(transparent 8%,#302216 24% 72%,transparent 88%),url(calla-details.webp) center/cover;aspect-ratio:4/3;display:grid;align-content:center;padding:0 5%}.arabicFlowers h1{font-size:9cqw}.arabicFlowers div{font-size:4cqw}#part-details section img{width:84%}#part-details section h2{line-height:1.18;font-size:7.5cqw}html:lang(ar) #part-details section h2{font-size:6cqw}#date{inset:21.5% 14% 61% 52%}#board #story.personal{inset:75% 0 0;background:white;display:block;color:#392821}
+#board #story.personal:after{display:none}
+.personal #one,.personal #two{position:absolute;background:#faf8f5;padding:2cqw;box-shadow:0 .7cqw 1.7cqw #32251c55;display:grid;grid-template-rows:minmax(0,1fr) 6cqw;align-items:center;font:3.5cqw Georgia}
+.personal #one{right:13%;top:6%;width:37%;height:84%}
+.personal #two{left:12%;top:45%;width:41%;height:48%}
+#board #story.personal img{position:static;width:100%;height:100%;min-height:0;object-fit:cover}
+#board #story.plain{font:9cqw pen,Georgia;background:linear-gradient(white,#f7f1e8);opacity:1;outline:4px double #bfaa93;outline-offset:-10cqw}
+html:lang(ar) #board #story.plain{font-family:Georgia,serif}
+</style><body><main><button id=gate><span id=letter></span></button><button id=lang></button><div id=board><button id=disc aria-label="Music"><span>▶</span></button><button id=details aria-label="Details"></button><button id=reply aria-label="RSVP"></button><button id=story aria-label="Photos"></button></div><footer><h1 id=couple></h1><div id=day></div><p id=count></p><button id=more></button></footer></main>
 <script>
 const $=s=>document.querySelector(s),raw=window.__fhRaw,o=raw||{groom:'أنس',bride:'ميادة',groomEn:'Anas',brideEn:'Mayada',date:'2027-10-15',time:'18:00',venue:'دوسيت ثاني ليك فيو القاهرة',venueEn:'Dusit Thani LakeView Cairo',addr:'New Cairo, Egypt',map:'https://www.google.com/maps/search/?api=1&query=Dusit+Thani+LakeView+Cairo+Egypt',invLang:'en'},live=window.farhetnaMode==='live',en=(new URLSearchParams(location.search).get('lang')||o.__fl||o.invLang)==='en',t=(a,b)=>en?a:b,doc=document.documentElement;doc.lang=t('en','ar');if(!en)$('footer').dir='rtl';
 const n=[en&&o.groomEn||o.groom||'',en&&o.brideEn||o.bride||''];if(o.order==='bride')n.reverse();
@@ -69,7 +77,16 @@ mail.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 151" ro
 </g></svg>`;
 }
 function fit(){for(let box of [mail,b,d,mon,$('#seal')]){if(!box.clientWidth||box.classList.contains("sampleScript"))continue;for(let k=0;k<35&&(box.scrollWidth>box.clientWidth+1||box.scrollHeight>box.clientHeight+1);k++){for(let child of box.children.length?box.children:[box])child.style.fontSize=parseFloat(getComputedStyle(child).fontSize)*.94+'px'}}}document.fonts.ready.then(fit);window.addEventListener('resize',fit)}
-const photos=[o.photos?.hero,...(o.photos?.album||[])].filter(u=>/^(https?:|data:image|blob:)/.test(u||''));if(raw&&!photos.length){$('#story').style.cssText='background:white;inset:79% 10% 0 9%;border:8px double #decfbf;color:#392821;font-size:6cqw';$('#story').textContent=t('Our Love Story','حكايتنا')}if(photos.length)['one','two'].forEach((id,i)=>add($('#story'),'img','',id).src=photos[i]||photos[0]);
+const photos=[o.photos?.hero,...(o.photos?.album||[])].filter(u=>/^(https?:|data:image|blob:)/.test(u||''));const showStory=!raw||!!photos.length||!!o.story;
+if(raw){
+ const holder=$('#story');holder.classList.add('personal');holder.replaceChildren();
+ if(photos.length){
+ for(const [i,id] of ['one','two'].entries()){
+ const frame=add(holder,'span','',id),image=add(frame,'img');
+ image.alt='';image.src=photos[i]||photos[0];add(frame,'span',i?m.join(' + '):t('Our Love Story','حكايتنا'));
+ }
+ }else{holder.classList.add('plain');holder.textContent=showStory?t('Our Love Story','حكايتنا'):m.join(' · ');if(!showStory){holder.disabled=true;holder.setAttribute('aria-label',names)}}
+}
 $('#couple').textContent=names;$('#day').textContent=date;$('#more').textContent=t('View wedding details →','تفاصيل المناسبة ←');$('#lang').textContent=t('عربي','EN');$('#lang').onclick=()=>{let u=new URL(location.href);u.searchParams.set('lang',t('ar','en'));location.href=u.href};
 let stamp=add($('footer'),'div',m.join(' · '));stamp.className='stamp';$('footer').prepend(stamp);
 
@@ -132,13 +149,13 @@ if(raw&&!hidden.includes('map')){add(a,'h2',t('The Venue','المكان'));let v
 if(raw)card(t("The Day’s Events","برنامج اليوم"),[date,time,o.program].filter(Boolean).join('\n'));card(t('Dress Code','الزي'),o.dressNote||o.dressEn);
 if(canReply)action(a,t('RSVP here','تأكيد الحضور'),()=>openPanel('reply'));
 card(t('Registry','الهدايا'),o.gift);card('♡',o.closing)
-}else if(key==='story'){card(names,o.story||o.intro||date);let g=add(a,'div','','gallery');photos.forEach(src=>add(g,'img').src=src);if(!photos.length&&!raw){g.className='samplePhotos';g.setAttribute('role','img');g.setAttribute('aria-label',names)}}
+}else if(key==='story'){card(names,o.story||o.intro||date);let g=add(a,'div','','gallery');(o.photos?.album?.length?photos.slice(-o.photos.album.length):photos).forEach(src=>add(g,'img').src=src);if(!photos.length&&!raw){g.className='samplePhotos';g.setAttribute('role','img');g.setAttribute('aria-label',names)}}
 else{add(a,'p',o.notes||t('We can’t wait to celebrate with you!','فرحتنا تكمل بيكم'));let f=add(a,'form'),input=(tag,label)=>{let l=add(f,'label',label);return add(l,tag)},guest=input('input',t('Your name','الاسم')),yes=input('select',t('Will you join us?','هتشاركونا فرحتنا؟')),count=input('select',t('Number attending','عدد الحضور')),note=input('textarea',t('Message or song request','رسالة أو اقتراح أغنية'));guest.required=true;guest.maxLength=100;add(yes,'option',t('Yes, with joy','سأحضر بكل حب'));add(yes,'option',t('Sorry, I can’t attend','أعتذر عن الحضور'));for(let i=1;i<=5;i++)add(count,'option',i);yes.onchange=()=>count.disabled=!!yes.selectedIndex;let diet=input('textarea',t('Dietary requirements','متطلبات غذائية'));let btn=action(f,t('RSVP now','إرسال الرد'),null),msg=add(f,'p');msg.role='status';
 f.onsubmit=async e=>{e.preventDefault();if(!live){msg.textContent=t('Replies are enabled on the published invitation.','استقبال الردود متاح بعد تفعيل الدعوة');return}let r={name:guest.value.trim(),yes:!yes.selectedIndex,count:yes.selectedIndex?0:+count.value,msg:[note.value.trim(),diet.value.trim()].filter(Boolean).join('\n')};if(!r.name)return;btn.disabled=true;try{if(await window.farhetnaSaveRsvp(r)){msg.textContent=t('Thank you!','شكرًا، تم تسجيل ردكم');return}if(window.farhetnaRsvp(r)){msg.textContent=t('Continue in WhatsApp','كمّلي على واتساب');return}}catch{}btn.disabled=false;msg.textContent=t('Please try again','حاولي مرة تانية')}}
 if(key===(canReply?'reply':'story'))action(a,t('Back to top ↑','الرجوع للأعلى ↑'),()=>$('#board').scrollIntoView({behavior:'smooth'}))}
-buildPart('details');buildPart('story');if(canReply)buildPart('reply');
+buildPart('details');if(showStory)buildPart('story');if(canReply)buildPart('reply');
 for(let k of ['details','reply','story','more'])$('#'+k).onclick=()=>openPanel(k==='more'||k==='reply'&&!canReply?'details':k)
 const links=add($('footer'),'nav');links.style.cssText='display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:10px 0 18px';
-for(const [key,label] of [['details',t('Details','التفاصيل')],['reply',t('RSVP','تأكيد الحضور')],['story',t('Our story','حكايتنا')]]){if(key==='reply'&&!canReply)continue;let link=add(links,'button',label);link.style.textDecoration='underline';link.onclick=()=>openPanel(key)}
+for(const [key,label] of [['details',t('Details','التفاصيل')],['reply',t('RSVP','تأكيد الحضور')],['story',t('Our story','حكايتنا')]]){if((key==='reply'&&!canReply)||(key==='story'&&!showStory))continue;let link=add(links,'button',label);link.style.textDecoration='underline';link.onclick=()=>openPanel(key)}
 $('#more').hidden=true;add($('footer'),'small',t('Scroll for more ↓','كمّلوا لتحت ↓'));
 </script></body></html>
