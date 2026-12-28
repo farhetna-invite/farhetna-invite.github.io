@@ -285,6 +285,17 @@ html[lang=ar] #gate .g-top .nm{font-size:9.2cqw;line-height:1.45}
 #gate{background:radial-gradient(120% 80% at 50% 45%,#f6e7cd,#efdcbc 70%,#e8d2ae)}
 .card{-webkit-mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 @media (prefers-reduced-motion:reduce){.cur,.glow,.seal .ini,.more svg{animation:none}}
+/* «هتشاركونا» read as two words in Ruqaa: close the gap after ر */
+html[lang=ar] #rsvp h2{font:700 34px/1.5 var(--ar)}
+/* Jumana & Mohamed only (Salma 28 Dec) */
+html.jum #gate .g-top{top:.6cqw}
+html.jum #gate .g-top .nm{font:700 8.6cqw/1.45 var(--ruq);color:#55663f}
+html.jum #gate .g-top .dt{font:600 4cqw/1.6 var(--ar);letter-spacing:0;direction:rtl}
+html.jum .cur{animation:none}
+html.jum .btn{border-color:#9da07e;color:#5f6b4f}
+html.jum .btn.fill{background:linear-gradient(#aab192,#959c7c);border-color:#959c7c;color:#fff;text-shadow:0 1px 1px rgba(60,70,40,.25)}
+html.jum .dotsP i.on,html.jum .radio input:checked::after{background:#959c7c}
+
 </style>
 <meta property="og:title" content="Sage Arch · فرحتنا"><meta property="og:description" content="دعوة زفاف إلكترونية من فرحتنا · شوفي التصميم واطلبي دعوتك"><meta property="og:type" content="website"><meta property="og:url" content="https://farhetnainvite.com/sage-arch/"><meta property="og:image" content="https://farhetnainvite.com/sage-arch/og.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
 <body class="locked">
@@ -451,6 +462,9 @@ var D={
 };
 var L=window.farhetnaData&&farhetnaData("sga");
 if(L){D=Object.assign({},L);D.lang=(L.groomEn&&L.brideEn)?"en":"ar"}
+/* Jumana & Mohamed (Salma 28 Dec): her own touches, nobody else's invitation changes */
+var JUM=!!(L&&(L.sgaV==="jumana"||(/جمان/.test(L.bride||"")&&/محمد/.test(L.groom||"")&&L.date==="2027-04-25")));
+if(JUM){document.documentElement.classList.add("jum");document.querySelectorAll(".door img").forEach(function(im){im.src=im.src.replace(/door-([lr])\.webp/,"door-$1-j.webp")})}
 var MODE=window.farhetnaMode||null;   // live · preview · null(demo)
 var SB={url:"https://fjoyqftndulavcjcxaya.supabase.co",key:"sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui"};
 var $=function(id){return document.getElementById(id)};
@@ -462,11 +476,11 @@ en:{gateLine:"",tap:"Tap the seal to open",invite:"invite you to celebrate their
   intro:"With grateful hearts and God's blessing,\nwe joyfully invite you to celebrate\nthe beginning of our forever",getting:"are getting married",
   story:"A new chapter of our story begins,\nand it would mean the world to us\nto have you there as it does.",saveDate:"Save the date",at:"At ",
   countTitle:"Counting down to our day",days:"Days",hours:"Hours",mins:"Minutes",secs:"Seconds",today:"Today is the day",addCal:"Add to calendar",
-  progTitle:"Order of the evening",venueTitle:"Where we meet",map:"View on map",wait:"We can't wait to celebrate with you",
+  progTitle:"Order of the evening",venueTitle:"Where we meet",map:"View on map",wait:"We can't wait to celebrate with you!",
   dressTitle:"Dress code",pastel:"Pastel colours",colours:"Our colours",closeTitle:"With love,\nto our dear guests",
   c1:"Your presence is what makes our joy complete.",c2:"Please arrive on time so you don't miss a single moment.",c3:"Kindly note this invitation is for the named guests only.",c4:"Your prayers and kind wishes are the sweetest gift.",
   rsvpTitle:"Will you celebrate\nwith us?",rsvpSub:"Kindly let us know at your earliest convenience",yourName:"Full name",yes:"Joyfully accept",no:"Regretfully decline",
-  count:"Number of guests (including you)",note:"A note for the couple — optional",send:"Send reply",sending:"Sending…",errName:"Please write your name",
+  count:"Number of guests (including you)",note:"A message for the couple — optional",send:"Send reply",sending:"Sending…",errName:"Please write your name",
   errNet:"We couldn't save your reply. Please check your connection and try again.",okYes:"See you there!",okNo:"You'll be missed",okSub:"Thank you for letting us know. You can edit your reply any time.",
   waToo:"Also send on WhatsApp",edit:"Edit reply",demoNote:"This is a sample invitation, so replies aren't saved. On a real invitation your reply reaches the couple.",
   prevNote:"This is a preview, so replies aren't saved.",toWa:"Taking you to WhatsApp to send your reply…",thanks:"Thank you for your reply — all our love to you"},
@@ -476,7 +490,7 @@ ar:{gateLine:"",tap:"المسوا الختم لفتح الدعوة",invite:"يت
   countTitle:"باقي على يومنا",days:"يوم",hours:"ساعة",mins:"دقيقة",secs:"ثانية",today:"النهارده الفرح",addCal:"أضف للتقويم",
   progTitle:"برنامج الحفل",venueTitle:"مكان الحفل",map:"افتح الخريطة",wait:"مستنيينكم تنوّروا فرحتنا",
   dressTitle:"ألوان الحفل",pastel:"ألوان باستيل هادية",colours:"ألوان الحفل",closeTitle:"بكل الحب\nلضيوفنا الغاليين",
-  c1:"وجودكم هو اللي بيكمّل فرحتنا.",c2:"يا ريت تشرّفونا في المعاد عشان متفوتكوش أي لحظة.",c3:"الدعوة خاصة بالأسماء المذكورة فقط.",c4:"دعواتكم الحلوة هي أجمل هدية لينا.",
+  c1:"وجودكم هو اللي بيكمّل فرحتنا.",c2:"يا ريت تشرّفونا في المعاد عشان ما تفوتكم أي لحظة.",c3:"الدعوة خاصة بالأسماء المذكورة فقط.",c4:"دعواتكم الحلوة هي أجمل هدية لينا.",
   rsvpTitle:"هتشاركونا فرحتنا؟",rsvpSub:"يسعدنا تأكيدكم في أقرب وقت",yourName:"الاسم بالكامل",yes:"أكيد هحضر بكل سرور",no:"للأسف مش هقدر أحضر",
   count:"عدد الحضور (معاك)",note:"رسالة للعروسين (اختياري)",send:"إرسال الرد",sending:"بنبعت ردك…",errName:"اكتب اسمك من فضلك",
   errNet:"معرفناش نسجّل الرد. اتأكد من النت وجرب تاني.",okYes:"مستنيينك 🤍",okNo:"هتوحشنا",okSub:"شكرًا إنك عرّفتنا. تقدر تعدّل ردك في أي وقت.",
@@ -492,8 +506,8 @@ function tm(hm){if(!hm)return"";var p=String(hm).split(":"),h=+p[0],m=p[1]||"00"
 function nm(k){return lang==="en"?(D[k+"En"]||D[k]):(D[k]||D[k+"En"])}
 function isAr(s){return/[؀-ۿ]/.test(s||"")}
 var DN={"#9db39b":["سيج","sage"],"#e8b4b8":["بلاش","blush"],"#c3b1e1":["لافندر","lavender"],"#a7c7e7":["بيبي بلو","sky"],"#f5c9a8":["خوخي","peach"],
-  "#f3e5c0":["شامبين","champagne"],"#7a1c2e":["عنابي","burgundy"],"#1f2c4d":["كحلي","navy"],"#d4af5f":["دهبي","gold"],"#1d1b1c":["أسود","black"]};
-var PASTEL=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0"];
+  "#f3e5c0":["شامبين","champagne"],"#f6e7a6":["أصفر زبدي","butter yellow"],"#7a1c2e":["عنابي","burgundy"],"#1f2c4d":["كحلي","navy"],"#d4af5f":["دهبي","gold"],"#1d1b1c":["أسود","black"]};
+var PASTEL=["#9db39b","#e8b4b8","#c3b1e1","#a7c7e7","#f5c9a8","#f3e5c0","#f6e7a6"];
 function shade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
   var m=function(c){return Math.max(0,Math.min(255,Math.round(f<0?c*(1+f):c+(255-c)*f)))};return"rgb("+m(r)+","+m(g)+","+m(b)+")"}
 
@@ -535,6 +549,7 @@ function render(){
   var cols=(D.dress||[]).filter(function(c){return/^#[0-9a-f]{6}$/i.test(c)}).map(function(c){return c.toLowerCase()});
   F.palNames=cols.map(function(c){return(DN[c]||["",""])[en?1:0]}).filter(Boolean).join(en?" · ":" · ");
   document.querySelectorAll("[data-f]").forEach(function(e){var k=e.getAttribute("data-f");if(k!=="namesHtml")e.textContent=F[k]==null?"":F[k]});
+  if(JUM){var gn=document.querySelector('#gate [data-f="names"]'),gd=document.querySelector('#gate [data-f="dots"]');gn.textContent=(D.groom||G)+" و "+(D.bride||B);gn.dir="rtl";gd.textContent=arN(d.getDate())+" "+d.toLocaleDateString("ar-EG",{month:"long"})+" "+arN(d.getFullYear());gd.dir="rtl";$("album").classList.add("hide")}
   var nh=document.querySelector('[data-f="namesHtml"]');nh.textContent="";
   [G,(en||(!isAr(G)&&!isAr(B)))?"&":"و",B].forEach(function(x,i){var s=document.createElement("span");if(i===1)s.className="amp";s.textContent=i===1?" "+x+" ":x;nh.appendChild(s)});
   requestAnimationFrame(function(){[nh].forEach(function(el){el.style.fontSize="";var fs=parseFloat(getComputedStyle(el).fontSize);
