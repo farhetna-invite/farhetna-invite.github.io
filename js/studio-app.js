@@ -200,7 +200,7 @@ Object.keys(SIG).forEach(k=>TPL[k]={name:SIG[k].name,opener:"ext",pals:SIG_PALS[
 const CD_RE=/^x[a-z0-9]{6}$/;
 function cdReg(k,info){if(!CD_RE.test(k||""))return false;info=info||{};const o=SIG[k]||{};SIG[k]={dir:"custom",name:info.name||o.name||"تصميم خاص",th:info.thumb||o.th||"",cd:1,price:o.price};if(k==="xuvqh22")SIG[k].th="cards/blush-garden.webp?v=1";/* same cover as the gallery */
   TPL[k]={name:SIG[k].name,opener:"ext",pals:SIG_PALS.vlt};if(info.category==="birthday"&&!BD_TPL.includes(k)){BD_TPL.push(k);KID_TPL.push(k)}if(!CFG.premium.includes(k))CFG.premium.push(k);return true}
-const SIG_ALBUM=["llt","aib","lav","hsh","smn","ivs","ica","hop","ghv","xqbh1yg","vlt","yqt","olg","bbl","ilr","bhy","bgd","sgm","ilt","tsn","azl","gdc","sga","bsw"];
+const SIG_ALBUM=["vvn","llt","aib","lav","hsh","smn","ivs","ica","hop","ghv","xqbh1yg","vlt","yqt","olg","bbl","ilr","bhy","bgd","sgm","ilt","tsn","azl","gdc","sga","bsw"];
 const HIDDEN_TPL=["classic","modern","islamic","floral"];let state={tpl:"brd",pal:0,music:"box"};
 let customUrl=null;
 
@@ -691,9 +691,20 @@ $("opRoyal").addEventListener("click",function(){if(this.classList.contains("s1"
 const PH={hero:null,album:[]};
 let lid=null,lidJob=null,lidRefresh=()=>{};
 function setLid(value){lid=value||null;lidRefresh()}
+function vinylPhotosUI(){
+ const label=$("lHero"),box=$("bHeroLbl");if(!label||!box)return;
+ let clear=$("vvnClear");
+ if(state.tpl==="vvn"){
+ if(!clear){clear=document.createElement("button");clear.type="button";clear.id="vvnClear";clear.textContent="حذف الصورة الرئيسية";clear.style.cssText="margin:8px 0;border:0;background:transparent;color:#854437;text-decoration:underline";box.after(clear);clear.onclick=()=>{PH.hero=null;$("bHeroIn").value="";$("bHeroPrev").removeAttribute("src");drawPhotos();save()}}
+ label.textContent="الصورة الرئيسية للكارت الكبير (اختياري)";
+ $("lAlb").textContent="الألبوم لحد ٤ صور. أول صورة فيه للكارت الصغير. لو اخترتي صورة واحدة هتظهر في الكارتين. تقدري تسيبي الكل فاضي لدعوة من غير صور.";
+ }
+ if(clear)clear.hidden=state.tpl!=="vvn"||!PH.hero
+}
 function drawPhotos(){
+ vinylPhotosUI();
   if(PH.hero){$("bHeroPrev").src=PH.hero;$("bHeroPrev").hidden=false;$("bHeroTxt").textContent="✔ اضغطي لو عايزة تغيّريها";}else{$("bHeroPrev").hidden=true;$("bHeroTxt").textContent="📷 اختاري صورة لكم";}
-  if(state.tpl==="hsh"){$("bHeroTxt").textContent=PH.hero?"تغيير الصورة أو الفيديو":"اختاري صورة أو فيديو للبرواز";if(/\.(mp4|mov|webm)$/i.test(PH.hero||"")){$("bHeroPrev").hidden=true;$("bHeroTxt").textContent="✓ تم رفع الفيديو · اضغطي للتغيير"}}const g=$("bAlbPrev");g.innerHTML="";PH.album.forEach((u,i)=>{const d=document.createElement("div");d.style.backgroundImage=`url("${u}")`;const x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","امسحي");x.onclick=e=>{e.preventDefault();PH.album.splice(i,1);drawPhotos();};d.appendChild(x);if(state.tpl==="hsh"&&i){const b=document.createElement("button");b.type="button";b.style.cssText="bottom:0;top:auto;left:0;right:auto";b.textContent="↗";b.title="نقل الصورة للأمام";b.onclick=()=>{[PH.album[i],PH.album[i-1]]=[PH.album[i-1],PH.album[i]];drawPhotos();save()};d.append(b)}g.appendChild(d);});
+  if(state.tpl==="hsh"){$("bHeroTxt").textContent=PH.hero?"تغيير الصورة أو الفيديو":"اختاري صورة أو فيديو للبرواز";if(/\.(mp4|mov|webm)$/i.test(PH.hero||"")){$("bHeroPrev").hidden=true;$("bHeroTxt").textContent="✓ تم رفع الفيديو · اضغطي للتغيير"}}const g=$("bAlbPrev");g.innerHTML="";PH.album.forEach((u,i)=>{const d=document.createElement("div");d.style.backgroundImage=`url("${u}")`;const x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","امسحي");x.onclick=e=>{e.preventDefault();PH.album.splice(i,1);drawPhotos();if(state.tpl==="vvn")save();};d.appendChild(x);if(state.tpl==="hsh"&&i){const b=document.createElement("button");b.type="button";b.style.cssText="bottom:0;top:auto;left:0;right:auto";b.textContent="↗";b.title="نقل الصورة للأمام";b.onclick=()=>{[PH.album[i],PH.album[i-1]]=[PH.album[i-1],PH.album[i]];drawPhotos();save()};d.append(b)}g.appendChild(d);});
   $("bAlbTxt").textContent=PH.album.length?`✔ ${PH.album.length} صور (اضغطي لإضافة المزيد)`:"🖼️ اختاري الصور";}
 function shrinkPhoto(f,m){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
   const sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
@@ -2297,7 +2308,7 @@ function vis(){const tp=state.tpl;H($("lltReply"),tp!=="llt");["groom","date","t
   const en=!ivy.hidden,mOn=!$("mono").hidden;
   H(enAcc,!en&&!mOn);H(enNames,!en);H(venEnAcc,!en);take("dressEn").forEach(n=>H(n,!en));
   const et=en?"الأسامي بالإنجليزي":"حروف الختم بالإنجليزي",es=en?"بتظهر لما الضيف يختار English":"زي K&S · بتتكتب على الختم";if(enAcc.querySelector(".t b").textContent!==et){enAcc.querySelector(".t b").textContent=et;enAcc.querySelector(".t small").textContent=es}
-  H(aPh,bab.hidden);$("bHeroIn").accept=tp==="hsh"?"image/*,video/mp4,video/quicktime,video/webm":"image/*";if(tp==="hsh"){if($("bHeroTxt").textContent==="📷 اختاري صورة لكم")$("bHeroTxt").textContent="اختاري صورة أو فيديو للبرواز";const row=$("pBride").closest(".row");if(row&&row.hidden)row.hidden=false;}if(tp==="blp"){const row=$("pBride").closest(".row");if(row&&row.hidden)row.hidden=false}H(lidPanel,tp!=="mbx");
+  H(aPh,bab.hidden);vinylPhotosUI();$("bHeroIn").accept=tp==="hsh"?"image/*,video/mp4,video/quicktime,video/webm":"image/*";if(tp==="hsh"){if($("bHeroTxt").textContent==="📷 اختاري صورة لكم")$("bHeroTxt").textContent="اختاري صورة أو فيديو للبرواز";const row=$("pBride").closest(".row");if(row&&row.hidden)row.hidden=false;}if(tp==="blp"){const row=$("pBride").closest(".row");if(row&&row.hidden)row.hidden=false}H(lidPanel,tp!=="mbx");
   ["olDress","olProg"].forEach(k=>H($("h_"+k).closest("label"),tp!=="olv"));
   H(aDress,tp!=="olv"&&!["dressPick","dressNote","dressLadies","dressEn"].some(i=>{const e=$(i);return e&&!e.hidden&&!e.closest("[hidden]")}));
   [...aSet.querySelectorAll(".sw2"),...aRsvp.querySelectorAll(".sw2")].forEach(l=>H(l,l.querySelector("input[id^=h_ol]")?tp!=="olv":$("secBox").hidden));H($("fxSw"),tp!=="enp");
