@@ -26,7 +26,11 @@ html:lang(ar) #disc:before{content:'الموسيقى';position:absolute;top:9%;l
 @keyframes typeIn{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
 #letter.originalAM:after{content:'';position:absolute;inset:47.4% 31% 26%;background:url(cover.webp) 50% 64.4%/263.158% auto;animation:sealIn .55s both;pointer-events:none}
 @keyframes sealIn{from{filter:blur(9px);opacity:.3}to{filter:blur(0);opacity:0}}
-#gate{transition:opacity .32s ease-out}.opened #board:after{animation:show 1.1s ease-in-out both}
+#gate{transition:opacity 1.55s cubic-bezier(.45,0,.55,1)}
+.opened #board:after{animation:show 2.45s .65s ease-in-out both}
+body.unsealing{overflow:hidden}
+body.unsealing #soundControl{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#gate{transition:none}}
 @media(prefers-reduced-motion:reduce){#letter,#letter.english #call,#letter.originalAM:after,.opened #board:after{animation-duration:.01s;animation-delay:0s}}
 </style><body><main><button id=gate><span id=letter></span></button><button id=lang></button><div id=board><button id=disc aria-label="Music"><span>▶</span></button><button id=details aria-label="Details"></button><button id=reply aria-label="RSVP"></button><button id=story aria-label="Photos"></button></div><footer><h1 id=couple></h1><div id=day></div><p id=count></p><button id=more></button></footer></main>
 <script>
@@ -77,8 +81,31 @@ soundControl.hidden=true;
 function soundState(on){soundControl.textContent=on?t('Ⅱ Pause music','Ⅱ إيقاف الموسيقى'):t('▶ Play music','▶ تشغيل الموسيقى')}
 soundState(false);
 function playMusic(){if(o.music==='none')return;soundControl.hidden=false;if(song.error)song.load();song.play().catch(()=>{if(song.paused)soundState(false)})}
-soundControl.onclick=disc.onclick=()=>song.paused?playMusic():song.pause();song.onplaying=()=>{soundState(true);disc.classList.add('active');disc.firstChild.textContent='Ⅱ';disc.setAttribute('aria-pressed','true')};song.onpause=()=>{soundState(false);disc.classList.remove('active');disc.firstChild.textContent='▶';disc.setAttribute('aria-pressed','false')};
-const gate=$('#gate');gate.setAttribute('aria-label',t('Open invitation','افتحي الدعوة'));gate.onclick=()=>{playMusic();document.body.classList.add('opened');gate.style.opacity=0;setTimeout(()=>gate.remove(),340)};
+soundControl.onclick=disc.onclick=()=>song.paused?playMusic():song.pause();song.onplaying=()=>{soundControl.hidden=false;soundState(true);disc.classList.add('active');disc.firstChild.textContent='Ⅱ';disc.setAttribute('aria-pressed','true')};song.onpause=()=>{soundState(false);disc.classList.remove('active');disc.firstChild.textContent='▶';disc.setAttribute('aria-pressed','false')};
+const gate=$('#gate');gate.setAttribute('aria-label',t('Open invitation','افتحي الدعوة'));let opening=false;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasMusic=o.music!=='none';
+if(hasMusic&&top===self&&document.visibilityState==='visible')song.play().catch(()=>{});
+gate.onclick=()=>{
+ if(opening)return;
+ opening=true;
+ document.body.classList.add('unsealing');
+ let scheduled=false;
+ function reveal(){
+  if(scheduled)return;
+  scheduled=true;
+  setTimeout(()=>{
+   document.body.classList.add('opened');
+   gate.style.opacity='0';
+   setTimeout(()=>{gate.remove();document.body.classList.remove('unsealing')},reduceMotion?10:1560);
+  },reduceMotion?0:2400);
+ }
+ if(hasMusic&&song.paused){
+  song.addEventListener('playing',reveal,{once:true});
+  playMusic();
+  setTimeout(reveal,1200);
+ }else reveal();
+};
 if(o.music==='none'){disc.disabled=true;disc.firstChild.textContent='–'}
 if(!raw&&top===self){let a=add(document.body,'a',t('Customize invitation · EGP 399','خصّصي دعوتك · ٣٩٩ جنيه'),'order');a.className='pill';a.href='../studio.html?v=vv1#t=vvn'}
 
