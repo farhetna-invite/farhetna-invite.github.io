@@ -1728,6 +1728,25 @@ body.prep-staff{padding-top:96px}`;document.head.appendChild(css);
 /* ===== saved drafts: continue later from any device (secret link), and the customer's account lists ===== */
 const DTOK_KEY="farhetna_draft_tok";
 function dTok(v){try{if(v===undefined)return localStorage.getItem(DTOK_KEY)||"";if(v)localStorage.setItem(DTOK_KEY,v);else localStorage.removeItem(DTOK_KEY)}catch(e){return""}}
+function pearlLinkFields(o){
+ const d={tpl:"pec",photos:{hero:null,album:[]},invLang:o.invLang==="en"?"en":"ar",langChosen:true,music:/^[a-z0-9]{1,24}$/.test(o.music)&&o.music!=="custom"?o.music:"design",hide:Array.isArray(o.hide)?o.hide.filter(x=>HIDE_KEYS.includes(x)):[]};
+ const fields=["groom","bride","kind","intro","date","time","venue","addr","map","notes","mono","closing","brideEn","groomEn","venueEn"];
+ FIELDS.forEach(k=>{d[k]=fields.includes(k)&&typeof o[k]==="string"?o[k].replace(/[<>]/g,"").slice(0,1000):""});d.bism="on";if(!/^https?:\/\//i.test(d.map))d.map="";
+ return d
+}
+function pearlLink(){
+ const d=pearlLinkFields(collect());
+ const token=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+ const link=location.origin+location.pathname+"#pearl="+token;
+ const b=prepBox('<b>لينك تعديل للعروسة</b><p>اللينك فيه نسخة من الأسامي والموعد والمكان والنصوص واللغة ومزيكا الموقع. أي حد معاه اللينك يقدر يشوفها ويعدّل نسخته. ابعتيه للعروسة بس.</p><small>مش بيشمل الملفات المرفوعة أو التعديلات من جوّه المعاينة أو رقم واتساب. تعديل النسخة مش هيغيّر دعوة منشورة.</small><textarea dir="ltr" readonly style="width:100%;height:56px;margin:10px 0"></textarea><button type="button" class="btn primary">انسخي لينك التعديل</button><button type="button" class="editcode">قفل</button>');
+ b.style.zIndex="2147483646";b.firstElementChild.style.maxHeight="90svh";b.firstElementChild.style.overflow="auto";const ta=b.querySelector("textarea");ta.value=link;
+ const [copy,close]=b.querySelectorAll("button");copy.onclick=async()=>{try{await navigator.clipboard.writeText(link);copy.textContent="اتنسخ ✓"}catch{ta.focus();ta.select()}};close.onclick=()=>b.remove()
+}
+if(/^#pearl=[a-zA-Z0-9_-]{1,24000}$/.test(location.hash))window.addEventListener("load",()=>{try{
+ const d=pearlLinkFields(JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7).replace(/-/g,"+").replace(/_/g,"/"))))));
+ const b=prepBox('<b>Pearl Éclat</b><p>تفتحي نسخة التعديل مكان البيانات الحالية في الاستوديو على الجهاز ده؟</p><button type="button" class="btn primary">افتحي نسخة التعديل</button><button type="button" class="editcode">رجوع</button>');
+ b.style.zIndex="2147483646";let [yes,no]=b.querySelectorAll("button");no.onclick=()=>b.remove();yes.onclick=()=>{b.remove();dTok("");history.replaceState(null,"",location.pathname+"#t=pec");prepLoad(d);save();toast("اتفتحت النسخة، تقدري تعدّليها دلوقتي")};
+ }catch{toast("لينك التعديل مش كامل")}}, {once:true});
 function draftLink(t){return location.origin+location.pathname+"#d="+t}
 async function saveDraft(snapshot=false){snapshot=snapshot===true;
   if(!SB)await sbReady(8000);if(!SB)throw new Error("offline");const o=collect();if(!o.tpl)throw new Error("tpl");
@@ -2260,6 +2279,7 @@ function quickEdit(){if(guide.dataset.tpl!==state.tpl){guide.dataset.tpl=state.t
  clearInterval(wait);if(!open.classList.contains("on"))open.click();pages.click()
  },150)
  };shortcuts.append(order);
+ if(state.tpl==="pec"&&!edit.code&&!PREP.tok){const share=document.createElement("button");share.type="button";share.style.cssText="width:100%;min-height:42px";share.textContent="مشاركة لينك تعديل للعروسة";share.onclick=pearlLink;shortcuts.append(share)}
 }
 tagReq("addr",false);
 prog.querySelectorAll(".bars,.lbl").forEach(e=>e.style.gridTemplateColumns="repeat(3,1fr)");
