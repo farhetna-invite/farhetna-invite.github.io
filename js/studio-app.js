@@ -702,7 +702,7 @@ function lunarTools(){
 function lunarEdit(src,i){
  const old=lunarOriginals.get(src),original=old?.original||src,dlg=document.createElement("dialog");
  dlg.dir="rtl";dlg.style.cssText="position:fixed;inset:0;margin:auto;width:min(92vw,400px);max-height:94dvh;overflow:auto;padding:16px;border:0;border-radius:20px;background:#f8f5ef;color:#24384c;text-align:center;box-shadow:0 0 0 100vmax #162333aa;z-index:2147483647";
- dlg.innerHTML='<strong>اسحبي الصورة جوّه البرواز</strong><canvas width="888" height="1100" style="display:block;width:min(100%,39dvh);height:auto;touch-action:none;cursor:grab;margin:12px auto;outline:3px double #bd9d6c"></canvas><label>حجم الصورة<input dir="ltr" type="range" min="100" max="400" step="1" style="display:block;width:100%;margin:10px auto;accent-color:#35526b"></label><div><button type="button">الصورة كاملة</button><button type="button">إلغاء</button><button type="button">حفظ</button></div>';
+ dlg.innerHTML='<strong>اسحبي الصورة جوّه البرواز</strong><canvas width="715" height="1100" style="display:block;width:min(100%,32dvh);height:auto;touch-action:none;cursor:grab;margin:12px auto;outline:3px double #bd9d6c"></canvas><label>حجم الصورة<input dir="ltr" type="range" min="100" max="400" step="1" style="display:block;width:100%;margin:10px auto;accent-color:#35526b"></label><div><button type="button">الصورة كاملة</button><button type="button">إلغاء</button><button type="button">حفظ</button></div>';
  document.body.append(dlg);dlg.onclose=()=>dlg.remove();dlg.showModal();
  const c=dlg.querySelector("canvas"),ctx=c.getContext("2d"),zoom=dlg.querySelector("input"),[reset,cancel,ok]=dlg.querySelectorAll("button"),im=new Image();
  for(const b of [reset,cancel,ok])b.style.cssText="padding:9px 13px;margin:4px;border:0;border-radius:20px;font:inherit;background:#e5e9ec;color:#25354a;cursor:pointer";ok.style.background="#305244";ok.style.color="white";ok.disabled=true;cancel.onclick=()=>dlg.close();
@@ -725,7 +725,7 @@ function vinylPhotosUI(){
  label.textContent="الصورة الرئيسية للكارت الكبير (اختياري)";
  $("lAlb").textContent="الألبوم لحد ٤ صور. أول صورة فيه للكارت الصغير. لو اخترتي صورة واحدة هتظهر في الكارتين. تقدري تسيبي الكل فاضي لدعوة من غير صور.";
  }
- if(state.tpl==="lqm"){label.textContent="أول صورة في كتاب الصور (اختياري)";$("lAlb").textContent="ضيفي لحد ٤ صور كمان. السهم بيقدّم الصورة، و× بيحذفها. لو ما ضفتيش صور الكتاب مش هيظهر."}
+ if(state.tpl==="lqm"){label.textContent="أول صورة في الألبوم (اختياري)";$("lAlb").textContent="ضيفي لحد ٤ صور كمان. السهم بيقدّم الصورة، و× بيحذفها. لو ما ضفتيش صور الألبوم مش هيظهر."}
  if(clear)clear.hidden=!["vvn","lqm"].includes(state.tpl)||!PH.hero
 }
 function drawPhotos(){
