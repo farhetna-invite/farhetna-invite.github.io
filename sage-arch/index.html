@@ -435,6 +435,7 @@ html.jum .dotsP i.on,html.jum .radio input:checked::after{background:#959c7c}
         <label><input type="radio" name="att" value="0"><span data-t="no"></span></label>
       </div>
       <div id="cntBox"><span class="f" data-t="count"></span><div class="step"><button type="button" id="minus" aria-label="-">−</button><b id="cnt">1</b><button type="button" id="plus" aria-label="+">+</button></div></div>
+      <div id="gnBox" class="hide"><label class="f" for="gn" data-t="gn"></label><textarea id="gn" maxlength="300" style="min-height:76px"></textarea></div>
       <div><label class="f" for="rm" data-t="note"></label><textarea id="rm" maxlength="300"></textarea></div>
       <div class="err" id="err" role="alert"></div>
       <button class="btn fill" id="send" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5 21 3l-6.5 18-3-7.5L3 11.5zm8.5 2 2 5 4.3-12.1-11.3 5.4 5 1.7z"/></svg><span data-t="send"></span></button>
@@ -498,6 +499,9 @@ ar:{gateLine:"",tap:"المسوا الختم لفتح الدعوة",invite:"يت
   waToo:"ابعته كمان على واتساب",edit:"تعديل الرد",demoNote:"دي دعوة تجريبية، فالرد مش بيتسجل. في الدعوة الحقيقية ردك بيوصل للعروسين.",
   prevNote:"ده عرض معاينة، فالرد مش بيتسجل.",toWa:"هنحوّلك للواتساب عشان تبعت ردك للعروسين…",thanks:"شكرًا لردّكم، ولكم منّا كل الحب"}
 };
+T.en.gn="Names of guests attending";T.ar.gn="أسامي الضيوف اللي جايين معاك";T.en.errGn="Please write the names of your guests";T.ar.errGn="اكتب أسامي الضيوف اللي جايين معاك";
+/* Jumana: reply by 31 January, at most 5 guests, and the names of the guests coming */
+var GMAX=JUM?5:10;if(JUM){T.en.rsvpSub="Kindly RSVP by January 31st";T.ar.rsvpSub="يسعدنا تأكيدكم قبل ٣١ يناير"}
 function t(k){return(T[lang]&&T[lang][k])||T.en[k]||""}
 
 /* ---------- helpers ---------- */
@@ -612,7 +616,10 @@ var playing=false;function setMu(on){playing=on;$("mu").classList.toggle("off",!
   if(on){au.volume=0;var p=au.play();if(p&&p.catch)p.catch(function(){playing=false;$("mu").classList.add("off")});var v=0,f=setInterval(function(){v+=.05;au.volume=Math.min(.85,v);if(v>=.85)clearInterval(f)},120)}else au.pause()}
 $("mu").onclick=function(){setMu(!playing)};
 
-$("lg").onclick=function(){lang=lang==="en"?"ar":"en";render();document.querySelectorAll("main .rv").forEach(function(e){e.classList.add("in")})};
+$("lg").onclick=function(){var nx=lang==="en"?"ar":"en";
+  /* a real invitation: switch through the shared language setting, so the shared English layer never mixes the two languages */
+  if(window.__fhRaw&&MODE==="live"){var h=location.hash.replace(/[#&]fl=(en|ar)/,"");location.hash=h+(h.indexOf("#")===0?"&":"#")+"fl="+nx;location.reload();return}
+  lang=nx;render();document.querySelectorAll("main .rv").forEach(function(e){e.classList.add("in")})};
 
 /* ---------- petals ---------- */
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -638,9 +645,9 @@ $("gate").addEventListener("click",openGate);$("gate").addEventListener("keydown
 var cnt=1,DEV=(function(){try{var k="farhetna_dev",v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}return v}catch(e){return""}})();
 var RK="farhetna_rsvp_sga_"+(D.slug||D.groom+D.date);
 function att(){return document.querySelector('input[name=att]:checked').value==="1"}
-document.querySelectorAll('input[name=att]').forEach(function(r){r.onchange=function(){$("cntBox").classList.toggle("hide",!att())}});
-function showCnt(){$("cnt").textContent=lang==="en"?cnt:arN(cnt)}
-$("minus").onclick=function(){if(cnt>1){cnt--;showCnt()}};$("plus").onclick=function(){if(cnt<10){cnt++;showCnt()}};
+document.querySelectorAll('input[name=att]').forEach(function(r){r.onchange=function(){$("cntBox").classList.toggle("hide",!att());showCnt()}});
+function showCnt(){$("cnt").textContent=lang==="en"?cnt:arN(cnt);$("gnBox").classList.toggle("hide",!(JUM&&att()&&cnt>1))}
+$("minus").onclick=function(){if(cnt>1){cnt--;showCnt()}};$("plus").onclick=function(){if(cnt<GMAX){cnt++;showCnt()}};
 function waLink(r){var wa=String(D.wa||"").replace(/\D/g,"");if(!wa)return"";if(/^0/.test(wa))wa="2"+wa;
   var B=D.bride||D.brideEn,G=D.groom||D.groomEn,m=r.yes?("السلام عليكم 🤍\nأنا "+r.name+"، وبأكد حضوري فرح "+B+" و"+G+" إن شاء الله\nعدد الحضور: "+r.count):("السلام عليكم 🤍\nأنا "+r.name+"، وللأسف مش هقدر أحضر فرح "+B+" و"+G+". ألف مبروك!");
   if(r.msg)m+="\n"+r.msg;return"https://wa.me/"+wa+"?text="+encodeURIComponent(m)}
@@ -648,8 +655,10 @@ function done(r,sub){$("rf").classList.add("hide");$("done").classList.add("on")
   var w=waLink(r);$("dWa").classList.toggle("hide",!w||MODE!=="live");if(w)$("dWa").href=w}
 $("dEdit").onclick=function(){$("done").classList.remove("on");$("rf").classList.remove("hide");$("rn").focus()};
 try{var prev=JSON.parse(localStorage.getItem(RK)||"null");if(prev&&MODE==="live"){$("rn").value=prev.name;cnt=prev.count||1;
-  document.querySelector('input[name=att][value="'+(prev.yes?1:0)+'"]').checked=true;$("cntBox").classList.toggle("hide",!prev.yes);$("rm").value=prev.msg||"";done(prev)}}catch(e){}
+  document.querySelector('input[name=att][value="'+(prev.yes?1:0)+'"]').checked=true;$("cntBox").classList.toggle("hide",!prev.yes);$("rm").value=(prev.note!=null?prev.note:prev.msg)||"";$("gn").value=prev.guests||"";showCnt();done(prev)}}catch(e){}
 $("rf").onsubmit=function(e){e.preventDefault();var r={name:$("rn").value.trim(),yes:att(),count:att()?cnt:0,msg:$("rm").value.trim()};$("err").textContent="";
+  var gnv=(JUM&&r.yes&&cnt>1)?$("gn").value.trim():"";if(JUM&&r.yes&&cnt>1&&gnv.length<2){$("err").textContent=t("errGn");$("gn").focus();return}
+  r.note=r.msg;if(gnv){r.guests=gnv;r.msg=(lang==="en"?"Guests: ":"الضيوف: ")+gnv.replace(/\s*\n+\s*/g,"، ")+(r.msg?"\n"+r.msg:"")}
   if(r.name.length<2){$("err").textContent=t("errName");$("rn").focus();return}
   if(MODE!=="live"){done(r,MODE==="preview"?t("prevNote"):t("demoNote"));$("dWa").classList.add("hide");return}
   var btn=$("send"),lbl=btn.querySelector("span");btn.disabled=true;lbl.textContent=t("sending");
