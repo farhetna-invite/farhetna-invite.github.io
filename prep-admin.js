@@ -59,13 +59,30 @@ f.onsubmit=async e=>{e.preventDefault();if(copy.disabled)return;copy.disabled=tr
  const inputs=f.querySelectorAll('input:not([readonly])'),price=Number(inputs[0].value),name=inputs[1].value.trim();
  inputs.forEach(i=>i.disabled=true);
  try{if(!out.value){
+ const list=await SB.rpc('admin_prep_list',{p_pass:PASS});
+ if(list.error)throw list.error;
+ const existing=(list.data||[]).filter(x=>x.status==='ready'&&!x.expired&&x.note==='دفع سريع'&&Number(x.price_egp)===price&&(x.cust_name||'').trim()===name);
+ let token='';
+ if(existing.length&&confirm('فيه لينك دفع بنفس الاسم والمبلغ لسه مستني الدفع. تستخدمي نفس اللينك؟ اختاري إلغاء لو ده طلب مختلف.'))token=existing[0].token;
+ else{
  const slug='pay-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),n=>n.toString(16).padStart(2,'0')).join('');
- const r=await SB.rpc('admin_prep_save',{p_pass:PASS,p_id:null,p_slug:slug,p_price:price,p_name:name,p_phone:'',p_note:'دفع سريع',p_data:{quickPay:true,tpl:'pec',groom:'',bride:'',photos:{hero:null,album:[]},dress:[],hide:[],music:'design'}});
- if(r.error||!/^[-_a-zA-Z0-9]{16,40}$/.test(r.data?.token||''))throw Error();
- out.value=BASE+'quick-pay.html#'+r.data.token;out.hidden=false;copy.textContent='نسخ اللينك تاني';loadPrep().catch(()=>{});
+ const r=await SB.rpc('admin_prep_save',{p_pass:PASS,p_id:null,p_slug:slug,p_price:price,p_name:name,p_phone:'',p_note:'دفع سريع',p_data:{quickPay:true,tpl:'pec',groom:'دفع',bride:'سريع',kind:'حفل زفاف',invLang:'ar',pal:0,photos:{hero:null,album:[]},dress:[],hide:[],music:'design'}});
+ if(r.error)throw r.error;
+ token=r.data?.token;
+ }
+ if(!/^[-_a-zA-Z0-9]{16,40}$/.test(token||''))throw Error('missing_token');
+ const verify=await SB.rpc('get_prepared',{p_token:token});
+ if(verify.error)throw verify.error;
+ const d=verify.data;
+ if(d?.state!=='ready'||!d.data?.quickPay||!/^pay-[a-f0-9]{20}$/.test(d.slug)||Number(d.price)!==price)throw Error('link_check');
+ out.value=BASE+'quick-pay.html#'+token;out.hidden=false;copy.textContent='نسخ اللينك تاني';loadPrep().catch(()=>{});
  }
  try{await navigator.clipboard.writeText(out.value);statusQ.textContent='اتنسخ ✓ ابعتيه للعميلة بس'}catch{out.select();statusQ.textContent='اللينك جاهز، اضغطي نسخ'}
- }catch{inputs.forEach(i=>i.disabled=false);statusQ.textContent='تعذّر تأكيد إنشاء اللينك. راجعي الدعوات المجهزة واتأكدي إنك مسجلة دخول.'}finally{copy.disabled=false}};
+  }catch(err){inputs.forEach(i=>i.disabled=false);
+ const m=String(err?.message||''),code=String(err?.code||'').replace(/[^A-Z0-9]/gi,'').slice(0,12);
+ const tag=/^[a-z_]{2,36}$/.test(m)?m:code;
+ statusQ.textContent=/denied|unauthorized|expired_session/i.test(m)?'سجّلي دخول الأدمن من جديد.':/missing_token|link_check/.test(m)?'ماقدرناش نتحقق من اللينك. ما تبعتيهوش وراجعي الدعوات المجهزة.':/fetch|network|load failed/i.test(m)?'الاتصال اتقطع. راجعي الدعوات المجهزة قبل محاولة تانية.':'تعذّر إنشاء اللينك. راجعي الدعوات المجهزة.';if(tag)statusQ.textContent+=' ('+tag+')'
+ }finally{copy.disabled=false}};
 const editIn=id=>{location.href="studio.html#prep="+id};
 
 /* ---------- list ---------- */
@@ -91,7 +108,7 @@ function draw(){
   if(!list.length){box.innerHTML='<p style="color:#8a6b6f;text-align:center;padding:10px">مفيش دعوات هنا</p>';return}
   list.forEach(x=>{const quick=x.note==='دفع سريع';const payLink=t=>quick?BASE+'quick-pay.html#'+t:linkOf(t);
     const d=document.createElement("div");d.className="prp"+(isLate(x)?" late":"");
-    const h=document.createElement("h4");const nm=document.createElement("span");nm.textContent=(x.names||"بدون أسامي")+" · "+AR(x.price_egp)+" جنيه";
+    const h=document.createElement("h4");const nm=document.createElement("span");nm.textContent=(quick?"دفع سريع":x.names||"بدون أسامي")+" · "+AR(x.price_egp)+" جنيه";
     const sm=document.createElement("small");sm.textContent="جهزتيها "+fmt(x.created_at);h.append(nm,sm);
     const m=document.createElement("div");m.className="meta";
     const add=(t)=>{m.append(t,document.createElement("br"))};
