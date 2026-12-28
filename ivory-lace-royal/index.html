@@ -520,8 +520,15 @@ if($("cd")){const tick=()=>{let s=Math.max(0,(when-Date.now())/1000|0);const d=s
 
 /* first page: Bismillah and the marriage verse above the names (when the couple asks for it) */
 if(D.verse&&$("lead")){$("lead").classList.add("verse");$("lead").innerHTML='<span class="bsm">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم<br>مِّنْ أَنفُسِكُمْ أَزْوَاجًا<br>لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم<br>مَّوَدَّةً وَرَحْمَةً';
-  const sb=document.querySelector("#hero .sub");if(sb)sb.remove();const am=document.querySelector("#names .amp");if(am)am.textContent="و";
-  const st=document.createElement("style");st.textContent="#lead.verse{font:400 calc(var(--k)*50)/1.75 var(--naskh);color:#9a7436;text-shadow:none}#lead.verse .bsm{display:block;font-size:1.12em;margin-bottom:calc(var(--k)*22)}";document.head.appendChild(st)}
+  const sb=document.querySelector("#hero .sub");if(sb)sb.remove();
+  /* page 1 = verse + names only; the details move to their own page right after it */
+  {const H=$("hero"),P=document.createElement("section");P.className="hero hero2";P.id="hero2";
+   P.innerHTML='<p class="lead emb rv">ندعوكم لحضور<br>حفل زفاف</p>';
+   const orns=H.querySelectorAll(":scope>.orn");const keep=orns[1];
+   [orns[1]&&orns[1].cloneNode(true),H.querySelector(".row3"),orns[2],H.querySelector(".btn-emb")].forEach(e=>{if(e)P.appendChild(e)});
+   const ch=H.querySelector(".chev");if(ch)P.appendChild(ch.cloneNode(true));H.after(P);
+   H.classList.add("vpage")}const am=document.querySelector("#names .amp");if(am)am.textContent="و";
+  const st=document.createElement("style");st.textContent="#lead.verse{font:600 clamp(24px,7.2vw,34px)/1.9 var(--naskh);color:#9a7436;text-shadow:none;margin-bottom:10px}#hero.vpage .names{font-size:clamp(50px,16vw,74px);margin-top:14px}#lead.verse .bsm{display:block;font-size:1.12em;margin-bottom:calc(var(--k)*22)}";document.head.appendChild(st)}
 /* ===== RSVP ===== */
 let att="yes",cnt=1;
 /* congratulations only (no attendance, no count) when the couple asks for it */
