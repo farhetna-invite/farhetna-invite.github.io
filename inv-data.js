@@ -313,7 +313,10 @@ if(mode){document.addEventListener("DOMContentLoaded",function(){
   function place(){if(document.getElementById("farhetnaMw"))return;
     try{var own=null;document.querySelectorAll('a[href^="https://farhetnainvite.com"]').forEach(function(a){if(!own&&!a.closest(".fhBar,#fhBack"))own=a});
       if(own){waOnly(own);return}
-      host().appendChild(el())}catch(e){}}
+      /* a design that does not scroll (pages that swap in place) has no "end": the card would sit on top of the words, so wait
+         until the page scrolls (after the envelope opens) and otherwise leave it out */
+      var h=host();if(h===document.body&&document.documentElement.scrollHeight<=innerHeight+40){if((place.n=(place.n||0)+1)<30)setTimeout(place,2000);return}
+      h.appendChild(el())}catch(e){}}
   function go(){setTimeout(place,1200)}
   if(document.readyState==="complete")go();else addEventListener("load",go);
 })();
