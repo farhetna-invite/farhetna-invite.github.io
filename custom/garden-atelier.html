@@ -138,6 +138,7 @@ body:before{content:"";position:fixed;inset:0;backdrop-filter:blur(36px);backgro
 #cdMain .portraitG{background-image:url(blush-garden/embroid.webp)}
 .portraitG .pairG{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:min(69cqw,35cqh);aspect-ratio:3/4;object-fit:cover;display:block;mask-image:radial-gradient(ellipse 50% 50%,black 70%,#000d 81%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 50% 50%,black 70%,#000d 81%,transparent 100%)}
 .vow{position:absolute;top:60%;left:8%;width:84%;font-size:min(5.65cqw,2.8cqh);line-height:1.75}
+.portraitG.nophoto .vow{top:42%}
 .pg.on .vow{animation:softIn 1s .35s both}
 
 #cdMain .surpriseG{background-image:url(blush-garden/embroid.webp);display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -203,7 +204,8 @@ function posy(name){
  flowers+='</g>'});
  return '<svg class="'+name+'" viewBox="0 0 240 105" aria-hidden="true"><defs>'+['a','b'].map(function(k){return '<linearGradient id="'+name+k+'" x2="0" y2="1"><stop stop-color="#fff6ea"/><stop offset=".44" stop-color="'+(k==='a'?'#f2c5bb':'#edafa9')+'"/><stop offset="1" stop-color="'+(k==='a'?'#bd8476':'#a65562')+'"/></linearGradient>'}).join('')+'</defs>'+leaves+flowers+'</svg>'
 }
-secs[1].innerHTML='<div class="portraitG"><img class="pairG" alt="أمير وفريدة" src="blush-garden/couple2.webp"><div class="vow">وبين كلّ احتمالات الحياة،<br>كان أجمل أقداري أن ألتقيك.</div></div>';
+var phG=d.real?(d.hero||d.album[0]||""):"blush-garden/couple2.webp";/* the bride's own photo; a real invite without one shows no sample couple */
+secs[1].innerHTML='<div class="portraitG'+(phG?'':' nophoto')+'">'+(phG?'<img class="pairG" alt="" src="'+F.esc(phG)+'">':'')+'<div class="vow">وبين كلّ احتمالات الحياة،<br>كان أجمل أقداري أن ألتقيك.</div></div>';
 var when=new Date(d.date+'T12:00:00'),values=['day','month','year'].map(function(k){var opts={};opts[k]=k==='month'?'long':'numeric';return new Intl.DateTimeFormat('ar-EG',opts).format(when)});
 secs[2].innerHTML='<div class="surpriseG"><h2>لكل حكاية يومٌ لا يُنسى…<br>اكتشفوا يومنا</h2><div class="cd-dc">'+['اليوم','الشهر','السنة'].map(function(name,i){return '<div><div class="cd-dc-c" role="button" tabindex="0" aria-label="اكشفوا '+name+'"><b></b><canvas class="cd-scr" data-c="#c79b85" data-l=""></canvas></div><small>'+name+'</small></div>'}).join('')+'</div><div class="promptG">اخدشوا البطاقات لكشف الموعد</div>'+posy("bloomDate")+'</div>';
 var surprise=secs[2].firstChild;
