@@ -58,6 +58,7 @@ html[lang=ar] .gtap{font:500 15px var(--ar)}
 
 /* 2 · hero */
 #hero{padding-top:84px;min-height:100svh}
+#hero.nophoto{display:flex;flex-direction:column;justify-content:center;padding-top:0}
 .cn{position:absolute;pointer-events:none;width:min(48vw,230px);z-index:0}
 .cn.tr{top:-6px;right:-14px}.cn.bl{bottom:-10px;left:-14px}
 #hero>*:not(.cn){position:relative;z-index:1}
@@ -299,7 +300,7 @@ function render(){
   $("when").innerHTML="";var w1=document.createElement("div");w1.textContent=d.toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).replace(/,/g,en?" ·":"،");
   var w2=document.createElement("small");w2.textContent=t("at")+" · "+tm(D.time);$("when").appendChild(w1);$("when").appendChild(w2);
   var vs=$("vsmall");vs.innerHTML="";var v1=document.createElement("div");v1.textContent=pick(D.venue,D.venueEn);var v2=document.createElement("small");v2.textContent=pick(D.addr,D.addrEn);vs.appendChild(v1);vs.appendChild(v2);
-  $("heroPh").style.backgroundImage="url('"+String(D.hero||photos()[0]||"img/p1.webp").replace(/'/g,"%27")+"')";
+  var hsrc=D.hero||photos()[0]||(D.demo?"img/p1.webp":"");$("heroPh").style.backgroundImage=hsrc?"url('"+String(hsrc).replace(/'/g,"%27")+"')":"";$("heroPh").closest(".frame").style.display=hsrc?"":"none";$("hero").classList.toggle("nophoto",!hsrc);
   /* families */
   var PG=D.pGroom,PB=D.pBride;if(en&&D.demo){PG="Khalifa";PB="Ariam"}$("pG").textContent=PG||"";$("pB").textContent=PB||"";$("gN").textContent=en?G:(D.groom||G);$("bN").textContent=en?B:(D.bride||B);
   $("families").classList.toggle("hide",!D.pGroom&&!D.pBride);

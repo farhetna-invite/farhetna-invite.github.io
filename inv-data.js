@@ -66,7 +66,7 @@ window.farhetnaData=function(key){
     var oh=(o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:"";
     return{groom:o.groom||"",bride:o.bride||"",groomEn:o.groomEn||"",brideEn:o.brideEn||"",date:o.date||"",time:base.time,venue:o.venue||"",addr:o.addr||"",map:o.map||"",wa:base.wa,
       intro:o.intro||"",story:o.story||"",pGroom:o.pGroom||"",pBride:o.pBride||"",hide:o.hide||[],witnesses:o.witnesses||"",band:o.band||"",program:prog,notes:o.notes||"",attire:o.dressNote||"",
-      hero:oh||"img/hero.webp",photos:album,music:mu||"",slug:String(o._slug||"").toLowerCase()};}
+      hero:oh||"img/ev1.webp",photos:album,music:mu||"",slug:String(o._slug||"").toLowerCase()};}
   if(key==="rbw"||key==="rbm"){ /* milestone birthday: groom = name, bride = age, story = love note, pBride = signature */
     return{name:o.groom||"",age:o.bride||"",story:o.story||"",intro:o.intro||"",from:o.pBride||"",date:o.date||"",time:o.time||"20:00",venue:o.venue||"",addr:o.addr||"",map:o.map||"",wa:base.wa,
       program:prog,dress:o.dressNote||"",notes:o.notes||"",photos:album,surprise:!!o.surprise,music:mu||"",slug:String(o._slug||"").toLowerCase(),lang:o.invLang==="en"?"en":"ar"};}
@@ -109,12 +109,12 @@ window.farhetnaData=function(key){
     var hp=(o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:"",ps=(hp?[hp]:[]).concat(album);
     return{groom:o.groom||"",bride:o.bride||"",groomEn:o.groomEn||"",brideEn:o.brideEn||"",date:o.date||"",time:base.time,
       venue:o.venue||"",venueEn:o.venueEn||"",addr:o.addr||"",map:o.map||"",wa:base.wa,pGroom:o.pGroom||"",pBride:o.pBride||"",program:prog,
-      hero:ps[0]||"img/p1.webp",photos:ps.length?ps.slice(0,8):["img/p1.webp","img/p2.webp","img/p3.webp"],music:mu||null,slug:String(o._slug||"").toLowerCase()};}
+      hero:ps[0]||"",photos:ps.slice(0,8),music:mu||null,slug:String(o._slug||"").toLowerCase()};}
   if(key==="azl"){
     return{groom:o.groom||"",bride:o.bride||"",groomEn:o.groomEn||"",brideEn:o.brideEn||"",date:o.date||"",time:base.time,
       venue:o.venue||"",venueEn:o.venueEn||"",addr:o.addr||"",map:o.map||"",wa:base.wa,intro:o.intro||"",program:prog,
       dress:(o.dress||[]).filter(function(c){return/^#[0-9a-f]{3,8}$/i.test(c)}),dressNote:o.dressNote||"",dressEn:o.dressEn||"",
-      couple:album[0]||"img/couple.webp",dressLadies:o.dressLadies||"",dressGents:o.dressGents||"",music:mu||null,slug:String(o._slug||"").toLowerCase()};}
+      couple:album[0]||"",dressLadies:o.dressLadies||"",dressGents:o.dressGents||"",music:mu||null,slug:String(o._slug||"").toLowerCase()};}
   if(key==="tsn"){
     var h2=(o.photos&&/^(https?:|data:|blob:)/.test(o.photos.hero||""))?o.photos.hero:"",pics=(h2?[h2]:[]).concat(album);
     return{groom:o.groom||"",bride:o.bride||"",groomEn:o.groomEn||"",brideEn:o.brideEn||"",date:o.date||"",time:base.time,quote:o.poem||"",
