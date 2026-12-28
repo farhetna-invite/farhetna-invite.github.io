@@ -28,8 +28,15 @@ $('#couple').textContent=names;$('#day').textContent=date;$('#more').textContent
 let stamp=add($('footer'),'div',m.join(' · '));stamp.className='stamp';$('footer').prepend(stamp);
 
 function tick(){let s=Math.floor((new Date(o.date+'T'+(time||'00:00'))-Date.now())/1000);if(!raw){let anniversary=new Date();anniversary.setMonth(7,27);anniversary.setHours(16,0,0,0);if(anniversary<=new Date())anniversary.setFullYear(anniversary.getFullYear()+1);s=Math.floor((anniversary-Date.now())/1000);if(!$('#ann'))$('#count').before(add($('footer'),'small',t('Our next anniversary','ذكرى زفافنا القادمة'),'ann'))}if(s<=0)$('#count').textContent='';if(s>0)$('#count').textContent=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(' : ')+'\n'+t('days / hrs / min / sec','يوم / ساعة / دقيقة / ثانية')}tick();setInterval(tick,1000);
-const song=new Audio(o.music==='custom'&&/^(https:|blob:|data:audio)/.test(o.songUrl||'')?o.songUrl:o.music&&/^[a-z0-9]+$/i.test(o.music)&&!['design','custom','none'].includes(o.music)?'../music-'+o.music+'.mp3':'song.m4a');song.loop=true;const disc=$('#disc');disc.onclick=()=>song.paused?song.play().catch(()=>{}):song.pause();song.onplaying=()=>{disc.classList.add('active');disc.firstChild.textContent='Ⅱ';disc.setAttribute('aria-pressed','true')};song.onpause=()=>{disc.classList.remove('active');disc.firstChild.textContent='▶';disc.setAttribute('aria-pressed','false')};
-const gate=$('#gate');gate.setAttribute('aria-label',t('Open invitation','افتحي الدعوة'));gate.onclick=()=>{document.body.classList.add('opened');gate.style.opacity=0;setTimeout(()=>gate.remove(),560)};
+const song=new Audio(o.music==='custom'&&/^(https:|blob:|data:audio)/.test(o.songUrl||'')?o.songUrl:o.music&&/^[a-z0-9]+$/i.test(o.music)&&!['design','custom','none'].includes(o.music)?'../music-'+o.music+'.mp3':'song.m4a');song.loop=true;const disc=$('#disc');song.preload='auto';
+const soundControl=add(document.body,'button','','soundControl');
+soundControl.style.cssText='position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));right:12px;background:#392821ed;color:white;border:1px solid #c5ad96;border-radius:30px;font-size:14px;padding:8px 13px;z-index:3';
+soundControl.hidden=true;
+function soundState(on){soundControl.textContent=on?t('Ⅱ Pause music','Ⅱ إيقاف الموسيقى'):t('▶ Play music','▶ تشغيل الموسيقى')}
+soundState(false);
+function playMusic(){if(o.music==='none')return;soundControl.hidden=false;if(song.error)song.load();song.play().catch(()=>{if(song.paused)soundState(false)})}
+soundControl.onclick=disc.onclick=()=>song.paused?playMusic():song.pause();song.onplaying=()=>{soundState(true);disc.classList.add('active');disc.firstChild.textContent='Ⅱ';disc.setAttribute('aria-pressed','true')};song.onpause=()=>{soundState(false);disc.classList.remove('active');disc.firstChild.textContent='▶';disc.setAttribute('aria-pressed','false')};
+const gate=$('#gate');gate.setAttribute('aria-label',t('Open invitation','افتحي الدعوة'));gate.onclick=()=>{playMusic();document.body.classList.add('opened');gate.style.opacity=0;setTimeout(()=>gate.remove(),560)};
 if(o.music==='none'){disc.disabled=true;disc.firstChild.textContent='–'}
 if(!raw&&top===self){let a=add(document.body,'a','خصّصي دعوتك · ٣٩٩ جنيه','order');a.className='pill';a.href='../studio.html?v=vv1#t=vvn'}
 
@@ -54,4 +61,7 @@ else{add(a,'p',o.notes||t('We can’t wait to celebrate with you!','فرحتنا
 f.onsubmit=async e=>{e.preventDefault();if(!live){msg.textContent=t('Replies are enabled on the published invitation.','استقبال الردود متاح بعد تفعيل الدعوة');return}let r={name:guest.value.trim(),yes:!yes.selectedIndex,count:yes.selectedIndex?0:+count.value,msg:[note.value.trim(),diet.value.trim()].filter(Boolean).join('\n')};if(!r.name)return;btn.disabled=true;try{if(await window.farhetnaSaveRsvp(r)){msg.textContent=t('Thank you!','شكرًا، تم تسجيل ردكم');return}if(window.farhetnaRsvp(r)){msg.textContent=t('Continue in WhatsApp','كمّلي على واتساب');return}}catch{}btn.disabled=false;msg.textContent=t('Please try again','حاولي مرة تانية')}}
 action(a,t('Back to invitation ↑','العودة للدعوة ↑'),()=>dlg.close());if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 for(let k of ['details','reply','story','more'])$('#'+k).onclick=()=>openPanel(k==='more'||k==='reply'&&!canReply?'details':k)
+const links=add($('footer'),'nav');links.style.cssText='display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:10px 0 54px';
+for(const [key,label] of [['details',t('Details','التفاصيل')],['reply',t('RSVP','تأكيد الحضور')],['story',t('Our story','حكايتنا')]]){if(key==='reply'&&!canReply)continue;let link=add(links,'button',label);link.style.textDecoration='underline';link.onclick=()=>openPanel(key)}
+$('#more').hidden=true;
 </script></body></html>
