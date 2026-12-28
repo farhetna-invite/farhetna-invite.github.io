@@ -464,7 +464,7 @@ var L=window.farhetnaData&&farhetnaData("sga");
 if(L){D=Object.assign({},L);D.lang=(L.groomEn&&L.brideEn)?"en":"ar"}
 /* Jumana & Mohamed (Salma 28 Dec): her own touches, nobody else's invitation changes */
 var JUM=!!(L&&(L.sgaV==="jumana"||(/جمان/.test(L.bride||"")&&/محمد/.test(L.groom||"")&&L.date==="2027-04-25")));
-if(JUM){document.documentElement.classList.add("jum");document.querySelectorAll(".door img").forEach(function(im){im.src=im.src.replace(/door-([lr])-j\.webp/,"door-$1.webp")})}
+if(JUM){document.documentElement.classList.add("jum");document.querySelectorAll(".door img").forEach(function(im){im.src=im.src.replace(/door-([lr])\.webp/,"door-$1-j.webp")})}
 var MODE=window.farhetnaMode||null;   // live · preview · null(demo)
 var SB={url:"https://fjoyqftndulavcjcxaya.supabase.co",key:"sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui"};
 var $=function(id){return document.getElementById(id)};
