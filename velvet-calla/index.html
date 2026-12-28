@@ -121,6 +121,11 @@ html[lang=ar] .prog .ev b{font-family:'Tajawal',sans-serif;letter-spacing:0;font
 .t4,.venue .script,.venue .text,.prog .ev span{unicode-bidi:plaintext}
 .prog .pm{display:inline-block;margin-top:5px;font:500 12px/1 'Cinzel',serif;letter-spacing:.12em;color:#6b2a35;border:1px solid rgba(107,42,53,.45);border-radius:99px;padding:6px 12px;text-decoration:none}
 html[lang=ar] .prog .pm{font-family:'Tajawal',sans-serif;letter-spacing:0;font-size:13px}
+.mono.gold{font:500 12.4em/1 'Cinzel',serif;letter-spacing:0;color:transparent;text-shadow:none;top:42%;
+ filter:drop-shadow(0 -.008em 0 rgba(30,20,0,.55)) drop-shadow(0 .01em 0 rgba(255,245,205,.45)) drop-shadow(0 .02em .02em rgba(0,0,0,.25))}
+.mono.gold span{background:linear-gradient(172deg,#6f5018 0%,#cfa955 24%,#f3dc9c 38%,#b8893c 52%,#8a6322 68%,#d9b86a 86%,#7a5a1d 100%);-webkit-background-clip:text;background-clip:text;padding:.06em .01em}
+.mono.gold .j{font:400 1.25em/1 'Pinyon Script',cursive;margin:0 -.34em 0 -.3em;position:relative;top:.08em;display:inline-block}
+.mono.gold{position:absolute;inset:0;transform:none;top:0;font-size:inherit;filter:none}.mono.gold svg{width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
@@ -235,7 +240,7 @@ html[lang=ar] .prog .pm{font-family:'Tajawal',sans-serif;letter-spacing:0;font-s
   window.YD=Y2;
   const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],put=(s,v)=>{const e=q(s);if(e)e.innerHTML=v},esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   /* the envelope: Yara's own pressed letters, or the couple's initials pressed into the paper */
-  if(yara){q('#iBase').src='../yara-mohamed/ym-base.webp';q('#iFlap img').src='../yara-mohamed/ym-flap.webp';q('#mono').remove()}
+  if(yara){const m=q('#mono');m.className='mono gold';m.innerHTML='<svg viewBox="0 0 678 364" class="ygold" aria-hidden="true"><defs><linearGradient id="yg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#6f5018"/><stop offset=".25" stop-color="#cfa955"/><stop offset=".4" stop-color="#f3dc9c"/><stop offset=".55" stop-color="#b8893c"/><stop offset=".72" stop-color="#8a6322"/><stop offset=".88" stop-color="#d9b86a"/><stop offset="1" stop-color="#7a5a1d"/></linearGradient><filter id="yp" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-.8" stdDeviation=".2" flood-color="#1e1400" flood-opacity=".55"/><feDropShadow dx="0" dy="1" stdDeviation=".2" flood-color="#fff5cd" flood-opacity=".4"/><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#000" flood-opacity=".22"/></filter></defs><g filter="url(#yp)" fill="url(#yg)"><text x="248" y="200" font-family="Cinzel,serif" font-weight="400" font-size="112">M</text><text x="432" y="200" text-anchor="end" font-family="Cinzel,serif" font-weight="400" font-size="112">Y</text><path d="M318 92 Q341 87 366 92 L365 96 Q357 94 352 95 Q337 120 339 150 Q341 182 357 200 Q376 216 412 214 Q378 226 352 207 Q331 188 331 152 Q331 120 345 96 Q332 95 319 97 Z"/></g></svg>'}   /* Yara (28 Dec): her letters M Y in gold, pressed into the paper */
   else{const i1=(gEn||gAr).trim().charAt(0),i2=(bEn||bAr).trim().charAt(0),m=q('#mono');if(i1&&i2){m.innerHTML=esc(i1.toUpperCase())+'<small>&amp;</small>'+esc(i2.toUpperCase());if(!lat(i1+i2))m.classList.add('ar')}else m.remove()}
   /* English text, from the details */
   put('.t1','You are<br>cordially invited<br>to the '+(eng?'engagement':'wedding')+' of');
