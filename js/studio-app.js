@@ -691,7 +691,33 @@ $("opRoyal").addEventListener("click",function(){if(this.classList.contains("s1"
 const PH={hero:null,album:[]};
 let lid=null,lidJob=null,lidRefresh=()=>{};
 function setLid(value){lid=value||null;lidRefresh()}
+var lunarOriginals=new Map();
+function lunarTools(){
+ let root=$("lunarTools");
+ if(!root){root=document.createElement("div");root.id="lunarTools";root.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin:10px auto";$("bAlbPrev").after(root)}
+ root.replaceChildren();root.style.display=state.tpl==="lqm"?"flex":"none";if(state.tpl!=="lqm")return;
+ [PH.hero,...PH.album].forEach((src,i)=>{if(!src)return;
+ const b=document.createElement("button");b.type="button";b.textContent=i?"ظبّطي صورة "+i:"ظبّطي الصورة الرئيسية";b.style.cssText="border:1px solid #b5c2d1;background:#eef3f8;color:#25364b;border-radius:18px;padding:9px;font:inherit;cursor:pointer";b.onclick=e=>{e.preventDefault();e.stopPropagation();lunarEdit(src,i)};root.append(b)})
+}
+function lunarEdit(src,i){
+ const old=lunarOriginals.get(src),original=old?.original||src,dlg=document.createElement("dialog");
+ dlg.dir="rtl";dlg.style.cssText="position:fixed;inset:0;margin:auto;width:min(92vw,400px);max-height:94dvh;overflow:auto;padding:16px;border:0;border-radius:20px;background:#f8f5ef;color:#24384c;text-align:center;box-shadow:0 0 0 100vmax #162333aa;z-index:2147483647";
+ dlg.innerHTML='<strong>اسحبي الصورة جوّه البرواز</strong><canvas width="888" height="1100" style="display:block;width:min(100%,39dvh);height:auto;touch-action:none;cursor:grab;margin:12px auto;outline:3px double #bd9d6c"></canvas><label>حجم الصورة<input dir="ltr" type="range" min="100" max="400" step="1" style="display:block;width:100%;margin:10px auto;accent-color:#35526b"></label><div><button type="button">الصورة كاملة</button><button type="button">إلغاء</button><button type="button">حفظ</button></div>';
+ document.body.append(dlg);dlg.onclose=()=>dlg.remove();dlg.showModal();
+ const c=dlg.querySelector("canvas"),ctx=c.getContext("2d"),zoom=dlg.querySelector("input"),[reset,cancel,ok]=dlg.querySelectorAll("button"),im=new Image();
+ for(const b of [reset,cancel,ok])b.style.cssText="padding:9px 13px;margin:4px;border:0;border-radius:20px;font:inherit;background:#e5e9ec;color:#25354a;cursor:pointer";ok.style.background="#305244";ok.style.color="white";ok.disabled=true;cancel.onclick=()=>dlg.close();
+ let x=old?.x||0,y=old?.y||0,drag;zoom.value=old?.z||100;
+ function paint(){if(!im.naturalWidth)return;let k=Math.min(c.width/im.width,c.height/im.height)*zoom.value/100,w=im.width*k,h=im.height*k;
+ const lim=(v,m)=>Math.max(-m,Math.min(v,m));x=lim(x,Math.abs(w-c.width)/2);y=lim(y,Math.abs(h-c.height)/2);
+ ctx.fillStyle="#faf6ef";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,(c.width-w)/2+x,(c.height-h)/2+y,w,h)}
+ zoom.oninput=paint;reset.onclick=()=>{zoom.value=100;x=y=0;paint()};
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,e.pointerId]};
+ c.onpointermove=e=>{if(!drag||drag[4]!==e.pointerId)return;let m=c.width/c.getBoundingClientRect().width;x=drag[2]+(e.clientX-drag[0])*m;y=drag[3]+(e.clientY-drag[1])*m;paint()};c.onlostpointercapture=()=>drag=null;
+ im.onload=()=>{paint();ok.disabled=false};im.onerror=()=>{dlg.close();toast("تعذّر فتح الصورة، ارفعيها من جهازك")};if(/^https?:/.test(original))im.crossOrigin="anonymous";im.src=original;
+ ok.onclick=()=>{try{let value=+zoom.value===100&&!x&&!y?original:c.toDataURL("image/jpeg",.94);if(value!==original)lunarOriginals.set(value,{original,x,y,z:zoom.value});if(i)PH.album[i-1]=value;else PH.hero=value;dlg.close();drawPhotos();save()}catch{toast("تعذّر حفظ الصورة، ارفعيها من جهازك")}}
+}
 function vinylPhotosUI(){
+ lunarTools();
  const label=$("lHero"),box=$("bHeroLbl");if(!label||!box)return;
  let clear=$("vvnClear");
  if(["lqm","vvn"].includes(state.tpl)){
