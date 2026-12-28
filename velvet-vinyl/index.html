@@ -18,18 +18,53 @@ html:lang(ar) #details:after{content:'التفاصيل';inset:31% 10% 37%;backgr
 html:lang(ar) #reply:not(.noReply):after{content:'تأكيد الحضور';inset:14% 8% 15%;background:#584a48;border-radius:24%}
 html:lang(ar) #story:after{content:'حكايتنا';inset:81% 6% 0 54%;background:#ddd;color:#392821;transform:rotate(4deg)}
 html:lang(ar) #disc:before{content:'الموسيقى';position:absolute;top:9%;left:9%;padding:3% 10%;border-radius:50%;background:#090909;color:white;font-size:4cqw}
+#letter{animation:focus .45s ease-out both}
+#letter.english #mail{inset:29.7% 21% 53.3%;background:url(cover.webp) center top/172.414% auto;box-shadow:none;mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent);font-size:10cqw}
+.english #mail small,#letter.originalAM #seal,#board.originalAM #mono,#board.originalAM #tiny,#board.originalAM #tag{display:none}
+#letter.english #mail.sampleScript{display:block}
+#letter.english #call{inset:75% 26% 20%;font-size:0;background:url(cover.webp) center top/208.333% auto;animation:typeIn 2.1s steps(16,end) .23s both}
+@keyframes typeIn{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+#letter.originalAM:after{content:'';position:absolute;inset:47.4% 31% 26%;background:url(cover.webp) 50% 64.4%/263.158% auto;animation:sealIn .55s both;pointer-events:none}
+@keyframes sealIn{from{filter:blur(9px);opacity:.3}to{filter:blur(0);opacity:0}}
+#gate{transition:opacity .32s ease-out}.opened #board:after{animation:show 1.1s ease-in-out both}
+@media(prefers-reduced-motion:reduce){#letter,#letter.english #call,#letter.originalAM:after,.opened #board:after{animation-duration:.01s;animation-delay:0s}}
 </style><body><main><button id=gate><span id=letter></span></button><button id=lang></button><div id=board><button id=disc aria-label="Music"><span>▶</span></button><button id=details aria-label="Details"></button><button id=reply aria-label="RSVP"></button><button id=story aria-label="Photos"></button></div><footer><h1 id=couple></h1><div id=day></div><p id=count></p><button id=more></button></footer></main>
 <script>
-const $=s=>document.querySelector(s),raw=window.__fhRaw,o=raw||{groom:'أنس',bride:'شروق',groomEn:'Anas',brideEn:'Shorouk',date:'2026-08-27',time:'16:00',venue:'ويست جاردن',venueEn:'West Garden Venue',addr:'Cornelia Street, New York',invLang:'en'},live=window.farhetnaMode==='live',en=(new URLSearchParams(location.search).get('lang')||o.__fl||o.invLang)==='en',t=(a,b)=>en?a:b,doc=document.documentElement;doc.lang=t('en','ar');if(!en)$('footer').dir='rtl';
+const $=s=>document.querySelector(s),raw=window.__fhRaw,o=raw||{groom:'أنس',bride:'ميادة',groomEn:'Anas',brideEn:'Mayada',date:'2026-08-27',time:'16:00',venue:'ويست جاردن',venueEn:'West Garden Venue',addr:'Cornelia Street, New York',invLang:'en'},live=window.farhetnaMode==='live',en=(new URLSearchParams(location.search).get('lang')||o.__fl||o.invLang)==='en',t=(a,b)=>en?a:b,doc=document.documentElement;doc.lang=t('en','ar');if(!en)$('footer').dir='rtl';
 const n=[en&&o.groomEn||o.groom||'',en&&o.brideEn||o.bride||''];if(o.order==='bride')n.reverse();
-const letters=Array.from((o.mono||'').replace(/[\s&♥]/g,'')),m=letters.length===2?letters:n.map(x=>Array.from(x.trim())[0]||''),names=en?n.join(' & '):n.join(' و'),venue=en&&o.venueEn||o.venue||'',dt=new Date(o.date+'T12:00:00'),date=isNaN(dt)?'':dt.toLocaleDateString(t('en-GB','ar-EG'),{day:'numeric',month:'long',year:'numeric'}),time=o.time||'',hidden=o.hide||[];
+const letters=Array.from((o.mono||'').replace(/[\s&♥]/g,'')),m=!raw?['A','M']:letters.length===2?letters:n.map(x=>Array.from(x.trim())[0]||''),names=en?n.join(' & '):n.join(' و'),venue=en&&o.venueEn||o.venue||'',dt=new Date(o.date+'T12:00:00'),date=isNaN(dt)?'':dt.toLocaleDateString(t('en-GB','ar-EG'),{day:'numeric',month:'long',year:'numeric'}),time=o.time||'',hidden=o.hide||[];
 function add(parent,tag,str,id){let el=document.createElement(tag);if(id)el.id=id;el.textContent=str||'';parent.append(el);return el}
 const board=$('#board'),letter=$('#letter'),demo=!raw&&en;
 {
+if(m.join('').toUpperCase()==='AM'){letter.classList.add('originalAM');board.classList.add('originalAM')}
+if(en)letter.classList.add('english');
 let mail=add(letter,'div','','mail');add(mail,'small',t("YOU’VE GOT MAIL FROM","وصلتكم دعوة من"));add(mail,'div',n[0]+t(' &',''));add(mail,'div',t('','و')+n[1]);add(letter,'div',m.join(' '),'seal');add(letter,'div',t('Click to open …','اضغطي لفتح الدعوة'),'call');
 let d=add(board,'button','','date');if(date){add(d,'div',dt.getDate());add(d,'i',dt.toLocaleString(t('en','ar'),{month:'long'}));add(d,'div',dt.getFullYear())}add(d,'small',[time,venue].filter(Boolean).join(' · '));d.onclick=()=>openPanel('details');
 let b=add(board,'div','','names');add(b,'small',en?'Please join us for our celebration':o.kind||'دعوة زفاف');for(let v of [n[0],t('&','و'),n[1]])add(b,'div',v);let mon=add(board,'div','','mono');m.forEach(v=>add(mon,'div',v));add(board,'div',m.join(''),'tiny');add($('#story'),'span',m.join(' + '),'tag');
-function fit(){for(let box of [mail,b,d,mon,$('#seal')]){if(!box.clientWidth)continue;for(let k=0;k<35&&(box.scrollWidth>box.clientWidth+1||box.scrollHeight>box.clientHeight+1);k++){for(let child of box.children.length?box.children:[box])child.style.fontSize=parseFloat(getComputedStyle(child).fontSize)*.94+'px'}}}document.fonts.ready.then(fit);window.addEventListener('resize',fit)}
+if(demo){
+mail.classList.add('sampleScript');
+mail.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 151" role="img" aria-label="Anas &amp; Mayada" width="100%" height="100%" fill="none" stroke="#5f4835" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<g id="aa"><path d="M20 1C16 -6 -2 8 1 17Q4 22 20 1L9 16Q7 23 24 8" stroke-width="1"/><path fill="#5f4835" stroke="none" d="M0 17Q-1 7 14 0Q5 7 2 18ZM19 0L23 -1L9 17L9 14Z"/></g>
+</defs>
+<g transform="translate(36 2)">
+<path stroke-width="1" d="M34 39C-6 24 37 -8 64 16C75 29 56 44 34 39M4 45C-9 69 33 50 49 30Q72 6 100 3Q79 10 48 51Q47 56 65 41M28 38L72 33"/>
+<path fill="#5f4835" stroke="none" d="M99 3Q77 13 47 51L52 51Q79 14 99 3"/>
+<path stroke-width="1" d="M62 44L79 31L64 51Q93 22 90 34L78 49Q77 56 96 39M122 41L138 29C131 41 139 49 121 51Q113 50 123 46Q130 52 146 39"/>
+<path fill="#5f4835" stroke="none" d="M77 32L81 30L67 50L63 52ZM90 32L92 33L79 50L77 50ZM138 29Q132 36 132 46L128 48Q132 42 138 29"/>
+<use href="#aa" x="93" y="32"/>
+<path stroke-width="1" d="M192 20C178 13 195 -3 211 6Q218 11 212 15M192 19C158 34 169 62 193 50C216 37 193 17 182 35C192 17 228 37 235 16"/>
+<path fill="#5f4835" stroke="none" d="M191 19Q162 37 180 52Q158 41 191 19M184 32Q195 21 221 25L218 27Q194 25 184 32"/>
+</g>
+<g transform="translate(18 68)">
+<path stroke-width="1" d="M38 21C16 9 8 52 36 51C58 48 71 7 89 3C66 18 67 50 50 51Q92 11 119 2Q105 8 77 48Q75 56 94 40M76 9C36 -8 30 35 54 33"/>
+<path fill="#5f4835" stroke="none" d="M88 3Q73 16 62 43L52 50Q68 12 88 3M119 2Q102 13 80 49H76Q97 16 119 2"/>
+<use href="#aa" x="92" y="32"/><path stroke-width="1" d="M115 40L128 31L115 49Q115 56 141 31Q105 80 93 74C87 66 125 59 145 40"/>
+<path fill="#5f4835" stroke="none" d="M128 31L131 31L116 50L114 49ZM141 31L145 30Q114 72 98 74Q111 69 141 31"/>
+<use href="#aa" x="143" y="32"/><use href="#aa" x="166" y="32"/><path d="M186 33L210 3L190 31Z" fill="#5f4835"/><use href="#aa" x="190" y="32"/>
+</g></svg>`;
+}
+function fit(){for(let box of [mail,b,d,mon,$('#seal')]){if(!box.clientWidth||box.classList.contains("sampleScript"))continue;for(let k=0;k<35&&(box.scrollWidth>box.clientWidth+1||box.scrollHeight>box.clientHeight+1);k++){for(let child of box.children.length?box.children:[box])child.style.fontSize=parseFloat(getComputedStyle(child).fontSize)*.94+'px'}}}document.fonts.ready.then(fit);window.addEventListener('resize',fit)}
 const photos=[o.photos?.hero,...(o.photos?.album||[])].filter(u=>/^(https?:|data:image|blob:)/.test(u||''));if(raw&&!photos.length){$('#story').style.cssText='background:white;inset:79% 10% 0 9%;border:8px double #decfbf;color:#392821;font-size:6cqw';$('#story').textContent=t('Our Love Story','حكايتنا')}if(photos.length)['one','two'].forEach((id,i)=>add($('#story'),'img','',id).src=photos[i]||photos[0]);
 $('#couple').textContent=names;$('#day').textContent=date;$('#more').textContent=t('View wedding details →','تفاصيل المناسبة ←');$('#lang').textContent=t('عربي','EN');$('#lang').onclick=()=>{let u=new URL(location.href);u.searchParams.set('lang',t('ar','en'));location.href=u.href};
 let stamp=add($('footer'),'div',m.join(' · '));stamp.className='stamp';$('footer').prepend(stamp);
@@ -43,7 +78,7 @@ function soundState(on){soundControl.textContent=on?t('Ⅱ Pause music','Ⅱ إ�
 soundState(false);
 function playMusic(){if(o.music==='none')return;soundControl.hidden=false;if(song.error)song.load();song.play().catch(()=>{if(song.paused)soundState(false)})}
 soundControl.onclick=disc.onclick=()=>song.paused?playMusic():song.pause();song.onplaying=()=>{soundState(true);disc.classList.add('active');disc.firstChild.textContent='Ⅱ';disc.setAttribute('aria-pressed','true')};song.onpause=()=>{soundState(false);disc.classList.remove('active');disc.firstChild.textContent='▶';disc.setAttribute('aria-pressed','false')};
-const gate=$('#gate');gate.setAttribute('aria-label',t('Open invitation','افتحي الدعوة'));gate.onclick=()=>{playMusic();document.body.classList.add('opened');gate.style.opacity=0;setTimeout(()=>gate.remove(),560)};
+const gate=$('#gate');gate.setAttribute('aria-label',t('Open invitation','افتحي الدعوة'));gate.onclick=()=>{playMusic();document.body.classList.add('opened');gate.style.opacity=0;setTimeout(()=>gate.remove(),340)};
 if(o.music==='none'){disc.disabled=true;disc.firstChild.textContent='–'}
 if(!raw&&top===self){let a=add(document.body,'a',t('Customize invitation · EGP 399','خصّصي دعوتك · ٣٩٩ جنيه'),'order');a.className='pill';a.href='../studio.html?v=vv1#t=vvn'}
 
