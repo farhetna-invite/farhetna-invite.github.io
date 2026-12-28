@@ -185,13 +185,18 @@ function start(spec){
  if(!raw&&!(spec.sample&&spec.sample.groom)){d.groom="محمد";d.bride="مي";d.groomEn="Mohamed";d.brideEn="Mai";d.venue="فندق دوسيت ثاني";d.addr="القاهرة الجديدة";d.time="20:00";d.date="2027-11-23"}
  pages=pages.filter(function(p){return !p.els.some(function(e){return e.t==="w"&&((e.k==="program"&&!d.program.length)||(e.k==="rsvp"&&d.hide.includes("rsvp"))||(e.k==="countdown"&&d.hide.includes("cd")))})})
  }
+ /* a real invite without a programme: no programme page */
+ if(d.real&&!d.program.length)pages=pages.filter(function(p){return !(p.els||[]).some(function(e){return e.t==="w"&&e.k==="program"})});
  if(!pages.length)return fail();
   var tr="fade";M.className=tr==="scroll"?"scroll":"stack t-"+tr;M.style.setProperty("--tsp",(+spec.tsp||.8)+"s");
   M.innerHTML=pages.map(function(p,i){return'<section class="pg cd-wait" data-i="'+i+'">'+F.pageHtml(p,spec,d,{live:ctx.live,lazy:i>1})+'</section>'}).join("");
   var secs=[].slice.call(M.children),cur=-1;
 var stage=secs[0].querySelector('.cd-stage'),intro=document.createElement('div');
 intro.className='introG';
-intro.innerHTML='<div>وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div><img alt="" src="blush-garden/rings.webp"><div>نتشرّف بدعوتكم لحفل زفاف</div><strong>'+F.esc(d.groom)+' <label>&amp;</label> '+F.esc(d.bride)+'</strong><div>بحضوركم تكتمل فرحتنا</div>';
+/* a henna night (the bride picked "حفل حنة"): only the bride's name, "حنة نهى" */
+var HEN=d.real&&/حن[ةه]/.test(d.kind||"");
+intro.innerHTML='<div>وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div><img alt="" src="blush-garden/rings.webp"><div>'+(HEN?'نتشرّف بدعوتكم لليلة':'نتشرّف بدعوتكم لحفل زفاف')+'</div><strong>'+(HEN?'حنة '+F.esc(d.bride):F.esc(d.groom)+' <label>&amp;</label> '+F.esc(d.bride))+'</strong><div>بحضوركم تكتمل فرحتنا</div>';
+if(HEN&&d.groom){var tw=document.createTreeWalker(M,NodeFilter.SHOW_TEXT),tn,gq=d.groom.trim(),bq=d.bride.trim();while(tn=tw.nextNode()){var tv=tn.nodeValue;if(tv.indexOf(gq)>-1&&tv.indexOf(bq)>-1&&/^\s*\S[^]*\s[و&]\s[^]*\S\s*$/.test(tv))tn.nodeValue=tv.replace(gq,"").replace(/^\s*[و&]\s*|\s*[و&]\s*$/g,"").trim()}}
 stage.appendChild(intro);
 function posy(name){
  var leaves='',flowers='';
@@ -270,7 +275,7 @@ surprise.querySelectorAll('.cd-dc-c').forEach(function(tile,i){
     var lt=sealTxt?'<b class="sl'+(op.eng?" eng":"")+'" style="'+ls+'">'+F.esc(sealTxt)+'</b>':"";
     var seal=ty==="none"||ty==="video"||op.noSeal?"":(op.seal?'<div id="cdSeal" class="img"><img src="'+F.esc(F.safeUrl(op.seal))+'" alt="">'+(op.sealOn?lt:"")+'</div>':'<div id="cdSeal"'+(op.plain?' class="plain"':"")+'>'+lt+'</div>');
     var hs="";if(op.hy!=null&&op.hy!=="")hs+="bottom:auto;top:"+(+op.hy)+"%;";if(op.hz)hs+="font-size:"+(+op.hz)+"px;";if(op.hf)hs+="font-family:'"+F.esc(op.hf)+"',sans-serif;";if(op.hbg)hs+="background:"+F.esc(op.hbg)+";padding:6px 16px;border-radius:999px;text-shadow:none;left:0;right:0;margin:0 auto;width:max-content;max-width:86%;";
-    o.innerHTML='<div class="leaf l"></div><div class="leaf r"></div><div class="gtype upper"'+(/[\u0600-\u06FF]/.test(F.tok("{namesEn}",d))?' style="direction:rtl;font:700 8.5cqw Amiri,serif"':'')+'><small>WEDDING INVITATION</small>'+F.esc(F.tok("{namesEn}",d))+'</div><img class="gseal" alt="" src="blush-garden/seal.webp"><div class="gtype">المسوا الختم لفتح الدعوة</div>';
+    o.innerHTML='<div class="leaf l"></div><div class="leaf r"></div><div class="gtype upper"'+(HEN||/[\u0600-\u06FF]/.test(F.tok("{namesEn}",d))?' style="direction:rtl;font:700 8.5cqw Amiri,serif"':'')+'><small>'+(HEN?'HENNA NIGHT':'WEDDING INVITATION')+'</small>'+(HEN?'حنة '+F.esc(d.bride):F.esc(F.tok("{namesEn}",d)))+'</div><img class="gseal" alt="" src="blush-garden/seal.webp"><div class="gtype">المسوا الختم لفتح الدعوة</div>';
     o.setAttribute('role','button');o.setAttribute('aria-label','افتح الدعوة');o.tabIndex=0;o.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o.click()}};document.body.appendChild(o);
     o.addEventListener("click",function go(){o.removeEventListener("click",go);
       if(ty==="video"&&F.safeUrl(op.video)){var w=document.createElement("div");w.id="cdVid";w.innerHTML='<video playsinline preload="auto"></video><button type="button">تخطي ›</button>';document.body.appendChild(w);
