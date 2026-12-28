@@ -51,7 +51,7 @@ home.innerHTML=`<div class="nv-hero" data-go="stats:sales"><p>المبيعات �
  <button class="nv-t" data-go="cust:leads"><p>فرص بيع محتاجة متابعة</p><b id="nvLead">…</b></button>
  <button class="nv-t" data-go="stats:journey"><p>زوار الموقع</p><b id="nvVis">…</b></button>
 </div>
-<div class="nv-qa"><button class="btn p" id="nvPrepNew">＋ تجهيز دعوة لعميلة</button><button class="btn g" data-go="more:codes">🎁 أكواد التفعيل</button><button class="btn g" onclick="location.href='designer.html'" style="grid-column:1/-1">🎨 استوديو التصميمات</button></div>`;
+<div class="nv-qa"><button class="btn p" style="grid-column:1/-1" id="nvQuick">لينك دفع سريع</button><button class="btn p" id="nvPrepNew">＋ تجهيز دعوة لعميلة</button><button class="btn g" data-go="more:codes">🎁 أكواد التفعيل</button><button class="btn g" onclick="location.href='designer.html'" style="grid-column:1/-1">🎨 استوديو التصميمات</button></div>`;
 const moreMenu=document.createElement("div");moreMenu.id="nvMore";
 const ITEMS=[
  ["studio","🎨","استوديو التصميمات","تصميم دعوة جديدة بالكامل من الموبايل"],
@@ -118,7 +118,7 @@ bar.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.da
 seg.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(T,b.dataset.s)});
 moreMenu.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const k=b.dataset.open;if(k==="studio"){location.href="designer.html";return}if(k==="tools")go("stats","tools");else go("more",k)});
 home.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const[t,s]=b.dataset.go.split(":");go(t,s)});
-$("nvPrepNew").onclick=()=>{const b=$("prepNew");if(b)b.click();else go("orders","prep")};
+$("nvQuick").onclick=()=>$("quickNew").click();$("nvPrepNew").onclick=()=>{const b=$("prepNew");if(b)b.click();else go("orders","prep")};
 
 /* home numbers: copied from what the existing cards already show, never computed here */
 const num=t=>{const m=String(t||"").match(/[\d٠-٩][\d٠-٩,٬.]*/);return m?m[0]:""};

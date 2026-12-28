@@ -27,7 +27,7 @@ document.head.appendChild(st);
 const card=document.createElement("div");card.className="card";card.id="prepCard";
 card.innerHTML=`<h3 style="color:#6d1f2f;margin-bottom:4px">💌 دعوات مجهزة في انتظار الدفع <span id="ppend" class="tag free"></span></h3>
 <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">جهزي الدعوة بنفسك، وابعتي للعميلة «لينك الدفع». هي بتفتحه تلاقي كل حاجة جاهزة، تحوّل وترفع صورة التحويل من موبايلها. الطلب بيوصلك فوق في «الطلبات الجديدة» زي أي طلب.</p>
-<div class="row"><button class="btn p" id="prepNew">✨ تجهيز دعوة لعميلة</button></div>
+<div class="row"><button class="btn p" id="quickNew">لينك دفع سريع</button><button class="btn p" id="prepNew">✨ تجهيز دعوة لعميلة</button></div>
 <div class="ptabs" id="ptabs">
  <button type="button" data-t="wait" class="on">⏳ مستنية الدفع <b id="pc_wait"></b></button>
  <button type="button" data-t="late">⚠️ أكتر من ٢٤ ساعة <b id="pc_late"></b></button>
@@ -47,6 +47,25 @@ sw.onchange=()=>{try{if(sw.checked)localStorage.setItem("farhetna_staff","1");el
 
 /* ---------- open the studio in THIS tab (the session key stays in this tab only, never in a link) ---------- */
 document.getElementById("prepNew").onclick=()=>{location.href="studio.html#prep"};
+const fast=document.createElement("dialog");
+fast.dir="rtl";fast.style.cssText="width:min(92vw,410px);border:1px solid #ead8cd;border-radius:22px;color:#622435;padding:22px;background:#fffaf5";
+fast.innerHTML='<form><h3>لينك دفع سريع</h3><label>المبلغ بالجنيه<input id="qAmount" type="number" min="1" max="100000" required value="299"></label><label>اسم العميلة (اختياري)<input id="qName" maxlength="80"></label><p>لينك لطلب واحد. بعد مراجعة الإيصال افتحي الطلب لاستكمال بيانات الدعوة.</p><button class="btn p">إنشاء ونسخ لينك الدفع</button><input dir="ltr" readonly hidden aria-label="لينك الدفع"><div role="status"></div><button class="btn g" type="button">إغلاق</button></form>';
+document.body.append(fast);
+const f=fast.querySelector('form'),copy=f.querySelector('button'),out=f.querySelector('[readonly]'),statusQ=f.querySelector('[role=status]');
+f.querySelector('[type=button]').onclick=()=>fast.close();
+const quickNew=document.getElementById('quickNew');
+quickNew.onclick=()=>{if(copy.disabled)return;f.reset();out.value='';out.hidden=true;statusQ.textContent='';copy.textContent='إنشاء ونسخ لينك الدفع';f.querySelectorAll('input:not([readonly])').forEach(i=>i.disabled=false);fast.showModal()};
+f.onsubmit=async e=>{e.preventDefault();if(copy.disabled)return;copy.disabled=true;
+ const inputs=f.querySelectorAll('input:not([readonly])'),price=Number(inputs[0].value),name=inputs[1].value.trim();
+ inputs.forEach(i=>i.disabled=true);
+ try{if(!out.value){
+ const slug='pay-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),n=>n.toString(16).padStart(2,'0')).join('');
+ const r=await SB.rpc('admin_prep_save',{p_pass:PASS,p_id:null,p_slug:slug,p_price:price,p_name:name,p_phone:'',p_note:'دفع سريع',p_data:{quickPay:true,tpl:'pec',groom:'',bride:'',photos:{hero:null,album:[]},dress:[],hide:[],music:'design'}});
+ if(r.error||!/^[-_a-zA-Z0-9]{16,40}$/.test(r.data?.token||''))throw Error();
+ out.value=BASE+'quick-pay.html#'+r.data.token;out.hidden=false;copy.textContent='نسخ اللينك تاني';loadPrep().catch(()=>{});
+ }
+ try{await navigator.clipboard.writeText(out.value);statusQ.textContent='اتنسخ ✓ ابعتيه للعميلة بس'}catch{out.select();statusQ.textContent='اللينك جاهز، اضغطي نسخ'}
+ }catch{inputs.forEach(i=>i.disabled=false);statusQ.textContent='تعذّر تأكيد إنشاء اللينك. راجعي الدعوات المجهزة واتأكدي إنك مسجلة دخول.'}finally{copy.disabled=false}};
 const editIn=id=>{location.href="studio.html#prep="+id};
 
 /* ---------- list ---------- */
@@ -70,7 +89,7 @@ function draw(){
   const box=document.getElementById("preps");box.innerHTML="";
   const list=LIST.filter(x=>inTab(x,TAB));
   if(!list.length){box.innerHTML='<p style="color:#8a6b6f;text-align:center;padding:10px">مفيش دعوات هنا</p>';return}
-  list.forEach(x=>{
+  list.forEach(x=>{const quick=x.note==='دفع سريع';const payLink=t=>quick?BASE+'quick-pay.html#'+t:linkOf(t);
     const d=document.createElement("div");d.className="prp"+(isLate(x)?" late":"");
     const h=document.createElement("h4");const nm=document.createElement("span");nm.textContent=(x.names||"بدون أسامي")+" · "+AR(x.price_egp)+" جنيه";
     const sm=document.createElement("small");sm.textContent="جهزتيها "+fmt(x.created_at);h.append(nm,sm);
@@ -92,18 +111,18 @@ function draw(){
     const btn=(t,cls,fn)=>{const b=document.createElement("button");b.className="btn "+cls;b.textContent=t;b.onclick=fn;a.appendChild(b);return b};
     const live=x.status==="ready"&&!x.expired;
     if(live){
-      btn("📋 نسخ لينك الدفع","p",async()=>{try{await navigator.clipboard.writeText(linkOf(x.token));toast("✅ اتنسخ لينك الدفع")}catch(e){prompt("انسخي اللينك:",linkOf(x.token))}});
+      btn("📋 نسخ لينك الدفع","p",async()=>{try{await navigator.clipboard.writeText(payLink(x.token));toast("✅ اتنسخ لينك الدفع")}catch(e){prompt("انسخي اللينك:",payLink(x.token))}});
       if(x.cust_phone){const wa=document.createElement("a");wa.className="btn w";wa.target="_blank";wa.rel="noopener";wa.textContent="💬 واتساب";
-        wa.href="https://wa.me/"+waNum(x.cust_phone)+"?text="+encodeURIComponent(`أهلاً${x.cust_name?" "+x.cust_name:""} 🤍 دعوتك جاهزة!\nافتحي اللينك ده تشوفيها، وبعدها حوّلي وارفعي صورة التحويل من نفس الصفحة:\n${linkOf(x.token)}`);a.appendChild(wa)}
-      btn("✏️ تعديل","g",()=>editIn(x.id));
+        wa.href="https://wa.me/"+waNum(x.cust_phone)+"?text="+encodeURIComponent(`أهلاً${x.cust_name?" "+x.cust_name:""} 🤍 دعوتك جاهزة!\nافتحي اللينك ده تشوفيها، وبعدها حوّلي وارفعي صورة التحويل من نفس الصفحة:\n${payLink(x.token)}`);a.appendChild(wa)}
+      if(!quick)btn("✏️ تعديل","g",()=>editIn(x.id));
     }
-    btn("👀 معاينة","g",()=>{location.href="studio.html#prep="+x.id+"&look"});
+    if(!quick)btn("👀 معاينة","g",()=>{location.href="studio.html#prep="+x.id+"&look"});
     if(x.status==="ready")btn("⏰ +٣٠ يوم","g",()=>act("admin_prep_extend",{p_id:x.id,p_days:30},"✅ اتمدت ٣٠ يوم"));
     if(live)btn("⛔ إلغاء اللينك","no-btn",()=>{if(confirm("اللينك هيبطل يشتغل. تكمّلي؟"))act("admin_prep_cancel",{p_id:x.id},"اتلغى اللينك")});
     if(x.status==="cancelled"||(x.status==="ready"&&x.expired)||live)btn("🔁 لينك جديد","g",async()=>{
       if(!confirm("هيتعمل لينك جديد، والقديم هيبطل يشتغل. تكمّلي؟"))return;
       const r=await SB.rpc("admin_prep_renew",{p_pass:PASS,p_id:x.id});if(r.error){alert("حصلت مشكلة");return}
-      try{await navigator.clipboard.writeText(linkOf(r.data));toast("✅ اللينك الجديد اتنسخ")}catch(e){prompt("اللينك الجديد:",linkOf(r.data))}loadPrep()});
+      try{await navigator.clipboard.writeText(payLink(r.data));toast("✅ اللينك الجديد اتنسخ")}catch(e){prompt("اللينك الجديد:",payLink(r.data))}loadPrep()});
     if(x.status==="ordered"&&x.order_status==="rejected")btn("↩️ إعادة فتح اللينك","g",()=>{if(confirm("العميلة هتقدر ترفع إيصال جديد على نفس اللينك. تكمّلي؟"))act("admin_prep_reopen",{p_id:x.id},"✅ اللينك اتفتح تاني")});
     d.append(a);box.appendChild(d);
   });
@@ -115,7 +134,7 @@ function tagOrders(){if(MISSING||!LIST.length)return;
   const by={};LIST.forEach(x=>{if(x.order_id)by[x.order_id]=x});
   document.querySelectorAll("#orders .ord").forEach(o=>{const no=o.querySelector(".no");if(!no||o.querySelector(".ptag"))return;
     const id=+no.textContent.replace(/\D/g,""),x=by[id];if(!x)return;
-    const t=document.createElement("span");t.className="tag ptag";t.textContent="💌 مجهزة · "+AR(x.price_egp)+" جنيه";no.after(t);
+    const t=document.createElement("span");t.className="tag ptag";t.textContent=(x.note==="دفع سريع"?"دفع سريع · ":"💌 مجهزة · ")+AR(x.price_egp)+" جنيه";no.after(t);
     if(x.prep_flag){const w=document.createElement("span");w.className="tag ptag w";w.textContent="⚠️ سعر قديم";t.after(w)}});}
 new MutationObserver(tagOrders).observe(document.getElementById("orders"),{childList:true});
 

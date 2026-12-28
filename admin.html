@@ -172,7 +172,7 @@ function drawOrders(){const all=ORDERS;const q=($("osearch").value||"").trim();c
     if(x.code){const cd=document.createElement("div");cd.style.cssText="margin-top:6px";cd.append("كود التعديل: ");const cb=document.createElement("b");cb.dir="ltr";cb.style.letterSpacing=".12em";cb.textContent=x.code;cd.append(cb," ");
       const sc=document.createElement("a");sc.className="l";sc.target="_blank";sc.rel="noopener";sc.textContent="ابعتيلها الكود 💬";
       sc.href="https://wa.me/"+waNum(x.phone)+"?text="+encodeURIComponent(`أهلاً${x.name?" "+x.name:""} 🤍 ده كود تعديل دعوتك من فرحتنا (متبعتهوش لحد):\n${x.code}\n\nللتعديل: ${SITE}studio.html#e=${x.code}\nلينك الدعوة: ${SITE}${x.slug}`);
-      cd.append(sc);meta.append(cd);}
+      if(/^pay-[a-f0-9]{20}$/.test(x.slug)){const editQ=document.createElement('a');editQ.className='btn g';editQ.textContent='دفع سريع · استكمال الدعوة';editQ.href='studio.html#e='+encodeURIComponent(x.code);cd.append(editQ)}else cd.append(sc);meta.append(cd);}
     const img=document.createElement("img");img.alt="صورة التحويل";img.src=x.receipt||"";
     img.onclick=()=>{const z=document.createElement("div");z.className="zoom";const i=document.createElement("img");i.src=img.src;z.appendChild(i);z.onclick=()=>z.remove();document.body.appendChild(z);};
     const acts=document.createElement("div");acts.className="acts";
@@ -368,7 +368,7 @@ $("newc").onclick=async()=>{
 };
 $("copyc").onclick=async()=>{try{await navigator.clipboard.writeText($("codeOut").textContent);$("copyc").textContent="اتنسخ ✅";setTimeout(()=>$("copyc").textContent="انسخي الأكواد",1500);}catch(e){}};
 </script>
-<script src="prep-admin.js?v=2" defer></script>
+<script src="prep-admin.js?v=3q" defer></script>
 <script src="stats-admin.js?v=7" defer></script>
 <script src="recovery-admin.js?v=4" defer></script>
 <script src="ab-admin.js?v=1" defer></script>
@@ -376,7 +376,7 @@ $("copyc").onclick=async()=>{try{await navigator.clipboard.writeText($("codeOut"
 <script src="customers-admin.js?v=3" defer></script>
 <script src="team-admin.js?v=1" defer></script>
 <script src="paylead-admin.js?v=2"></script>
-<script src="nav-admin.js?v=6" defer></script>
+<script src="nav-admin.js?v=7q" defer></script>
 <script src="/ptr.js" defer></script>
 </body>
 </html>

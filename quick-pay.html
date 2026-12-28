@@ -1,0 +1,50 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>فرحتنا | رفع إيصال التحويل</title>
+<style>*{box-sizing:border-box}body{background:#f7efe7;color:#492631;font:17px/1.7 system-ui;margin:0;padding:22px 12px}main{max-width:440px;margin:auto;background:#fffcf8;border:1px solid #e6d6c7;padding:22px;border-radius:24px;box-shadow:0 10px 40px #5822310d}header,h1{text-align:center;color:#70243a;font-size:26px;margin:0}header{font:bold 32px serif;margin-bottom:16px}label{display:block;margin-top:13px}input,button{font:inherit;color:inherit;padding:10px;border:1px solid #decac1;background:white;border-radius:14px;width:100%;min-width:0}button{background:#70243a;color:white;cursor:pointer;margin-top:14px}button:disabled{opacity:.6}section{display:flex;align-items:center;justify-content:space-between;margin-top:10px;border-bottom:1px solid #ebded2;padding-bottom:10px}section button{width:auto;padding:5px 14px;margin:0;background:#f6ebe5;color:#70243a}img{max-height:140px;max-width:100%}small{display:block}#msg{color:#852139;text-align:center}</style>
+<header>فرحتنا</header><main><h1 id="title">جارٍ فتح لينك الدفع…</h1>
+<form hidden><small>حوّلي المبلغ بإحدى الطريقتين وارفعي الإيصال هنا.</small>
+<section><div>إنستا باي<br><b dir="ltr"></b></div><button type="button">نسخ</button></section>
+<section><div>فودافون كاش<br><b dir="ltr"></b></div><button type="button">نسخ</button></section>
+<label>اسمك<input required minlength="2" maxlength="90" autocomplete="name" id="who"></label>
+<label>رقم الموبايل<input dir="ltr" type="tel" required autocomplete="tel" id="phone"></label>
+<label>صورة إيصال التحويل<input type="file" required accept="image/*" id="receipt"></label><img hidden alt="معاينة الإيصال">
+<button id="send" disabled>إرسال الإيصال للمراجعة</button></form><div id="msg" role="status"></div></main>
+<script src="js/supabase-2.120.0.min.js"></script><script>
+function shrinkImage(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
+  const m=1100,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);let q=.75,d=c.toDataURL("image/jpeg",q);while(d.length>600000&&q>.35){q-=.1;d=c.toDataURL("image/jpeg",q);}res(d);};im.src=r.result;};r.readAsDataURL(file);});}
+
+function leadNorm(v){let d=String(v||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/\D/g,"");
+  if(/^20(1\d{9})$/.test(d))d="0"+d.slice(2);if(/^0020(1\d{9})$/.test(d))d="0"+d.slice(4);return d}
+
+const $=s=>document.querySelector(s), form=$('form'),msg=$('#msg'),send=$('#send'),pic=$('img'),token=location.hash.slice(1);
+let db,deal,data='',seq=0,busy=false;
+window.onhashchange=()=>location.reload();
+function end(title,txt){form.hidden=true;form.reset();pic.removeAttribute('src');data='';$('#title').textContent=title;msg.textContent=txt}
+function done(){end('وصلنا الإيصال 🤍','هنراجع التحويل ونتواصل معاكي. مش محتاجة تبعتي الإيصال تاني.')}
+async function check(){
+ const r=await db.rpc('get_prepared',{p_token:token});if(r.error||!r.data)throw Error();
+ const d=r.data;if(d.state==='ordered'){done();return false}
+ if(d.state!=='ready'||!d.data?.quickPay||!/^pay-[a-f0-9]{20}$/.test(d.slug)||!(d.price>0)){end('اللينك غير متاح','اطلبي لينك دفع جديد من فرحتنا.');return false}
+ if(deal&&(deal.ver!==d.ver||deal.price!==d.price)){end('بيانات الطلب اتغيّرت','راجعي فرحتنا قبل أي تحويل جديد.');return false}
+ deal=d;return true
+}
+(async()=>{try{
+ if(!/^[\w-]{16,40}$/.test(token))return end('لينك غير مكتمل','افتحي اللينك كامل من الرسالة.');
+ const SB = supabase.createClient("https://fjoyqftndulavcjcxaya.supabase.co","sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui",{auth:{persistSession:false}}); db=SB;
+ if(!await check())return;
+ $('#title').textContent='المطلوب '+Number(deal.price).toLocaleString('ar-EG')+' جنيه';
+ document.querySelectorAll('section').forEach((el,i)=>{const n=['01280067110','01004017383'][i];el.querySelector('b').textContent=n;el.querySelector('button').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(n);b.textContent='اتنسخ ✓'}catch{prompt('انسخي الرقم',n)}}});
+ form.hidden=false
+}catch{end('تعذّر فتح الطلب','راجعي الاتصال وافتحي اللينك تاني.')}})();
+$('#receipt').onchange=async e=>{const id=++seq,f=e.target.files[0];send.disabled=true;pic.hidden=true;data='';if(!f)return;
+ msg.textContent='بنجهّز الصورة…';try{if(f.size>25000000)throw Error();const result=await shrinkImage(f);if(id!==seq)return;if(result.length>600000)throw Error();data=result;pic.src=data;pic.hidden=false;msg.textContent='';send.disabled=false}catch{if(id===seq)msg.textContent='اختاري سكرين شوت أصغر وواضحة.'}};
+form.onsubmit=async e=>{e.preventDefault();if(busy||!data)return;
+ const name=$('#who').value.trim(),phone=leadNorm($('#phone').value);
+ if(name.length<2||!/^\d{10,15}$/.test(phone)){msg.textContent='راجعي الاسم ورقم الموبايل.';return}
+ busy=true;send.disabled=true;$('#receipt').disabled=true;msg.textContent='جارٍ إرسال الإيصال…';
+ try{if(!await check())return;
+ const r=await db.rpc('create_prep_order',{p_token:token,p_ver:deal.ver,p_name:name,p_phone:phone,p_slug:deal.slug,p_receipt:data,p_src:null});
+ if(r.error)throw r.error;if(!r.data)throw Error();done();if(r.data.price_changed)msg.textContent='وصل الإيصال والسعر اتغيّر. هنراجع المبلغ معاكي.'
+ }catch(err){if(/prep_ordered/.test(err.message))done();else msg.textContent=/bad_receipt/.test(err.message)?'اختاري صورة أوضح للإيصال.':'تعذّر تأكيد الإرسال. جرّبي إرسال الإيصال تاني من غير تحويل جديد.'}
+ finally{busy=false;send.disabled=false;$('#receipt').disabled=false}};
+</script></html>
