@@ -2552,7 +2552,7 @@ new MutationObserver(()=>{if(!$("getMdl").classList.contains("open")&&!$("getFor
 for(const k of ["copyNum","copyVc"])$(k)?.addEventListener("click",()=>stage("TransferDetailsClick",k==="copyNum"?"instapay":"wallet"));
 
 const who=el("div","wz-who");who.append(el("label","",'اسمك <em class="rq">مطلوب</em>'),$("nameIn"),el("label","",'<span>رقم واتساب لمتابعة الطلب</span> <em class="rq">مطلوب</em>'),$("phoneIn"));
-const reminder=el("details","",'<summary>فكّريني أكمل دعوتي لاحقًا (اختياري)</summary><label for="reminderConsent"><input type="checkbox" autocomplete="off" id="reminderConsent"><span>أوافق إن فرحتنا تحفظ مسودة دعوتي وتبعتلي رابط استكمالها على واتساب مرة واحدة لو ماكمّلتش الطلب. الرابط يسمح بتعديل الدعوة.</span></label><a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a><button type="button" id="reminderGo">اطلبي التذكير</button><div id="reminderNote" role="status"></div>');
+const reminder=el("details","",'<summary>فكّريني على واتساب لو ماكمّلتش الطلب (اختياري)</summary><label for="reminderConsent"><input type="checkbox" autocomplete="off" id="reminderConsent"><span>أوافق إن فرحتنا تحفظ رقمي ومسودة دعوتي وتبعتلي رابط استكمالها على واتساب مرة واحدة لو ماكمّلتش الطلب. الرابط يسمح بتعديل الدعوة.</span></label><a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a><button type="button" id="reminderGo">اطلبي التذكير</button><div id="reminderNote" role="status"></div>');
 reminder.id="reminderBox";who.append(reminder);ob.insertBefore(who,pay);$("reminderGo").onclick=requestReminder;stps[2].remove();stps[3].remove();
 stps[0].querySelector("i").textContent="١";stps[1].querySelector("i").textContent="٢";
 pay.insertBefore(el("h4","","الدفع"),pay.firstChild);
@@ -2609,7 +2609,7 @@ buyCSS.textContent=`
 .buyChoice:not([hidden]){display:grid;gap:8px;text-align:center;padding:16px 14px;margin:0 0 20px;border:1px solid #ddcabc;border-radius:20px;background:#fffcf8;color:#693345}
 .buyChoice small{font-size:14px;margin-bottom:5px}
 .buyChoice button{width:100%;min-height:47px;font-size:16px}
-#getMdl.fastOrder :is(#slugWrap,#nameIn,.wz-who label:first-child,#reminderBox,.wz-after,.orderNotes,#haveCode),#getDone.fastResult>:is(h3,.pendnote,.sub,.final,.row2),#getDone.fastResult #afterAlbum{display:none!important}
+#getMdl.fastOrder :is(#slugWrap,#nameIn,.wz-who label:first-child,.wz-after,.orderNotes,#haveCode),#getDone.fastResult>:is(h3,.pendnote,.sub,.final,.row2),#getDone.fastResult #afterAlbum{display:none!important}
 #fastInfo{line-height:1.8;text-align:center}#fastInfo a{margin:12px auto}
 `;
 document.head.append(buyCSS);
