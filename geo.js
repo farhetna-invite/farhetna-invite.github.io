@@ -6,7 +6,7 @@
    Rates are approximate (EGP per 1 unit) and only used for the "≈" label; update them from time to time. */
 (function(){
   var PRICES={            // EGP: [Egypt, abroad, abroad price in SAR (optional: then every currency is worked out from this SAR price)]
-    basic:[299,990,67], premium:[350,990,67], custom:[450,1300],   // abroad invitation 990 (Salma, 29 Dec)
+    basic:[299,990,67], premium:[350,990,67], custom:[699,1300],   // abroad invitation 990 (Salma, 29 Dec)
     pkg5:[400,856,58], pkg10:[600,1298,88], pkg50:[899,1608,109],
     album:[399,799], albumAddon:[249,499], magazine:[299,599], birthday:[149,349], milestone:[249,599], sebouStory:[199,449]
   };
