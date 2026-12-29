@@ -2359,6 +2359,17 @@ style.textContent=`
 #fhReview::backdrop{background:#29121973}
 #fhReview button{display:block;margin:9px 0;width:100%}
 #fhReview .fp-continue{border:none;background:none;margin-bottom:0;text-decoration:underline}
+/* Salma 29 Dec: calmer list: name on top, status under it in one quiet colour, switches and arrows in one column */
+#fhParts h3{margin-bottom:4px}#fhParts>p{font-size:14px;color:#8a7477;margin:0 0 12px}
+#fhParts .fp-row{padding:0 16px;min-height:64px;gap:10px}
+#fhParts .fp-open{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;font-size:16px;font-weight:700;color:#3d2a2e}
+#fhParts .fp-tag,#fhParts .fp-tag.add,#fhParts .fp-tag.ok{background:none;padding:0;border-radius:0;font-size:13px;font-weight:400;color:#9a8a86}
+#fhParts .fp-tag.ok:before{content:"✓ ";color:#6b2435;font-weight:700}
+#fhParts .fp-tag.add{color:#9c4d5a}#fhParts .fp-tag.add:before{content:"+ ";font-weight:700}
+#fhParts .fp-chev{direction:ltr;unicode-bidi:isolate;width:44px;flex:none;text-align:center;color:#b9a7a2;font-size:22px;line-height:1}
+#fhParts .fp-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#fhParts .fp-links button,#fhParts .fp-links .fp-order{width:100%;background:#fffcf8;color:#6b2435;border:1.5px solid #e2cfc6;font-weight:700;border-radius:16px;min-height:50px}
+#fhParts .fp-links button:nth-child(n+3){grid-column:1/-1}
 `;
 document.head.append(style);
 const host=document.createElement("div");host.id="fhParts";
@@ -2395,20 +2406,20 @@ function refresh(){
  if(signature===key)return;signature=key;
  let active=host.contains(document.activeElement)?document.activeElement.dataset.fp:null;
  host.replaceChildren();node(host,"h3","اختاري تفاصيل دعوتك");
- node(host,"p","الصور والتفاصيل اللي في النموذج للتجربة. اضغطي على اسم القسم عشان تعدّليه. تقدري تخفي صفحات من زر الترتيب تحت.");
+ node(host,"p","اضغطي على أي قسم عشان تعدّليه، أو اقفليه من الزرار اللي جنبه.");
  const group=node(host,"div",null,"fp-list");
  rows.forEach(r=>{
  const row=node(group,"div",null,"fp-row");row.dataset.part=r.id;
  const main=r.open?btn(row,r.label,r.open,"fp-open"):node(row,"div",r.label,"fp-open");
- main.dataset.fp=r.id;node(main,"span",r.status+(r.open?" ‹":""),"fp-tag "+r.tone);
+ main.dataset.fp=r.id;node(main,"span",r.status,"fp-tag "+r.tone);
  if(r.ctl){
  const sw=btn(row,"",()=>{r.ctl.checked=!r.ctl.checked;r.ctl.dispatchEvent(new Event("change",{bubbles:true}));refresh()},"fp-switch");
  sw.dataset.fp="toggle-"+r.id;sw.setAttribute("role","switch");sw.setAttribute("aria-label",r.label);sw.setAttribute("aria-checked",String(r.ctl.checked));node(sw,"span")
- }
+ }else node(row,"span","‹","fp-chev");
  });
  const links=node(host,"div",null,"fp-links");
  btn(links,"إضافات أخرى",()=>showSheet(extras));
- const order=shortcuts.querySelector("[data-order]");if(order)btn(links,"ترتيب الصفحات وإخفاؤها",()=>order.click(),"fp-order");
+ const order=shortcuts.querySelector("[data-order]");if(order)btn(links,"ترتيب الصفحات",()=>order.click(),"fp-order");
  const share=shortcuts.querySelector("[data-share]");if(share)btn(links,share.textContent,()=>share.click());
  if(active)host.querySelector('[data-fp="'+active+'"]')?.focus({preventScroll:true})
 }
