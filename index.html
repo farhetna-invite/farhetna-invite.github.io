@@ -704,7 +704,7 @@ html:not(.js) .why .feat{opacity:1;transform:none}
 .why-lily{top:0;left:0;width:min(30%,150px);transform:none;mix-blend-mode:multiply;opacity:.85;-webkit-mask:linear-gradient(#000 45%,transparent 92%);mask:linear-gradient(#000 45%,transparent 92%)}
 /* round 3: calmer gap between hero and designs */
 .copy{padding-bottom:calc(44 * var(--u))}
-.dz{padding-top:30px}
+.dz{padding-top:46px}
 
 /* ===== SERVICES: one .sv card per service; a new service = one more card ===== */
 .svc{position:relative;padding:34px 0 30px;text-align:center;background:linear-gradient(180deg,#f6e8de 0,#f7eee5 100%);scroll-margin-top:56px}
@@ -970,7 +970,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
       <p><span><bdi class="arTxt">دعوة تفاعلية بأساميكم وصوركم، بلينك واحد.</bdi><bdi class="enTxt">Your names and photos in one interactive invitation.</bdi></span></p>
       <div class="pr8"><svg class="sp l" viewBox="0 0 56 26" aria-hidden="true"><path d="M6 13h44M14 13c4-6 10-8 16-7M14 13c4 6 10 8 16 7M30 13c3-4 8-5 12-4M30 13c3 4 8 5 12 4"/></svg><div class="fr" data-fg><small>تبدأ من</small><b>٢٩٩ جنيه</b></div><svg class="sp r" viewBox="0 0 56 26" aria-hidden="true"><path d="M6 13h44M14 13c4-6 10-8 16-7M14 13c4 6 10 8 16 7M30 13c3-4 8-5 12-4M30 13c3 4 8 5 12 4"/></svg></div>
       
-      <a id="fhStart" class="cta" href="#designs"><bdi class="arTxt">صمّمي دعوتك مجانًا</bdi><bdi class="enTxt">Design yours for free</bdi><svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg></a>
+      <a id="fhStart" class="cta" href="/try.html"><bdi class="arTxt">صمّمي دعوتك مجانًا</bdi><bdi class="enTxt">Design yours for free</bdi><svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg></a>
       <div id="fhResume" hidden></div>
       
       
@@ -1025,7 +1025,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
 #fhResume .cta{margin-inline:auto;padding:0 12px;gap:10px;max-width:100%;border:0;font-size:clamp(16px,4.4vw,20px);animation:none;cursor:pointer}
 #fhResume img{width:31px;height:37px;object-fit:cover;border-radius:7px}
 #fhResume a,#fhResume summary{display:inline-block;cursor:pointer;color:inherit;padding:10px 6px;text-decoration:underline;text-underline-offset:4px}
-#fhResume details{margin:auto;max-width:330px}
+#fhResume details{display:inline-block;vertical-align:top;margin:0;max-width:330px}#fhResume details[open]{display:block;margin:auto}#fhResume>a,#fhResume summary{font-size:14px;font-weight:500}#fhResume>a+details:before{content:"·";display:inline-block;padding:0 4px;opacity:.6}#fhResume>a+details[open]:before{display:none}
 #fhResume summary{padding-top:2px;font-weight:400}
 #fhResume details button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff9f1;border:1px solid #dbc9b8;color:#602438;margin:5px 0;border-radius:16px;padding:7px;font:19px Georgia,serif;cursor:pointer}
 #howBtn{animation:none}
@@ -1922,7 +1922,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
     var url="https://farhetnainvite.com/",d={title:"فرحتنا · دعوات أفراح إلكترونية",text:"شوفي دعوات فرحتنا 🤍",url:url};
     if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast("اتنسخ لينك الموقع ✓")},function(){prompt("انسخي اللينك",url)})}else prompt("انسخي اللينك",url)})})();
 </script>
-<script src="/ptr.js" defer></script>
+<script src="/ptr.js?v=2" defer></script>
 <script>(function(){
 function show(v){v.poster=v.dataset.fhposter}
 var observer=window.IntersectionObserver&&new IntersectionObserver(function(items){items.forEach(function(item){if(item.isIntersecting){show(item.target);observer.unobserve(item.target)}})},{rootMargin:"450px"});

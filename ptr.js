@@ -14,7 +14,8 @@
   function init(){
     if(!NOBTN){var b=document.createElement("button");b.id="fhRef";b.type="button";b.setAttribute("aria-label","تحديث الصفحة");b.textContent="↻";b.onclick=go;document.body.appendChild(b);}
     /* back: there is no browser back button inside the home-screen app */
-    var canBack=history.length>1||(document.referrer&&document.referrer.indexOf(location.origin)===0);
+    var home=/^\/(index\.html)?$/.test(location.pathname);/* the home page has nowhere to go back to, and the button covered its buttons */
+    var canBack=!home&&(history.length>1||(document.referrer&&document.referrer.indexOf(location.origin)===0));
     if(!NOBTN&&canBack){var k=document.createElement("button");k.id="fhBk";k.type="button";k.setAttribute("aria-label","رجوع");k.textContent="‹ رجوع";
       k.onclick=function(){if(history.length>1)history.back();else location.href="/"};document.body.appendChild(k)}
     var P=document.createElement("div");P.id="fhPtr";P.innerHTML="<span>↻</span>";document.body.appendChild(P);
