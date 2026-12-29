@@ -72,7 +72,7 @@ function open(k){const g=$("g").value.trim(),b=$("b").value.trim();$("err").text
 $("fr").onload=()=>{try{const d=$("fr").contentDocument,c=d.createElement("style");c.textContent="#flBtn,#flBar,#flSheet,.fl-ui:not(#flLang){display:none!important}";d.head.appendChild(c);
   new MutationObserver(()=>{const b=d.getElementById("flBtn");if(b)b.remove()}).observe(d.body,{childList:true,subtree:true})}catch(e){}};
 $("back").onclick=()=>{$("pv").classList.remove("on");$("fr").src="about:blank";document.body.style.overflow=""};
-$("go").onclick=()=>{if(!cur)return;const o=data(cur.k);delete o.__try;const j=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");location.href="studio.html#p="+j};
+$("go").onclick=()=>{if(!cur)return;const o=data(cur.k);delete o.__try;const j=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");try{sessionStorage.setItem("fh_ft",cur.k)}catch(e){}location.href="studio.html#p="+j};
 
 (function(){const m=location.hash.match(/^#t=([a-z0-9]+)/);if(!m)return;const d=DS.find(x=>x.k===m[1]);if(!d)return;
   const i=DS.indexOf(d);DS.splice(i,1);DS.unshift(d);draw();

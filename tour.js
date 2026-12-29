@@ -204,7 +204,7 @@ function button(){var h=q(".wz-top .wz-help");if(!h||q(".fhTB"))return;style();v
   b.onclick=function(){if(on){stop("skip");return}start("manual")};g.appendChild(b);g.appendChild(h)}
 /* by itself: once, for a new visitor, at the start of designing (not for a saved draft, not for the owner) */
 function auto(){button();var staff=false;try{staff=!!(sessionStorage.getItem("fp")||localStorage.getItem("farhetna_staff")==="1")}catch(e){}
-  if(ls("fh_tour")||staff||/[#&]d=/.test(H)||/[?&](qa|notour)=/.test(location.search))return;
+  if(ls("fh_tour")||ss("fh_ft")||staff||/[#&]d=/.test(H)||/[?&](qa|notour)=/.test(location.search))return;
   var st=stage();if(st!=="tpl"&&st!=="s1")return;if(document.querySelector(".mdl.open"))return;start("auto")}
 var go=function(){setTimeout(auto,1500)};if(document.readyState==="complete")go();else addEventListener("load",go);
 })();

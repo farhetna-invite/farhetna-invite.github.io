@@ -2625,6 +2625,13 @@ window.refreshBuyChoice=()=>{
 choice.firstChild.onclick=()=>{checkoutStart(true);const m=$("getMdl");m.scrollTop=0;if(m.firstElementChild)m.firstElementChild.scrollTop=0};
 choice.lastChild.onclick=()=>{trying=state.tpl;H(choice,true);s1.scrollIntoView({block:"start"})};
 if(location.hash.startsWith("#e="))st="s1";
+/* Salma 29 Dec: a bride who came from "عجبتني" already wrote her names and saw her invite: one clear order button, no repeats */
+{let ft="";try{ft=sessionStorage.getItem("fh_ft")||""}catch(e){}
+ if(ft&&!edit.code&&!PREP.tok&&!PREP.staff){st="s1";document.documentElement.classList.add("ft");
+  const fs=document.createElement("style");fs.textContent="html.ft .wz-fresh,html.ft .buyChoice .ghost{display:none!important}html.ft .buyChoice{margin-top:4px}html.ft .buyChoice .primary{min-height:56px;font-size:18px}";document.head.append(fs);
+  const sm=choice.querySelector("small");if(sm)sm.textContent="وكمّلي باقي التفاصيل بعد الدفع براحتك";
+  const h=steps.s1.querySelector(".wz-h");if(h){h.parentNode.insertBefore(choice,h);h.querySelector(".k").textContent="أو";h.querySelector("h1").textContent="كمّلي تفاصيل دعوتك الأول";h.querySelector("p").textContent="القاعة والعنوان والخريطة والصور"}
+  const _r=window.refreshBuyChoice;window.refreshBuyChoice=()=>{_r();if(!choice.hidden)choice.firstChild.textContent="اطلبي دعوتك بـ "+priceOf({tpl:state.tpl})};refreshBuyChoice()}}
 go(st,true);vis();
 })();
 window.__test={showInvite,collect,state};
