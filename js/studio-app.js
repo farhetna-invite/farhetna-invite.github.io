@@ -2274,7 +2274,7 @@ function showSheet(panel,fromList=false){
  panels.forEach(a=>{a.open=a===panel;a.classList.toggle("sheetOff",a!==panel)});
  if(menu){
  sheetList.replaceChildren();
- panels.filter(a=>available(a)&&(a!==formatting||available($("sepBox")))).forEach(a=>{
+ panels.filter(a=>available(a)&&!(window.__fpPanels&&window.__fpPanels.has(a))&&(a!==formatting||available($("sepBox")))).forEach(a=>{/* Salma 29 Dec: no repeats of the list above */
  const b=document.createElement("button");b.type="button";b.textContent=a.querySelector(".t b").textContent;
  b.onclick=()=>showSheet(a,true);sheetList.append(b);
  });
@@ -2402,7 +2402,7 @@ function list(){
  return rows
 }
 function refresh(){
- const rows=list(),key=JSON.stringify([state.tpl,edit.code?1:0,rows.map(r=>[r.id,r.label,r.status,r.tone,r.ctl?.checked])]);
+ const rows=list();window.__fpPanels=new Set(rows.map(r=>r.panel||(r.id==="rsvp"?aRsvp:null)).filter(Boolean));const key=JSON.stringify([state.tpl,edit.code?1:0,rows.map(r=>[r.id,r.label,r.status,r.tone,r.ctl?.checked])]);
  if(signature===key)return;signature=key;
  let active=host.contains(document.activeElement)?document.activeElement.dataset.fp:null;
  host.replaceChildren();node(host,"h3","اختاري تفاصيل دعوتك");
@@ -2490,7 +2490,7 @@ function vis(){const tp=state.tpl;window.refreshBuyChoice?.();H($("lltReply"),tp
   /* boxes a design does not show: hidden here so the bride never fills something guests won't see (review 25 Dec 2026) */
   {const NS={par:["lqm","vvn","pec","vcl","azl","bbl","bgd","bhy","bsw","ghv","hop","ilr","ivs","rbm","rbw","sga","sgm","tsn","yqt"],
      notes:["vcl","azl","bbl","bgd","bhy","blp","enp","gdc","ilr","ilt","ivs","pls","rlc","rvl","sgm","swp","tsn","vlt","yqt"],
-     prog:["lqm","vvn","pec","enp","gdc","hop","snd","swp","tsn"],
+     prog:["vvn","pec","enp","gdc","hop","snd","swp","tsn"],
      gift:["lqm","vvn","pec","vcl","llt","azl","bbl","bgd","bhy","blp","bsw","enp","gdc","hop","hsh","ica","ilr","ilt","ivs","mbx","olg","pgt","pls","rbm","rbw","rlc","rvl","sga","sgm","sgp","smn","snd","swp","yqt"]};
    const nx=(e,k)=>{if(e)e.classList.toggle("fh-nos",NS[k].includes(tp))};
    nx($("pBride")&&$("pBride").closest(".row"),"par");nx($("notes")&&($("notes").closest("label")||$("notes")),"notes");nx(aProg,"prog");nx(aGift,"gift");
