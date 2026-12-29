@@ -1,3 +1,4 @@
+const NEW350=["aib","azl","blp","bsw","enp","gdc","hsh","ilt","ivs","lav","llt","lqm","mbl","olg","pec","pgt","rlc","sga","tsn","vcl","vlt","vvn","xuvqh22","yqt"];
 /* the first-screen copy (if shown) goes away the moment the real studio is built (same task, so no blank frame) */
 document.querySelectorAll(".wz-pre").forEach(e=>e.remove());
 (function(){
@@ -1416,6 +1417,7 @@ $("haveCode").onclick=()=>setMode(true);$("noCode").onclick=()=>{setMode(false);
 /* outside Egypt: the abroad price (charged in EGP) */
 if(window.FG&&FG.abroad){CFG.price=FG.label("basic");CFG.pricePremium=FG.label("premium");}
 function priceOf(o){if(o.tpl==="ssg"||o.tpl==="ssb")return window.FG&&FG.abroad?FG.label("sebouStory"):"١٩٩ جنيه";if(isRb(o.tpl))return window.FG&&FG.abroad?FG.label("milestone"):"٢٤٩ جنيه";if(isKid(o.tpl))return window.FG&&FG.abroad?FG.label("birthday"):"١٤٩ جنيه";const cp=SIG[o.tpl]&&SIG[o.tpl].price;if(cp&&!(window.FG&&FG.abroad))return String(cp).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])+" جنيه";/* a catalog design shows the price set for it in the admin */
+  if(!(window.FG&&FG.abroad)&&NEW350.includes(o.tpl))return "٣٥٠ جنيه";/* Salma 29 Dec: new designs are 350, same list as the home cards */
   return CFG.premium.includes(o.tpl)?CFG.pricePremium:CFG.price;}
 $("linkBtn").onclick=()=>checkoutStart(false);
 function checkoutStart(direct){
