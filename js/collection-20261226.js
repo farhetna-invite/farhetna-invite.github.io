@@ -82,7 +82,7 @@ more.onclick=()=>{expanded=true;paint()};
 $('pickShare').onclick=async()=>{let u=new URL('/',location.origin);u.searchParams.set('picks',fav.join(','));u.hash='designs';try{if(navigator.share)await navigator.share({url:u.href});else{await navigator.clipboard.writeText(u.href);note.textContent=t('اتنسخ رابط المفضلة','Link copied')}}catch(e){if(e.name!=='AbortError')prompt(t('انسخي الرابط','Copy this link'),u.href)}};
 let dialog=$('pickDialog');
 const pane=$('pickQuestions'),fields=['look','hue','opening'];
-const pool=cards.filter(c=>c.querySelector('a.dc-ord[href^="studio.html"]')&&c.querySelector('img')&&fields.every(f=>/^\d$/.test(c.dataset[f])));
+const pool=cards.filter(c=>c.querySelector('a.dc-ord[href^="studio.html"],a.dc-ord[href^="try.html"]')&&c.querySelector('img')&&fields.every(f=>/^\d$/.test(c.dataset[f])));
 const examples=[['blush-promise','palace-gate','the-lace-letter','sage-moon','the-music-box','velvet-letter'],['rose-veil','ivory-sonata','sage-moon','burgundy-bloom','lavender-vows','terracotta-sunset'],['sage-moon','blush-promise','palace-gate','the-music-box']];
 const words=()=>en()?[stylesEn,colorsEn,openEn]:[styles,colors,openings];
 let answers=[],point=0;
@@ -122,7 +122,7 @@ function begin(i){
  const row=make('div','','dreamRow'),body=make('div'),why=matches(c).map((ok,n)=>ok?words()[n][answers[n]]:'').filter(Boolean);
  const link=c.querySelector('a.dc-ord'),u=new URL(link.href);if(en())u.searchParams.set('lang','en');
  const a=make('a',hasSaved(c)?t('كمّلي مسودتك','Resume draft'):t('جرّبي التصميم','Try design'));u.searchParams.set('v','quiz2');a.href=u.href;
- a.onclick=()=>{try{sessionStorage.removeItem('fhQuizNames');const [groom,bride]=inputs.map(x=>x.value.trim());if(!existing&&!hasSaved(c)&&(groom||bride))sessionStorage.setItem('fhQuizNames',JSON.stringify({groom,bride,target:u.hash,until:Date.now()+60000}));history.replaceState({...history.state,fhAnswers:answers},'',location.href)}catch{}};
+ a.onclick=()=>{try{sessionStorage.removeItem('fhQuizNames');const [groom,bride]=inputs.map(x=>x.value.trim());if(!existing&&!hasSaved(c)&&(groom||bride))sessionStorage.setItem('fhQuizNames',JSON.stringify({groom,bride,target:u.hash,until:Date.now()+60000}));if(groom||bride){const o=JSON.parse(localStorage.getItem('fh_try')||'{}');if(groom)o.g=groom;if(bride)o.b=bride;localStorage.setItem('fh_try',JSON.stringify(o))}history.replaceState({...history.state,fhAnswers:answers},'',location.href)}catch{}};
  body.append(make('strong',name(c)),make('small',why.join(' · ')),a);row.append(photo(c),body);pane.append(row)
  }
  pane.append(action(t('غيّري إجاباتك','Edit answers'),()=>begin(0)),action(t('شوفي الترشيحات','View matches'),()=>{dialog.close();toolbar.scrollIntoView({block:'center'})}))

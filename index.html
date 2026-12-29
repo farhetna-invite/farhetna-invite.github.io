@@ -1026,7 +1026,7 @@ if(lg==="en")add();else{var done=0,go=function(){if(!done){done=1;add()}};w.addE
 #fhResume img{width:31px;height:37px;object-fit:cover;border-radius:7px}
 #fhResume a,#fhResume summary{display:inline-block;cursor:pointer;color:inherit;padding:10px 6px;text-decoration:underline;text-underline-offset:4px}
 #fhResume details{display:inline-block;vertical-align:top;margin:0;max-width:330px}#fhResume details[open]{display:block;margin:auto}#fhResume>a,#fhResume summary{font-size:14px;font-weight:500}#fhResume>a+details:before{content:"·";display:inline-block;padding:0 4px;opacity:.6}#fhResume>a+details[open]:before{display:none}
-#fhResume summary{padding-top:2px;font-weight:400}
+#fhResume summary{padding:10px 6px;font-weight:500;list-style:none}#fhResume summary::-webkit-details-marker{display:none}#fhResume>a,#fhResume details{vertical-align:middle}#fhResume details:not([open]){display:inline-flex;align-items:center}#fhResume>a+details:before{padding:0 8px}
 #fhResume details button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff9f1;border:1px solid #dbc9b8;color:#602438;margin:5px 0;border-radius:16px;padding:7px;font:19px Georgia,serif;cursor:pointer}
 #howBtn{animation:none}
 </style><script defer src="/js/fh-drafts.js?v=2"></script><section class="dz" id="designs" aria-labelledby="dzTitle">
@@ -1841,7 +1841,7 @@ var l=document.getElementById("lg9");setInterval(function(){var s=l.children;s[0
 })();
 </script>
 
-<script src="js/collection-20261226.js?v=try1" defer></script>
+<script src="js/collection-20261226.js?v=try2" defer></script>
 
 <script>
 (()=>{const els=document.querySelectorAll(".feat .rvf");if(!("IntersectionObserver"in window)){els.forEach(e=>e.classList.add("in"));return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))})();
