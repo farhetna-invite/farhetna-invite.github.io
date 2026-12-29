@@ -2617,7 +2617,7 @@ let trying="";
 window.refreshBuyChoice=()=>{
  const off=!!(trying===state.tpl||edit.code||PREP.staff||PREP.tok||HAS_CODE||!TPL[state.tpl]||/#(?:e|p|d|s|admin)=/.test(location.hash));
  H(choice,off);
- const label="اشتري التصميم الآن · "+priceOf({tpl:state.tpl});
+ const label="اشتري التصميم الآن بـ "+priceOf({tpl:state.tpl});
  if(!off&&choice.firstChild.textContent!==label)choice.firstChild.textContent=label
 };
 choice.firstChild.onclick=()=>{checkoutStart(true);const m=$("getMdl");m.scrollTop=0;if(m.firstElementChild)m.firstElementChild.scrollTop=0};
