@@ -334,8 +334,8 @@ async function memSet(id,args){const r=await SB.rpc("memories_admin_set",Object.
 $("mgo").onclick=()=>{keyFor("memories",$("mpw").value).then(k=>{if(!k){$("merr").textContent="الباسورد غلط";return}$("merr").textContent="";MPASS=k;loadMems()}).catch(e=>{$("merr").textContent=e.message==="locked"?"محاولات كتير — استني ربع ساعة":"في مشكلة في الاتصال"})};
 async function enter(){
   $("lerr").textContent="";
-  try{await load();await loadOrders();loadUsers();loadMems();$("login").hidden=true;$("panel").hidden=false;try{sessionStorage.setItem("fp",PASS);if(($("rem")||{}).checked||localStorage.getItem("fp_keep")){localStorage.setItem("fp_keep",PASS);if(MPASS)localStorage.setItem("fmp_keep",MPASS)}}catch(e){}}
-  catch(e){const den=(e.message||"").includes("denied");if(den){PASS="";try{sessionStorage.removeItem("fp");localStorage.removeItem("fp_keep");localStorage.removeItem("fmp_keep")}catch(_){ }}else if(!enter.tries||enter.tries<3){enter.tries=(enter.tries||0)+1;setTimeout(enter,1500);return}$("lerr").textContent=den?"ادخلي بالباسورد":"في مشكلة في الاتصال، جربي تاني";}
+  try{await load();await loadOrders();loadUsers();loadMems();$("login").hidden=true;$("panel").hidden=false;($("autoIn")||{remove(){}}).remove();try{sessionStorage.setItem("fp",PASS);if(($("rem")||{}).checked||localStorage.getItem("fp_keep")){localStorage.setItem("fp_keep",PASS);if(MPASS)localStorage.setItem("fmp_keep",MPASS)}}catch(e){}}
+  catch(e){const den=(e.message||"").includes("denied");if(den){PASS="";try{sessionStorage.removeItem("fp");localStorage.removeItem("fp_keep");localStorage.removeItem("fmp_keep")}catch(_){ }}else if(!enter.tries||enter.tries<3){enter.tries=(enter.tries||0)+1;setTimeout(enter,1500);return}($("autoIn")||{remove(){}}).remove();$("login").hidden=false;$("lerr").textContent=den?"ادخلي بالباسورد":"في مشكلة في الاتصال، جربي تاني";}
 }
 let LEGACY=false;
 async function keyFor(kind,pw){if(!pw)return null;const r=await SB.rpc("admin_login",{p_kind:kind,p_pass:pw});
@@ -347,7 +347,7 @@ async function login(pw){$("lerr").textContent="";
     $("pw").value="";enter();}
   catch(e){$("lerr").textContent=(e.message==="locked")?"محاولات غلط كتير — استني ربع ساعة وجربي تاني":"في مشكلة في الاتصال، جربي تاني";}}
 $("login").addEventListener("submit",e=>{e.preventDefault();login($("pw").value);});
-if(PASS)enter();
+if(PASS){$("login").hidden=true;const w=document.createElement("p");w.id="autoIn";w.textContent="بندخّلك…";w.style.cssText="text-align:center;color:#8a6b6f;margin-top:40px;font-size:1rem";$("login").after(w);enter()}
 /* the phone app often comes back without reloading: log in again by itself from the remembered key */
 function resume(){if(document.hidden||$("login").hidden)return;let k="";try{k=localStorage.getItem("fp_keep")||""}catch(e){}if(k){PASS=k;enter.tries=0;enter()}}
 document.addEventListener("visibilitychange",resume);window.addEventListener("pageshow",resume);window.addEventListener("focus",resume);
