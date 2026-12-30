@@ -65,7 +65,7 @@ function load(){
   queue.forEach(function(a){fbq(EXTRA[a[0]]?"trackCustom":"track",a[0],a[1],{eventID:a[2]})});queue=[];
 }
 function eid(ev){return ev.toLowerCase()+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
-var EXTRA={InvitePreview:1,ReceiptSelected:1,InviteSummary:1,TransferDetailsClick:1,OrderSubmit:1,CheckoutIssue:1,CheckoutClosed:1};var ALLOWED={InvitePreview:1,ReceiptSelected:1,InviteSummary:1,TransferDetailsClick:1,OrderSubmit:1,CheckoutIssue:1,CheckoutClosed:1,ViewContent:1,InitiateCheckout:1,Lead:1,CompleteRegistration:1,Contact:1};   /* Purchase: server only */
+var EXTRA={InvitePreview:1,ReceiptSelected:1,InviteSummary:1,TransferDetailsClick:1,OrderSubmit:1,CheckoutIssue:1,CheckoutClosed:1,InvitationSaved:1};var ALLOWED={InvitePreview:1,ReceiptSelected:1,InviteSummary:1,TransferDetailsClick:1,OrderSubmit:1,CheckoutIssue:1,CheckoutClosed:1,InvitationSaved:1,ViewContent:1,InitiateCheckout:1,Lead:1,CompleteRegistration:1,Contact:1};   /* Purchase: server only */
 function clean(d){var o={};for(var k in (d||{})){var v=d[k];if(v===undefined||v===null||v==="")continue;o[k]=v}
   if(o.value!==undefined){o.value=Math.round(+o.value)||0;if(!o.value)delete o.value}
   if(o.value!==undefined||o.content_ids)o.currency="EGP";

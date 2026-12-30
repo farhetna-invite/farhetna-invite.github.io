@@ -71,7 +71,7 @@ P.prepend(head,seg,home,moreMenu,back);
 const SEGS={orders:[["site","طلبات الموقع"],["prep","دعوات مجهزة"]],
  cust:[["leads","فرص البيع والمتابعة"],["unpaid","طلبات غير مكتملة"],["reg","المسجلين"],["file","ملف العميلات"]],
  stats:[["sales","المبيعات"],["ads","الإعلانات"],["journey","رحلة الزوار"],["designs","التصميمات"]]};
-const DEF={orders:"site",cust:"leads",stats:"sales"};
+const DEF={orders:"site",cust:"unpaid",stats:"sales"};
 let T="home",S="";
 
 /* which card belongs where; a card that isn't known stays under «المزيد» list so nothing gets lost */

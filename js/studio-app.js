@@ -1502,32 +1502,57 @@ contact.addEventListener("change",()=>{
 function reminderAllowed(){return !edit.code&&!PREP.tok&&!useCode&&(!NO_COUNT||/[?&]test=1/.test(location.search))}
 function resetReminder(){
  const box=$("reminderBox");if(!box)return;
- box.hidden=!reminderAllowed();box.open=false;
+ box.clearSave?.();box.hidden=!reminderAllowed();box.open=false;
  $("reminderConsent").checked=false;$("reminderNote").textContent="";
 }
 contact.addEventListener("input",resetReminder);
-async function requestReminder(){
- const b=$("reminderGo"),note=$("reminderNote"),ph=leadNorm(contact.value),check=$("reminderConsent");
- if(!reminderAllowed()||b.disabled)return;
- if(!/^01[0125]\d{8}$/.test(ph)){note.textContent="اكتبي رقم واتساب مصري صحيح الأول.";return}
- if(!check.checked){note.textContent="علّمي على الموافقة لو حابة التذكير.";return}
- if(/[?&](test|qa|e2e)=/.test(location.search)){note.textContent="تجربة فقط، ما اتسجلش تذكير.";return}
- const o=collect(),stamp="fh.remind:"+o.tpl;
- try{if(Date.now()-Number(sessionStorage.getItem(stamp))<86400000){note.textContent="تم طلب التذكير. تقدري تكمّلي طلبك عادي.";return}}catch{}
- const valid=()=>reminderAllowed()&&check.checked&&leadNorm(contact.value)===ph&&state.tpl===o.tpl&&!$("getForm").hidden&&$("getMdl").classList.contains("open");
- b.disabled=true;note.textContent="بنحفظ دعوتك…";
- try{
- const saved=await saveDraft(true);
- if(!valid()||!saved.token||!/^[A-Za-z0-9_-]{16,40}$/.test(saved.token))throw Error();
- const vid=window.farhetnaVid?.()||null;
- const row=await SB.rpc("save_pay_lead",{p_phone:ph,p_tpl:o.tpl,p_link:saved.link,p_vid:vid});
- if(row.error||!valid())throw Error();
- const r=await SB.rpc("request_help",{p:{phone:ph,name:"",msg:"طلب تذكير واحد على واتساب لاستكمال الدعوة",consent:true,consent_text:check.labels[0].textContent.trim(),vid,tpl:o.tpl,step:"pay",price:egpOf(o),kind:"pay",draft:saved.token}});
- if(r.error||r.data===false||r.data?.ok===false)throw Error();
- try{sessionStorage.setItem(stamp,String(Date.now()))}catch{}
- if(valid()){note.textContent="تم طلب التذكير. تقدري تكمّلي طلبك عادي.";check.checked=false}
- }catch{note.textContent="ماقدرناش نأكد التذكير. تقدري تكمّلي الطلب عادي."}
- finally{b.disabled=false}
+function saveOptions(prefix){
+ return '<div style="font-size:14px;line-height:1.7;text-align:right;padding:10px 0">لو كتبتي رقمك وضغطتي حفظ، فرحتنا هتحفظه مع مسودة دعوتك. <a target="_blank" rel="noopener" href="/privacy.html">الخصوصية</a>'+
+ '<label style="display:flex;gap:7px;align-items:start"><input style="width:auto;flex:none" type="checkbox" autocomplete="off" id="'+prefix+'Consent"><span>فكّريني مرة واحدة على واتساب لو ماكمّلتش. رابط الدعوة بيسمح بالتعديل.</span></label>'+
+ '<label style="display:flex;gap:7px;align-items:start"><input style="width:auto;flex:none" type="checkbox" autocomplete="off" id="'+prefix+'Ads"><span>أوافق على مشاركة حدث الحفظ مع Meta لقياس الإعلانات وإعادة الاستهداف.</span></label>'+
+ '<button type="button" class="btn ghost" id="'+prefix+'Go">احفظي دعوتي</button> <button type="button" class="editcode" id="'+prefix+'Skip">تخطّي</button><div id="'+prefix+'Note" role="status"></div></div>'
+}
+function wireSave(box,prefix,field,editor){
+ const get=k=>$(prefix+k),b=get("Go"),check=get("Consent"),ads=get("Ads"),note=get("Note"),skip=get("Skip");
+ let revision=0;
+ function reset(){revision++;check.checked=ads.checked=false;note.textContent=""}
+ box.clearSave=reset;
+ field.addEventListener("input",reset);
+ skip.onclick=()=>{reset();if(editor)field.value="";box.open=false};
+ b.onclick=async()=>{
+  if(b.disabled||!reminderAllowed())return;
+  const ph=leadNorm(field.value),notify=check.checked,measure=ads.checked,rev=revision;
+  if(!ph&&!field.value.trim()&&editor&&!notify&&!measure){saveDraftUi();return}
+  if(!/^01[0125]\d{8}$/.test(ph)){note.textContent="اكتبي رقم واتساب مصري صحيح أو اختاري تخطّي.";return}
+  if(/[?&](test|qa|e2e)=/.test(location.search)){note.textContent="تجربة فقط، ما اتسجلش رقم.";return}
+  const o=collect(),stamp="fh.remind:"+o.tpl+":"+ph;
+  if(!o.tpl){note.textContent="اختاري التصميم الأول";return}
+  try{if(notify&&Date.now()-Number(sessionStorage.getItem(stamp))<86400000){note.textContent="طلبتي التذكير بالفعل. تقدري تحفظي من غير تذكير جديد.";return}}catch{}
+  const valid=()=>revision===rev&&reminderAllowed()&&leadNorm(field.value)===ph&&state.tpl===o.tpl&&(editor||(!$("getForm").hidden&&$("getMdl").classList.contains("open")));
+  b.disabled=ads.disabled=check.disabled=true;note.textContent="بنحفظ دعوتك…";
+  let saved,stored=false;
+  try{
+   saved=await saveDraft(true);
+   if(!valid()||!/^[A-Za-z0-9_-]{16,40}$/.test(saved.token||""))throw Error();
+   const vid=window.farhetnaVid?.()||null;
+   const row=await SB.rpc("save_pay_lead",{p_phone:ph,p_tpl:o.tpl,p_link:saved.link,p_vid:vid});
+   if(row.error||row.data===false||row.data?.ok===false)throw Error();
+   stored=true;if(!valid())return;
+   if(measure)try{window.farhetnaTrack?.("InvitationSaved",{content_ids:[o.tpl],stage:editor?"editor":"checkout"},{once:"save:"+o.tpl})}catch{}
+   if(notify){
+    const r=await SB.rpc("request_help",{p:{phone:ph,name:"",msg:"طلب تذكير واحد على واتساب لاستكمال الدعوة",consent:true,consent_text:check.labels[0].textContent.trim(),vid,tpl:o.tpl,step:"pay",price:egpOf(o),kind:"pay",draft:saved.token}});
+    if(r.error||r.data===false||r.data?.ok===false)throw Error();
+    try{sessionStorage.setItem(stamp,String(Date.now()))}catch{}
+   }
+   if(valid())note.textContent=notify?"اتحفظت وطلبنا لك تذكير واحد.":"اتحفظت من غير طلب تذكير.";
+  }catch{if(valid())note.textContent=stored?"اتحفظت، بس ماقدرناش نأكد التذكير.":saved?"اتحفظت المسودة بس، ماقدرناش نأكد حفظ الرقم.":"تعذّر الحفظ. جرّبي تاني أو كمّلي عادي."}
+  finally{
+   b.disabled=ads.disabled=check.disabled=false;
+   if(valid()&&saved?.token){check.checked=ads.checked=false;
+    const copy=document.createElement("button");copy.type="button";copy.className="editcode";copy.textContent="انسخي رابط الاستكمال الخاص";
+    copy.onclick=async()=>{try{await navigator.clipboard.writeText(saved.link);copy.textContent="تم النسخ"}catch{prompt("انسخي الرابط الخاص",saved.link)}};note.append(document.createElement("br"),copy)}
+  }
+ }
 }
 $("slugIn").addEventListener("input",e=>{e.target.value=e.target.value.toLowerCase().replace(/[\s_]+/g,"-").replace(/[^a-z0-9-]/g,"");});
 function shrinkImage(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
@@ -1852,7 +1877,12 @@ window.farhetnaSaveDraftUi=saveDraftUi;
 /* a quiet "save and continue later" line at the end of the design steps (not for guests, staff tools or payment links) */
 (function(){const h=location.hash;if(/[#&](s|i|e|k)=|[#&]prep\b/.test(h))return;
   const b=$("builder");if(!b)return;const p=document.createElement("p");p.id="draftLine";p.style.cssText="text-align:center;margin:14px 0 6px;font-size:14px";
-  p.innerHTML='<button type="button" class="editcode" style="margin:0 auto">💾 احفظي دعوتك وكمّليها بعدين من أي جهاز</button>';p.querySelector("button").onclick=saveDraftUi;b.appendChild(p);})();
+  p.innerHTML='<button type="button" class="editcode" style="margin:0 auto">💾 احفظي دعوتك وكمّليها بعدين من أي جهاز</button>';p.querySelector("button").onclick=saveDraftUi;b.appendChild(p);
+ if(!reminderAllowed())return;
+ const box=document.createElement("details");box.style.cssText="background:#fffaf5;border:1px solid #e4d4ca;border-radius:16px;padding:12px;color:#692338";
+ box.innerHTML='<summary style="cursor:pointer">احفظي دعوتك وكمّلي وقت ما تحبي (اختياري)</summary><label>رقم واتساب (اختياري)<input type="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" style="width:100%;font-size:16px;padding:10px" id="draftPhone"></label>'+saveOptions("draftSave");
+ p.replaceChildren(box);wireSave(box,"draftSave",$("draftPhone"),true);
+})();
 /* open a saved draft: studio.html#d=… */
 (async function(){const m=location.hash.match(/[#&]d=([A-Za-z0-9_-]{16,40})/);if(!m)return;await sbReady();if(!SB)return;
   try{const r=await SB.rpc("get_draft",{p_token:m[1]});const d=r.data||{};
@@ -2566,8 +2596,8 @@ new MutationObserver(()=>{if(!$("getMdl").classList.contains("open")&&!$("getFor
 for(const k of ["copyNum","copyVc"])$(k)?.addEventListener("click",()=>stage("TransferDetailsClick",k==="copyNum"?"instapay":"wallet"));
 
 const who=el("div","wz-who");who.append(el("label","",'اسمك <em class="rq">مطلوب</em>'),$("nameIn"),el("label","",'<span>رقم واتساب لمتابعة الطلب</span> <em class="rq">مطلوب</em>'),$("phoneIn"));
-const reminder=el("details","",'<summary>فكّريني أكمل دعوتي لاحقًا (اختياري)</summary><label for="reminderConsent"><input type="checkbox" autocomplete="off" id="reminderConsent"><span>أوافق إن فرحتنا تحفظ مسودة دعوتي وتبعتلي رابط استكمالها على واتساب مرة واحدة لو ماكمّلتش الطلب. الرابط يسمح بتعديل الدعوة.</span></label><a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a><button type="button" id="reminderGo">اطلبي التذكير</button><div id="reminderNote" role="status"></div>');
-reminder.id="reminderBox";who.append(reminder);ob.insertBefore(who,pay);$("reminderGo").onclick=requestReminder;stps[2].remove();stps[3].remove();
+const reminder=el("details","","<summary>احفظي دعوتك وكمّلي بعدين (اختياري)</summary>"+saveOptions("reminder"));
+reminder.id="reminderBox";who.append(reminder);ob.insertBefore(who,pay);wireSave(reminder,"reminder",contact,false);resetReminder();stps[2].remove();stps[3].remove();
 stps[0].querySelector("i").textContent="١";stps[1].querySelector("i").textContent="٢";
 pay.insertBefore(el("h4","","الدفع"),pay.firstChild);
 $("codeBox").after(el("p","wz-after","<b>بعد التأكيد:</b> هيظهرلك على طول <b>لينك دعوتك</b> تبعتيه لضيوفك، و<b>كود التعديل</b> تعدّلي بيه في أي وقت. بنراجع التحويل وبعدها الدعوة بتتفعّل."));
@@ -2623,7 +2653,7 @@ buyCSS.textContent=`
 .buyChoice:not([hidden]){display:grid;gap:8px;text-align:center;padding:16px 14px;margin:0 0 20px;border:1px solid #ddcabc;border-radius:20px;background:#fffcf8;color:#693345}
 .buyChoice small{font-size:14px;margin-bottom:5px}
 .buyChoice button{width:100%;min-height:47px;font-size:16px}
-#getMdl.fastOrder :is(#slugWrap,#nameIn,.wz-who label:first-child,#reminderBox,.wz-after,.orderNotes,#haveCode),#getDone.fastResult>:is(h3,.pendnote,.sub,.final,.row2),#getDone.fastResult #afterAlbum{display:none!important}
+#getMdl.fastOrder :is(#slugWrap,#nameIn,.wz-who>label:first-child,.wz-after,.orderNotes,#haveCode),#getDone.fastResult>:is(h3,.pendnote,.sub,.final,.row2),#getDone.fastResult #afterAlbum{display:none!important}
 #fastInfo{line-height:1.8;text-align:center}#fastInfo a{margin:12px auto}
 `;
 document.head.append(buyCSS);
