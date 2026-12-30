@@ -63,11 +63,13 @@ a.l{color:#6d1f2f;direction:ltr;display:inline-block}
   <input type="text" name="username" autocomplete="username" value="admin@farhetnainvite.com" readonly tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
   <label for="pw">باسورد اللوحة</label>
   <input id="pw" name="password" type="password" autocomplete="current-password">
+  <label style="display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-size:.95rem;color:#6d1f2f;cursor:pointer"><input type="checkbox" id="rem" checked style="width:20px;height:20px;accent-color:#6d1f2f"> افتكريني على الموبايل ده</label>
   <button class="btn p" id="go" type="submit">دخول</button>
   <div class="err" id="lerr"></div>
 </form>
 
 <div id="panel" hidden>
+  <div style="text-align:left;margin:-4px 0 8px"><button type="button" id="logout" style="border:1px solid #e2cfc6;background:#fffcf8;color:#6d1f2f;border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem">خروج</button></div>
   <div class="card">
     <h3 style="color:#6d1f2f;margin-bottom:4px">الطلبات الجديدة <span id="pend" class="tag free"></span></h3>
     <p style="color:#8a6b6f;font-size:.85rem;margin-bottom:8px">الدعوة مش هتظهر للضيوف غير لما تضغطي ✅. افتحي InstaPay واتأكدي إن التحويل وصل: لو تمام اضغطي ✅ والدعوة تتفعّل، ولو مش موجود اضغطي ❌.</p>
@@ -127,7 +129,7 @@ const SB = supabase.createClient("https://fjoyqftndulavcjcxaya.supabase.co","sb_
 const SITE="https://farhetnainvite.com/";
 const $=id=>document.getElementById(id);
 let PASS="";
-try{PASS=sessionStorage.getItem("fp")||"";}catch(e){}
+try{PASS=sessionStorage.getItem("fp")||localStorage.getItem("fp_keep")||"";}catch(e){}
 
 const ST={pending:"⏳ مستني موافقتك",approved:"مقبول ✅",rejected:"مرفوض ❌"};
 async function loadOrders(){
@@ -253,7 +255,7 @@ $("csvBtn").onclick=()=>{if(!USERS.length&&!ORDERS.length){alert("لسه مفي�
   const csv="\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="farhetna-customers.csv";document.body.appendChild(a);a.click();a.remove();};
 /* ---------- Memories albums ---------- */
-let MPASS="";try{MPASS=sessionStorage.getItem("fmp")||"";}catch(e){}
+let MPASS="";try{MPASS=sessionStorage.getItem("fmp")||localStorage.getItem("fmp_keep")||"";}catch(e){}
 const MST={pending:"⏳ مستني موافقتك",active:"شغال ✅",closed:"مقفول",rejected:"مرفوض ❌"};
 const gb=b=>(b/1073741824).toFixed(b<1073741824?2:1)+" جيجا";
 async function loadMems(){const pw=MPASS||PASS;const r=await SB.rpc("memories_admin_list",{p_pass:pw});
@@ -332,8 +334,8 @@ async function memSet(id,args){const r=await SB.rpc("memories_admin_set",Object.
 $("mgo").onclick=()=>{keyFor("memories",$("mpw").value).then(k=>{if(!k){$("merr").textContent="الباسورد غلط";return}$("merr").textContent="";MPASS=k;loadMems()}).catch(e=>{$("merr").textContent=e.message==="locked"?"محاولات كتير — استني ربع ساعة":"في مشكلة في الاتصال"})};
 async function enter(){
   $("lerr").textContent="";
-  try{await load();await loadOrders();loadUsers();loadMems();$("login").hidden=true;$("panel").hidden=false;try{sessionStorage.setItem("fp",PASS);}catch(e){}}
-  catch(e){PASS="";try{sessionStorage.removeItem("fp")}catch(_){ }$("lerr").textContent=(e.message||"").includes("denied")?"ادخلي بالباسورد":"في مشكلة في الاتصال، جربي تاني";}
+  try{await load();await loadOrders();loadUsers();loadMems();$("login").hidden=true;$("panel").hidden=false;try{sessionStorage.setItem("fp",PASS);if(($("rem")||{}).checked||localStorage.getItem("fp_keep")){localStorage.setItem("fp_keep",PASS);if(MPASS)localStorage.setItem("fmp_keep",MPASS)}}catch(e){}}
+  catch(e){PASS="";try{sessionStorage.removeItem("fp");localStorage.removeItem("fp_keep");localStorage.removeItem("fmp_keep")}catch(_){ }$("lerr").textContent=(e.message||"").includes("denied")?"ادخلي بالباسورد":"في مشكلة في الاتصال، جربي تاني";}
 }
 let LEGACY=false;
 async function keyFor(kind,pw){if(!pw)return null;const r=await SB.rpc("admin_login",{p_kind:kind,p_pass:pw});
@@ -346,6 +348,7 @@ async function login(pw){$("lerr").textContent="";
   catch(e){$("lerr").textContent=(e.message==="locked")?"محاولات غلط كتير — استني ربع ساعة وجربي تاني":"في مشكلة في الاتصال، جربي تاني";}}
 $("login").addEventListener("submit",e=>{e.preventDefault();login($("pw").value);});
 if(PASS)enter();
+$("logout").onclick=()=>{try{["fp","fmp"].forEach(k=>sessionStorage.removeItem(k));["fp_keep","fmp_keep"].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
 
 function waTo(p){let d=(p||"").replace(/\D/g,"");if(!d)return"";if(/^\s*(\+|00)/.test(p))return d.replace(/^00/,"");if(/^01\d{9}$/.test(d))return"2"+d;return d;}
 $("newc").onclick=async()=>{
