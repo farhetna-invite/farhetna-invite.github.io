@@ -4,33 +4,87 @@
 *{box-sizing:border-box}body{margin:0;background:#eae4dd;color:#181612;text-align:center;font-family:Georgia,serif}body.lock{overflow:hidden;touch-action:none}main,#env{width:min(100%,60svh);margin:auto;position:relative;overflow:hidden;background:#f6f1eb}section{position:relative;overflow:hidden}#cover{height:100svh;background:#111;display:grid;place-items:center}#portrait{height:100%;width:min(100%,56svh);background:url(folio.webp) 0.6% 0/306% 110.6% no-repeat;position:relative}#portrait:after{content:"⌄";position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(transparent,#0b0909 75%);color:white;font:22px Georgia;padding-top:0;padding-bottom:.1svh}
 #card,#end{width:100%;aspect-ratio:1/2;background:url(folio.webp) 50% center/304% 101% no-repeat}#end{background-position:99.5% center}#map{position:absolute;inset:85% 18% 7%;border-radius:50px}#clock{position:absolute;inset:11% 3.8% auto;height:14%;background:#f4eee8;display:flex;justify-content:space-evenly;align-items:center}#clock span{width:32%;font-size:min(3vw,1.8svh);letter-spacing:.16em}#clock i{display:block;font-size:min(12vw,7.2svh);letter-spacing:0;margin-bottom:5%}canvas{border-radius:4% 2% 5% 3%;position:absolute;left:3.6%;width:92.8%;top:33%;height:47%;touch-action:none;transition:opacity .7s;cursor:crosshair}
 #env{position:fixed;inset:0;height:100dvh;perspective:1500px;z-index:4;cursor:pointer;border:0;padding:0;background:#d4c8b9}#env>*{position:absolute;inset:0;background:url(ivory.webp) center/100% 100%;transform-origin:50% 0;pointer-events:none}
-#env .base{background-position:center bottom;clip-path:polygon(0 28%,50% 53%,100% 28%,100% 100%,0 100%)}#env .flap{clip-path:polygon(0 0,100% 0,100% 40%,60% 59%,50% 61%,40% 59%,0 40%);backface-visibility:hidden}
-#env .photo{width:87%;height:85%;inset:48% 6.5% auto;background:url(folio.webp) .6% 0/306% 109.8%;box-shadow:0 0 24px #38292255;border:5px solid #fffcf7;opacity:0}
+body{background:#191714}main,#env{width:min(100%,65svh)}#cover{height:100dvh;background:linear-gradient(165deg,#a39687,#e8dfd2 55%,#c6b7a7);perspective:1700px;isolation:isolate}
+#portrait{width:100%;transform-origin:50% 0;box-shadow:0 5px 27px #301e155e;transform:translateY(61%) scale(.59);border:5px solid #fffcf6;background-size:306% 110.5%;overflow:hidden}
+#portrait:after{padding:0;bottom:0;height:3%;line-height:1;opacity:0}
+#env{position:absolute;inset:0;width:100%;height:100%;background:none;overflow:hidden;perspective:1700px}
+#env>*{background-size:100% 100%;transform-origin:50% 0}
+#env .base{clip-path:polygon(0 30%,50% 57%,100% 30%,100% 100%,0 100%)}
+#env .flap{clip-path:polygon(0 0,100% 0,100% 37%,55% 61%,45% 61%,0 37%);transform-origin:50% 0;backface-visibility:hidden}
+#env .lining{background:linear-gradient(170deg,#9b8c7b,#e4d9ca 52%,#ded1c2);clip-path:polygon(0 0,100% 0,100% 29%,50% 55%,0 29%);opacity:0}
 #env .pulse{background:none;inset:52.5% auto auto 50%;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;animation:pulse 2.4s infinite}
 @keyframes pulse{50%{box-shadow:0 0 16px 5px #fff9}}
-.open .pulse{display:none}.open .flap{transition:transform 2.5s cubic-bezier(.4,0,.22,1);transform:rotateX(152deg)}
-.open .photo{animation:rise 3s .3s both}.open .base{animation:drop 1.9s 1.25s both}
-@keyframes rise{0%{opacity:0}14%{opacity:1}73%{top:4%;opacity:1}100%{top:0;left:0;width:100%;height:100%;opacity:1;border-width:0}}
-@keyframes drop{0%{transform:translateY(0)}100%{transform:translateY(78%)}}
-#env.open{transition:opacity .6s 3s;opacity:0}
-@media(prefers-reduced-motion:reduce){#env.open{transition:opacity .4s}#env.open>*{animation:none;transition:none;transform:none}#env.open .photo{opacity:0}}
+#cover.open .pulse{display:none}
+.open .flap{animation:lift 2.2s cubic-bezier(.42,0,.21,1) both}
+@keyframes lift{0%{transform:rotateX(0)}35%{filter:brightness(1.045)}100%{transform:rotateX(108deg);filter:brightness(.82)}}
+#cover.open #portrait{animation:letter 4.7s both}
+@keyframes letter{0%,18%{transform:translateY(61%) scale(.59);z-index:1}53%{transform:translateY(5%) scale(.59);z-index:1}66%{transform:translateY(4%) scale(.59);z-index:1}67%{z-index:5}100%{transform:none;z-index:5;border-width:0}}
+#cover.open #env{animation:pocket 4.7s both}
+@keyframes pocket{0%,49%{opacity:1}69%,100%{opacity:0}}
+#cover.ready #portrait{transform:none;border:0;animation:none}
+#cover.ready #portrait:after{opacity:1}
+#sound,.choose{position:fixed;z-index:12;border:1px solid #fff6;background:#191614b8;color:white;font:14px Georgia;border-radius:40px;padding:11px;bottom:max(12px,env(safe-area-inset-bottom));text-decoration:none}
+#sound{right:12px;width:44px;height:44px}.choose{left:12px}.lock .choose{display:none}
+#env .initial{position:absolute;inset:13% 23% auto;height:27%;background:url(ivory.webp) center top/190% 900%;mask-image:radial-gradient(ellipse,#000 65%,transparent 76%);display:grid;place-items:center;font:italic min(17vw,10svh) Georgia;color:#171412}
+.personal #portrait{background:#111;display:flex;flex-direction:column;justify-content:space-between;color:white;padding:9% 5% 13%}
+#portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);mask-image:linear-gradient(#0003,#000 39%,#000 75%,#0004)}
+#portrait header,#portrait footer{position:relative;text-shadow:0 2px 10px #111;font-size:min(5vw,3svh);letter-spacing:.08em}#portrait footer{font-style:italic}#portrait strong{display:block;font:italic min(18vw,11svh) Georgia}
+.personal #card{background:#f5efe9;display:flex;flex-direction:column;justify-content:space-evenly;padding:8%;outline:1px solid #756f65;outline-offset:-10px;font-size:min(5vw,3svh);overflow-wrap:anywhere}
+.personal #card h1{font:italic min(11vw,6svh) 'Snell Roundhand',Georgia;margin:0}
+.personal #map{position:static;background:#141211;color:white;padding:12px 18px;align-self:center;font-size:14px;text-decoration:none}
+#memory{position:absolute;left:3.5%;top:33%;width:93%;height:47%;object-fit:cover;filter:grayscale(1);background:#f5eee7}
+canvas{border-radius:0}
+@media(prefers-reduced-motion:reduce){#cover.open #portrait{animation:none;transform:none;border:0}#cover.open #env{animation:none;opacity:0}}#env .base{clip-path:polygon(0 34%,50% 59%,100% 34%,100% 100%,0 100%)}
+#env .base:before{content:"";position:absolute;inset:0;background:linear-gradient(132deg,transparent 49.75%,#8b786634 50%,#fff6 50.15%,transparent 50.5%) left bottom/50% 41% no-repeat,linear-gradient(228deg,transparent 49.75%,#8b786634 50%,#fff6 50.15%,transparent 50.5%) right bottom/50% 41% no-repeat,url(ivory.webp) center bottom/100% 560%;opacity:0}
+#cover.open .base:before{opacity:1;transition:opacity .28s}
+.choose{position:static;display:block;width:max-content;margin:16px auto;border:1px solid #fff8}
+#sound{bottom:auto;top:max(10px,env(safe-area-inset-top))}
+#env .flap{clip-path:polygon(0 0,100% 0,100% 36%,56% 59%,50% 60.5%,44% 59%,0 36%)}
+#env .initial{inset:10% 20% auto;height:33%;mask-image:none;clip-path:polygon(0 0,100% 0,100% 70%,80% 100%,20% 100%,0 70%);background-size:180% 950%;background-position:center top}
+#env .base:before{background-size:50% 41%,50% 41%,100% 790%;background-position:left bottom,right bottom,center top}
 </style>
-<body class="lock"><main inert><section id="cover"><div id="portrait" role="img" aria-label="Maram and Omar. Two hearts, one forever."></div></section>
+<body class="lock"><main><section id="cover"><div id="portrait" role="img" aria-label="Maram and Omar. Two hearts, one forever."></div><button id="env" aria-label="Open Maram and Omar’s invitation"><span class="base"></span><span class="flap"></span><span class="pulse"></span></button>
+</section>
 <section id="card" aria-label="Maram and Omar invite you to their wedding at Tibarose Hotel, Lily Hall on 20 January 2027 at 7 PM"><a id="map" aria-label="View location in Google Maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tibarose+Hotel+Lily+Hall+Cairo+Egypt"></a></section>
 <section id="end" aria-label="The countdown. Scratch to reveal a photo. Our day wouldn't be complete without you."><div id="clock"></div><canvas width="600" height="610" role="button" tabindex="0" aria-label="Scratch or press Enter to reveal our photograph"></canvas></section></main>
-<button id="env" aria-label="Open Maram and Omar’s invitation"><span class="photo"></span><span class="base"></span><span class="flap"></span><span class="pulse"></span></button>
+<audio playsinline loop preload="auto" id="song" src="pearl.mp3"></audio><button hidden id="sound" aria-label="Play or pause music">♫</button>
 <script>
 const env=document.querySelector('#env'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 history.scrollRestoration='manual';scrollTo(0,0);
 function rustle(){try{let a=new AudioContext(),s=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate,a.sampleRate),v=b.getChannelData(0),f=a.createBiquadFilter(),g=a.createGain();for(let i=0;i<v.length;i++)v[i]=Math.random()*2-1;s.buffer=b;f.type='bandpass';f.frequency.value=2100;g.gain.setValueCurveAtTime([0,.014,.003,.035,.02,.008,.02,.004,0],a.currentTime,1);s.connect(f).connect(g).connect(a.destination);s.onended=()=>a.close();s.start()}catch{}}
-env.onclick=()=>{env.onclick=null;rustle();env.classList.add('open');setTimeout(()=>{env.remove();document.body.classList.remove('lock');document.querySelector('main').inert=false},matchMedia('(prefers-reduced-motion:reduce)').matches?420:3600)}
-function tick(){let m=Math.max(0,Math.ceil((Date.parse('2027-01-20T19:00:00+02:00')-Date.now())/60000));document.querySelector('#clock').innerHTML=['DAYS','HOURS','MINUTES'].map((x,i)=>'<span><i>'+String([Math.floor(m/1440),Math.floor(m/60)%24,m%60][i]).padStart(2,'0')+'</i>'+x+'</span>').join('')}
+const $=id=>document.getElementById(id),cover=$('cover'),port=$('portrait'),song=$('song'),sound=$('sound'),map=$('map'),card=$('card');
+let d=null;try{const h=new URLSearchParams(location.hash.slice(1));if(h.get('k')==='preview')d=JSON.parse(sessionStorage.getItem('farhetna_preview'));if(h.has('d'))d=JSON.parse(decodeURIComponent(escape(atob(h.get('d').replace(/-/g,'+').replace(/_/g,'/')))))}catch{}
+const ar=d?.invLang==='ar',names=d?[ar?d.bride:d.brideEn||d.bride,ar?d.groom:d.groomEn||d.groom].filter(Boolean):['Maram','Omar'],initials=names.map(n=>n.trim()[0]).join(' & '),title=names.join(ar?' و ':' & ');
+const safe=s=>/^(https:\/\/|blob:|data:image\/)/i.test(s||'');
+function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+const date=d?.date||'2027-01-20',time=(d?.time||'19:00').slice(0,5);
+let target=new Date(date+'T'+time+':00Z');const cairo=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hourCycle:'h23',hour:'2-digit'});target.setUTCHours(target.getUTCHours()-((+cairo.format(target)-target.getUTCHours()+24)%24));
+if(d){
+ document.body.classList.add('personal');document.title=title;env.setAttribute('aria-label',ar?'افتح الدعوة':'Open invitation');port.setAttribute('aria-label',title);card.setAttribute('aria-label',title);
+ add(env.querySelector('.flap'),'span',initials).className='initial';
+ const photos=d.photos||{},a=photos.album||[],hero=photos.hero||a[0],last=a[photos.hero?0:1]||hero;
+ const img=add(port,'img','');img.alt='';img.src=safe(hero)?hero:'folio.webp';if(!safe(hero)){img.style.width='302%';img.style.height='198%';img.style.top='-58%';img.style.objectFit='fill'}
+ const header=add(port,'header','');add(header,'strong',initials);add(header,'div',title);add(port,'footer',ar?'قلبان وعمر واحد':'Two Hearts, One Forever');
+ card.replaceChildren();card.dir=ar?'rtl':'ltr';add(card,'small',ar?'بكل حب ندعوكم لمشاركتنا فرحتنا':'TOGETHER WITH OUR FAMILIES');add(card,'h1',title);
+ add(card,'em',d.intro&&(!/[ء-ي]/.test(d.intro)||ar)?d.intro:ar?'يسعدنا حضوركم حفل زفافنا':'We invite you to celebrate our wedding');
+ const loc=ar?'ar-EG':'en-US';add(card,'div',target.toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'})+' · '+target.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'}));
+ const venue=[ar?d.venue:d.venueEn||d.venue,d.addr].filter(Boolean).join(' · ');add(card,'div',venue);
+ if(!d.hide?.includes('map')&&(venue||d.map)){map.textContent=ar?'الموقع':'VIEW LOCATION';map.href=/^https?:\/\//i.test(d.map||'')?d.map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(venue);card.append(map)}
+ if(safe(last)){const m=document.createElement('img');m.src=last;m.alt='';m.id='memory';canvas.before(m)}
+ if(d.hide?.includes('cd')){$('clock').style.cssText='top:2%;height:24%';$('clock').textContent=title}
+ if(d.music==='custom'&&safe(d.songUrl))song.src=d.songUrl
+}
+const play=()=>song.play().catch(()=>sound.textContent='♫');
+song.onplaying=()=>sound.textContent='Ⅱ';song.onpause=()=>sound.textContent='♫';sound.onclick=()=>song.paused?play():song.pause();
+env.onclick=()=>{env.onclick=null;if(d?.music!=='none'){sound.hidden=false;play()}rustle();cover.classList.add('open');setTimeout(()=>{cover.classList.add('ready');env.remove();document.body.classList.remove('lock')},matchMedia('(prefers-reduced-motion:reduce)').matches?420:4700)}
+function tick(){if(d?.hide?.includes('cd'))return;let m=Math.max(0,Math.ceil((target-Date.now())/60000));document.querySelector('#clock').innerHTML=['DAYS','HOURS','MINUTES'].map((x,i)=>'<span><i>'+String([Math.floor(m/1440),Math.floor(m/60)%24,m%60][i]).padStart(2,'0')+'</i>'+x+'</span>').join('')}
 tick();setInterval(tick,10000);
 const silver=ctx.createLinearGradient(0,0,590,450);['#989590','#faf8f5','#bab7b1','#eeeae4','#a39e98'].forEach((x,i)=>silver.addColorStop(i/4,x));ctx.fillStyle=silver;ctx.fillRect(0,0,600,610);
 for(let i=0;i<33000;i++){ctx.fillStyle=i%2?'#ffffff45':'#28272520';ctx.fillRect(Math.random()*600,Math.random()*610,Math.random()*9,1)}
-ctx.fillStyle='#34302c';ctx.font='italic 74px Georgia';ctx.textAlign='center';ctx.fillText('M & O',300,320);
+ctx.fillStyle='#34302c';ctx.font='italic 74px Georgia';ctx.textAlign='center';ctx.fillText(initials,300,320);
 ctx.globalCompositeOperation='destination-out';ctx.lineWidth=84;ctx.lineCap='round';
 function reveal(){canvas.style.opacity=0;canvas.style.pointerEvents='none';setTimeout(()=>canvas.remove(),720)}
 let last,steps=0;function scratch(e){let r=canvas.getBoundingClientRect(),p=[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*610/r.height];ctx.beginPath();ctx.moveTo(...(last||p));ctx.lineTo(...p);ctx.stroke();last=p;if(++steps%6===0){let pixels=ctx.getImageData(0,0,600,610).data,n=0;for(let i=3;i<pixels.length;i+=388)if(!pixels[i])n++;if(n>1260)reveal()}}
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);scratch(e)};canvas.onpointermove=e=>{if(last)scratch(e)};canvas.onlostpointercapture=()=>last=null;canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key))reveal()};
+if(!d&&self===top){const link=add(document.body,'a','اختاري التصميم ده');link.href='../studio.html?v=pearl30#t=pno';link.className='choose'}
 </script></body></html>
