@@ -351,6 +351,8 @@ if(PASS)enter();
 /* the phone app often comes back without reloading: log in again by itself from the remembered key */
 function resume(){if(document.hidden||$("login").hidden)return;let k="";try{k=localStorage.getItem("fp_keep")||""}catch(e){}if(k){PASS=k;enter.tries=0;enter()}}
 document.addEventListener("visibilitychange",resume);window.addEventListener("pageshow",resume);window.addEventListener("focus",resume);
+/* iPhone home-screen apps sometimes fire none of these until a tap: check every second while the login screen is showing */
+let _rs=0;setInterval(()=>{if(_rs||document.hidden||$("login").hidden)return;let k="";try{k=localStorage.getItem("fp_keep")||""}catch(e){}if(!k)return;_rs=1;PASS=k;enter.tries=0;Promise.resolve(enter()).finally(()=>setTimeout(()=>_rs=0,4000))},1000);
 $("logout").onclick=()=>{try{["fp","fmp"].forEach(k=>sessionStorage.removeItem(k));["fp_keep","fmp_keep"].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
 
 function waTo(p){let d=(p||"").replace(/\D/g,"");if(!d)return"";if(/^\s*(\+|00)/.test(p))return d.replace(/^00/,"");if(/^01\d{9}$/.test(d))return"2"+d;return d;}
