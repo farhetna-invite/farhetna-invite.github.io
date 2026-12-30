@@ -42,13 +42,14 @@ canvas{border-radius:0}
 #env .flap{clip-path:polygon(0 0,100% 0,100% 36%,56% 59%,50% 60.5%,44% 59%,0 36%)}
 #env .initial{inset:10% 20% auto;height:33%;mask-image:none;clip-path:polygon(0 0,100% 0,100% 70%,80% 100%,20% 100%,0 70%);background-size:180% 950%;background-position:center top}
 #env .base:before{background-size:50% 41%,50% 41%,100% 790%;background-position:left bottom,right bottom,center top}
+main{container-type:inline-size}.page{margin:3%;border:1px solid #322c24;background:#fbf5ed;padding:5% 3%;font:4cqw Georgia;overflow-wrap:anywhere}.page img,.bye img{width:100%;display:block}.ink{mix-blend-mode:multiply}.cal{display:grid;grid-template-columns:repeat(7,1fr);margin:5%;gap:1cqw}.cal span{line-height:10cqw}.cal .day{border:1px solid;border-radius:50%;transform:rotate(-8deg)}.page h2{font:italic 7cqw Georgia}.film{display:flex;overflow:auto;scroll-snap-type:x mandatory;border-block:3cqw dashed #faf2e6;background:#111;padding-block:1cqw;scrollbar-width:none}.film img{flex:none;scroll-snap-align:center;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}.page button{background:#151311;color:white;letter-spacing:.12em;font:4cqw Georgia;padding:12px 20px;border:0}.dress{margin:5% auto;width:73%;border-top:1px solid #aaa;padding-top:7%}.dress img{clip-path:inset(0 0 6%)}.labels{display:flex;justify-content:space-around;font:italic 3.6cqw Georgia}.labels span{flex:1}.page form{text-align:start;margin:9%}.page label{display:block;padding:4% 0}.page input[type=text]{display:block;width:100%;padding:10px;border:0;border-bottom:1px solid;background:none;font-size:17px}.page input{accent-color:black}.page form button{display:block;margin:10% auto}.bye{background:black;color:white}.bye div{position:absolute;bottom:11%;width:100%;padding:5%;overflow-wrap:anywhere;font:italic 8cqw Georgia;background:linear-gradient(transparent,#111 26%)}.bye small{display:block;font:4cqw Georgia;margin-top:4%}.bye img.custom{position:absolute;inset:0;height:75%;object-fit:cover;filter:grayscale(1);mask-image:linear-gradient(black 75%,transparent)}.bye.personalized img:first-child{clip-path:inset(84% 0 0)}.bye.personalized{background:#111}.bye.personalized:after{content:'';position:absolute;inset:2%;border:1px solid ivory;pointer-events:none}
 </style>
 <body class="lock"><main><section id="cover"><div id="portrait" role="img" aria-label="Maram and Omar. Two hearts, one forever."></div><button id="env" aria-label="Open Maram and Omar’s invitation"><span class="base"></span><span class="flap"></span><span class="pulse"></span></button>
 </section>
 <section id="card" aria-label="Maram and Omar invite you to their wedding at Tibarose Hotel, Lily Hall on 20 January 2027 at 7 PM"><a id="map" aria-label="View location in Google Maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tibarose+Hotel+Lily+Hall+Cairo+Egypt"></a></section>
 <section id="end" aria-label="The countdown. Scratch to reveal a photo. Our day wouldn't be complete without you."><div id="clock"></div><canvas width="600" height="610" role="button" tabindex="0" aria-label="Scratch or press Enter to reveal our photograph"></canvas></section></main>
-<audio playsinline loop preload="auto" id="song" src="pearl.mp3"></audio><button hidden id="sound" aria-label="Play or pause music">♫</button>
-<script>
+<audio playsinline loop preload="auto" id="song" src="Pearl-Noir.m4a"></audio><button hidden id="sound" aria-label="Play or pause music">♫</button>
+<script src="../inv-data.js?v=pn2"></script><script>
 const env=document.querySelector('#env'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 history.scrollRestoration='manual';scrollTo(0,0);
 function rustle(){try{let a=new AudioContext(),s=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate,a.sampleRate),v=b.getChannelData(0),f=a.createBiquadFilter(),g=a.createGain();for(let i=0;i<v.length;i++)v[i]=Math.random()*2-1;s.buffer=b;f.type='bandpass';f.frequency.value=2100;g.gain.setValueCurveAtTime([0,.014,.003,.035,.02,.008,.02,.004,0],a.currentTime,1);s.connect(f).connect(g).connect(a.destination);s.onended=()=>a.close();s.start()}catch{}}
@@ -63,7 +64,7 @@ if(d){
  document.body.classList.add('personal');document.title=title;env.setAttribute('aria-label',ar?'افتح الدعوة':'Open invitation');port.setAttribute('aria-label',title);card.setAttribute('aria-label',title);
  add(env.querySelector('.flap'),'span',initials).className='initial';
  const photos=d.photos||{},a=photos.album||[],hero=photos.hero||a[0],last=a[photos.hero?0:1]||hero;
- const img=add(port,'img','');img.alt='';img.src=safe(hero)?hero:'folio.webp';if(!safe(hero)){img.style.width='302%';img.style.height='198%';img.style.top='-58%';img.style.objectFit='fill'}
+ const img=add(port,'img','');img.alt='';img.src=safe(hero)?hero:'folio.webp';if(!safe(hero))img.src='couple.webp';
  const header=add(port,'header','');add(header,'strong',initials);add(header,'div',title);add(port,'footer',ar?'قلبان وعمر واحد':'Two Hearts, One Forever');
  card.replaceChildren();card.dir=ar?'rtl':'ltr';add(card,'small',ar?'بكل حب ندعوكم لمشاركتنا فرحتنا':'TOGETHER WITH OUR FAMILIES');add(card,'h1',title);
  add(card,'em',d.intro&&(!/[ء-ي]/.test(d.intro)||ar)?d.intro:ar?'يسعدنا حضوركم حفل زفافنا':'We invite you to celebrate our wedding');
@@ -77,7 +78,7 @@ if(d){
 const play=()=>song.play().catch(()=>sound.textContent='♫');
 song.onplaying=()=>sound.textContent='Ⅱ';song.onpause=()=>sound.textContent='♫';sound.onclick=()=>song.paused?play():song.pause();
 env.onclick=()=>{env.onclick=null;if(d?.music!=='none'){sound.hidden=false;play()}rustle();cover.classList.add('open');setTimeout(()=>{cover.classList.add('ready');env.remove();document.body.classList.remove('lock')},matchMedia('(prefers-reduced-motion:reduce)').matches?420:4700)}
-function tick(){if(d?.hide?.includes('cd'))return;let m=Math.max(0,Math.ceil((target-Date.now())/60000));document.querySelector('#clock').innerHTML=['DAYS','HOURS','MINUTES'].map((x,i)=>'<span><i>'+String([Math.floor(m/1440),Math.floor(m/60)%24,m%60][i]).padStart(2,'0')+'</i>'+x+'</span>').join('')}
+function tick(){if(d?.hide?.includes('cd'))return;let m=Math.max(0,Math.ceil((target-Date.now())/60000));document.querySelector('#clock').innerHTML=(ar?['يوم','ساعة','دقيقة']:['DAYS','HOURS','MINUTES']).map((x,i)=>'<span><i>'+String([Math.floor(m/1440),Math.floor(m/60)%24,m%60][i]).padStart(2,'0')+'</i>'+x+'</span>').join('')}
 tick();setInterval(tick,10000);
 const silver=ctx.createLinearGradient(0,0,590,450);['#989590','#faf8f5','#bab7b1','#eeeae4','#a39e98'].forEach((x,i)=>silver.addColorStop(i/4,x));ctx.fillStyle=silver;ctx.fillRect(0,0,600,610);
 for(let i=0;i<33000;i++){ctx.fillStyle=i%2?'#ffffff45':'#28272520';ctx.fillRect(Math.random()*600,Math.random()*610,Math.random()*9,1)}
@@ -87,4 +88,33 @@ function reveal(){canvas.style.opacity=0;canvas.style.pointerEvents='none';setTi
 let last,steps=0;function scratch(e){let r=canvas.getBoundingClientRect(),p=[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*610/r.height];ctx.beginPath();ctx.moveTo(...(last||p));ctx.lineTo(...p);ctx.stroke();last=p;if(++steps%6===0){let pixels=ctx.getImageData(0,0,600,610).data,n=0;for(let i=3;i<pixels.length;i+=388)if(!pixels[i])n++;if(n>1260)reveal()}}
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);scratch(e)};canvas.onpointermove=e=>{if(last)scratch(e)};canvas.onlostpointercapture=()=>last=null;canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key))reveal()};
 if(!d&&self===top){const link=add(document.body,'a','اختاري التصميم ده');link.href='../studio.html?v=pearl30#t=pno';link.className='choose'}
+const tr=(a,b)=>ar?b:a;if(d){const end=$('end');end.style.background='#faf4ec';end.removeAttribute('aria-label');let caption=add(end,'div',tr('Scratch to reveal','امسحوا بإصبعكم لاكتشاف الصورة'));caption.style.cssText='position:absolute;top:26%;width:100%;font:italic 4cqw Georgia';if(!$('memory')){let photo=document.createElement('img');photo.id='memory';photo.src='couple.webp';canvas.before(photo)}let closing=add(end,'div',tr('Our day is sweeter with you.','فرحتنا تحلى بوجودكم'));closing.style.cssText='position:absolute;bottom:8%;width:100%;font:italic 5cqw Georgia';if(ar)canvas.setAttribute('aria-label','اكشف الصورة');}
+const main=document.querySelector('main'),hide=k=>d?.hide?.includes(k);
+function page(){const el=add(main,'section','');el.className='page';el.dir=ar?'rtl':'ltr';return el}
+function pic(parent,src,alt='',cls='ink'){let i=add(parent,'img','');i.src=src;i.alt=alt;i.className=cls;return i}
+if(!hide('cd')){
+let s=page();main.insertBefore(s,$('end'));ar?add(s,'h2','افتكروا ميعادنا'):pic(s,'save.webp','Save the Date');add(s,'em',title);
+const dt=new Date(date+'T12:00:00Z'),y=dt.getUTCFullYear(),mo=dt.getUTCMonth();
+add(s,'h2',dt.toLocaleDateString(ar?'ar-EG':'en-US',{month:'long',year:'numeric'}));
+let grid=add(s,'div','');grid.className='cal';(ar?'ح ن ث ر خ ج س':'S M T W T F S').split(' ').forEach(x=>add(grid,'span',x));
+for(let n=0;n<new Date(Date.UTC(y,mo,1)).getUTCDay();n++)add(grid,'span','');
+for(let n=1;n<=new Date(Date.UTC(y,mo+1,0)).getUTCDate();n++)if(add(grid,'span',n)&&n===dt.getUTCDate())grid.lastChild.className='day';
+add(s,'em',target.toLocaleTimeString(ar?'ar-EG':'en-US',{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'})); }
+const album=[d?.photos?.hero,...(d?.photos?.album||[])].filter(safe);
+if(!hide('album')&&!hide('photos')&&(!d||album.length)){
+let s=page();ar?add(s,'h2','لحظاتنا'):pic(s,'moments.webp','Our Moments');let strip=add(s,'div','');strip.className='film';strip.dir='ltr';
+let list=d?album:['couple.webp','final.webp'];list.forEach((u,i)=>{let im=pic(strip,u,'','');if(!d&&i===1)im.style.objectPosition='top'});
+if(list.length>1)for(let j of [-1,1]){let b=add(s,'button',j<0?'‹':'›');b.dir='ltr';b.onclick=()=>strip.scrollTo({left:((Math.round(strip.scrollLeft/strip.clientWidth)+j+list.length)%list.length)*strip.clientWidth,behavior:'smooth'})}}
+if(!hide('program')||!hide('dress')){
+let s=page();if(!hide('program')){if(!d)pic(s,'eve.webp','Our Evening · 7 PM Guest arrival · 8 PM First dance · 9 PM Dinner · 10 PM Cake cutting');else{add(s,'h2',tr('Our Evening','برنامج الحفل'));add(s,'p',d.program||d.schedule||tr('Celebration begins · ','بداية الحفل · ')+time).style.whiteSpace='pre-line'}}
+if(!hide('dress')){let box=add(s,'div','');box.className='dress';box.dir='ltr';add(box,'h2',tr('Dress Code','ألوان الحفل'));pic(box,'colors.webp','');let l=add(box,'div','');l.className='labels';(ar?['أسود','شامبين','فضي']:['Black','Champagne','Silver Grey']).forEach(x=>add(l,'span',x));if(d?.dressNote)add(box,'p',d.dressNote)}}
+if(!hide('rsvp')){
+let s=page();add(s,'h2',initials);if(ar)add(s,'h2','تأكيد الحضور');else pic(s,'reply.webp','Kindly Reply');add(s,'p','R S V P');
+let form=add(s,'form',''),nameField=add(add(form,'label',tr('Your name','الاسم')),'input','');nameField.type='text';nameField.required=true;nameField.maxLength=60;nameField.pattern='.*\\S.*';
+for(let v of ['yes','no']){let label=add(form,'label',''),radio=add(label,'input','');radio.type='radio';radio.name='attendance';radio.value=v;radio.required=true;label.append(v==='yes'?tr(' Joyfully accept',' سأحضر بكل سرور'):tr(' Regretfully decline',' أعتذر عن الحضور'))}
+let submit=add(form,'button',tr('Send Reply','إرسال الرد')),status=add(form,'p','');status.setAttribute('role','status');
+form.onsubmit=async e=>{e.preventDefault();if(!d?._slug||window.farhetnaMode!=='live'){status.textContent=tr('Preview only · No reply sent','معاينة فقط، لم يُرسل الرد');return}
+submit.disabled=true;let ok=false;try{ok=await window.farhetnaSaveRsvp({name:nameField.value.trim(),yes:form.elements.attendance.value==='yes',count:1})}catch{}
+status.textContent=ok?tr('Thank you for your reply!','شكرًا لردّك!'):tr('Could not send. Please try again.','تعذّر الإرسال، حاولي مرة أخرى');submit.disabled=!!ok};pic(s,'lily.webp')}
+if(!hide('closing')){let s=page();s.className='bye';pic(s,'final.webp',d?'':'Maram & Omar · Our day is sweeter with you.','');if(d){s.classList.add('personalized');pic(s,album.at(-1)||'couple.webp','','custom');let box=add(s,'div',title);add(box,'small',d.closing||tr('Our day is sweeter with you.','فرحتنا تحلى بوجودكم'))}}
 </script></body></html>
