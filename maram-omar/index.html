@@ -54,18 +54,37 @@ body:not(.personal) #card,body:not(.personal) #end{background-size:323% 105%;mas
 .dateNote time{font:4cqw Georgia,serif;text-transform:uppercase;letter-spacing:.16em}
 .dateNote a{margin-top:4cqw;padding:14px 24px;border-radius:99px;background:#191715;color:#fffaf3;text-decoration:none;letter-spacing:.13em;text-transform:uppercase;font:normal 3cqw Georgia,serif}
 .dateNote[dir=rtl] :is(a,time){letter-spacing:normal;font-size:4.3cqw}
+.bye img.photo{filter:grayscale(1)}.bye img.portraitOnly{aspect-ratio:1/1.25;object-fit:cover;object-position:top}
+#flLang{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:15;border:none;border-radius:50%;width:40px;height:40px;background:#fffaf3;color:#231c18;cursor:pointer}
+.secret{padding:13% 0 16%;background:radial-gradient(ellipse at 50% 43%,#383430,#141311 70%);color:#fbf5ed}
+.secret h2{font:italic 8cqw/1.4 "Snell Roundhand",Georgia,serif;margin:0 0 8%}
+.arch{position:relative;width:72%;aspect-ratio:3/4;margin:auto;overflow:hidden;border-radius:50% 50% 5px 5px/37.5% 37.5% 5px 5px;box-shadow:0 0 0 5px #1d1a17,0 0 0 6px #d5c8b399,0 18px 40px #0006}
+.arch img,.arch canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.arch canvas{filter:none;cursor:pointer}
+.arch:after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,#fff6 50%,transparent 58%) 130% 0/400% 100%;animation:gloss 5s ease-in-out infinite}
+@keyframes gloss{55%,100%{background-position:-30% 0}}
+.arch.touched:after{display:none}
+.secret p{margin:10% auto 0;font:italic 4.7cqw/1.6 Georgia;width:79%}
+@media(prefers-reduced-motion:reduce){.arch:after{animation:none}}
 </style>
 <body class="lock"><main><section id="cover"><div id="portrait" role="img" aria-label="Maram and Omar. Two hearts, one forever."></div><button id="env" aria-label="Open Maram and Omar’s invitation"><span class="base"></span><span class="flap"></span><span class="print"></span><span class="pulse"></span></button>
 </section>
 <section id="card" aria-label="Maram and Omar invite you to their wedding at Tibarose Hotel, Lily Hall on 20 January 2027 at 7 PM"><a id="map" aria-label="View location in Google Maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tibarose+Hotel+Lily+Hall+Cairo+Egypt"></a></section>
-<section id="end" aria-label="The countdown. Scratch to reveal a photo. Our day wouldn't be complete without you."><div id="clock"></div><canvas width="600" height="610" role="button" tabindex="0" aria-label="Scratch or press Enter to reveal our photograph"></canvas></section></main>
+</main>
 <audio playsinline loop preload="auto" id="song" src="Pearl-Noir.m4a"></audio><button hidden id="sound" aria-label="Play or pause music">♫</button>
 <script src="../inv-data.js?v=pn2"></script><script>
-const env=document.querySelector('#env'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const env=document.querySelector('#env');
 history.scrollRestoration='manual';scrollTo(0,0);
 function rustle(){try{let a=new AudioContext(),s=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate,a.sampleRate),v=b.getChannelData(0),f=a.createBiquadFilter(),g=a.createGain();for(let i=0;i<v.length;i++)v[i]=Math.random()*2-1;s.buffer=b;f.type='bandpass';f.frequency.value=2100;g.gain.setValueCurveAtTime([0,.014,.003,.035,.02,.008,.02,.004,0],a.currentTime,1);s.connect(f).connect(g).connect(a.destination);s.onended=()=>a.close();s.start()}catch{}}
 const $=id=>document.getElementById(id),cover=$('cover'),port=$('portrait'),song=$('song'),sound=$('sound'),map=$('map'),card=$('card');
 let d=null;try{const h=new URLSearchParams(location.hash.slice(1));if(h.get('k')==='preview')d=JSON.parse(sessionStorage.getItem('farhetna_preview'));if(h.has('d'))d=JSON.parse(decodeURIComponent(escape(atob(h.get('d').replace(/-/g,'+').replace(/_/g,'/')))))}catch{}
+d=d||window.__fhRaw||null;
+const personalData=!!d,lang=new URLSearchParams(location.search).get('lang')||new URLSearchParams(location.hash.slice(1)).get('fl')||d?.invLang||'en';
+if(d)d={...d,invLang:lang};
+else if(lang==='ar')d={invLang:'ar',bride:'مرام',groom:'عمر',venue:'فندق تيباروز، قاعة ليلي',map:map.href};
+document.documentElement.lang=lang;
+const switcher=add(document.body,'button',lang==='ar'?'EN':'ع');switcher.id='flLang';switcher.setAttribute('aria-label',lang==='ar'?'English':'العربية');
+switcher.onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',lang==='ar'?'en':'ar');location.replace(u)};
 const ar=d?.invLang==='ar',names=d?[ar?d.bride:d.brideEn||d.bride,ar?d.groom:d.groomEn||d.groom].filter(Boolean):['Maram','Omar'],initials=names.map(n=>n.trim()[0]).join(' & '),title=names.join(ar?' و ':' & ');
 const safe=s=>/^(https:\/\/|blob:|data:image\/)/i.test(s||'');
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
@@ -73,7 +92,7 @@ const date=d?.date||'2027-01-20',time=(d?.time||'19:00').slice(0,5);
 let target=new Date(date+'T'+time+':00Z');const cairo=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hourCycle:'h23',hour:'2-digit'});target.setUTCHours(target.getUTCHours()-((+cairo.format(target)-target.getUTCHours()+24)%24));
 if(d){
  document.body.classList.add('personal');document.title=title;env.setAttribute('aria-label',ar?'افتح الدعوة':'Open invitation');port.setAttribute('aria-label',title);card.setAttribute('aria-label',title);
- add(env.querySelector('.flap'),'span',initials).className='initial';
+ if(personalData)add(env.querySelector('.flap'),'span',initials).className='initial';
  const photos=d.photos||{},a=photos.album||[],hero=photos.hero||a[0],last=a[photos.hero?0:1]||hero;
  if(safe(hero))env.querySelector('.print').style.backgroundImage='url('+JSON.stringify(hero)+')';
  const img=add(port,'img','');img.alt='';img.src=safe(hero)?hero:'folio.webp';if(!safe(hero))img.src='couple.webp';
@@ -82,30 +101,19 @@ if(d){
  add(card,'em',d.intro&&(!/[ء-ي]/.test(d.intro)||ar)?d.intro:ar?'يسعدنا حضوركم حفل زفافنا':'We invite you to celebrate our wedding');
  const loc=ar?'ar-EG':'en-US';add(card,'div',target.toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'})+' · '+target.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'}));
  const venue=[ar?d.venue:d.venueEn||d.venue,d.addr].filter(Boolean).join(' · ');add(card,'div',venue);
- if(!d.hide?.includes('map')&&(venue||d.map)){map.textContent=ar?'الموقع':'VIEW LOCATION';map.href=/^https?:\/\//i.test(d.map||'')?d.map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(venue);card.append(map)}
- if(safe(last)){const m=document.createElement('img');m.src=last;m.alt='';m.id='memory';canvas.before(m)}
- if(d.hide?.includes('cd')){$('clock').style.cssText='top:2%;height:24%';$('clock').textContent=title}
+ if(!d.hide?.includes('map')&&(venue||d.map)){map.setAttribute('aria-label',ar?'عرض الموقع':'View location');map.textContent=ar?'الموقع':'VIEW LOCATION';map.href=/^https?:\/\//i.test(d.map||'')?d.map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(venue);card.append(map)}
  if(d.music==='custom'&&safe(d.songUrl))song.src=d.songUrl
 }
 const play=()=>song.play().catch(()=>sound.textContent='♫');
 song.onplaying=()=>sound.textContent='Ⅱ';song.onpause=()=>sound.textContent='♫';sound.onclick=()=>song.paused?play():song.pause();
 env.onclick=()=>{env.onclick=null;if(d?.music!=='none'){sound.hidden=false;play()}rustle();cover.classList.add('open');setTimeout(()=>{cover.classList.add('ready');env.remove();document.body.classList.remove('lock')},matchMedia('(prefers-reduced-motion:reduce)').matches?420:4700)}
-function tick(){if(d?.hide?.includes('cd'))return;let m=Math.max(0,Math.ceil((target-Date.now())/60000));document.querySelector('#clock').innerHTML=(ar?['يوم','ساعة','دقيقة']:['DAYS','HOURS','MINUTES']).map((x,i)=>'<span><i>'+String([Math.floor(m/1440),Math.floor(m/60)%24,m%60][i]).padStart(2,'0')+'</i>'+x+'</span>').join('')}
-tick();setInterval(tick,10000);
-const silver=ctx.createLinearGradient(0,0,590,450);['#989590','#faf8f5','#bab7b1','#eeeae4','#a39e98'].forEach((x,i)=>silver.addColorStop(i/4,x));ctx.fillStyle=silver;ctx.fillRect(0,0,600,610);
-for(let i=0;i<33000;i++){ctx.fillStyle=i%2?'#ffffff45':'#28272520';ctx.fillRect(Math.random()*600,Math.random()*610,Math.random()*9,1)}
-ctx.fillStyle='#34302c';ctx.font='italic 74px Georgia';ctx.textAlign='center';ctx.fillText(initials,300,320);
-ctx.globalCompositeOperation='destination-out';ctx.lineWidth=84;ctx.lineCap='round';
-function reveal(){canvas.style.opacity=0;canvas.style.pointerEvents='none';setTimeout(()=>canvas.remove(),720)}
-let last,steps=0;function scratch(e){let r=canvas.getBoundingClientRect(),p=[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*610/r.height];ctx.beginPath();ctx.moveTo(...(last||p));ctx.lineTo(...p);ctx.stroke();last=p;if(++steps%6===0){let pixels=ctx.getImageData(0,0,600,610).data,n=0;for(let i=3;i<pixels.length;i+=388)if(!pixels[i])n++;if(n>1260)reveal()}}
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);scratch(e)};canvas.onpointermove=e=>{if(last)scratch(e)};canvas.onlostpointercapture=()=>last=null;canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key))reveal()};
-if(!d&&self===top){const link=add(document.body,'a','اختاري التصميم ده');link.href='../studio.html?v=pnclean1#t=pno';link.className='choose'}
-const tr=(a,b)=>ar?b:a;if(d){const end=$('end');end.style.background='#faf4ec';end.removeAttribute('aria-label');let caption=add(end,'div',tr('Scratch to reveal','امسحوا بإصبعكم لاكتشاف الصورة'));caption.style.cssText='position:absolute;top:26%;width:100%;font:italic 4cqw Georgia';if(!$('memory')){let photo=document.createElement('img');photo.id='memory';photo.src='couple.webp';canvas.before(photo)}let closing=add(end,'div',tr('Our day is sweeter with you.','فرحتنا تحلى بوجودكم'));closing.style.cssText='position:absolute;bottom:8%;width:100%;font:italic 5cqw Georgia';if(ar)canvas.setAttribute('aria-label','اكشف الصورة');}
+if(!personalData&&self===top){const link=add(document.body,'a','اختاري التصميم ده');link.href='../studio.html?v=pnlight4#t=pno';link.className='choose'}
+const tr=(a,b)=>ar?b:a;
 const main=document.querySelector('main'),hide=k=>d?.hide?.includes(k);
 function page(){const el=add(main,'section','');el.className='page';el.dir=ar?'rtl':'ltr';return el}
 function pic(parent,src,alt='',cls='ink'){let i=add(parent,'img','');i.src=src;i.alt=alt;i.className=cls;return i}
 if(!hide('cd')){
-let s=page();main.insertBefore(s,$('end'));s.classList.add('dateNote');
+let s=page();s.classList.add('dateNote');
 add(s,'em',title);add(s,'h2',tr('Save the Date','احفظوا الموعد'));
 const when=add(s,'time',new Date(date+'T12:00:00Z').toLocaleDateString(ar?'ar-EG':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}));when.dateTime=date;
 const stamp=t=>t.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
@@ -114,17 +122,44 @@ const venue=d?[ar?d.venue:d.venueEn||d.venue,d.addr].filter(Boolean).join(', '):
 const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Farhetna//Pearl Noir//EN','BEGIN:VEVENT','UID:'+stamp(target)+'-'+encodeURIComponent(title)+'@farhetnainvite.com','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(target),'SUMMARY:'+esc(tr('Wedding · ','زفاف ')+title),'LOCATION:'+esc(venue),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
 const link=add(s,'a',tr('Add to Calendar','أضيفوا الموعد للتقويم'));link.href=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));link.download='Wedding.ics';
 }
+if(!hide('scratch')){
+const s=page();s.className='secret';
+const hint=add(s,'h2',tr('Scratch to reveal','امسحوا لاكتشاف الصورة'));
+const arch=add(s,'div','');arch.className='arch';
+const shots=d?.photos?.album||[],photo=shots.find(safe)||d?.photos?.hero;
+pic(arch,safe(photo)?photo:'couple.webp',title,'');
+const canvas=add(arch,'canvas','');canvas.width=600;canvas.height=800;canvas.tabIndex=0;canvas.setAttribute('role','button');canvas.setAttribute('aria-label',hint.textContent);
+const ctx=canvas.getContext('2d'),g=ctx.createLinearGradient(0,0,590,800);
+['#8e877f','#ede5d9','#c2bab2','#fffaf3','#bcb4ad','#f0e8df','#a09992'].forEach((v,i)=>g.addColorStop(i/6,v));
+ctx.fillStyle=g;ctx.globalAlpha=.73;ctx.fillRect(0,0,600,800);ctx.globalAlpha=1;
+for(let i=0;i<52000;i++){ctx.fillStyle=i%2?'#ffffff44':'#28272519';ctx.fillRect(Math.random()*600,Math.random()*800,Math.random()*6,1)}
+ctx.textAlign='center';ctx.fillStyle='#251f1c';ctx.font='italic 106px Georgia,serif';ctx.fillText(initials,300,428,475);
+ctx.font='italic 36px Georgia,serif';ctx.fillText('✧',300,280);
+const pearl=ctx.createRadialGradient(292,523,2,300,532,24);
+['white','#f8efe1','#a09183','#f5ecdf'].forEach((v,i)=>pearl.addColorStop(i/3,v));
+ctx.fillStyle=pearl;ctx.shadowColor='#30231e80';ctx.shadowBlur=12;ctx.shadowOffsetY=7;ctx.beginPath();ctx.arc(300,532,23,0,Math.PI*2);ctx.fill();ctx.shadowColor='transparent';
+ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineWidth=86;
+let prev=null,steps=0;
+function reveal(){arch.classList.add('touched');canvas.style.opacity=0;canvas.style.pointerEvents='none';hint.textContent=title;setTimeout(()=>canvas.remove(),750)}
+function wipe(e){arch.classList.add('touched');const r=canvas.getBoundingClientRect(),p=[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*800/r.height];ctx.beginPath();ctx.moveTo(...(prev||p));ctx.lineTo(...p);ctx.stroke();prev=p;
+if(++steps%8===0){const a=ctx.getImageData(0,0,600,800).data;let n=0;for(let i=3;i<a.length;i+=388)if(a[i]<30)n++;if(n>1780)reveal()}}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);wipe(e)};canvas.onpointermove=e=>{if(prev)wipe(e)};canvas.onlostpointercapture=()=>prev=null;canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();reveal()}};
+add(s,'p',d?.closing||tr('Our day wouldn’t be complete without you.','فرحتنا ما تكملش غير بيكم'));
+}
 const enabled=k=>d?.pnSections?.includes(k)&&!hide(k);
 if(enabled('program')||enabled('dress')){
 let s=page();if(enabled('program')){add(s,'h2',tr('Our Evening','برنامج الحفل'));add(s,'p',d.program||d.schedule||tr('Celebration begins · ','بداية الحفل · ')+time).style.whiteSpace='pre-line'}
 if(enabled('dress')){let box=add(s,'div','');box.className='dress';box.dir='ltr';add(box,'h2',tr('Dress Code','ألوان الحفل'));if(d.dress?.length){const palette=add(box,'div','');palette.style.cssText='display:flex;justify-content:center;flex-wrap:wrap;gap:10px';for(const color of d.dress){const chip=add(palette,'span','');chip.style.cssText='width:10cqw;height:10cqw;border-radius:50%;box-shadow:0 0 0 1px #0002';chip.style.backgroundColor=color}}else{pic(box,'colors.webp','');let l=add(box,'div','');l.className='labels';(ar?['أسود','شامبين','فضي']:['Black','Champagne','Silver Grey']).forEach(x=>add(l,'span',x));}if(d?.dressNote)add(box,'p',d.dressNote)}}
 if(!hide('rsvp')){
-let s=page();add(s,'h2',initials);if(ar)add(s,'h2','تأكيد الحضور');else pic(s,'reply.webp','Kindly Reply');add(s,'p','R S V P');
+let s=page();add(s,'h2',initials);if(ar)add(s,'h2','تأكيد الحضور');else pic(s,'reply.webp','Kindly Reply');if(!ar)add(s,'p','R S V P');
 let form=add(s,'form',''),nameField=add(add(form,'label',tr('Your name','الاسم')),'input','');nameField.type='text';nameField.required=true;nameField.maxLength=60;nameField.pattern='.*\\S.*';
 for(let v of ['yes','no']){let label=add(form,'label',''),radio=add(label,'input','');radio.type='radio';radio.name='attendance';radio.value=v;radio.required=true;label.append(v==='yes'?tr(' Joyfully accept',' سأحضر بكل سرور'):tr(' Regretfully decline',' أعتذر عن الحضور'))}
 let submit=add(form,'button',tr('Send Reply','إرسال الرد')),status=add(form,'p','');status.setAttribute('role','status');
 form.onsubmit=async e=>{e.preventDefault();if(!d?._slug||window.farhetnaMode!=='live'){status.textContent=tr('Preview only · No reply sent','معاينة فقط، لم يُرسل الرد');return}
 submit.disabled=true;let ok=false;try{ok=await window.farhetnaSaveRsvp({name:nameField.value.trim(),yes:form.elements.attendance.value==='yes',count:1})}catch{}
 status.textContent=ok?tr('Thank you for your reply!','شكرًا لردّك!'):tr('Could not send. Please try again.','تعذّر الإرسال، حاولي مرة أخرى');submit.disabled=!!ok};pic(s,'lily.webp')}
-if(!hide('closing')){let s=page();s.className='bye';pic(s,'final.webp',d?'':'Maram & Omar · Our day is sweeter with you.','');if(d){s.classList.add('personalized');pic(s,album.at(-1)||'couple.webp','','custom');let box=add(s,'div',title);add(box,'small',d.closing||tr('Our day is sweeter with you.','فرحتنا تحلى بوجودكم'))}}
+if(!hide('closing')){
+ const s=page();s.className='bye';const photo=d?.photos?.album?.filter(safe)?.at(-1)||d?.photos?.hero;
+ const custom=safe(photo);pic(s,custom?photo:'final.webp',title,custom?'photo':'portraitOnly');
+}
 </script></body></html>

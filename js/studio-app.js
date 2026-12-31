@@ -729,7 +729,7 @@ function vinylPhotosUI(){
  $("lAlb").textContent="الألبوم لحد ٤ صور. أول صورة فيه للكارت الصغير. لو اخترتي صورة واحدة هتظهر في الكارتين. تقدري تسيبي الكل فاضي لدعوة من غير صور.";
  }
  if(state.tpl==="lqm"){label.textContent="أول صورة في الألبوم (اختياري)";$("lAlb").textContent="ضيفي لحد ٤ صور كمان. السهم بيقدّم الصورة، و× بيحذفها. لو ما ضفتيش صور الألبوم مش هيظهر."}
- if(state.tpl==="pno"){label.textContent="صورة الغلاف";$("lAlb").textContent="أول صورة هنا هتظهر تحت السكراتش. لو سيبتيها فاضية هنستخدم صورة الغلاف."}
+ if(state.tpl==="pno"){label.textContent="صورة الغلاف";$("lAlb").textContent="أول صورة للخدش وآخر صورة للختام. لو رفعتي صورة واحدة هتظهر في الاتنين."}
  if(clear)clear.hidden=!["vvn","lqm","pno"].includes(state.tpl)||!PH.hero
 }
 function drawPhotos(){
@@ -1250,7 +1250,7 @@ function sigOpen(o,fromBuilder){
   if(fromBuilder){try{sessionStorage.setItem("farhetna_preview",JSON.stringify(d))}catch(e){toast("الصور كبيرة على المعاينة، جربي صور أقل");return}
     let ov=$("sigView");if(!ov){ov=document.createElement("div");ov.id="sigView";ov.innerHTML='<iframe title="معاينة الدعوة" allow="autoplay"></iframe><button type="button" class="sigBack">→ رجوع للتعديل</button>';document.body.appendChild(ov);
       ov.querySelector(".sigBack").onclick=()=>{document.body.classList.remove("fl-editing");ov.classList.remove("on");ov.querySelector("iframe").src="about:blank";document.body.style.overflow=""};}
-    ov.querySelector("iframe").src=(o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html?v=white11":SIG[o.tpl].dir+"/index.html")+"#k=preview"+languagePart;ov.classList.add("on");document.body.style.overflow="hidden";return;}
+    ov.querySelector("iframe").src=(o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html?v=white11":SIG[o.tpl].dir+"/index.html"+(o.tpl==="pno"?"?v=pnlight4":""))+"#k=preview"+languagePart;ov.classList.add("on");document.body.style.overflow="hidden";return;}
   const j=JSON.stringify(d),b=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   location.replace((o.tpl==="xqbh1yg"&&o.laceVersion===6?"custom/lace-veil-v6.html":SIG[o.tpl].dir+"/index.html")+"?t="+Math.floor(Date.now()/60000)+"#d="+b+languagePart);
 }
@@ -2424,11 +2424,11 @@ function list(){
  }
  if(available(lidPanel))add("lid","صورة الغطاء",lidPanel,lid?"تمت الإضافة":"","اختاري صورة");
  add("intro","نصوص الدعوة",aTxt,v("intro")?"النص موجود":"","راجعي النص");
- if(supported("c"))add("countbox","العد التنازلي",null,v("date")?"حسب التاريخ":"","اختاري التاريخ",ol?"olCd":"cd",false,()=>{$("date").scrollIntoView({block:"center"});$("date").focus({preventScroll:true})});
+ if(supported("c"))add("countbox",k==="pno"?"حفظ الموعد في التقويم":"العد التنازلي",null,v("date")?"حسب التاريخ":"","اختاري التاريخ",ol?"olCd":"cd",false,()=>{$("date").scrollIntoView({block:"center"});$("date").focus({preventScroll:true})});
  if(supported("t"))add("map","رابط الخريطة",null,v("map")?"الرابط موجود":"","أضيفي الرابط",ol?"olMap":"map",false,()=>{mapAcc.open=true;mapAcc.scrollIntoView({block:"center"});$("map").focus({preventScroll:true})});
  if(supported("p")&&available($("program")))add("program",kid?"برنامج الحفلة":"برنامج الفرح",aProg,v("program")?"الفقرات موجودة":"","أضيفي الفقرات",ol?"olProg":k==="pno"?"pn_program":null,true);
  if(supported("d"))add("dress","الدريس كود",aDress,state.dress?.length?"ألوان مختارة":v("dressNote")||v("dressEn")||v("dressLadies")||v("dressGents")?"النص موجود":"","اختاري الألوان",ol?"olDress":k==="pno"?"pn_dress":null,true);
- if(k!=="mbx"&&available(aPh))add("album",k==="hsh"?"صورة أو فيديو":k==="yqt"?"صورة الدعوة":"ألبوم الصور",aPh,hasPhoto?(photos?"صور مضافة":"صورة مضافة"):"",k==="hsh"||k==="yqt"?"اختاري صورة":"أضيفي صورك",null,true);
+ if(k!=="mbx"&&available(aPh))add("album",k==="pno"?"صور الغلاف والخدش والختام":k==="hsh"?"صورة أو فيديو":k==="yqt"?"صورة الدعوة":"ألبوم الصور",aPh,hasPhoto?(photos?"صور مضافة":"صورة مضافة"):"",k==="hsh"||k==="yqt"?"اختاري صورة":"أضيفي صورك",null,true);
  if(rsvp)add("rsvp","تأكيد الحضور",direct?null:aRsvp,direct?"ردود على الموقع":v("wa")?"واتساب":"","أضيفي واتساب",ol?"olRsvp":"rsvp",!direct);
  add("music","المزيكا",aMus,track==="none"?"بدون موسيقى":track==="custom"?"اختيارك":!track||track==="design"?"موسيقى التصميم":"مختارة","");
  return rows
