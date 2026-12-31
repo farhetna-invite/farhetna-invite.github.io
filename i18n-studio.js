@@ -48,7 +48,7 @@ var D={"فكّريني أكمل دعوتي لاحقًا (اختياري)":"Remin
 /* ---- step 4 & summary ---- */
 "افتحي دعوتك كاملة":"Open your full invitation","دي صورة الغلاف بس.":"This is just the cover.","بتفتح لما تدوسي.":"opens when you tap.",
 "تقدري تعدّلي أي حاجة دلوقتي قبل ما تأكدي. وبعد النشر، بتعدّلي بـ":"You can change anything now before confirming. After publishing, you edit with the","كود التعديل":"edit code","اللي هيوصلك، واللينك بيفضل زي ما هو.":"you'll receive, and the link stays the same.",
-"ملخص دعوتك":"Your invitation summary","عدّلي":"Edit","غيّري":"Change","عجبتك؟ 😍":"Love it? 😍","عجبتك؟ أكدي طلبك 💌":"Love it? Confirm your order 💌","أكدي طلبك 💌":"Confirm your order 💌","👀 شوفي دعوتك كاملة قبل الدفع":"👀 See your full invitation before paying",
+"ملخص دعوتك":"Your invitation summary","تأكيد طلب دعوتك 💌":"Confirm your invitation order 💌","تأكيد الطلب 💌":"Confirm order 💌","بتتفعّل في دقايق بعد التحويل، وتقدري تعدّلي فيها براحتك":"Activated within minutes after the transfer, and you can edit it anytime","دعوتك بأساميكم محفوظة ✓ حوّلي المبلغ وارفعي صورة التحويل، ودعوتك هتتفعّل في دقايق بس.":"Your invitation with your names is saved ✓ Send the transfer and upload the screenshot, and it is activated within minutes.","عدّلي":"Edit","غيّري":"Change","عجبتك؟ 😍":"Love it? 😍","عجبتك؟ أكدي طلبك 💌":"Love it? Confirm your order 💌","أكدي طلبك 💌":"Confirm your order 💌","👀 شوفي دعوتك كاملة قبل الدفع":"👀 See your full invitation before paying",
 "دي معاينة بأسامي تجريبية، اكتبي تفاصيلك تحت ✏️":"This preview uses sample names; type your details below ✏️","رجوع لدعوتي":"Back to my invitation",
 /* ---- payment ---- */
 "لينك دعوتك":"Your invitation link","💳 الدفع ورفع صورة التحويل":"💳 Payment & transfer receipt","الدفع":"Payment",

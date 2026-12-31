@@ -1446,10 +1446,10 @@ function checkoutStart(direct){
   else{$("slugWrap").hidden=false;$("getSub").textContent="الخطوة ٣ من ٣ · اكتبي بياناتك وحوّلي بإحدى الطريقتين وارفعي الإيصال.";setMode(false);restoreCheckout(o);leadGate();checkoutSummary(o);if(direct){
  if(!/^invite-[a-f0-9]{12}$/.test($("slugIn").value)){$("slugIn").value="";leadGate()}
  $("slugWrap").hidden=true;
- $("getMdlT").textContent="شراء التصميم";
- $("getSub").textContent="حوّلي المبلغ وارفعي الإيصال. هتقدري تكمّلي بيانات دعوتك بالكود بعد التفعيل.";
- $("saveBtn").textContent="تأكيد شراء التصميم";
- $("summaryNames").textContent="الشراء للتصميم فقط، هتضيفي بياناتك بعد التفعيل";
+ $("getMdlT").textContent="تأكيد طلب دعوتك 💌";
+ $("getSub").textContent="دعوتك بأساميكم محفوظة ✓ حوّلي المبلغ وارفعي صورة التحويل، ودعوتك هتتفعّل في دقايق بس.";
+ $("saveBtn").textContent="تأكيد الطلب 💌";
+ $("summaryNames").textContent="بتتفعّل في دقايق بعد التحويل، وتقدري تعدّلي فيها براحتك";
  $("summaryDate").textContent="";
  }else save();}
   openM("getMdl");if(!edit.code&&!PREP.tok&&!useCode&&!/[#&?]code\b/.test(location.hash+location.search))px("InitiateCheckout",evData(o),{once:"ic:"+o.tpl});rememberCheckout();};
@@ -2580,7 +2580,7 @@ steps.s4.querySelector(".wz-cover").onclick=()=>$("previewBtn").click();
 
 /* ---------- confirm bar on the full preview ---------- */
 const cb=el("div","wz-cbar",'<p><b>عجبتك؟ 😍</b>كل حاجة محفوظة، وتقدري ترجعي تعدّلي</p><button type="button">أكدي طلبك 💌</button><button type="button" class="x" aria-label="إخفاء">×</button>');
-document.body.appendChild(cb);let cbT;
+/* owner 31 Dec: the floating «عجبتك؟ أكدي طلبك» bar is removed (it covered the form and competed with the main button) */let cbT;
 function showCb(){clearTimeout(cbT);cb.classList.remove("on");cbT=setTimeout(()=>cb.classList.add("on"),7000)}
 function hideCb(){clearTimeout(cbT);cb.classList.remove("on")}
 cb.querySelector(".x").onclick=hideCb;
@@ -2638,7 +2638,7 @@ if(TEST){const tb=el("div","wz-test","🧪 نسخة تجريبية · الطلب
 
 /* clearer texts, no time promises */
 $("pendNote").textContent="⏳ بنراجع التحويل، وبعدها دعوتك بتتفعّل عند الضيوف. تقدري تبعتي اللينك من دلوقتي، ولو حد فتحه قبل التفعيل هيلاقي «الدعوة قيد التجهيز».";
-const gs=$("getSub");new MutationObserver(()=>{if(/في دقايق/.test(gs.textContent))gs.textContent="اختاري اسم اللينك، واكتبي بياناتك، وبعدها حوّلي وارفعي صورة التحويل."}).observe(gs,{childList:true,characterData:true,subtree:true});
+const gs=$("getSub");new MutationObserver(()=>{if(/في دقايق/.test(gs.textContent)&&!/محفوظة/.test(gs.textContent))gs.textContent="اختاري اسم اللينك، واكتبي بياناتك، وبعدها حوّلي وارفعي صورة التحويل."}).observe(gs,{childList:true,characterData:true,subtree:true});
 
 /* ---------- keyboard: hide the bottom bar while typing ---------- */
 const vv=window.visualViewport;if(vv){const kb=()=>document.body.classList.toggle("wz-typing",innerHeight-vv.height>150);vv.addEventListener("resize",kb);}
