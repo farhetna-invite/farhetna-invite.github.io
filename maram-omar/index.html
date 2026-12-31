@@ -50,12 +50,6 @@ body:not(.personal) #card,body:not(.personal) #end{background-size:323% 105%;mas
 #cover.open #portrait footer{opacity:1;transition:opacity 1.65s 4.65s}
 #cover.open #env{opacity:0;transition:opacity 2.8s 2.7s}
 @media(prefers-reduced-motion:reduce){#cover.open #portrait,#cover.open #portrait footer,#cover.open #env{transition:none}}
-.page.dateNote{padding:15% 8% 21%;display:grid;justify-items:center;gap:6cqw;background:linear-gradient(#fbf5ed,#f5eee6,#fbf5ed)}
-.dateNote em{font:italic 5.4cqw Georgia,serif}
-.dateNote h2{margin:0;font:italic 11cqw/1.3 "Snell Roundhand","Baskerville",Georgia,serif}
-.dateNote time{font:4cqw Georgia,serif;text-transform:uppercase;letter-spacing:.16em}
-.dateNote a{margin-top:4cqw;padding:14px 24px;border-radius:99px;background:#191715;color:#fffaf3;text-decoration:none;letter-spacing:.13em;text-transform:uppercase;font:normal 3cqw Georgia,serif}
-.dateNote[dir=rtl] :is(a,time){letter-spacing:normal;font-size:4.3cqw}
 .bye img.photo{filter:grayscale(1)}.bye img.portraitOnly{aspect-ratio:1/1.25;object-fit:cover;object-position:top}
 #flLang{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:15;border:none;border-radius:50%;width:40px;height:40px;background:#fffaf3;color:#231c18;cursor:pointer}
 .secret{padding:13% 0 16%;background:radial-gradient(ellipse at 50% 43%,#383430,#141311 70%);color:#fbf5ed}
@@ -113,21 +107,11 @@ if(d){
 const play=()=>song.play().catch(()=>sound.textContent='♫');
 song.onplaying=()=>sound.textContent='Ⅱ';song.onpause=()=>sound.textContent='♫';sound.onclick=()=>song.paused?play():song.pause();
 env.onclick=()=>{env.onclick=null;if(d?.music!=='none'){sound.hidden=false;play()}rustle();cover.classList.add('open');setTimeout(()=>{cover.classList.add('ready');env.remove();document.body.classList.remove('lock')},matchMedia('(prefers-reduced-motion:reduce)').matches?420:6500)}
-if(!personalData&&self===top){const link=add(document.body,'a','اختاري التصميم ده');link.href='../studio.html?v=pnlight4#t=pno';link.className='choose'}
+if(!personalData&&self===top){const link=add(document.body,'a','اختاري التصميم ده');link.href='../studio.html?v=pnflow5#t=pno';link.className='choose'}
 const tr=(a,b)=>ar?b:a;
 const main=document.querySelector('main'),hide=k=>d?.hide?.includes(k);
 function page(){const el=add(main,'section','');el.className='page';el.dir=ar?'rtl':'ltr';return el}
 function pic(parent,src,alt='',cls='ink'){let i=add(parent,'img','');i.src=src;i.alt=alt;i.className=cls;return i}
-if(!hide('cd')){
-let s=page();s.classList.add('dateNote');
-add(s,'em',title);add(s,'h2',tr('Save the Date','احفظوا الموعد'));
-const when=add(s,'time',new Date(date+'T12:00:00Z').toLocaleDateString(ar?'ar-EG':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}));when.dateTime=date;
-const stamp=t=>t.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-const esc=v=>v.replace(/\\/g,'\\\\').replace(/\r\n?|\n/g,'\\n').replace(/[,;]/g,'\\$&');
-const venue=d?[ar?d.venue:d.venueEn||d.venue,d.addr].filter(Boolean).join(', '):'Tibarose Hotel, Lily Hall, Cairo';
-const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Farhetna//Pearl Noir//EN','BEGIN:VEVENT','UID:'+stamp(target)+'-'+encodeURIComponent(title)+'@farhetnainvite.com','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(target),'SUMMARY:'+esc(tr('Wedding · ','زفاف ')+title),'LOCATION:'+esc(venue),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
-const link=add(s,'a',tr('Add to Calendar','أضيفوا الموعد للتقويم'));link.href=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));link.download='Wedding.ics';
-}
 if(!hide('scratch')){
 const s=page();s.className='secret';
 const hint=add(s,'h2',tr('Scratch to reveal','امسحوا لاكتشاف الصورة'));
