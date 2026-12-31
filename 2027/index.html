@@ -28,13 +28,13 @@ small{font-size:13px;color:#d4bfaa;display:block;margin:12px auto}
 #share>*{padding:10px 16px;font-size:15px}#letter .star{font:24px Georgia;color:#ffdc98;letter-spacing:.2em}
 #notice{font-size:14px}#manual[hidden],[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
-#album,#thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}#album img,#thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid #f6e5cd;box-shadow:0 4px 9px #1006;cursor:pointer}#album img:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:1.6}#thumbs{grid-template-columns:repeat(3,1fr)}#mem{margin:18px 0;color:#edcd9c}#full,audio{width:100%}#zoom{padding-top:45px}#editor button[type=button]{font-size:14px;color:#edcd9c;padding:9px}#err{color:#ffb299}#reply{display:block;margin:14px 0;color:#f7d294}#letter{max-height:87dvh}#prepare{margin-top:15px}</style>
-<main><button id="ball" aria-label="افتح رسالة السنة الجديدة"><canvas width="680" height="680"></canvas></button><div id="plate" dir="auto"></div>
+#album,#thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}#album img,#thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid #f6e5cd;box-shadow:0 4px 9px #1006;cursor:pointer}#album img:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:1.6}#thumbs{grid-template-columns:repeat(3,1fr)}#mem{margin:18px 0;color:#edcd9c}#full,audio{width:100%}#zoom{padding-top:45px}#editor button[type=button]{font-size:14px;color:#edcd9c;padding:9px}#err{color:#ffb299}#reply{display:block;margin:14px 0;color:#f7d294}#letter{max-height:87dvh}#prepare{margin-top:15px}.music{width:42px;height:42px;color:#ffdfab;border:1px solid #ffdfab66;background:#190e0977;border-radius:50%;font:19px Georgia}</style>
+<audio id="bg" src="./winter-f07acba8.mp3" preload="metadata" loop></audio><main><button class="music" style="position:absolute;top:4%;left:5%;z-index:2"></button><button id="ball" aria-label="افتح رسالة السنة الجديدة"><canvas width="680" height="680"></canvas></button><div id="plate" dir="auto"></div>
 <div id="actions"><button id="tap">المس الكرة لفتح الرسالة</button><button class="gold" id="make">اعمل هدية باسم حد بتحبه</button><a id="brand" href="/">فرحتنا</a></div></main>
 <dialog id="editor" aria-label="اكتب رسالة"><button class="close" aria-label="إغلاق">×</button><h2>هدية السنة الجديدة</h2>
 <form id="form"><label>الهدية لمين؟<input dir="auto" id="to" maxlength="22" required placeholder="نور"></label><label>رسالتك<textarea dir="auto" id="msg" rows="3" maxlength="240" required placeholder="اكتب اللي نفسك تقوله قبل بداية السنة"></textarea></label><label>اسمك (اختياري)<input dir="auto" id="from" maxlength="28"></label>
 <label>ألبوم ذكرياتنا · لحد ٣ صور<input id="files" type="file" multiple accept="image/*"></label><div id="thumbs"></div><button type="button" id="clear">مسح الصور</button><hr><button type="button" id="record" class="line">سجّل بصوتك · ٣٠ ثانية</button><label>أو اختار ملف صوتي<input type="file" id="clip" accept="audio/*"></label><audio controls hidden id="sample"></audio><button type="button" id="erase">حذف الصوت</button><div id="err" role="alert"></div><small>المرفقات اختيارية. لما تضغط رفع، الملفات بتتشفّر على جهازك قبل الرفع. أي حد معاه لينك الهدية يقدر يفتحها.</small><small>أي حد معاه اللينك يقدر يقرأ الرسالة. بلاش معلومات خاصة.</small><button id="go" class="gold">شوف الهدية قبل ما تبعتها</button></form></dialog>
-<dialog id="letter" aria-label="رسالة السنة الجديدة"><button class="close" aria-label="إغلاق">×</button><div class="star">✧ 2027 ✧</div><h2 id="dear" dir="auto"></h2><p id="words" dir="auto"></p><p id="signature" dir="auto"></p>
+<dialog id="letter" aria-label="رسالة السنة الجديدة"><button class="close" aria-label="إغلاق">×</button><button class="music" style="position:absolute;right:9px;top:7px"></button><div class="star">✧ 2027 ✧</div><h2 id="dear" dir="auto"></h2><p id="words" dir="auto"></p><p id="signature" dir="auto"></p>
 <div id="mem">✧ ذكرياتنا ✧<div id="album"></div></div><audio id="listen" hidden controls preload="none"></audio><button class="gold" id="prepare" hidden>رفع المرفقات وتجهيز اللينك</button><a id="reply" hidden href="https://wa.me/?text=شكراً%20على%20الهدية%20🤍" target="_blank" rel="noreferrer">ردّ على واتساب · اختار صاحب الهدية</a><div id="share" hidden><a class="gold" id="wa" target="_blank" rel="noopener noreferrer">مشاركة على واتساب</a><button id="copy" class="line">نسخ الرابط</button></div><p id="notice" role="status"></p><input readonly hidden id="manual" dir="ltr" aria-label="رابط الهدية"><button id="next" class="line"></button></dialog>
 <dialog id="zoom"><button class="close" aria-label="إغلاق">×</button><img id="full" alt="ذكرى"></dialog><script>
 const $=id=>document.getElementById(id),base=location.origin+location.pathname,example=['نور','أحلى حاجة في السنة اللي فاتت إنك كنتي فيها. يا رب السنة الجديدة تجيبلك فرحة أكبر من كل اللي اتمنيتيه 🤍',''],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -59,9 +59,17 @@ function draw(t){
  let g=ctx.createRadialGradient(x,y,0,x,y,60);g.addColorStop(0,'rgba(255,190,70,'+(.13+wind*.8)+')');g.addColorStop(1,'#ffae3000');ctx.fillStyle=g;ctx.fillRect(x-60,y-60,120,120)}
  if(!reduce) requestAnimationFrame(draw)
 }draw(0);
-function reveal(){if(busy)return;busy=true;start=performance.now();setTimeout(()=>{busy=false;$('letter').showModal()},reduce?0:1500)}
+const bg=$('bg'),buttons=document.querySelectorAll('.music');
+let musicOn=true;
+function displayMusic(){buttons.forEach(b=>{b.textContent=bg.paused?'♫':'Ⅱ';b.setAttribute('aria-label',bg.paused?'تشغيل الموسيقى':'إيقاف الموسيقى')})}
+function playMusic(){if(musicOn&&!$('editor').open&&$('listen').paused){bg.volume=.42;bg.play().catch(displayMusic)}}
+bg.onplay=bg.onpause=displayMusic;displayMusic();
+buttons.forEach(b=>b.onclick=()=>{musicOn=bg.paused;if(musicOn){$('listen').pause();playMusic()}else bg.pause()});
+$('listen').onplay=()=>bg.pause();
+$('listen').onpause=()=>{if($('letter').open)playMusic()};
+function reveal(){if(busy)return;playMusic();busy=true;start=performance.now();setTimeout(()=>{busy=false;$('letter').showModal()},reduce?0:1500)}
 $('ball').onclick=$('tap').onclick=reveal;
-function edit(){if(busy)return;$('letter').close();$('editor').showModal()}
+function edit(){if(busy)return;bg.pause();$('letter').close();$('editor').showModal()}
 $('make').onclick=$('next').onclick=edit;document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('notice').textContent='تم نسخ رابط الهدية ✓'}catch{$('manual').hidden=false;$('manual').value=link;$('manual').select();$('notice').textContent='انسخ الرابط من هنا'}};
 const root='https://fjoyqftndulavcjcxaya.supabase.co/storage/v1/object/',key='sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui';
@@ -92,7 +100,7 @@ for(const id of data[3].slice(0,4)){
 render();openMedia();
 const originalEdit=$('make').onclick;
 $('make').onclick=$('next').onclick=()=>{audio.pause();originalEdit()};
-$('letter').onclose=()=>audio.pause();
+$('letter').onclose=()=>{audio.pause();bg.pause()};
 $('files').onchange=()=>{
  const list=Array.from($('files').files).slice(0,3);
  $('thumbs').replaceChildren();temp.length=0;
