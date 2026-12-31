@@ -28,26 +28,26 @@ small{font-size:13px;color:#d4bfaa;display:block;margin:12px auto}
 #share>*{padding:10px 16px;font-size:15px}#letter .star{font:24px Georgia;color:#ffdc98;letter-spacing:.2em}
 #notice{font-size:14px}#manual[hidden],[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
-</style>
+#album,#thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}#album img,#thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid #f6e5cd;box-shadow:0 4px 9px #1006;cursor:pointer}#album img:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:1.6}#thumbs{grid-template-columns:repeat(3,1fr)}#mem{margin:18px 0;color:#edcd9c}#full,audio{width:100%}#zoom{padding-top:45px}#editor button[type=button]{font-size:14px;color:#edcd9c;padding:9px}#err{color:#ffb299}#reply{display:block;margin:14px 0;color:#f7d294}#letter{max-height:87dvh}#prepare{margin-top:15px}</style>
 <main><button id="ball" aria-label="افتح رسالة السنة الجديدة"><canvas width="680" height="680"></canvas></button><div id="plate" dir="auto"></div>
 <div id="actions"><button id="tap">المس الكرة لفتح الرسالة</button><button class="gold" id="make">اعمل هدية باسم حد بتحبه</button><a id="brand" href="/">فرحتنا</a></div></main>
 <dialog id="editor" aria-label="اكتب رسالة"><button class="close" aria-label="إغلاق">×</button><h2>هدية السنة الجديدة</h2>
 <form id="form"><label>الهدية لمين؟<input dir="auto" id="to" maxlength="22" required placeholder="نور"></label><label>رسالتك<textarea dir="auto" id="msg" rows="3" maxlength="240" required placeholder="اكتب اللي نفسك تقوله قبل بداية السنة"></textarea></label><label>اسمك (اختياري)<input dir="auto" id="from" maxlength="28"></label>
-<small>أي حد معاه اللينك يقدر يقرأ الرسالة. بلاش معلومات خاصة.</small><button class="gold">شوف الهدية قبل ما تبعتها</button></form></dialog>
+<label>ألبوم ذكرياتنا · لحد ٣ صور<input id="files" type="file" multiple accept="image/*"></label><div id="thumbs"></div><button type="button" id="clear">مسح الصور</button><hr><button type="button" id="record" class="line">سجّل بصوتك · ٣٠ ثانية</button><label>أو اختار ملف صوتي<input type="file" id="clip" accept="audio/*"></label><audio controls hidden id="sample"></audio><button type="button" id="erase">حذف الصوت</button><div id="err" role="alert"></div><small>المرفقات اختيارية. لما تضغط رفع، الملفات بتتشفّر على جهازك قبل الرفع. أي حد معاه لينك الهدية يقدر يفتحها.</small><small>أي حد معاه اللينك يقدر يقرأ الرسالة. بلاش معلومات خاصة.</small><button id="go" class="gold">شوف الهدية قبل ما تبعتها</button></form></dialog>
 <dialog id="letter" aria-label="رسالة السنة الجديدة"><button class="close" aria-label="إغلاق">×</button><div class="star">✧ 2027 ✧</div><h2 id="dear" dir="auto"></h2><p id="words" dir="auto"></p><p id="signature" dir="auto"></p>
-<div id="share" hidden><a class="gold" id="wa" target="_blank" rel="noopener noreferrer">مشاركة على واتساب</a><button id="copy" class="line">نسخ الرابط</button></div><p id="notice" role="status"></p><input readonly hidden id="manual" dir="ltr" aria-label="رابط الهدية"><button id="next" class="line"></button></dialog>
-<script>
+<div id="mem">✧ ذكرياتنا ✧<div id="album"></div></div><audio id="listen" hidden controls preload="none"></audio><button class="gold" id="prepare" hidden>رفع المرفقات وتجهيز اللينك</button><a id="reply" hidden href="https://wa.me/?text=شكراً%20على%20الهدية%20🤍" target="_blank" rel="noreferrer">ردّ على واتساب · اختار صاحب الهدية</a><div id="share" hidden><a class="gold" id="wa" target="_blank" rel="noopener noreferrer">مشاركة على واتساب</a><button id="copy" class="line">نسخ الرابط</button></div><p id="notice" role="status"></p><input readonly hidden id="manual" dir="ltr" aria-label="رابط الهدية"><button id="next" class="line"></button></dialog>
+<dialog id="zoom"><button class="close" aria-label="إغلاق">×</button><img id="full" alt="ذكرى"></dialog><script>
 const $=id=>document.getElementById(id),base=location.origin+location.pathname,example=['نور','أحلى حاجة في السنة اللي فاتت إنك كنتي فيها. يا رب السنة الجديدة تجيبلك فرحة أكبر من كل اللي اتمنيتيه 🤍',''],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let data=example,preview=false,link='',start=-9000,busy=false;
 function encode(d){return btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')}
-try{const a=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1,3000).replaceAll('-','+').replaceAll('_','/')))));if(a.length===3&&Array.isArray(a)&&a.every((x,i)=>typeof x==='string'&&x.length<=[22,240,28][i])&&a[0].trim()&&a[1].trim())data=a}catch{}
+try{const a=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1,3000).replaceAll('-','+').replaceAll('_','/')))));if([3,5].includes(a.length)&&Array.isArray(a)&&a.slice(0,3).every((x,i)=>typeof x==='string'&&x.length<=[22,240,28][i])&&a[0].trim()&&a[1].trim())data=a}catch{}
 function paint(){
  const p=$('plate');p.textContent=data[0];p.style.fontSize='7.2cqw';for(let i=7;p.scrollWidth>p.clientWidth&&i>=2;i-=.3)p.style.fontSize=i+'cqw';
  $('dear').textContent='يا '+data[0];$('words').textContent=data[1];$('signature').textContent=data[2]?'— '+data[2]:'';
  $('share').hidden=!preview;$('next').textContent=preview?'تعديل الرسالة':'اعمل هدية باسم حد بتحبه';$('make').textContent=preview?'تعديل ومشاركة':'اعمل هدية باسم حد بتحبه';
  $('notice').textContent='';$('manual').hidden=true
 }
-paint();addEventListener('resize',()=>{if(!$('editor').open)paint()});
+paint();addEventListener('resize',()=>{if(!$('editor').open&&!$('letter').open){paint();render()}});
 const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),flakes=Array.from({length:154},()=>[Math.random()*680,Math.random()*680,Math.random()*2+.7,Math.random()*6]);
 function draw(t){
  let elapsed=Math.max(0,(t-start)/1000),wind=reduce?0:Math.exp(-elapsed*.85);
@@ -63,7 +63,93 @@ function reveal(){if(busy)return;busy=true;start=performance.now();setTimeout(()
 $('ball').onclick=$('tap').onclick=reveal;
 function edit(){if(busy)return;$('letter').close();$('editor').showModal()}
 $('make').onclick=$('next').onclick=edit;document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('form').onsubmit=e=>{e.preventDefault();let fields=['to','msg','from'].map($);let x=fields.slice(0,2).find(el=>!el.value.trim());if(x){x.focus();return}
-data=fields.map(el=>el.value.trim());preview=true;link=base+'#'+encode(data);$('wa').href='https://wa.me/?text='+encodeURIComponent('في هدية ليك بمناسبة السنة الجديدة ✨\n'+link);$('editor').close();paint();reveal()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('notice').textContent='تم نسخ رابط الهدية ✓'}catch{$('manual').hidden=false;$('manual').value=link;$('manual').select();$('notice').textContent='انسخ الرابط من هنا'}};
+const root='https://fjoyqftndulavcjcxaya.supabase.co/storage/v1/object/',key='sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui';
+const photos=[],temp=[],audio=$('listen');let voice,rec,timer,pending=false;
+function render(){
+ $('album').replaceChildren();$('mem').hidden=!photos.length;
+ for(const src of photos){let i=document.createElement('img');i.alt='صورة من ذكرياتنا';i.src=src;i.onclick=()=>{ $('full').src=src;$('zoom').showModal() };$('album').append(i)}
+ audio.hidden=!voice;if(voice)audio.src=voice;else audio.removeAttribute('src');
+ $('reply').hidden=preview||data===example;$('prepare').hidden=!pending;$('share').hidden=!preview||pending;
+}
+const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+const remote=id=>root+'public/songs/gift2027/'+id+'.bin';
+const as64=b=>btoa(String.fromCharCode(...b));
+async function openMedia(){
+if(data===example||!Array.isArray(data[3]))return;
+try{
+const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(data[4]),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+for(const id of data[3].slice(0,4)){
+ if(typeof id!=='string'||!/^([a-f0-9]{32})[.](jpg|mp4|webm|ogg|mp3|m4a|wav)$/.test(id))continue;
+ const r=await fetch(remote(id),{referrerPolicy:'no-referrer'});if(!r.ok)throw Error();
+ const bytes=new Uint8Array(await r.arrayBuffer());
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},k,bytes.slice(12));
+ const ext=id.split('.')[1],type=ext==='jpg'?'image/jpeg':'audio/'+({m4a:'mp4',mp3:'mpeg'}[ext]||ext);
+ const src=URL.createObjectURL(new Blob([plain],{type}));if(preview)return;if(ext==='jpg')photos.push(src);else voice=src
+}render()
+}catch{$('notice').textContent='تعذّر تحميل المرفقات، افتح اللينك تاني'}
+}
+render();openMedia();
+const originalEdit=$('make').onclick;
+$('make').onclick=$('next').onclick=()=>{audio.pause();originalEdit()};
+$('letter').onclose=()=>audio.pause();
+$('files').onchange=()=>{
+ const list=Array.from($('files').files).slice(0,3);
+ $('thumbs').replaceChildren();temp.length=0;
+ for(const f of list){const im=new Image();im.src=URL.createObjectURL(f);temp.push(im);$('thumbs').append(im)}
+ $('files').value='';
+};
+$('clear').onclick=()=>{temp.length=0;$('thumbs').replaceChildren()};
+let recording=null;
+function setVoice(f){recording=f;$('sample').hidden=!f;if(f)$('sample').src=URL.createObjectURL(f);else $('sample').removeAttribute('src')}
+$('clip').onchange=()=>{let f=$('clip').files[0];if(f)setVoice(f);$('clip').value=''};
+$('erase').onclick=()=>setVoice(null);
+$('record').onclick=async()=>{
+ if(rec?.state==='recording'){rec.stop();return}
+ let stream;
+ try{
+ stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ if(!$('editor').open){stream.getTracks().forEach(t=>t.stop());return}
+ let parts=[];rec=new MediaRecorder(stream,MediaRecorder.isTypeSupported('audio/mp4')?{mimeType:'audio/mp4'}:{});
+ rec.ondataavailable=e=>parts.push(e.data);
+ rec.onstop=()=>{clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());setVoice(new Blob(parts,{type:rec.mimeType.split(';')[0]}));$('record').textContent='سجّل تاني';$('go').disabled=false};
+ rec.start();$('go').disabled=true;$('record').textContent='إيقاف التسجيل ◼';timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},30000)
+ }catch{stream?.getTracks().forEach(t=>t.stop());$('err').textContent='الميكروفون مش متاح، اختار ملف صوتي من جهازك'}
+};
+$('editor').onclose=()=>{if(rec?.state==='recording')rec.stop()};
+let assets=[];
+async function preparePhoto(im){
+ await im.decode();const c=document.createElement('canvas'),scale=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight));
+ c.width=im.naturalWidth*scale;c.height=im.naturalHeight*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.84));if(!b)throw Error();return b
+}
+function makeLink(){
+ link=base+'#'+encode(data);$('wa').href='https://wa.me/?text='+encodeURIComponent('في هدية ليك بمناسبة السنة الجديدة ✨\n'+link)
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();const fields=['to','msg','from'].map($),x=fields.slice(0,2).find(el=>!el.value.trim());if(x){x.focus();return}
+ $('err').textContent='';$('go').disabled=true;
+ try{
+ const files=await Promise.all(temp.map(preparePhoto));
+ if(recording){
+ if(recording.size>5*1024*1024||!/^audio\/(mp4|mpeg|webm|ogg|wav|x-wav|x-m4a)/.test(recording.type)){$('err').textContent='اختار ملف صوت مدعوم أقل من ٥ ميجا';return}
+ files.push(recording)}
+ assets=files.map(b=>({b,id:token()+'.'+({'image/jpeg':'jpg','audio/mpeg':'mp3','audio/x-m4a':'m4a','audio/x-wav':'wav'}[b.type]||b.type.split('/')[1].split(';')[0])}));
+ photos.length=0;voice=null;
+ for(const a of assets){let src=URL.createObjectURL(a.b);if(a.id.endsWith('.jpg'))photos.push(src);else voice=src}
+ data=fields.map(el=>el.value.trim());preview=true;pending=!!assets.length;
+ if(!pending)makeLink();$('editor').close();paint();render();reveal()
+ }catch{$('err').textContent='جرّب صورة JPG أو PNG'}finally{$('go').disabled=false}
+};
+$('prepare').onclick=async()=>{
+ const btn=$('prepare');btn.disabled=true;$('notice').textContent='بنجهز الهدية…';const current=assets;
+ try{
+if(!current.secret)current.secret=crypto.getRandomValues(new Uint8Array(32));
+const k=await crypto.subtle.importKey('raw',current.secret,'AES-GCM',false,['encrypt']);
+for(const a of current){if(a.sent)continue;
+const iv=crypto.getRandomValues(new Uint8Array(12)),encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,await a.b.arrayBuffer());
+ const res=await fetch(remote(a.id).replace('/object/public/','/object/'),{method:'POST',headers:{apikey:key,'Content-Type':'application/octet-stream'},referrerPolicy:'no-referrer',body:new Blob([iv,encrypted])});if(!res.ok)throw Error();a.sent=true}
+ if(current!==assets)return;data[3]=current.map(a=>a.id);data[4]=as64(current.secret);makeLink();pending=false;render();$('notice').textContent='هديتك جاهزة للمشاركة'
+ }catch{$('notice').textContent='الرفع ماكملش، جرّب تاني أو عدّل الهدية من غير المرفقات'}finally{btn.disabled=false}
+};
 </script></html>
