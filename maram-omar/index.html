@@ -52,16 +52,14 @@ body:not(.personal) #card,body:not(.personal) #end{background-size:323% 105%;mas
 @media(prefers-reduced-motion:reduce){#cover.open #portrait,#cover.open #portrait footer,#cover.open #env{transition:none}}
 .bye img.photo{filter:grayscale(1)}.bye img.portraitOnly{aspect-ratio:1/1.25;object-fit:cover;object-position:top}
 #flLang{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:15;border:none;border-radius:50%;width:40px;height:40px;background:#fffaf3;color:#231c18;cursor:pointer}
-.secret{padding:13% 0 16%;background:radial-gradient(ellipse at 50% 43%,#383430,#141311 70%);color:#fbf5ed}
-.secret h2{font:italic 8cqw/1.4 "Snell Roundhand",Georgia,serif;margin:0 0 8%}
-.arch{position:relative;width:72%;aspect-ratio:3/4;margin:auto;overflow:hidden;border-radius:50% 50% 5px 5px/37.5% 37.5% 5px 5px;box-shadow:0 0 0 5px #1d1a17,0 0 0 6px #d5c8b399,0 18px 40px #0006}
-.arch img,.arch canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
-.arch canvas{filter:none;cursor:pointer}
-.arch:after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,#fff6 50%,transparent 58%) 130% 0/400% 100%;animation:gloss 5s ease-in-out infinite}
-@keyframes gloss{55%,100%{background-position:-30% 0}}
-.arch.touched:after{display:none}
-.secret p{margin:10% auto 0;font:italic 4.7cqw/1.6 Georgia;width:79%}
-@media(prefers-reduced-motion:reduce){.arch:after{animation:none}}
+.secret{padding:12% 0 13%;background:#fbf5ed;color:#191714}
+.secret h2{font:italic 7cqw/1.4 Georgia,serif;margin:0 0 3%}
+.arch{position:relative;width:93%;aspect-ratio:600/610;margin:auto;overflow:hidden}
+.arch img,.arch canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arch img{filter:grayscale(1)}
+.arch canvas{cursor:pointer;touch-action:none;transition:opacity .7s}
+.secret p{margin:6% auto 0;font:italic 5.5cqw/1.45 "Snell Roundhand",Georgia,serif;width:85%}
+.secret p:after{content:'♡';display:block;font:8cqw Georgia;margin-top:3%}
 .page img[src="reply.webp"]{filter:grayscale(1) contrast(1.35) url(#replyInk);mix-blend-mode:normal}.page img[src="lily.webp"]{mask-image:radial-gradient(ellipse,#000 42%,transparent 76%)}#env .initial{font-size:min(13cqw,8svh);white-space:nowrap;mask-image:radial-gradient(ellipse,#000 65%,transparent 76%)}
 #card:lang(en) h1{font-family:'Snell Roundhand','Baskerville',Georgia,serif;font-style:italic;font-weight:400}
 #card:lang(en) small{letter-spacing:.19em;font-size:2.8cqw}
@@ -116,23 +114,26 @@ if(!hide('scratch')){
 const s=page();s.className='secret';
 const hint=add(s,'h2',tr('Scratch to reveal','امسحوا لاكتشاف الصورة'));
 const arch=add(s,'div','');arch.className='arch';
+const edge=[];
+for(let side=0;side<4;side++)for(let i=0;i<120;i++){
+ const t=i/1.2,fray=(side%2?3.6:1.5)*Math.pow(Math.sin(i*21.31+side),6);
+ const n=fray+1+Math.sin(i*.22)*.55+Math.max(0,9-Math.min(t,100-t))*.68;
+ edge.push([[t,n],[100-n,t],[100-t,100-n],[n,100-t]][side].map(x=>x.toFixed(2)+'%').join(' '));
+}
+arch.style.clipPath='polygon('+edge.join(',')+')';
 const shots=d?.photos?.album||[],photo=shots.find(safe)||d?.photos?.hero;
 pic(arch,safe(photo)?photo:'couple.webp',title,'');
-const canvas=add(arch,'canvas','');canvas.width=600;canvas.height=800;canvas.tabIndex=0;canvas.setAttribute('role','button');canvas.setAttribute('aria-label',hint.textContent);
-const ctx=canvas.getContext('2d'),g=ctx.createLinearGradient(0,0,590,800);
-['#8e877f','#ede5d9','#c2bab2','#fffaf3','#bcb4ad','#f0e8df','#a09992'].forEach((v,i)=>g.addColorStop(i/6,v));
-ctx.fillStyle=g;ctx.globalAlpha=.73;ctx.fillRect(0,0,600,800);ctx.globalAlpha=1;
-for(let i=0;i<52000;i++){ctx.fillStyle=i%2?'#ffffff44':'#28272519';ctx.fillRect(Math.random()*600,Math.random()*800,Math.random()*6,1)}
-ctx.textAlign='center';ctx.fillStyle='#251f1c';ctx.font='italic 106px Georgia,serif';ctx.fillText(initials,300,428,475);
-ctx.font='italic 36px Georgia,serif';ctx.fillText('✧',300,280);
-const pearl=ctx.createRadialGradient(292,523,2,300,532,24);
-['white','#f8efe1','#a09183','#f5ecdf'].forEach((v,i)=>pearl.addColorStop(i/3,v));
-ctx.fillStyle=pearl;ctx.shadowColor='#30231e80';ctx.shadowBlur=12;ctx.shadowOffsetY=7;ctx.beginPath();ctx.arc(300,532,23,0,Math.PI*2);ctx.fill();ctx.shadowColor='transparent';
+const canvas=add(arch,'canvas','');canvas.width=600;canvas.height=610;canvas.tabIndex=0;canvas.setAttribute('role','button');canvas.setAttribute('aria-label',hint.textContent);
+const ctx=canvas.getContext('2d'),g=ctx.createLinearGradient(0,0,590,610);
+['#989590','#faf8f5','#bab7b1','#eeeae4','#a39e98'].forEach((v,i)=>g.addColorStop(i/4,v));
+ctx.fillStyle=g;ctx.globalAlpha=.73;ctx.fillRect(0,0,600,610);ctx.globalAlpha=1;
+for(let i=0;i<33000;i++){ctx.fillStyle=i%2?'#ffffff44':'#28272519';ctx.fillRect(Math.random()*600,Math.random()*610,Math.random()*6,1)}
+ctx.textAlign='center';ctx.fillStyle='#251f1c';ctx.font='italic 74px Georgia,serif';ctx.fillText(initials,300,324,475);
 ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineWidth=86;
 let prev=null,steps=0;
 function reveal(){arch.classList.add('touched');canvas.style.opacity=0;canvas.style.pointerEvents='none';hint.textContent=title;setTimeout(()=>canvas.remove(),750)}
-function wipe(e){arch.classList.add('touched');const r=canvas.getBoundingClientRect(),p=[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*800/r.height];ctx.beginPath();ctx.moveTo(...(prev||p));ctx.lineTo(...p);ctx.stroke();prev=p;
-if(++steps%8===0){const a=ctx.getImageData(0,0,600,800).data;let n=0;for(let i=3;i<a.length;i+=388)if(a[i]<30)n++;if(n>1780)reveal()}}
+function wipe(e){arch.classList.add('touched');const r=canvas.getBoundingClientRect(),p=[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*610/r.height];ctx.beginPath();ctx.moveTo(...(prev||p));ctx.lineTo(...p);ctx.stroke();prev=p;
+if(++steps%8===0){const a=ctx.getImageData(0,0,600,610).data;let n=0;for(let i=3;i<a.length;i+=388)if(a[i]<30)n++;if(n>1350)reveal()}}
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);wipe(e)};canvas.onpointermove=e=>{if(prev)wipe(e)};canvas.onlostpointercapture=()=>prev=null;canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();reveal()}};
 add(s,'p',d?.closing||tr('Our day wouldn’t be complete without you.','فرحتنا ما تكملش غير بيكم'));
 }
