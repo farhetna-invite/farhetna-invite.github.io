@@ -1,4 +1,4 @@
-const NEW350=["pno","aib","azl","blp","bsw","enp","gdc","hsh","ilt","ivs","lav","llt","lqm","mbl","olg","pec","pgt","rlc","sga","tsn","vcl","vlt","vvn","xuvqh22","yqt"];
+const NEW350=["pno","bcs","aib","azl","blp","bsw","enp","gdc","hsh","ilt","ivs","lav","llt","lqm","mbl","olg","pec","pgt","rlc","sga","tsn","vcl","vlt","vvn","xuvqh22","yqt"];
 /* the first-screen copy (if shown) goes away the moment the real studio is built (same task, so no blank frame) */
 document.querySelectorAll(".wz-pre").forEach(e=>e.remove());
 (function(){
@@ -10,7 +10,7 @@ const CFG={
   whatsapp:"201004017383",
   price:"٢٩٩ جنيه",
   pricePremium:"٢٩٩ جنيه",
-  premium:["pno","mbl","lqm","vvn","pec","llt","aib","lav","hsh","blp","vcl","smn","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","mbx","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
+  premium:["pno","mbl","bcs","lqm","vvn","pec","llt","aib","lav","hsh","blp","vcl","smn","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","mbx","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
   instapay:"01280067110",vcash:"01004017383",
   site:"https://farhetnainvite.com/",
   pixel:"" // رقم Meta Pixel (فيسبوك/إنستجرام) لما يبقى عندك
@@ -138,7 +138,7 @@ const SIG={pno:{price:350,dir:"maram-omar",name:"Pearl Noir",th:"maram-omar/ivor
   ghv:{dir:"golden-harvest",name:"Golden Harvest",th:"golden-harvest/thumb.webp"},
   rvl:{dir:"rose-veil",name:"Rose Veil",th:"rose-veil/4287.webp?v=6"},
   blp:{price:350,dir:"blush-promise",name:"Blush Promise",th:"blush-promise/closed.webp"},
-  mbl:{price:350,dir:"midnight-blush",name:"Midnight Blush",th:"midnight-blush/b578.webp"},
+  mbl:{price:350,dir:"midnight-blush",name:"Midnight Blush",th:"midnight-blush/b578.webp"},bcs:{price:350,dir:"blush-cosmos",name:"Blush Cosmos",th:"blush-cosmos/b578.webp"},
   vcl:{price:350,dir:"velvet-calla",name:"Velvet Calla",th:"velvet-calla/thumb.webp"},
   smn:{dir:"sage-moon",name:"Sage Moon",th:"sage-moon/thumb.webp?v=2"},   ivs:{price:350,dir:"ivory-sonata",name:"Ivory Sonata",th:"ivory-sonata/start.webp"},
   mbx:{price:399,dir:"music-box",name:"The Music Box",th:"music-box/thumb.webp?v=2"},
@@ -172,7 +172,7 @@ const SIG_PALS={lqm:[P("#c8cbd1","#333a46","#434654","#b39b77","#fffaf3","#39282
   hop:[P("#ede2d1","#435466","#425265","#ac9573","#f3f1ee","#435466","#a99a83","#aea79d")],
   ghv:[P("#eed8ac","#996b32","#674520","#c79651","#fff9ee","#58371f","#ab8249","#877364")],
   rvl:[P("#f6d3ce","#7d8857","#56603a","#e8b4b8","#fbefe6","#4a4436","#c9828a","#8a7a6c")],
-  aib:[P("#f4efe8","#ae8c79","#514334","#cb8e84","#fffcf5","#984f43","#bb9853","#788974")], lav:[P("#f1eae4","#ae8c99","#473843","#cdc0d2","#fffaf7","#694f61","#bb9853","#8b7683")], hsh:[P("#f3e4d2","#bb9582","#553128","#d7aba2","#fffdf8","#61402f","#90603e","#955d5c")],blp:[P("#faf5ec","#949c80","#474d33","#d7aba2","#fffdf8","#474d33","#90603e","#955d5c")],mbl:[P("#f7ecd9","#10213d","#e3a9b8","#baaad1","#fffaf3","#192741","#b08d57","#344670")],vcl:[P("#f1e8dc","#6c6d38","#4b1420","#c9a0a6","#fffaf3","#5a2a2e","#b08d57","#5f6b32")],
+  aib:[P("#f4efe8","#ae8c79","#514334","#cb8e84","#fffcf5","#984f43","#bb9853","#788974")], lav:[P("#f1eae4","#ae8c99","#473843","#cdc0d2","#fffaf7","#694f61","#bb9853","#8b7683")], hsh:[P("#f3e4d2","#bb9582","#553128","#d7aba2","#fffdf8","#61402f","#90603e","#955d5c")],blp:[P("#faf5ec","#949c80","#474d33","#d7aba2","#fffdf8","#474d33","#90603e","#955d5c")],mbl:[P("#f7ecd9","#10213d","#e3a9b8","#baaad1","#fffaf3","#192741","#b08d57","#344670")],bcs:[P("#fbeef0","#b07a80","#fdcfd4","#a1b4a5","#fffaf8","#6e3b45","#d8a8a8","#7f9a86")],vcl:[P("#f1e8dc","#6c6d38","#4b1420","#c9a0a6","#fffaf3","#5a2a2e","#b08d57","#5f6b32")],
   smn:[P("#f4efe2","#7f8c6a","#3d4936","#e7b8b4","#fbf8ee","#4a5541","#c9a96b","#8a957a")],   ivs:[P("#efeeeb","#ad884a","#493e36","#cfaaa8","#fbf8f2","#493e36","#83612e","#acb39c")],
   mbx:[P("#f1e7d8","#b58257","#754327","#e7b3b1","#fbf7ef","#5e382c","#c98a90","#896b56")],
   sgp:[P("#f1e7d8","#8fa58a","#4f6449","#e7b3b1","#fbf7ef","#3e463a","#c98a90","#7d8577")],
@@ -202,7 +202,7 @@ SIG_PALS.pno=SIG_PALS.vlt;Object.keys(SIG).forEach(k=>TPL[k]={name:SIG[k].name,o
 const CD_RE=/^x[a-z0-9]{6}$/;
 function cdReg(k,info){if(!CD_RE.test(k||""))return false;info=info||{};const o=SIG[k]||{};SIG[k]={dir:"custom",name:info.name||o.name||"تصميم خاص",th:info.thumb||o.th||"",cd:1,price:o.price};if(k==="xuvqh22")SIG[k].th="cards/blush-garden.webp?v=1";/* same cover as the gallery */
   TPL[k]={name:SIG[k].name,opener:"ext",pals:SIG_PALS.vlt};if(info.category==="birthday"&&!BD_TPL.includes(k)){BD_TPL.push(k);KID_TPL.push(k)}if(!CFG.premium.includes(k))CFG.premium.push(k);return true}
-const SIG_ALBUM=["pno","mbl","vvn","llt","aib","lav","hsh","smn","ivs","ica","hop","ghv","xqbh1yg","vlt","yqt","olg","bbl","ilr","bhy","bgd","sgm","ilt","tsn","azl","gdc","sga","bsw"];
+const SIG_ALBUM=["pno","mbl","bcs","vvn","llt","aib","lav","hsh","smn","ivs","ica","hop","ghv","xqbh1yg","vlt","yqt","olg","bbl","ilr","bhy","bgd","sgm","ilt","tsn","azl","gdc","sga","bsw"];
 const HIDDEN_TPL=["classic","modern","islamic","floral"];let state={tpl:"brd",pal:0,music:"box"};
 let customUrl=null;
 
@@ -259,7 +259,7 @@ function thumb(k){
   return `<svg class="thumb" viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice">${art}</svg>`;
 }
 cdReg("xqbh1yg",{name:"Lace Veil",thumb:"cards/lace-veil-white-thumb.webp"});
-["pno","mbl","lqm","vvn","pec","aib","lav","hsh","blp","vcl","smn","llt","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","mbx","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
+["pno","mbl","bcs","lqm","vvn","pec","aib","lav","hsh","blp","vcl","smn","llt","ivs","ica","hop","ghv","xqbh1yg","rlc","vlt","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","mbx","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>mkTpl(k));
 $("tpls").addEventListener("click",e=>{const k=e.target.closest(".tpl")?.dataset.k;if(k&&k!==state.tpl&&!edit.slug&&!edit.code&&!PREP.tok&&window.FhDrafts?.choose(k,true)){e.stopImmediatePropagation();e.preventDefault()}},true);
 function mkTpl(k,first){
   const b=document.createElement("button");b.className="tpl"+(isKid(k)?" bdt":"");b.dataset.k=k;if(isBd(k))b.dataset.g="bd";if(isSb(k))b.dataset.g="sb";if(isRb(k))b.dataset.g="rb";
@@ -741,7 +741,7 @@ function shrinkPhoto(f,m){return new Promise((res,rej)=>{const r=new FileReader(
   const sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
   c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.8));};im.src=r.result;};r.readAsDataURL(f);});}
 $("bHeroIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("bHeroTxt").textContent="بتتجهز…";if(state.tpl==="hsh"&&f.type.startsWith("video/")){e.target.value="";if(f.size>20*1024*1024){drawPhotos();return toast("اختاري فيديو أقل من ٢٠ ميجابايت")}if(!confirm("هيتم رفع الفيديو على رابط متاح للي معاه الرابط. متابعة؟"))return drawPhotos();try{let url=await lookUpload(f,f.type);if(state.tpl==="hsh"){PH.hero=url;save()}}catch{toast("تعذر رفع الفيديو، جربي MP4 أصغر")};drawPhotos();return}try{PH.hero=await shrinkPhoto(f,1400);}catch(err){toast("الصورة دي مش شغالة، جربي واحدة تانية");}drawPhotos();e.target.value="";};
-$("bAlbIn").onchange=async e=>{const fs=[...e.target.files].slice(0,(state.tpl==="mbl"?5:4)-PH.album.length);if(!fs.length){toast(state.tpl==="mbl"?"الألبوم بياخد ٥ صور بس":"الألبوم بياخد ٤ صور بس");return;}
+$("bAlbIn").onchange=async e=>{const fs=[...e.target.files].slice(0,(/^(mbl|bcs)$/.test(state.tpl)?5:4)-PH.album.length);if(!fs.length){toast(/^(mbl|bcs)$/.test(state.tpl)?"الألبوم بياخد ٥ صور بس":"الألبوم بياخد ٤ صور بس");return;}
   $("bAlbTxt").textContent="بتتجهز…";let failed=0;for(const f of fs){try{PH.album.push(await shrinkPhoto(f,1100));}catch(err){failed++}}drawPhotos();if(failed)toast("تعذّر تجهيز "+failed+" من الصور. جرّبي رفعها بصيغة JPG");e.target.value="";};
 async function uploadPhotos(slug){
   const up=async(u,i)=>{if(!u||/^http/.test(u))return u;const b=await (await fetch(u)).blob();const path=`${slug}/${Date.now()}-${i}.jpg`;
@@ -2364,7 +2364,7 @@ guide.ontoggle=()=>{if(!guide.open)answer.textContent=""};
 
 // Section review uses the original editor controls and saved visibility fields.
 const sectionReview=(()=>{
-const facts={"pno":"r-pdact","lqm":"rwpdact","pec":"rw---ct","llt":"r-pdact","vvn":"rwpdact","lav":"r-pdact","aib":"r-pdact","hsh":"r-p-act","rlc":"-wp--c-","ilr":"rwp-act","bbl":"--p-act","pls":"--p--ct","bhy":"-wp-act","bgd":"--p-act","yqt":"rwp-act","vlt":"r-pdact","enp":"rw---ct","snd":"rw-d-ct","pgt":"rwpd-ct","uws":"-w---ct","swp":"------t","ica":"r-p-act","hop":"r--dact","rvl":"rwpd-ct","ghv":"-----ct","blp":"r-pd-ct","smn":"rwpd-ct","mbl":"r-pdact","vcl":"r-pdact","mbx":"rwpdact","ivs":"r-pdact","sgp":"rwpd-ct","sgm":"rwpdact","tsn":"rw-d-ct","ilt":"rwp-act","azl":"rwpd-ct","gdc":"rwp-act","olg":"rwp-act","sga":"rwpdact","bsw":"rwpdact","bdy":"-------","sbg":"-------","ssg":"-----c-","bdn":"-------","ssb":"-----c-","sbb":"-------","rbw":"rwpdact","xqbh1yg":"-wpdact","rbm":"rwpdact"};
+const facts={"pno":"r-pdact","lqm":"rwpdact","pec":"rw---ct","llt":"r-pdact","vvn":"rwpdact","lav":"r-pdact","aib":"r-pdact","hsh":"r-p-act","rlc":"-wp--c-","ilr":"rwp-act","bbl":"--p-act","pls":"--p--ct","bhy":"-wp-act","bgd":"--p-act","yqt":"rwp-act","vlt":"r-pdact","enp":"rw---ct","snd":"rw-d-ct","pgt":"rwpd-ct","uws":"-w---ct","swp":"------t","ica":"r-p-act","hop":"r--dact","rvl":"rwpd-ct","ghv":"-----ct","blp":"r-pd-ct","smn":"rwpd-ct","mbl":"r-pdact","bcs":"r-pdact","vcl":"r-pdact","mbx":"rwpdact","ivs":"r-pdact","sgp":"rwpd-ct","sgm":"rwpdact","tsn":"rw-d-ct","ilt":"rwp-act","azl":"rwpd-ct","gdc":"rwp-act","olg":"rwp-act","sga":"rwpdact","bsw":"rwpdact","bdy":"-------","sbg":"-------","ssg":"-----c-","bdn":"-------","ssb":"-----c-","sbb":"-------","rbw":"rwpdact","xqbh1yg":"-wpdact","rbm":"rwpdact"};
 const style=document.createElement('style');
 style.textContent=`
 #fhParts,#fhReview{color:#482934;font:inherit;text-align:right;direction:rtl}
