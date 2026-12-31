@@ -23,7 +23,7 @@ body{background:#191714}main,#env{width:min(100%,65svh)}#cover{height:100dvh;bac
 #sound{right:12px;width:44px;height:44px}.choose{left:12px}.lock .choose{display:none}
 #env .initial{position:absolute;inset:13% 23% auto;height:27%;background:url(ivory.webp) center top/190% 900%;mask-image:radial-gradient(ellipse,#000 65%,transparent 76%);display:grid;place-items:center;font:italic min(17vw,10svh) Georgia;color:#171412}
 
-#portrait header,#portrait footer{position:relative;text-shadow:0 2px 10px #111;font-size:min(5vw,3svh);letter-spacing:.08em}#portrait footer{font-style:italic}#portrait strong{display:block;font:italic min(18vw,11svh) Georgia}
+#portrait header,#portrait footer{position:relative;text-shadow:0 2px 10px #111;font-size:min(5vw,3svh);letter-spacing:.08em}#portrait footer{font-style:italic}#portrait strong{display:block;font:italic min(12cqw,6.5svh)/1.2 Georgia,serif;white-space:nowrap}
 .personal #card{background:#f5efe9;display:flex;flex-direction:column;justify-content:space-evenly;padding:8%;outline:none;font-size:min(5vw,3svh);overflow-wrap:anywhere}
 .personal #card h1{font:italic min(11vw,6svh) 'Snell Roundhand',Georgia;margin:0}
 .personal #map{position:static;background:#141211;color:white;padding:12px 18px;align-self:center;font-size:14px;text-decoration:none}
@@ -45,7 +45,7 @@ body:not(.personal) #card,body:not(.personal) #end{background-size:323% 105%;mas
 #portrait{position:absolute;inset:57% 0 0;z-index:5;pointer-events:none;overflow:hidden;opacity:.39;mask-image:linear-gradient(transparent,#000 28%,#000 73%,transparent);mask-size:100% 100%;mask-position:center;mask-repeat:no-repeat;display:flex;align-items:center;justify-content:space-between;flex-direction:column;color:white}
 #portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;filter:grayscale(1)}
 #portrait header,#portrait footer{opacity:0;width:100%;padding:10% 4%;background:linear-gradient(#000a,transparent)}
-#portrait footer{background:linear-gradient(transparent,#000b);padding-bottom:14%}
+#portrait header{padding:4% 18% 8%}#portrait footer{background:linear-gradient(transparent,#000c);padding:15% 5% 16%;font-size:min(4.2cqw,2.4svh)}#portrait footer div{font:normal min(6cqw,3.5svh)/1.35 Georgia,serif;letter-spacing:.04em;margin-bottom:2cqw;overflow-wrap:anywhere}#portrait footer:lang(ar),#portrait footer div:lang(ar){letter-spacing:normal}
 #cover.open #portrait{top:0;opacity:1;mask-size:100% 250%;transition:top 5.8s .7s cubic-bezier(.35,0,.22,1),opacity 5.4s ease-in-out,mask-size 5.8s .7s ease-in-out}
 #cover.open #portrait :is(header,footer){opacity:1;transition:opacity 1.65s 4.65s}
 #cover.open #env{opacity:0;transition:opacity 2.8s 2.7s}
@@ -94,7 +94,7 @@ const date=d?.date||'2027-01-20',time=(d?.time||'19:00').slice(0,5);
 let target=new Date(date+'T'+time+':00Z');const cairo=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hourCycle:'h23',hour:'2-digit'});target.setUTCHours(target.getUTCHours()-((+cairo.format(target)-target.getUTCHours()+24)%24));
 const hero=d?.photos?.hero||d?.photos?.album?.[0];
 const img=add(port,'img','');img.alt='';img.src=safe(hero)?hero:'couple.webp';
-const header=add(port,'header','');add(header,'strong',initials);add(header,'div',title);add(port,'footer',ar?'قلبان وعمر واحد':'Two Hearts, One Forever');
+const header=add(port,'header','');add(header,'strong',initials);const footer=add(port,'footer','');add(footer,'div',title);add(footer,'span',ar?'قلبان وعمر واحد':'Two Hearts, One Forever');
 if(d){
  document.body.classList.add('personal');document.title=title;env.setAttribute('aria-label',ar?'افتح الدعوة':'Open invitation');port.setAttribute('aria-label',title);card.setAttribute('aria-label',title);
  if(personalData)add(env.querySelector('.flap'),'span',initials).className='initial';
