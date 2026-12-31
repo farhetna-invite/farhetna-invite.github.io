@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Maram & Omar · 20 January 2027</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Omar &amp; Maram · 20 January 2027</title>
 <link rel="preload" as="image" href="ivory.webp"><link rel="preload" as="image" href="folio.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eae4dd;color:#181612;text-align:center;font-family:Georgia,serif}body.lock{overflow:hidden;touch-action:none}main,#env{width:min(100%,60svh);margin:auto;position:relative;overflow:hidden;background:#f6f1eb}section{position:relative;overflow:hidden}#cover{height:100svh;background:#111;display:grid;place-items:center}#portrait:after{content:"⌄";position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(transparent,#0b0909 75%);color:white;font:22px Georgia;padding-top:0;padding-bottom:.1svh}
@@ -68,10 +68,14 @@ body:not(.personal) #card,body:not(.personal) #end{background-size:323% 105%;mas
 .arch.touched:after{display:none}
 .secret p{margin:10% auto 0;font:italic 4.7cqw/1.6 Georgia;width:79%}
 @media(prefers-reduced-motion:reduce){.arch:after{animation:none}}
-.page img[src="reply.webp"]{filter:grayscale(1) contrast(1.35)}.page img[src="lily.webp"]{mask-image:radial-gradient(ellipse,#000 42%,transparent 76%)}</style>
-<body class="lock"><main><section id="cover"><div id="portrait" role="img" aria-label="Maram and Omar. Two hearts, one forever."></div><button id="env" aria-label="Open Maram and Omar’s invitation"><span class="base"></span><span class="flap"></span><span class="pulse"></span></button>
+.page img[src="reply.webp"]{filter:grayscale(1) contrast(1.35)}.page img[src="lily.webp"]{mask-image:radial-gradient(ellipse,#000 42%,transparent 76%)}#env .initial{font-size:min(13cqw,8svh);white-space:nowrap;mask-image:radial-gradient(ellipse,#000 65%,transparent 76%)}
+#card:lang(en) h1{font-family:'Snell Roundhand','Baskerville',Georgia,serif;font-style:italic;font-weight:400}
+#card:lang(en) small{letter-spacing:.19em;font-size:2.8cqw}
+#card:lang(en)::after{content:"";width:68%;aspect-ratio:2.2;align-self:center;background:url(lily.webp) center/contain no-repeat;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse,#000 42%,transparent 77%)}
+</style>
+<body class="lock"><main><section id="cover"><div id="portrait" role="img" aria-label="Omar and Maram. Two hearts, one forever."></div><button id="env" aria-label="Open Omar and Maram’s invitation"><span class="base"></span><span class="flap"></span><span class="pulse"></span></button>
 </section>
-<section id="card" aria-label="Maram and Omar invite you to their wedding at Tibarose Hotel, Lily Hall on 20 January 2027 at 7 PM"><a id="map" aria-label="View location in Google Maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tibarose+Hotel+Lily+Hall+Cairo+Egypt"></a></section>
+<section id="card" aria-label="Omar and Maram invite you to their wedding at Tibarose Hotel, Lily Hall on 20 January 2027 at 7 PM"><a id="map" aria-label="View location in Google Maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tibarose+Hotel+Lily+Hall+Cairo+Egypt"></a></section>
 </main>
 <audio playsinline loop preload="auto" id="song" src="Pearl-Noir.m4a"></audio><button hidden id="sound" aria-label="Play or pause music">♫</button>
 <script src="../inv-data.js?v=pn2"></script><script>
@@ -84,10 +88,11 @@ d=d||window.__fhRaw||null;
 const personalData=!!d,lang=new URLSearchParams(location.search).get('lang')||new URLSearchParams(location.hash.slice(1)).get('fl')||d?.invLang||'en';
 if(d)d={...d,invLang:lang};
 else if(lang==='ar')d={invLang:'ar',bride:'مرام',groom:'عمر',venue:'فندق تيباروز، قاعة ليلي',map:map.href};
+else d={invLang:'en',bride:'Maram',groom:'Omar',venue:'Tibarose Hotel · Lily Hall',map:map.href};
 document.documentElement.lang=lang;
 const switcher=add(document.body,'button',lang==='ar'?'EN':'ع');switcher.id='flLang';switcher.setAttribute('aria-label',lang==='ar'?'English':'العربية');
 switcher.onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',lang==='ar'?'en':'ar');location.replace(u)};
-const ar=d?.invLang==='ar',names=d?[ar?d.bride:d.brideEn||d.bride,ar?d.groom:d.groomEn||d.groom].filter(Boolean):['Maram','Omar'],initials=names.map(n=>n.trim()[0]).join(' & '),title=names.join(ar?' و ':' & ');
+const ar=d?.invLang==='ar',names=(ar?[d.bride,d.groom]:[d.groomEn||d.groom,d.brideEn||d.bride]).filter(Boolean),initials=names.map(n=>n.trim()[0]).join(' & '),title=names.join(ar?' و ':' & ');
 const safe=s=>/^(https:\/\/|blob:|data:image\/)/i.test(s||'');
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 const date=d?.date||'2027-01-20',time=(d?.time||'19:00').slice(0,5);
@@ -97,7 +102,7 @@ const img=add(port,'img','');img.alt='';img.src=safe(hero)?hero:'couple.webp';
 const footer=add(port,'footer','');add(footer,'div',title);add(footer,'span',ar?'قلبان وعمر واحد':'Two Hearts, One Forever');
 if(d){
  document.body.classList.add('personal');document.title=title;env.setAttribute('aria-label',ar?'افتح الدعوة':'Open invitation');port.setAttribute('aria-label',title);card.setAttribute('aria-label',title);
- if(personalData)add(env.querySelector('.flap'),'span',initials).className='initial';
+ if(personalData||!ar)add(env.querySelector('.flap'),'span',initials).className='initial';
  card.replaceChildren();card.dir=ar?'rtl':'ltr';add(card,'small',ar?'بكل حب ندعوكم لمشاركتنا فرحتنا':'TOGETHER WITH OUR FAMILIES');add(card,'h1',title);
  add(card,'em',d.intro&&(!/[ء-ي]/.test(d.intro)||ar)?d.intro:ar?'يسعدنا حضوركم حفل زفافنا':'We invite you to celebrate our wedding');
  const loc=ar?'ar-EG':'en-US';add(card,'div',target.toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'})+' · '+target.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'}));
