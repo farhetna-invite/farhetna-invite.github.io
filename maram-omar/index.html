@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Maram & Omar · 20 January 2027</title>
 <link rel="preload" as="image" href="ivory.webp"><link rel="preload" as="image" href="folio.webp">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eae4dd;color:#181612;text-align:center;font-family:Georgia,serif}body.lock{overflow:hidden;touch-action:none}main,#env{width:min(100%,60svh);margin:auto;position:relative;overflow:hidden;background:#f6f1eb}section{position:relative;overflow:hidden}#cover{height:100svh;background:#111;display:grid;place-items:center}#portrait{height:100%;width:min(100%,56svh);background:url(folio.webp) 0.6% 0/306% 110.6% no-repeat;position:relative}#portrait:after{content:"⌄";position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(transparent,#0b0909 75%);color:white;font:22px Georgia;padding-top:0;padding-bottom:.1svh}
+*{box-sizing:border-box}body{margin:0;background:#eae4dd;color:#181612;text-align:center;font-family:Georgia,serif}body.lock{overflow:hidden;touch-action:none}main,#env{width:min(100%,60svh);margin:auto;position:relative;overflow:hidden;background:#f6f1eb}section{position:relative;overflow:hidden}#cover{height:100svh;background:#111;display:grid;place-items:center}#portrait:after{content:"⌄";position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(transparent,#0b0909 75%);color:white;font:22px Georgia;padding-top:0;padding-bottom:.1svh}
 #card,#end{width:100%;aspect-ratio:1/2;background:url(folio.webp) 50% center/304% 101% no-repeat}#end{background-position:99.5% center}#map{position:absolute;inset:85% 18% 7%;border-radius:50px}#clock{position:absolute;inset:11% 3.8% auto;height:14%;background:#f4eee8;display:flex;justify-content:space-evenly;align-items:center}#clock span{width:32%;font-size:min(3vw,1.8svh);letter-spacing:.16em}#clock i{display:block;font-size:min(12vw,7.2svh);letter-spacing:0;margin-bottom:5%}canvas{border-radius:4% 2% 5% 3%;position:absolute;left:3.6%;width:92.8%;top:33%;height:47%;touch-action:none;transition:opacity .7s;cursor:crosshair}
 #env{position:fixed;inset:0;height:100dvh;perspective:1500px;z-index:4;cursor:pointer;border:0;padding:0;background:#d4c8b9}#env>*{position:absolute;inset:0;background:url(ivory.webp) center/100% 100%;transform-origin:50% 0;pointer-events:none}
 body{background:#191714}main,#env{width:min(100%,65svh)}#cover{height:100dvh;background:linear-gradient(165deg,#a39687,#e8dfd2 55%,#c6b7a7);perspective:1700px;isolation:isolate}
-#portrait{width:100%;transform-origin:50% 0;box-shadow:none;transform:translateY(61%) scale(.59);border:0;background-size:306% 110.5%;overflow:hidden}
+
 #portrait:after{padding:0;bottom:0;height:3%;line-height:1;opacity:0}
 #env{position:absolute;inset:0;width:100%;height:100%;background:none;overflow:hidden;perspective:1700px}
 #env>*{background-size:100% 100%;transform-origin:50% 0}
@@ -17,17 +17,12 @@ body{background:#191714}main,#env{width:min(100%,65svh)}#cover{height:100dvh;bac
 #cover.open .pulse{display:none}
 .open .flap{animation:lift 3.1s cubic-bezier(.42,0,.35,1) both}
 @keyframes lift{0%{transform:rotateX(0)}35%{filter:brightness(1.045)}100%{transform:rotateX(108deg);filter:brightness(.82)}}
-#cover.open #portrait{animation:letter 6.5s cubic-bezier(.42,0,.28,1) both}
-@keyframes letter{0%,20%{transform:translateY(61%) scale(.59);z-index:1}56%{transform:translateY(5%) scale(.59);z-index:1}66%{transform:translateY(4%) scale(.59);z-index:1}67%{z-index:5}100%{transform:none;z-index:5;border-width:0}}
-#cover.open #env{animation:pocket 6.5s cubic-bezier(.42,0,.28,1) both}
-@keyframes pocket{0%,49%{opacity:1}69%,100%{opacity:0}}
-#cover.ready #portrait{transform:none;border:0;animation:none}
+
 #cover.ready #portrait:after{opacity:1}
 #sound,.choose{position:fixed;z-index:12;border:1px solid #fff6;background:#191614b8;color:white;font:14px Georgia;border-radius:40px;padding:11px;bottom:max(12px,env(safe-area-inset-bottom));text-decoration:none}
 #sound{right:12px;width:44px;height:44px}.choose{left:12px}.lock .choose{display:none}
 #env .initial{position:absolute;inset:13% 23% auto;height:27%;background:url(ivory.webp) center top/190% 900%;mask-image:radial-gradient(ellipse,#000 65%,transparent 76%);display:grid;place-items:center;font:italic min(17vw,10svh) Georgia;color:#171412}
-.personal #portrait{background:#111;display:flex;flex-direction:column;justify-content:space-between;color:white;padding:9% 5% 13%}
-#portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);mask-image:linear-gradient(#0003,#000 39%,#000 75%,#0004)}
+
 #portrait header,#portrait footer{position:relative;text-shadow:0 2px 10px #111;font-size:min(5vw,3svh);letter-spacing:.08em}#portrait footer{font-style:italic}#portrait strong{display:block;font:italic min(18vw,11svh) Georgia}
 .personal #card{background:#f5efe9;display:flex;flex-direction:column;justify-content:space-evenly;padding:8%;outline:none;font-size:min(5vw,3svh);overflow-wrap:anywhere}
 .personal #card h1{font:italic min(11vw,6svh) 'Snell Roundhand',Georgia;margin:0}
@@ -46,8 +41,15 @@ main{container-type:inline-size}main{background:#fbf5ed}.page{margin:0;border:0;
 body:not(.personal) #card,body:not(.personal) #end{background-size:323% 105%;mask-image:linear-gradient(transparent,#000 3%,#000 97%,transparent)}body:not(.personal) #end{background-position:98.35% center}.personal #card{background:#fbf5ed}.page,.bye,#card,#end,#portrait{border:0!important;outline:none;box-shadow:none}.bye{overflow:hidden}.bye:not(.personalized) img:first-child{transform:scale(1.034)}body:not(.personal) #card{width:76%;margin:17% auto 9%;mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
 .personal #card{aspect-ratio:auto;min-height:155cqw;gap:8cqw;justify-content:center;padding:17% 12%;font-size:4cqw;line-height:1.65}
 .personal #card h1{font-size:9cqw;line-height:1.3}
-#env .print{inset:57% 0 0;background:url(couple.webp) center 34%/cover no-repeat;filter:grayscale(1);mix-blend-mode:multiply;opacity:.39;mask-image:linear-gradient(transparent,#000 29%,#000 72%,transparent);transition:opacity 2.6s}
-.open #env .print{opacity:0}
+#cover{background:#e9dfd1}
+#portrait{position:absolute;inset:57% 0 0;z-index:5;pointer-events:none;overflow:hidden;opacity:.39;mask-image:linear-gradient(transparent,#000 28%,#000 73%,transparent);mask-size:100% 100%;mask-position:center;mask-repeat:no-repeat;display:flex;align-items:center;justify-content:space-between;flex-direction:column;color:white}
+#portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;filter:grayscale(1)}
+#portrait header,#portrait footer{opacity:0;width:100%;padding:10% 4%;background:linear-gradient(#000a,transparent)}
+#portrait footer{background:linear-gradient(transparent,#000b);padding-bottom:14%}
+#cover.open #portrait{top:0;opacity:1;mask-size:100% 250%;transition:top 5.8s .7s cubic-bezier(.35,0,.22,1),opacity 5.4s ease-in-out,mask-size 5.8s .7s ease-in-out}
+#cover.open #portrait :is(header,footer){opacity:1;transition:opacity 1.65s 4.65s}
+#cover.open #env{opacity:0;transition:opacity 2.8s 2.7s}
+@media(prefers-reduced-motion:reduce){#cover.open #portrait,#cover.open #portrait :is(header,footer),#cover.open #env{transition:none}}
 .page.dateNote{padding:15% 8% 21%;display:grid;justify-items:center;gap:6cqw;background:linear-gradient(#fbf5ed,#f5eee6,#fbf5ed)}
 .dateNote em{font:italic 5.4cqw Georgia,serif}
 .dateNote h2{margin:0;font:italic 11cqw/1.3 "Snell Roundhand","Baskerville",Georgia,serif}
@@ -67,7 +69,7 @@ body:not(.personal) #card,body:not(.personal) #end{background-size:323% 105%;mas
 .secret p{margin:10% auto 0;font:italic 4.7cqw/1.6 Georgia;width:79%}
 @media(prefers-reduced-motion:reduce){.arch:after{animation:none}}
 .page img[src="reply.webp"]{filter:grayscale(1) contrast(1.35)}.page img[src="lily.webp"]{mask-image:radial-gradient(ellipse,#000 42%,transparent 76%)}</style>
-<body class="lock"><main><section id="cover"><div id="portrait" role="img" aria-label="Maram and Omar. Two hearts, one forever."></div><button id="env" aria-label="Open Maram and Omar’s invitation"><span class="base"></span><span class="flap"></span><span class="print"></span><span class="pulse"></span></button>
+<body class="lock"><main><section id="cover"><div id="portrait" role="img" aria-label="Maram and Omar. Two hearts, one forever."></div><button id="env" aria-label="Open Maram and Omar’s invitation"><span class="base"></span><span class="flap"></span><span class="pulse"></span></button>
 </section>
 <section id="card" aria-label="Maram and Omar invite you to their wedding at Tibarose Hotel, Lily Hall on 20 January 2027 at 7 PM"><a id="map" aria-label="View location in Google Maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tibarose+Hotel+Lily+Hall+Cairo+Egypt"></a></section>
 </main>
@@ -90,13 +92,12 @@ const safe=s=>/^(https:\/\/|blob:|data:image\/)/i.test(s||'');
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 const date=d?.date||'2027-01-20',time=(d?.time||'19:00').slice(0,5);
 let target=new Date(date+'T'+time+':00Z');const cairo=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hourCycle:'h23',hour:'2-digit'});target.setUTCHours(target.getUTCHours()-((+cairo.format(target)-target.getUTCHours()+24)%24));
+const hero=d?.photos?.hero||d?.photos?.album?.[0];
+const img=add(port,'img','');img.alt='';img.src=safe(hero)?hero:'couple.webp';
+const header=add(port,'header','');add(header,'strong',initials);add(header,'div',title);add(port,'footer',ar?'قلبان وعمر واحد':'Two Hearts, One Forever');
 if(d){
  document.body.classList.add('personal');document.title=title;env.setAttribute('aria-label',ar?'افتح الدعوة':'Open invitation');port.setAttribute('aria-label',title);card.setAttribute('aria-label',title);
  if(personalData)add(env.querySelector('.flap'),'span',initials).className='initial';
- const photos=d.photos||{},a=photos.album||[],hero=photos.hero||a[0],last=a[photos.hero?0:1]||hero;
- if(safe(hero))env.querySelector('.print').style.backgroundImage='url('+JSON.stringify(hero)+')';
- const img=add(port,'img','');img.alt='';img.src=safe(hero)?hero:'folio.webp';if(!safe(hero))img.src='couple.webp';
- const header=add(port,'header','');add(header,'strong',initials);add(header,'div',title);add(port,'footer',ar?'قلبان وعمر واحد':'Two Hearts, One Forever');
  card.replaceChildren();card.dir=ar?'rtl':'ltr';add(card,'small',ar?'بكل حب ندعوكم لمشاركتنا فرحتنا':'TOGETHER WITH OUR FAMILIES');add(card,'h1',title);
  add(card,'em',d.intro&&(!/[ء-ي]/.test(d.intro)||ar)?d.intro:ar?'يسعدنا حضوركم حفل زفافنا':'We invite you to celebrate our wedding');
  const loc=ar?'ar-EG':'en-US';add(card,'div',target.toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'})+' · '+target.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'}));
