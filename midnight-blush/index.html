@@ -76,6 +76,18 @@ function stamp(p,letters){
  p.fillStyle='#e1cbb6';p.shadowColor='#e1cbb6';p.shadowBlur=13;p.fill();p.shadowBlur=0
  p.textAlign='center';p.textBaseline='middle'
  const aa=/[\u0600-\u06ff]/.test(txt);p.direction=aa?'rtl':'ltr'
+ /* Salma 2 Jan: Latin initials as a script monogram pressed into the wax, like the demo "SM" */
+ if(!aa&&window.__pny&&txt.length<=3){
+  p.save();p.clip();const C=p.canvas,k=C.width/220,sm=document.createElement('canvas');sm.width=7;sm.height=7;sm.getContext('2d').drawImage(C,78*k,176*k,60*k,56*k,0,0,7,7)
+  p.save();p.setTransform(1,0,0,1,0,0);p.imageSmoothingEnabled=true;p.drawImage(sm,0,0,7,7,78*k,176*k,60*k,56*k);p.restore();p.restore()
+  const L=Array.from(txt.toUpperCase()),two=L.length>1,sz=two?35:44,pos=two?[[100,205],[117,214]]:[[108,210]]
+  if(L.length==3){pos.splice(0,2,[96,204],[109,210],[122,216])}
+  p.textAlign='center';p.textBaseline='middle';p.direction='ltr';p.font=(L.length==3?27:sz)+'px "Pinyon Script",serif';{const w=L.map(ch=>p.measureText(ch).width),lft=pos[0][0]-w[0]/2,rgt=pos[L.length-1][0]+w[L.length-1]/2,sh=109-(lft+rgt)/2;pos.forEach(q=>q[0]+=sh)}
+  const pass=(dx,dy,col,blur)=>{p.shadowColor='transparent';p.fillStyle=col;if(blur){p.shadowColor=col;p.shadowBlur=blur}p.strokeStyle=col;p.lineWidth=1.1;p.lineJoin='round';L.forEach((ch,i)=>{p.fillText(ch,pos[i][0]+dx,pos[i][1]+dy);p.strokeText(ch,pos[i][0]+dx,pos[i][1]+dy)});p.shadowBlur=0}
+  pass(1.1,1.4,'rgba(112,80,50,.6)',2.5)
+  pass(-.6,-.7,'#fffbf2',0)
+  const g=p.createLinearGradient(0,182,0,228);g.addColorStop(0,'#f1e3cd');g.addColorStop(1,'#dcc4a8');pass(0,0,g,0)
+  p.restore();return}
  let str=aa?Array.from(txt).join(' '):txt
  let n=aa?30:29
  do{p.font=(aa?'bold ':'italic ')+n+'px '+(aa?scriptFont:'Georgia,serif');n-=.5}while(p.measureText(str).width>43&&n>12)
@@ -88,7 +100,7 @@ function stamp(p,letters){
 function typeset(p,d,names,day,hour){
  p.drawImage(cleanCard,0,0,220,390)
  p.textAlign='center';p.textBaseline='middle'
- function font(n,italic=false){p.font=(italic&&!ar?'italic ':'')+n+'px '+(ar?scriptFont:'Georgia,serif')}
+ function font(n,italic=false){p.font=(italic&&!ar?(window.__pny?'':'italic '):'')+(italic&&!ar&&window.__pny?n*1.75:n)+'px '+(ar?scriptFont:(italic&&window.__pny?'"Pinyon Script",Georgia,serif':'Georgia,serif'))}
  const rows=(str,n,w)=>{
  font(n);const out=[];let line=''
  for(let word of str.trim().split(/\s+/)){
@@ -96,7 +108,7 @@ function typeset(p,d,names,day,hour){
  while(p.measureText(word).width>w&&word.length>1){let k=word.length-1;while(k>1&&p.measureText(word.slice(0,k)).width>w)k--;out.push(word.slice(0,k));word=word.slice(k)}
  line+=(line?' ':'')+word
  }if(line)out.push(line);return out}
- let intro=String(d.intro||pick('يسعدنا دعوتكم لمشاركتنا فرحتنا','Together with our families, we invite you to our wedding')).trim()
+ let intro=String((!ar&&d.introEn)||d.intro||'').trim();if(!ar&&/[\u0600-\u06ff]/.test(intro))intro='';let dflt=!intro;if(!intro)intro=pick('يسعدنا دعوتكم لمشاركتنا فرحتنا','TOGETHER WITH OUR FAMILIES WE INVITE YOU TO OUR WEDDING')
  let size=ar?10:8,lines=rows(intro,size,154)
  while(size>8&&lines.length>4)lines=rows(intro,size-=.5,154)
  if(lines.length>4){const extra=document.createElement('section');extra.id='invitation-note';extra.textContent=intro;extra.style='font-size:21px;line-height:1.9;padding:24px;background:#faf0e3;color:#192741;white-space:pre-line;overflow-wrap:anywhere';finalImg.after(extra);lines=[pick('يسعدنا دعوتكم لمشاركتنا فرحتنا','You are warmly invited')];size=ar?10:8}
@@ -104,15 +116,22 @@ function typeset(p,d,names,day,hour){
  font(n,ital);while(p.measureText(str).width>w&&n>4)font(n-=.25,ital)
  p.direction=/[\u0600-\u06ff]/.test(str)?'rtl':'ltr';p.fillStyle=color;p.fillText(str,110,y)
  }
+ if(!ar&&dflt){lines=['TOGETHER WITH OUR FAMILIES','WE INVITE YOU TO OUR WEDDING'];size=7;try{p.letterSpacing='1px'}catch(e){}}
  lines.forEach((t,i)=>line(t,132+(i-(lines.length-1)/2)*13,size,154))
- line(names[0],177,ar?23:22,148,0,true)
- line(ar?'و':'&',202,14,38,0,true,'#996355')
- line(names[1],226,ar?23:22,148,0,true)
- line(day,264,ar?10:9,107);line(hour,282,ar?10:8,107)
+ try{p.letterSpacing='0px'}catch(e){}
+ if(names[0]&&names[1]){line(names[0],175,ar?23:22,ar?148:178,0,true)
+ line(ar?'و':'&',201,ar?14:15,38,0,ar,'#b07a80')
+ line(names[1],228,ar?23:22,ar?148:178,0,true)}else line(names[0]||names[1]||'',202,ar?25:24,ar?148:178,0,true)
+ if(!ar)try{p.letterSpacing='1.2px'}catch(e){}
+ line(ar?day:day.toUpperCase(),264,ar?10:9,107);line(ar?hour:hour.toUpperCase(),282,ar?10:8,107)
+ try{p.letterSpacing='0px'}catch(e){}
  stages=[[104,158,7.1,1.2],[158,193,8.2,1],[193,211,9,.65],[211,246,9.5,1],[246,274,10.5,.85],[274,294,11,.8]]
 }
 
-let ready=Promise.all([closedImg.decode(),finalImg.decode()]).then(()=>{cleanCard=clean(finalImg)})
+/* English names in the same script as the demo card (Salma, 2 Jan) */
+const pny=(window.FontFace?new FontFace('Pinyon Script','url(../velvet-letter/fonts/PinyonScript-Regular.woff)').load().then(f=>{document.fonts.add(f);window.__pny=1}).catch(()=>{}):Promise.resolve())
+const cgF=(window.FontFace?new FontFace('Cormorant Garamond','url(../velvet-letter/fonts/CormorantGaramond.woff)').load().then(f=>{document.fonts.add(f)}).catch(()=>{}):Promise.resolve())
+let ready=Promise.all([closedImg.decode(),finalImg.decode(),pny]).then(()=>{cleanCard=clean(finalImg)})
 if(data){
  const d=data,bride=String((!ar&&d.brideEn)||d.bride||d.brideEn||'').trim(),groom=String((!ar&&d.groomEn)||d.groom||d.groomEn||'').trim()
  if(ar){document.documentElement.lang='ar';document.documentElement.dir='rtl';el('album').querySelector('h2').textContent='لحظاتنا';el('gal').style.direction='ltr';el('album').style.direction='ltr';el('sound').textContent='إيقاف الصوت';el('cover').setAttribute('aria-label','افتح الدعوة')}
@@ -139,7 +158,7 @@ if(data){
  if(d.music==='none')bgm.removeAttribute('src')
  else if(d.music==='custom'&&/^https:|^blob:/.test(d.songUrl))bgm.src=d.songUrl
  else if(d.music&&d.music!=='design'&&/^[a-z0-9-]+$/.test(d.music))bgm.src='../music-'+d.music+'.mp3'
- el('count').style.cssText='height:auto;aspect-ratio:220/219;background:#f3dbd7;overflow:hidden'
+ el('count').style.cssText='height:auto;background:#f3dbd7;overflow:hidden'
  const holder=document.createElement('div');holder.style='position:relative;aspect-ratio:220/390';holder.id='count';el('count').id='countbox';holder.append(...el('countbox').childNodes);el('countbox').append(holder)
  if(ar){
  const box=el('countbox');box.style.cssText='position:relative;background:#f4ded9;color:#182642;padding:28px 0;overflow:hidden'
@@ -150,15 +169,56 @@ if(data){
  b.style.top='0';b.style.height='100%';b.style.left=[64.1,35.8,6.8][i]+'%'}
  const lab=paper(box,'div','');lab.style.cssText='display:flex;justify-content:space-evenly;font-size:19px'
  for(const u of ['يوم','ساعة','دقيقة'])paper(lab,'span',u).style.width='24%'
- paper(box,'p',day+' · '+hour)
+ paper(box,'p',day+(hour?' - الساعة '+hour:''))
+ }else{
+ /* Salma 2 Jan: keep the whole countdown picture (labels, date, calendar button) and write the couple's own date on it */
+ el('countbox').style.aspectRatio='';el('countbox').style.height='auto'
+ const ci=holder.querySelector('img'),ch=ci.src
+ ;(async()=>{try{await ci.decode()}catch(e){}await cgF;const c=document.createElement('canvas');c.width=ci.naturalWidth;c.height=ci.naturalHeight;const g=c.getContext('2d');g.drawImage(ci,0,0)
+  for(let y=1080;y<1215;y+=100)g.drawImage(ci,300,1385,600,Math.min(100,1215-y),150,y,600,Math.min(100,1215-y))
+  g.fillStyle='#1b2640';g.textAlign='center';g.textBaseline='middle';const fit=(t,n,ls)=>{try{g.letterSpacing=ls+'px'}catch(e){}do{g.font=n+'px "Cormorant Garamond",Georgia,serif'}while(g.measureText(t).width>600&&--n>14)}
+  let dl=day;const wm=String(d.date||'').match(/^(\d{4})-(\d\d)-(\d\d)/);if(wm&&!/day/i.test(dl))dl=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(Date.UTC(+wm[1],wm[2]-1,+wm[3])).getUTCDay()]+', '+dl;fit(dl,50,4);g.fillText(dl,450,1120);if(hour){fit(hour.toUpperCase(),46,6);g.fillText(hour.toUpperCase(),450,1181)}
+  ci.src=c.toDataURL('image/jpeg',.92)})()
+ const m=String(d.date||'').match(/^(\d{4})-(\d\d)-(\d\d)/)
+ if(m){const t=String(d.time||'19:00').match(/^(\d\d?):(\d\d)/)||[0,'19','00'],st=new Date(Date.UTC(+m[1],m[2]-1,+m[3],+t[1],+t[2])),en=new Date(st.getTime()+4*36e5),f=x=>x.toISOString().replace(/[-:]/g,'').slice(0,15)
+  const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Add to calendar')
+  a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Africa/Cairo&text='+encodeURIComponent((d.brideEn||d.bride||'')+' & '+(d.groomEn||d.groom||'')+' Wedding')+'&dates='+f(st)+'/'+f(en)+'&location='+encodeURIComponent((d.venueEn||d.venue||'')+(d.addrEn||d.addr?', '+(d.addrEn||d.addr):''))
+  a.style.cssText='position:absolute;left:24%;width:52%;top:79.5%;height:6.5%;border-radius:99px;z-index:3';holder.append(a)}
  }
- const zone=el('details');zone.replaceChildren()
- paper(zone,'h2',pick('مكان الحفل','The Venue'));paper(zone,'p',(!ar&&d.venueEn)||d.venue||'');paper(zone,'p',d.addr||'');paper(zone,'p',day+' · '+hour)
- if(/^https?:\/\//.test(d.map)){let link=paper(zone,'a',pick('الاتجاهات','Get directions'));link.href=d.map;link.target='_blank';link.rel='noopener'}
+ /* Salma 2 Jan: the venue and the evening programme are painted on the design's own pictures, like the demo */
+ const zone=el('details'),[vImg,pImg,dImg]=zone.querySelectorAll('img'),VCOL='#f3e6d6',PCOL='#1b2640'
+ const serif=n=>n+'px '+(ar?scriptFont:'"Cormorant Garamond",Georgia,serif')
+ const sp=(g,v)=>{try{g.letterSpacing=v+'px'}catch(e){}}
+ const fitF=(g,t,n,w,ls)=>{sp(g,ls);do{g.font=serif(n)}while(g.measureText(t).width>w&&(n-=1)>12);return n}
+ const tile=(g,src,sx,sy,sw,sh,dx,dy,dw,dh)=>{for(let y=dy;y<dy+dh;y+=sh){const h=Math.min(sh,dy+dh-y);g.drawImage(src,sx,sy,sw,h,dx,y,dw,h)}}
+ async function paint(im,fn){try{await im.decode()}catch(e){}await cgF;const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);g.textBaseline='middle';fn(g,c);im.src=c.toDataURL('image/jpeg',.92)}
+ const vName=String((!ar&&d.venueEn)||d.venue||'').trim(),vAddr=String((!ar&&d.addrEn)||d.addr||'').trim(),hasMap=/^https?:\/\//.test(d.map||'')
+ if(!vName&&!vAddr&&!hasMap)vImg.style.display='none'
+ else{
+  paint(vImg,(g)=>{const src=vImg;tile(g,src,0,1254,901,28,0,1096,901,176)
+   g.fillStyle=VCOL;g.textAlign='center';g.direction=ar?'rtl':'ltr'
+   if(vName){const n=fitF(g,vName,ar?54:58,820,ar?0:2);g.font=serif(n);g.fillText(vName,450,vAddr?1140:1175)}
+   if(vAddr){const t=ar?vAddr:vAddr.toUpperCase(),ls=ar?0:4;sp(g,ls);g.font=serif(ar?30:25);let L=[t];if(g.measureText(t).width>820){const w=t.split(/\s+/);let a='',k=0;for(;k<w.length;k++){const x=(a?a+' ':'')+w[k];if(g.measureText(x).width>800&&a)break;a=x}L=[a,w.slice(k).join(' ')]}
+    L.forEach((x,i)=>{const n=fitF(g,x,ar?30:25,820,ls);g.font=serif(n);g.fillText(x,450,(vName?1214:1175)+(i-(L.length-1)/2)*34)})}
+   sp(g,0);if(!hasMap)tile(g,src,0,1254,901,28,0,1280,901,130)})
+  if(hasMap){const w=document.createElement('div');w.style.cssText='position:relative';vImg.before(w);w.append(vImg);const a=document.createElement('a');a.href=d.map;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',pick('الاتجاهات','Get directions'));a.style.cssText='position:absolute;left:22%;width:56%;top:80.5%;height:7%;border-radius:99px';w.append(a)}
+ }
+ const items=String((!ar&&d.programEn)||d.program||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^([\d٠-٩]{1,2}(?:[:.][\d٠-٩]{2})?\s*(?:[ap]\.?m\.?|م|ص|مساءً|مساء|صباحًا|صباحا)?)\s*[-–·:|]?\s*(.*)$/i)||x.match(/^(.*?)\s*[-–·:|]?\s*([\d٠-٩]{1,2}(?:[:.][\d٠-٩]{2})?\s*(?:[ap]\.?m\.?|م|ص|مساءً|مساء|صباحًا|صباحا)?)$/i);if(!m)return{t:'',l:x};return /^[\d٠-٩]/.test(m[1])?{t:m[1].trim(),l:m[2].trim()}:{t:m[2].trim(),l:m[1].trim()}})
+ if(!items.length)pImg.style.display='none'
+ else{
+  const rows=[[505,165],[775,145],[1040,155],[1305,145]]
+  const put=(g,it,x,mid,w,al)=>{g.fillStyle=PCOL;g.textAlign=al;g.direction=ar?'rtl':'ltr';const L=ar?it.l:it.l.toUpperCase()
+   if(it.t&&L){let n=fitF(g,it.t.toUpperCase(),60,w,4);g.font=serif(n);g.fillText(it.t.toUpperCase(),x,mid-26);n=fitF(g,L,ar?34:28,w,ar?0:6);g.font=serif(n);g.fillText(L,x,mid+34)}
+   else{const t=it.t||L,n=fitF(g,t,ar?40:34,w,ar?0:5);g.font=serif(n);g.fillText(ar?t:t.toUpperCase(),x,mid)}sp(g,0)}
+  paint(pImg,(g,c)=>{const src=pImg;if(items.length<4){const H=[730,998,1245][items.length-1],t=document.createElement('canvas');t.width=c.width;t.height=H;t.getContext('2d').drawImage(c,0,0);c.height=H;g.drawImage(t,0,0);g.textBaseline='middle'}rows.forEach(([y,h],i)=>{tile(g,src,520,1460,380,130,455,y,445,h);if(items[i])put(g,items[i],ar?880:465,y+h/2,415,ar?'right':'left')})})
+  if(items.length>4){const extra=items.slice(4),c=document.createElement('canvas'),H=150;c.width=900;c.height=extra.length*H+70;const g=c.getContext('2d');g.textBaseline='middle'
+   ;(async()=>{await cgF;const o=new Image();o.src=pImg.src;try{await o.decode()}catch(e){};const keep=pImg;for(let y=0;y<c.height;y+=130)for(let x=0;x<900;x+=380)g.drawImage(o,520,1460,380,130,x,y,380,130);extra.forEach((it,i)=>{const y=20+i*H;g.strokeStyle='rgba(60,66,84,.45)';g.lineWidth=2;g.beginPath();g.moveTo(130,y);g.lineTo(770,y);g.stroke();put(g,it,450,y+H/2+6,760,'center')});const im=new Image();im.alt='';im.src=c.toDataURL('image/jpeg',.9);im.style.cssText='display:block;width:100%';keep.after(im)})()}
+ }
+ dImg.style.display='none'
  const panel=document.createElement('section');panel.id='program';zone.after(panel);panel.style='background:#fbf1e4;color:#192741;margin-top:36px;padding:16px 18px;line-height:1.6;white-space:pre-line'
- if(d.program){paper(panel,'h2',pick('برنامج الحفل','Our Evening'));paper(panel,'p',d.program)}
  if(d.dress?.length||d.dressNote){let dc=document.createElement('section');dc.id='dress';dc.style.cssText=panel.style.cssText;panel.after(dc);paper(dc,'h2','Dress Code');for(let color of d.dress||[])if(/^#[a-f0-9]{3,8}$/i.test(color))paper(dc,'span','').style='display:inline-block;width:42px;height:42px;margin:5px;border-radius:50%;background:'+color;paper(dc,'p',(!ar&&d.dressEn)||d.dressNote||'')}
- if(!panel.children.length)panel.remove();if((d.hide||[]).includes('map'))zone.hidden=true;if((d.hide||[]).includes('cd'))el('countbox').hidden=true;if((d.hide||[]).includes('rsvp'))el('rsvp').hidden=true
+ if((d.hide||[]).includes('map'))vImg.style.display='none';if((d.hide||[]).includes('cd'))el('countbox').hidden=true;if((d.hide||[]).includes('rsvp'))el('rsvp').hidden=true
+ if(!panel.children.length)panel.remove();
  let pics=(d.photos?.album||[]).filter(safe);if(!pics.length&&safe(d.photos?.hero))pics=[d.photos.hero]
  el('gal').replaceChildren();if(!pics.length)el('album').hidden=true
  for(let src of pics){let im=new Image();im.src=src;let frame=paper(el('gal'),'div','');frame.style.cssText='overflow:hidden;background:none;position:relative';im.dataset.vinylCrop='1';im.style.cssText='height:100%;width:100%;object-fit:cover';im.alt='Photo '+el('gal').children.length;frame.append(im)}
