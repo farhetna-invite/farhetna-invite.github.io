@@ -191,11 +191,12 @@ if(data){
  const sp=(g,v)=>{try{g.letterSpacing=v+'px'}catch(e){}}
  const fitF=(g,t,n,w,ls)=>{sp(g,ls);do{g.font=serif(n)}while(g.measureText(t).width>w&&(n-=1)>12);return n}
  const tile=(g,src,sx,sy,sw,sh,dx,dy,dw,dh)=>{for(let y=dy;y<dy+dh;y+=sh){const h=Math.min(sh,dy+dh-y);g.drawImage(src,sx,sy,sw,h,dx,y,dw,h)}}
- async function paint(im,fn){try{await im.decode()}catch(e){}await cgF;const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);g.textBaseline='middle';fn(g,c);im.src=c.toDataURL('image/jpeg',.92)}
+ async function paint(im,fn){try{await im.decode()}catch(e){}await cgF;const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);g.textBaseline='middle';await fn(g,c);im.src=c.toDataURL('image/jpeg',.92)}
  const vName=String((!ar&&d.venueEn)||d.venue||'').trim(),vAddr=String((!ar&&d.addrEn)||d.addr||'').trim(),hasMap=/^https?:\/\//.test(d.map||'')
  if(!vName&&!vAddr&&!hasMap)vImg.style.display='none'
  else{
-  paint(vImg,(g)=>{const src=vImg;tile(g,src,0,1254,901,28,0,1096,901,176)
+  const vPic=/^venues\/[a-z0-9-]+\.webp$/.test(d.venueImg||'')?new Image():null;if(vPic)vPic.src='../'+d.venueImg+'?v=1'
+  paint(vImg,async(g)=>{const src=vImg;if(vPic){try{await vPic.decode();for(let y=470;y<1080;y+=28)g.drawImage(src,0,1254,901,28,0,y,901,28);const w=800,h=vPic.naturalHeight*w/vPic.naturalWidth;g.globalCompositeOperation='lighten';g.drawImage(vPic,50,1075-h,w,h);g.globalCompositeOperation='source-over'}catch(e){}}tile(g,src,0,1254,901,28,0,1096,901,176)
    g.fillStyle=VCOL;g.textAlign='center';g.direction=ar?'rtl':'ltr'
    if(vName){const n=fitF(g,vName,ar?54:58,820,ar?0:2);g.font=serif(n);g.fillText(vName,450,vAddr?1140:1175)}
    if(vAddr){const t=ar?vAddr:vAddr.toUpperCase(),ls=ar?0:4;sp(g,ls);g.font=serif(ar?30:25);let L=[t];if(g.measureText(t).width>820){const w=t.split(/\s+/);let a='',k=0;for(;k<w.length;k++){const x=(a?a+' ':'')+w[k];if(g.measureText(x).width>800&&a)break;a=x}L=[a,w.slice(k).join(' ')]}
