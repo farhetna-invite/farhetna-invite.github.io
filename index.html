@@ -1936,7 +1936,19 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom));background:#fffbf4}
 #top .hero-in{height:auto;min-height:0;background:#fffbf5;padding:0}
 #top .hero-in:after,#top .hero-in>.lay,#top .sweep,#top .glint,#top .hdr,#top .copy>*:not(#fhResume),#bar,.stage+a[href="/gift/"],#designs>.col-shadow,#designs .dz-head{display:none!important}
 #top.hero .copy{padding:0!important;min-height:0;height:auto}
-#top #fhResume{padding:8px;text-align:center}
+#top #fhResume{padding:3px 12px;text-align:center;background:#fffaf3;border-bottom:1px solid #eadccc}
+#top #fhResume:not([hidden]){display:flex;align-items:flex-start;justify-content:center;gap:8px}
+#top #fhResume>.cta{display:inline-flex;align-items:center;justify-content:center;width:auto!important;height:40px!important;min-height:40px!important;margin:0;padding:0 6px!important;background:none!important;color:#72132a!important;font:600 14px/1.4 Cairo,sans-serif!important;box-shadow:none!important;text-shadow:none;gap:7px;border:none;transform:none;white-space:nowrap}
+#top #fhResume>.cta:before,#top #fhResume>.cta:after,#top #fhResume>a,#top #fhResume details:before{display:none!important}
+#top #fhResume>.cta img{width:22px;height:28px;border-radius:5px}
+#top #fhResume details{display:block;margin:0;min-width:0}
+#top #fhResume summary{font:500 13px/40px Cairo,sans-serif;padding:0 5px;text-decoration:none;color:#73503f;white-space:nowrap}
+#top #fhResume summary:after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin-inline-start:8px;vertical-align:3px}
+#top #fhResume details[open] summary:after{transform:rotate(225deg);vertical-align:0}
+#top #fhResume:has(details[open]){display:block}
+#top #fhResume details[open]{margin:auto}
+@media(max-width:360px){#top #fhResume:not([hidden]){gap:0;padding-inline:3px}#top #fhResume>.cta{font-size:13px!important}#top #fhResume summary{font-size:12px}}
+
 #fhHead,#fhDock,.fhRow,.fhBox{display:flex;align-items:center}
 #fhHead{justify-content:space-between;position:relative;height:62px;color:#710f26;padding:0 10px}
 #fhHead strong{position:absolute;left:50%;transform:translateX(-50%);font:700 36px/1.35 var(--ruq);color:#720f27;white-space:nowrap}
