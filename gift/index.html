@@ -20,7 +20,7 @@
 <section><small>Open when…</small><h2>افتح لما…</h2><div id="letters"></div></section>
 <section><small>With love</small><h2>رد على الهدية</h2><textarea id="answer" placeholder="اكتب ردك هنا"></textarea><div id="replyAudio"></div><button id="send">ابعت الرد</button><p id="feedback"></p></section>
 <footer><a href="#create">اعمل هدية لحد بتحبه ♡</a></footer></div>
-<article id="edit" hidden><a href="#">عرض المثال</a><a href="#inbox">ردود هداياي</a><h2>هدية لحد بتحبه</h2><p>اختار الأقسام اللي تحبها. شيل علامة الصح لإخفاء أي قسم.</p><form id="form"><input id="to" placeholder="اسم صاحب الهدية" maxlength="24" required><input id="from" placeholder="اسمك (اختياري)" maxlength="45"><div id="fields"></div><button type="button" id="preview">عاين الهدية</button><button id="publish">جهّز لينك الهدية</button></form><p>أي حد معاه اللينك يقدر يفتح الهدية ويرد لو الرد متاح. شاركه مع الشخص المقصود بس.</p><div id="result"></div></article><article id="inbox" hidden><a href="/studio.html?my=1">حسابي</a><a href="#create">هدية جديدة</a><h2>ردود هداياي</h2><div id="list"></div></article><div id="status" role="status"></div>
+<article id="edit" hidden><a href="#">عرض المثال</a><a href="#inbox">ردود هداياي</a><h2>هدية لحد بتحبه</h2><p>اختار الأقسام اللي تحبها. شيل علامة الصح لإخفاء أي قسم.</p><form id="gate"><input id="access" type="password" maxlength="32" autocomplete="off" placeholder="كود التفعيل أو التعديل" required><button id="unlock">فتح في الاستوديو</button></form><p role="status" id="info"></p><form id="form" hidden><input id="to" placeholder="اسم صاحب الهدية" maxlength="24" required><input id="from" placeholder="اسمك (اختياري)" maxlength="45"><div id="fields"></div><button type="button" id="preview">عاين الهدية</button><button id="publish">جهّز لينك الهدية</button></form><p>أي حد معاه اللينك يقدر يفتح الهدية ويرد لو الرد متاح. شاركه مع الشخص المقصود بس.</p><div id="result"></div></article><article id="inbox" hidden><a href="/studio.html?my=1">حسابي</a><a href="#create">هدية جديدة</a><h2>ردود هداياي</h2><div id="list"></div></article><div id="status" role="status"></div>
 <script src="/js/supabase-2.120.0.min.js"></script><script>
 const $=x=>document.getElementById(x),txt=(id,v)=>$(id).textContent=v,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let start=-1e5;
 const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),flakes=Array.from({length:154},()=>[Math.random()*680,Math.random()*680,Math.random()*2+.7,Math.random()*6]);
@@ -68,22 +68,53 @@ async function object(code,payload){if(!/^[a-f0-9-]{36}\.[a-f0-9]{64}$/.test(cod
 if(payload){let iv=crypto.getRandomValues(new Uint8Array(12)),buf=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(payload))),res=await fetch(root+path,{method:'POST',headers:{apikey:key,'Content-Type':'application/octet-stream'},body:new Blob([iv,buf])});if(!res.ok)throw Error('الحفظ ماكملش. راجع الاتصال أو اتأكد إن الرد ما اتبعتش قبل كده');return}
 let res=await fetch(root+'public/'+path,{cache:'no-store'});if(!res.ok)throw Error();let buf=new Uint8Array(await res.arrayBuffer());return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},k,buf.slice(12))))}
 async function user(){return (await sb?.auth.getUser())?.data?.user}
-async function create(pre){if(!$('form').reportValidity())return;let on=titles.map((_,i)=>$('o'+i).checked),g={on,to:val('to'),from:val('from')};if(!g.to||!on.slice(1).some(Boolean))throw Error('اكتب الاسم واختار قسم واحد على الأقل بعد الافتتاحية');
+let saved=null,activeCode='',slug='',version='',previous=null;
+async function rpc(name,params){if(!sb)throw Error('تعذر الاتصال بالاستوديو');let r=await sb.rpc(name,params);if(r.error)throw Error('الاستوديو ماقدرش يكمل العملية. راجع الكود والاتصال');return r.data}
+async function unlock(){
+let code=val('access').toUpperCase();if(code.length<6)return txt('info','اكتب كود التعديل من فرحتنا');
+$('unlock').disabled=true;txt('info','بنراجع الكود…');
+try{
+let row=await rpc('load_by_code',{p_code:code}),id=row?.slug||'gift-'+crypto.randomUUID().replaceAll('-','').slice(0,24);
+if(!row){let check=await rpc('check_code',{p_code:code,p_slug:id});if(!check||/^(bad|edit|slug_taken|expired|used|invalid|blocked)/i.test(check))throw Error('الكود غير متاح لهدية جديدة')}
+else if(row.data?.tpl!=='agift'||!row.data.giftRef||row.data._disabled||row.data._pending)throw Error('الكود ده مش لهدية متاحة للتعديل. افتح دعوتك من الاستوديو');
+let old=row?await object(row.data.giftRef):null;
+if(old){
+$('to').value=old.to;$('from').value=old.from||'';$('msg').value=old.msg||'';$('date').value=old.date||'';
+old.on.forEach((b,i)=>$('o'+i).checked=!!b);
+old.notes?.forEach((n,i)=>$('note'+i).value=n);
+old.pics?.forEach((src,i)=>{let im=new Image;im.width=70;im.src=src;let cap=document.createElement('input');cap.id='cap'+i;cap.maxLength=160;cap.value=old.caps[i]||'';$('caps').append(im,cap)});
+if(old.secret){let im=new Image;im.width=100;im.src=old.secret;$('secret').after(im)}
+if(old.audio){let a=document.createElement('audio');a.controls=true;a.src=old.audio;$('rec').before(a)}
+}
+activeCode=code;slug=id;previous=row?.data;version=previous?.giftRef||'';saved=old;
+$('access').value='';$('gate').hidden=true;$('form').hidden=false;txt('info',old?'عدّل هديتك واحفظ على نفس اللينك. اختيار صور جديدة يستبدل الألبوم.':'الكود جاهز. احتفظ بيه للتعديل بعد الحفظ');txt('publish',old?'حفظ التعديلات':'حفظ الهدية')
+}catch(e){txt('info',e.message||'تعذر فتح الهدية')}finally{$('unlock').disabled=false}}
+$('gate').onsubmit=e=>{e.preventDefault();unlock()};
+async function verifyVersion(){let row=await rpc('load_by_code',{p_code:activeCode});if(version?row?.data?.giftRef!==version||row?.slug!==slug||row.data.tpl!=='agift':!!row)throw Error('الكود اتستخدم أو فيه تعديل أحدث، افتح الكود تاني')}
+async function saveStudio(g,ref){
+await verifyVersion();
+let data={...previous,tpl:'agift',giftRef:ref,groom:g.from||'هدية',bride:g.to};
+let result=await rpc('save_invite',{p_code:activeCode,p_slug:slug,p_data:data});
+if(result&&result!==slug)throw Error('اتأكد من لينك الهدية في الاستوديو');
+let read=await rpc('get_invite',{p_slug:slug});if(read?.giftRef!==ref)throw Error('تعذر تأكيد الحفظ. افتح الكود تاني من الاستوديو');
+previous=data;version=ref;saved=g;txt('publish','حفظ التعديلات')
+}
+async function create(pre){if(!activeCode)throw Error("افتح بالكود الأول");if(!$('form').reportValidity())return;let on=titles.map((_,i)=>$('o'+i).checked),g={on,to:val('to'),from:val('from')};if(!g.to||!on.slice(1).some(Boolean))throw Error('اكتب الاسم واختار قسم واحد على الأقل بعد الافتتاحية');
 if(on[1]&&!(g.msg=val('msg')))throw Error('اكتب رسالة من القلب');
-if(on[2]){g.pics=[];g.caps=[];for(let f of Array.from($('pics').files).slice(0,8)){g.caps.push(val('cap'+g.pics.length));g.pics.push(await jpg(f))}if(!g.pics.length)throw Error('اختار صور الألبوم')}
-if(on[3]&&!(g.audio=await getAudio()))throw Error('سجّل رسالة صوتية أو ارفع ملف');
-if(on[4])g.secret=await jpg($('secret').files[0]);
+if(on[2]){g.pics=[];g.caps=[];for(let f of Array.from($('pics').files).slice(0,8)){g.caps.push(val('cap'+g.pics.length));g.pics.push(await jpg(f))}if(!g.pics.length&&saved?.pics){g.pics=saved.pics;g.caps=g.pics.map((_,i)=>val("cap"+i))}if(!g.pics.length)throw Error('اختار صور الألبوم')}
+if(on[3]&&!(g.audio=(await getAudio())||saved?.audio))throw Error('سجّل رسالة صوتية أو ارفع ملف');
+if(on[4])g.secret=!$('secret').files.length&&saved?.secret?saved.secret:await jpg($('secret').files[0]);
 if(on[5]){g.date=val('date');if(!g.date||new Date(g.date+'T00:00:00')>new Date())throw Error('اختار تاريخ النهارده أو قبله')}
 if(on[6]){g.notes=labels.map((_,i)=>val('note'+i));if(!g.notes.some(Boolean))throw Error('اكتب جواب واحد على الأقل')}
 if(pre){previewing=true;d=g;$('edit').hidden=true;$('back').hidden=false;show();return}
-let u;if(on[7]){u=await user();if(!u)throw Error('سجّل الدخول عشان تستقبل الرد أو الغِ قسم الردود');g.reply=token()}
-let code=token();await object(code,g);if(u){let entries=u.user_metadata.giftInbox||[];let {error}=await sb.auth.updateUser({data:{giftInbox:[{name:g.to,code:g.reply},...entries]}});if(error)throw Error('تعذّر ربط الرد بحسابك')}
-let url=base+'#g='+code;$('result').innerHTML='هديتك جاهزة ♡<input readonly><button>نسخ اللينك</button><a>واتساب</a><a target="_blank" rel="noopener">فتح الهدية</a>';let [input,copy,wa,open]=$('result').children;input.value=open.href=url;copy.onclick=async()=>{input.select();await navigator.clipboard.writeText(url);copy.textContent='اتنسخ'};wa.href='https://wa.me/?text='+encodeURIComponent('دي هدية ليك ♡ '+url);$('result').scrollIntoView()}
+let u;if(on[7]&&saved?.reply){g.reply=saved.reply}else if(on[7]){u=await user();if(!u)throw Error('سجّل الدخول عشان تستقبل الرد أو الغِ قسم الردود');g.reply=token()}
+await verifyVersion();let code=token();await object(code,g);if(u){let entries=u.user_metadata.giftInbox||[];let {error}=await sb.auth.updateUser({data:{giftInbox:[{name:g.to,code:g.reply},...entries]}});if(error)throw Error('تعذّر ربط الرد بحسابك')}
+await saveStudio(g,code);let url=base+'#s='+slug;$('result').innerHTML='هديتك جاهزة ♡<input readonly><button>نسخ اللينك</button><a>واتساب</a><a target="_blank" rel="noopener">فتح الهدية</a>';let [input,copy,wa,open]=$('result').children;input.value=open.href=url;copy.onclick=async()=>{input.select();await navigator.clipboard.writeText(url);copy.textContent='اتنسخ'};wa.href='https://wa.me/?text='+encodeURIComponent('دي هدية ليك ♡ '+url);$('result').scrollIntoView()}
 async function run(pre){$('preview').disabled=$('publish').disabled=true;txt('status','بنجهز الهدية…');txt('result','');try{await create(pre)}catch(e){alert(e.message||'حاول تاني')}finally{txt('status','');$('preview').disabled=$('publish').disabled=false}}
 $('form').onsubmit=e=>{e.preventDefault();run(false)};$('preview').onclick=()=>run(true);$('form').oninput=()=>txt('result','');
 $('send').onclick=async()=>{if(!d.reply)return txt('feedback','دي معاينة، الرد مش هيتبعت');$('send').disabled=true;try{let msg=val('answer'),audio=await answerAudio();if(!msg&&!audio)throw Error('اكتب رد أو سجّل صوت');await object(d.reply,{msg,audio});txt('feedback','ردك وصل لصاحب الهدية ♡')}catch(e){txt('feedback',e.message||'جرّب تاني');$('send').disabled=false}};
 async function inbox(){let u=await user();if(!u){$('list').innerHTML=login;return}let entries=u.user_metadata.giftInbox||[];txt('list',entries.length?'':'لسه مفيش هدايا مفعّل فيها الرد');for(let entry of entries){let el=document.createElement('fieldset');el.textContent=entry.name;$('list').append(el);try{let r=await object(entry.code),p=document.createElement('p');p.textContent=r.msg;el.append(p);if(/^data:audio\//.test(r.audio)){let a=document.createElement('audio');a.controls=true;a.src=r.audio;el.append(a)}}catch{el.append(' · لا يوجد رد متاح حاليًا')}}}
 document.body.insertAdjacentHTML('beforeend','<button hidden id="back" style="position:fixed;top:5px;right:5px">رجوع للتعديل</button>');$('back').onclick=()=>{bg.pause();v.pause();$('cover').hidden=$('story').hidden=$('back').hidden=true;$('edit').hidden=false;scrollTo(0,0)};
 onhashchange=()=>location.reload();
-(async()=>{let h=location.hash;if(h){$('cover').hidden=true;if(h==='#create'){$('edit').hidden=false;return}if(h==='#inbox'){$('inbox').hidden=false;return inbox()}txt('status','بنفتح الهدية…');d=await object(h.slice(3));txt('status','')}show()})().catch(()=>txt('status','تعذّر فتح الهدية. تأكد إن اللينك كامل وحاول تاني'))
+(async()=>{let h=location.hash;if(h){$('cover').hidden=true;if(h==='#create'){$('edit').hidden=false;let c=sessionStorage.getItem('fhGiftEdit');sessionStorage.removeItem('fhGiftEdit');if(c){$('access').value=c;await unlock()}return}if(h==='#inbox'){$('inbox').hidden=false;return inbox()}txt('status','بنفتح الهدية…');if(/^#s=[a-z0-9-]{3,40}$/.test(h)){let info=await rpc('get_invite',{p_slug:h.slice(3)});if(info?.tpl!=='agift'||info._disabled||info._pending||info._needsDetails)throw Error();d=await object(info.giftRef)}else d=await object(h.slice(3));txt('status','')}show()})().catch(()=>txt('status','تعذّر فتح الهدية. تأكد إن اللينك كامل وحاول تاني'))
 </script></body></html>

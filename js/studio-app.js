@@ -1665,7 +1665,7 @@ $("saveBtn").onclick=async()=>{
       if(chk.error)throw chk.error;
       const r=chk.data||"";
       if(r==="bad_code"||r==="bad_slug"||r==="slug_taken")throw new Error(r);
-      const finalSlug=r.startsWith("edit:")?r.slice(5):slug;
+      if(r.startsWith("edit:")&&!edit.code){const old=await SB.rpc("load_by_code",{p_code:code});if(old.error||!old.data?.data||old.data.data.tpl==="agift")throw Error("bad_code")}const finalSlug=r.startsWith("edit:")?r.slice(5):slug;
       /* someone saved this invitation from another phone after it was opened here: never write over it without asking */
       if(edit.code&&edit.stamp){let now=null;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)now=st.data||null}catch(e){}
         if(now&&now!==edit.stamp&&!confirm("في تعديلات أحدث اتحفظت لدعوتك من جهاز أو صفحة تانية بعد ما فتحتي هنا.\nلو حفظتي دلوقتي، التعديلات الأحدث دي هتتمسح.\n\nالأحسن: دوسي «إلغاء» وافتحي دعوتك تاني بالكود عشان تشوفي آخر نسخة.\nتحفظي برضه؟"))throw new Error("stale");}
@@ -1920,7 +1920,7 @@ async function loadCode(raw){
   try{const r=await SB.rpc("load_by_code",{p_code:code});if(r.error)throw r.error;
     if(!r.data){const c=await SB.rpc("check_code",{p_code:code,p_slug:null});
       err.textContent=(c.data==="bad_code")?MSG.bad_code:"الكود ده لسه ما اتفعّلش. اعملي دعوتك واضغطي «شاركي الدعوة» واكتبيه هناك";return;}
-    const d=r.data.data||{};edit.laceVersion=d.laceVersion;fill(d);edit.src=d._src||null;edit.code=code;edit.slug=r.data.slug;showLinkEditor(d);edit.songUrl=d.songUrl||null;$("gpBox").hidden=false;$("gpBtn").hidden=$("gpWrap").hidden=!["ivy","sgm"].includes(d.tpl);$("vcBtn").hidden=$("vcWrap").hidden=d.tpl!=="sgm";["gpWrap","rsWrap","vcWrap"].forEach(id=>{$(id).innerHTML="";delete $(id).dataset.open;});
+    const d=r.data.data||{};if(d.tpl==="agift"){sessionStorage.setItem("fhGiftEdit",code);location.assign("/gift/#create");return}edit.laceVersion=d.laceVersion;fill(d);edit.src=d._src||null;edit.code=code;edit.slug=r.data.slug;showLinkEditor(d);edit.songUrl=d.songUrl||null;$("gpBox").hidden=false;$("gpBtn").hidden=$("gpWrap").hidden=!["ivy","sgm"].includes(d.tpl);$("vcBtn").hidden=$("vcWrap").hidden=d.tpl!=="sgm";["gpWrap","rsWrap","vcWrap"].forEach(id=>{$(id).innerHTML="";delete $(id).dataset.open;});
     if(edit.songUrl){customUrl=edit.songUrl;$("upName").textContent="✔ أغنيتك محفوظة";}
     edit.stamp=null;try{const st=await SB.rpc("invite_stamp",{p_code:code});if(!st.error)edit.stamp=st.data||null}catch(e){}
     drawBuilder();closeM("editMdl");toast("اتفتحت دعوتك، عدّلي واضغطي «حفظ التعديلات» 💌");
@@ -2078,7 +2078,7 @@ if(!data&&sm){
   (async()=>{try{await sbReady();if(!SB)throw 0;let r=await SB.rpc("get_invite",{p_slug:sm[1].toLowerCase()});if(r.error){await new Promise(z=>setTimeout(z,900));r=await SB.rpc("get_invite",{p_slug:sm[1].toLowerCase()});}
       if(r.error||!r.data)throw 0;const d=r.data;
       if(d._disabled){ld.innerHTML="💌<div>الدعوة دي مش متاحة حاليًا</div><small>كلّم صاحب الدعوة</small>";return;}
-      if(d._pending||d._needsDetails){ld.innerHTML="💌<div>الدعوة قيد التجهيز</div><small>هتكون جاهزة خلال وقت قصير، جرّب تفتحها تاني بعد شوية 🤍</small>";return;}if(d.songUrl)customUrl=d.songUrl;INV_SLUG=sm[1].toLowerCase();if(!SIG[d.tpl])ld.remove();showInvite(d,false);}
+      if(d._pending||d._needsDetails){ld.innerHTML="💌<div>الدعوة قيد التجهيز</div><small>هتكون جاهزة خلال وقت قصير، جرّب تفتحها تاني بعد شوية 🤍</small>";return;}if(d.tpl==="agift"){location.replace("/gift/#s="+sm[1].toLowerCase());return}if(d.songUrl)customUrl=d.songUrl;INV_SLUG=sm[1].toLowerCase();if(!SIG[d.tpl])ld.remove();showInvite(d,false);}
     catch(e){ld.innerHTML="💌<div>الدعوة دي مش موجودة</div><small>اتأكد من اللينك أو كلّم صاحب الدعوة</small>";}})();
 }
 else if(data){showInvite(data,false);}
