@@ -399,7 +399,7 @@ if(o.langAuto)o.invLang=/[ء-ي]/.test(names)?"ar":/[a-z]/i.test(names)||o.bride
 if(o.invLang==="en"&&o.intro.trim()===$("intro").defaultValue.trim()&&/^بكل الحب والفرح/.test(o.intro))o.intro="";
 }if(state.look&&(Object.keys(state.look.t||{}).length||Object.keys(state.look.s||{}).length||Object.keys(state.look.b||{}).length||Object.keys(state.look.h||{}).length||(state.look.hs||[]).length||(state.look.add||[]).length||Object.keys(state.look.te||{}).length||(state.look.af||[]).length||(state.look.ord||[]).length))o.look=state.look;return o;}
 function fill(o){for(const k of ["program","dress"])$("h_pn_"+k).checked=!!o.pnSections?.includes(k);if(o._needsDetails){FIELDS.forEach(k=>{const f=$(k);f.value=f.defaultValue??(f.options?.[0]?.value||"")});o={...o,music:"design",photos:{hero:null,album:[]}};customFile=null;customUrl=null;}setLid(o.tpl==="mbx"?o.photos?.box:null);state.sepN=o.sepN!=null?o.sepN:null;state.sepS=o.sepS!=null?o.sepS:null;try{window.__fhSepSync&&__fhSepSync()}catch(e){}FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];else if(f==="rsvpNote")$(f).value="";});HIDE_KEYS.forEach(k=>{$("h_"+k).checked=!(o.hide||[]).includes(k)});$("surp").checked=!!o.surprise;$("invLang").dataset.manual=o.langChosen?"1":"";if(o.invLang){$("invLang").value=o.langAuto?"auto":o.invLang;$("invLang").dataset.set="1"}cdReg(o.tpl);if(TPL[o.tpl]){state.tpl=o.tpl;state.pal=o.pal||0;}if(o.music)state.music=o.music;state.dress=o.dress||[];state.look=o.look||null;if(o.photos){PH.hero=o.photos.hero||null;PH.album=(o.photos.album||[]).slice(0,o.tpl==="mbl"?5:4);drawPhotos();}}
-function save(){if(window.FhDrafts?.pending)return;try{const o=collect();if(o.tpl==="mbx"){if(!/^https:/.test(o.photos.box?.src||""))o.photos.box=null}else o.photos={hero:/^http/.test(PH.hero||"")?PH.hero:null,album:PH.album.filter(u=>/^http/.test(u))};if(window.FhDrafts)FhDrafts.save(o);else localStorage.setItem("da3wati2",JSON.stringify(o))}catch(e){}}
+function save(){if(window.FhDrafts?.pending)return;try{typeof autoServerSave==="function"&&autoServerSave()}catch(e){}try{const o=collect();if(o.tpl==="mbx"){if(!/^https:/.test(o.photos.box?.src||""))o.photos.box=null}else o.photos={hero:/^http/.test(PH.hero||"")?PH.hero:null,album:PH.album.filter(u=>/^http/.test(u))};if(window.FhDrafts)FhDrafts.save(o);else localStorage.setItem("da3wati2",JSON.stringify(o))}catch(e){}}
 FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.manual="1";$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"&&!dualLang(state.tpl)){il.value="en";save()}},0);$("bism").addEventListener("change",save);
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
@@ -1875,6 +1875,44 @@ async function saveDraftUi(){try{toast("⏳ بنحفظ دعوتك…");draftShee
     try{const c=(e&&e.code?String(e.code):"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,10);const why=m==="tpl"?"":m==="photo"?"photo":m==="offline"?"offline":/rate/i.test(m)?"rate":/fetch|network|load failed|timeout|aborted/i.test(m)?"net":/song|audio/i.test(m)?"song":/storage|bucket|object/i.test(m)?"storage":c?"db-"+c:"other";
       if(why&&window.farhetnaStat)farhetnaStat("err",{i:"draft:"+why})}catch(_){}}}
 window.farhetnaSaveDraftUi=saveDraftUi;
+
+/* Salma 1 Jan 2027: after the bride sees her invitation, offer (once) to keep it on the server with her WhatsApp number.
+   Reminder consent is a separate box, unticked. "Saved" shows only after the server answers. After that, her edits go to the server by themselves. */
+function savePromptSeen(t){try{return !!localStorage.getItem("fh.sp."+t)}catch(e){return false}}
+function savePromptMark(t){try{localStorage.setItem("fh.sp."+t,String(Date.now()))}catch(e){}}
+function savePrompt(){const o=collect();if(!o.tpl||!reminderAllowed()||dTok()||savePromptSeen(o.tpl)||$("prepMsg"))return;savePromptMark(o.tpl);
+ const b=prepBox('<b style="font-size:19px;display:block;margin-bottom:4px">تحبي نحفظ دعوتك عشان ترجعي تكمّليها في أي وقت؟ 🤍</b>'
+  +'<label for="spPh" style="display:block;text-align:right;font-size:14px;font-weight:700;margin-top:12px;color:#6b2435">رقم الواتساب</label><input id="spPh" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" style="width:100%;margin:6px 0 10px;padding:13px;border-radius:14px;border:1.5px solid #e4d4ca;font-size:17px;text-align:center;background:#fff">'
+  +'<label style="display:flex;gap:8px;align-items:flex-start;text-align:right;font-size:14px;color:#6b4a50;line-height:1.6;cursor:pointer"><input id="spRm" type="checkbox" style="width:20px;height:20px;margin-top:2px;flex:none;accent-color:#6b2435"><span>ابعتولي تذكير واحد على الواتساب لو ماكمّلتش</span></label>'
+  +'<p id="spNote" style="min-height:22px;font-size:14px;color:#a5525e;margin:8px 0 0"></p>'
+  +'<button type="button" class="btn primary" id="spGo" style="width:100%;margin-top:6px">احفظي وكمّلي</button>'
+  +'<button type="button" class="editcode" id="spNo" style="margin:10px auto 0;font-size:14px">تخطّي</button>');
+ b.style.zIndex="2147483645";const box=b.firstElementChild;box.style.maxHeight="90svh";box.style.overflow="auto";
+ const ph=$("spPh"),rm=$("spRm"),note=$("spNote"),go=$("spGo");
+ $("spNo").onclick=()=>b.remove();b.onclick=e=>{if(e.target===b)b.remove()};
+ go.onclick=async()=>{const n=leadNorm(ph.value);
+  if(ph.value.trim()&&!/^01[0125]\d{8}$/.test(n)){note.textContent="اكتبي رقم واتساب مصري صحيح، أو سيبيه فاضي";return}
+  if(rm.checked&&!n){note.textContent="اكتبي رقمك عشان نقدر نفكّرك";return}
+  if(/[?&](test|qa|e2e)=/.test(location.search)&&n){note.textContent="تجربة فقط، ما اتسجلش رقم.";return}
+  go.disabled=true;note.style.color="#6b4a50";note.textContent="⏳ بنحفظ دعوتك…";
+  let saved;
+  try{saved=await saveDraft();}catch(e){go.disabled=false;note.style.color="#a5525e";note.textContent="ماتحفظتش 😕 جربي تاني";return}
+  let extra="";
+  if(n){try{const vid=window.farhetnaVid?.()||null;const row=await SB.rpc("save_pay_lead",{p_phone:n,p_tpl:o.tpl,p_link:saved.link,p_vid:vid});if(row.error||row.data===false||row.data?.ok===false)throw Error();
+    if(rm.checked){const r=await SB.rpc("request_help",{p:{phone:n,name:"",msg:"طلب تذكير واحد على واتساب لاستكمال الدعوة",consent:true,consent_text:rm.nextElementSibling.textContent.trim(),vid,tpl:o.tpl,step:"preview",price:egpOf(o),kind:"pay",draft:saved.token}});if(r.error||r.data===false||r.data?.ok===false)throw Error();extra="وهنفكّرك مرة واحدة على الواتساب."}}
+   catch(e){extra="(الرقم ماتحفظش، بس دعوتك محفوظة.)"}}
+  const wa=n?"https://wa.me/2"+n+"?text="+encodeURIComponent("لينك دعوتي من فرحتنا 🤍\n"+saved.link):"";
+  box.innerHTML='<b style="font-size:19px">✓ دعوتك اتحفظت</b><p style="font-size:14.5px;color:#6b4a50;margin:6px 0 10px">تقدري ترجعي تكمّليها من اللينك ده من أي موبايل، لحد ٦٠ يوم. '+extra+'</p>'
+   +'<div dir="ltr" style="padding:10px;border-radius:12px;background:#f6ede8;font-size:12.5px;word-break:break-all">'+saved.link.replace(/[<>&"]/g,"")+'</div>'
+   +(wa?'<a class="btn primary" href="'+wa+'" target="_blank" rel="noopener" style="display:block;width:100%;margin-top:12px;text-decoration:none">ابعتي اللينك لنفسك على الواتساب</a>':'')
+   +'<button type="button" class="btn'+(wa?'':' primary')+'" id="spCp" style="width:100%;margin-top:10px">📋 انسخي اللينك</button><button type="button" class="editcode" id="spOk" style="margin:10px auto 0">كمّلي</button>';
+  $("spCp").onclick=async e=>{try{await navigator.clipboard.writeText(saved.link);e.target.textContent="اتنسخ ✓"}catch(_){}};$("spOk").onclick=()=>b.remove();
+ };
+}
+window.farhetnaSavePrompt=savePrompt;
+/* once she has a server copy, her later changes go there quietly too (not for edit codes, staff tools or a new song file) */
+let __autoSv=0;function autoServerSave(){if(!dTok()||edit.code||!reminderAllowed())return;const o=collect();if(o.music==="custom"&&customFile)return;
+ clearTimeout(__autoSv);__autoSv=setTimeout(()=>{saveDraft().catch(()=>{})},8000)}
 /* a quiet "save and continue later" line at the end of the design steps (not for guests, staff tools or payment links) */
 (function(){const h=location.hash;if(/[#&](s|i|e|k)=|[#&]prep\b/.test(h))return;
   const b=$("builder");if(!b)return;const p=document.createElement("p");p.id="draftLine";p.style.cssText="text-align:center;margin:14px 0 6px;font-size:14px";
@@ -2560,7 +2598,8 @@ function go(s,noScroll){
   prog.hidden=s==="tpl";mini.hidden=s==="tpl"||s==="s4";$("wzHome").style.visibility=s==="tpl"?"hidden":"";
   prog.querySelectorAll(".bars i").forEach((b,j)=>b.className=j<i-1?"done":j===i-1?"on":"");
   prog.querySelectorAll(".lbl span").forEach((b,j)=>{b.className=j<i-1?"done":j===i-1?"on":"";b.textContent=LBL[j]+(j<i-1?" ✓":"")});
-  $("wzPrev").hidden=s==="tpl"||s==="s1";$("wzNext").textContent=s==="s1"?"شوفي دعوتك":s==="s4"?(edit.code?"حفظ التعديلات": "متابعة للدفع · "+priceOf(collect())):NEXT[s];$("wzNext").classList.toggle("go",s==="s4");
+  $("wzPrev").hidden=s==="tpl"||s==="s1";$("wzNext").textContent=s==="s1"?"شوفي دعوتك":s==="s4"?(edit.code?"حفظ التعديلات": "متابعة للدفع بـ "+priceOf(collect())):NEXT[s];$("wzNext").classList.toggle("go",s==="s4");
+  if(s==="s4"&&!edit.code&&!PREP.tok){clearTimeout(window.__spT);window.__spT=setTimeout(()=>{if(cur==="s4")try{savePrompt()}catch(e){}},3500)}
   if(s==="s4"){buildSum();if(!edit.code&&!PREP.tok&&!TEST)stage("InviteSummary")}try{sessionStorage.setItem("wz_step",s)}catch(e){}check();vis();if(!noScroll)scrollTo(0,0);if(jump)requestAnimationFrame(()=>jump.scrollIntoView({block:"center"}));}
 $("wzNext").onclick=()=>{if(!okStep(cur)){const e=need(cur).find(x=>!x.value.trim());if(e){need(cur).filter(x=>!x.value.trim()).forEach(x=>showErr(x,"الخانة دي مطلوبة"));e.scrollIntoView({block:"center",behavior:"smooth"})}return}
   if(cur==="s1"&&sectionReview.warn())return;if(cur==="s4"){$("linkBtn").click();return}go(cur==="tpl"?"s1":"s4")};
@@ -2574,7 +2613,7 @@ function showErr(inp,m){const box=inp.closest(".dtw")||inp;let e=box.nextElement
 function buildSum(){const o=collect(),tn=(TPL[o.tpl]&&TPL[o.tpl].name)||"";const nm=[o.groom,o.bride].filter(Boolean).join(" & ");
   const ex=[aMus,aRsvp,aDress,aProg,aPh,aGift].filter(a=>!a.hidden&&[...IN(a).querySelectorAll("input,textarea")].some(i=>i.type!=="checkbox"&&i.type!=="file"&&i.value.trim())).map(a=>a.querySelector(".t b").textContent);
   const row=(k,t,v,s)=>'<div class="sr"><span><small>'+t+'</small><b>'+v+'</b></span><button type="button" data-go="'+s+'">'+(s==="tpl"?"غيّري":"عدّلي")+'</button></div>';
-  sum.innerHTML='<h3>ملخص دعوتك</h3>'+row(1,"التصميم",tn+" · "+priceOf(o),"tpl")+row(2,"حكايتكم",(o.kind||"")+" · "+nm,"s1")+row(3,"تفاصيل اليوم",[fmtD(o.date),fmtT(o.time),o.venue].filter(Boolean).join(" · "),"s2")+row(4,"لمستكم",ex.length?ex.join(" · "):"الاختيارات التلقائية","s3");
+  sum.innerHTML='<h3>ملخص دعوتك</h3>'+row(1,"التصميم","<bdi>"+tn+"</bdi> بـ "+priceOf(o),"tpl")+row(2,"حكايتكم",(o.kind||"")+" · "+nm,"s1")+row(3,"تفاصيل اليوم",[fmtD(o.date),fmtT(o.time),o.venue].filter(Boolean).join("، "),"s2")+row(4,"لمستكم",ex.length?ex.join(" · "):"الاختيارات التلقائية","s3");
   sum.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));}
 steps.s4.querySelector(".wz-cover").onclick=()=>$("previewBtn").click();
 
