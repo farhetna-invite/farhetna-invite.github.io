@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f6ede6">
+<title>ردود الحضور · فرحتنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6ede6;--card:#fffcf8;--ink:#3d2a2e;--mute:#8a7477;--rose:#6b2435;--line:#ead9cf;--yes:#4f7a5a;--no:#a5525e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100svh;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);background:var(--bg);padding:26px 16px 60px}
+.w{max-width:480px;margin:0 auto}
+.logo{display:block;text-align:center;font:700 30px "Aref Ruqaa",serif;color:var(--rose)}
+h1{text-align:center;font-size:24px;font-weight:800;margin-top:6px}
+.sub{text-align:center;color:var(--mute);font-size:15px;margin:4px 0 20px;min-height:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px;box-shadow:0 10px 30px rgba(107,36,53,.06)}
+label{display:block;font-weight:700;margin-bottom:8px}
+input{width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:700 20px Tajawal;letter-spacing:2px;text-align:center;direction:ltr;outline:none;color:var(--ink)}
+input:focus{border-color:var(--rose)}
+.btn{display:block;width:100%;margin-top:14px;padding:15px;border:0;border-radius:16px;background:var(--rose);color:#fff;font:800 17px Tajawal;cursor:pointer}
+.btn:disabled{opacity:.6}
+.btn.o{background:none;border:1.5px solid var(--line);color:var(--rose);font-weight:700;font-size:15px;padding:11px}
+.err{min-height:22px;margin-top:10px;text-align:center;color:var(--no);font-size:15px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 4px;text-align:center}
+.sum b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.sum span{font-size:13.5px;color:var(--mute)}
+.sum .y b{color:var(--yes)}.sum .p b{color:var(--rose)}.sum .n b{color:var(--no)}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{flex:1;padding:10px 4px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Tajawal}
+.tabs button.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-top:8px}
+.row .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row b{font-size:17px}
+.row .s{font-size:13.5px;font-weight:700;white-space:nowrap;padding:4px 10px;border-radius:999px}
+.row .s.y{color:var(--yes);background:#eaf2ea}.row .s.n{color:var(--no);background:#f8e8ea}
+.row .nt{margin-top:7px;font-size:15px;line-height:1.7;color:#5a4649}
+.row .d{margin-top:4px;font-size:12.5px;color:var(--mute)}
+.empty{text-align:center;padding:22px;color:var(--mute)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acts .btn{margin-top:0}
+#out{display:none}
+</style></head><body><div class="w">
+<span class="logo">فرحتنا</span>
+<h1>ردود الحضور</h1><p class="sub" id="who"></p>
+<div class="card" id="login"><label for="c">اكتبي كود التعديل بتاع دعوتك</label>
+<input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="الكود">
+<button class="btn" id="go">عرض الردود</button><p class="err" id="m"></p></div>
+<div id="out">
+<div class="sum"><div class="y"><b id="sY">٠</b><span>هيحضروا</span></div><div class="p"><b id="sP">٠</b><span>عدد الأفراد</span></div><div class="n"><b id="sN">٠</b><span>معتذرين</span></div></div>
+<div class="tabs"><button class="on" data-f="all">الكل</button><button data-f="y">هيحضروا</button><button data-f="n">معتذرين</button></div>
+<div id="list"></div>
+<div class="acts"><button class="btn o" id="re">تحديث 🔄</button><button class="btn o" id="cp">نسخ اللستة 📋</button></div>
+<button class="btn o" id="lo" style="margin-top:10px">خروج</button></div>
+</div>
+<script>
+var SB={url:"https://fjoyqftndulavcjcxaya.supabase.co",key:"sb_publishable_RaxsucJi-Mlswbr0ZCQSKw_GAq79mui"};
+function rpc(n,a){return fetch(SB.url+"/rest/v1/rpc/"+n,{method:"POST",headers:{"Content-Type":"application/json",apikey:SB.key,Authorization:"Bearer "+SB.key},body:JSON.stringify(a)}).then(function(r){return r.text().then(function(t){var j;try{j=JSON.parse(t)}catch(e){j=t}if(!r.ok)throw new Error((j&&j.message)||t||r.status);return j})})}
+var $=function(i){return document.getElementById(i)},AD="٠١٢٣٤٥٦٧٨٩",K="farhetna_guests_code",rows=[],f="all",code="";
+function ar(n){return String(n).replace(/\d/g,function(d){return AD[d]})}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dt(s){try{var d=new Date(s);return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long"})+"، "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})}catch(e){return""}}
+function cnt(x){return x.attending?Math.max(1,x.guests||1):0}
+function fl(n){return n===2?"":n>2&&n<11?"أفراد":"فرد"}
+function draw(){var y=rows.filter(function(x){return x.attending});
+ $("sY").textContent=ar(y.length);$("sP").textContent=ar(y.reduce(function(a,x){return a+cnt(x)},0));$("sN").textContent=ar(rows.length-y.length);
+ var v=rows.filter(function(x){return f==="all"||(f==="y")===!!x.attending});
+ $("list").innerHTML=v.length?v.map(function(x){return '<div class="row"><div class="t"><b>'+esc(x.name)+'</b><span class="s '+(x.attending?'y':'n')+'">'+(x.attending?'هيحضر ('+(cnt(x)===2?'فردين':ar(cnt(x))+' '+fl(cnt(x)))+')':'معتذر')+'</span></div>'+(x.note?'<p class="nt">'+esc(x.note)+'</p>':'')+(x.created_at?'<p class="d">'+dt(x.created_at)+'</p>':'')+'</div>'}).join(""):'<p class="empty">لسه محدش رد</p>'}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){f=b.dataset.f;document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});draw()}});
+function load(c){c=String(c||"").trim().toUpperCase().replace(/\s/g,"");if(c.length<6){$("m").textContent="اكتبي الكود صح";return}
+ $("go").disabled=true;$("m").textContent="";
+ rpc("rsvps_by_code",{p_code:c}).then(function(r){rows=Array.isArray(r)?r:[];code=c;try{localStorage.setItem(K,c)}catch(e){}
+  $("login").style.display="none";$("out").style.display="block";draw();
+  rpc("load_by_code",{p_code:c}).then(function(x){var d=x&&x.data||{};if(d.bride||d.groom){var dd="";try{dd=d.date?new Date(d.date).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"}):""}catch(e){}$("who").textContent=[d.bride,d.groom].filter(Boolean).join(" و ")+(dd?" · "+dd:"")}}).catch(function(){})})
+ .catch(function(){$("m").textContent="الكود ده مش صح، أو فيه مشكلة في النت. جربي تاني"}).then(function(){$("go").disabled=false})}
+$("go").onclick=function(){load($("c").value)};$("c").onkeydown=function(e){if(e.key==="Enter")load($("c").value)};
+$("re").onclick=function(){load(code)};
+$("lo").onclick=function(){try{localStorage.removeItem(K)}catch(e){}location.replace(location.pathname)};
+$("cp").onclick=function(){var y=rows.filter(function(x){return x.attending}),n=rows.filter(function(x){return !x.attending});
+ var t="هيحضروا ("+ar(y.reduce(function(a,x){return a+cnt(x)},0))+" فرد):\n"+y.map(function(x,i){return ar(i+1)+". "+x.name+" ("+ar(cnt(x))+")"}).join("\n")+"\n\nمعتذرين:\n"+n.map(function(x,i){return ar(i+1)+". "+x.name}).join("\n");
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cp").textContent="اتنسخت ✓";setTimeout(function(){$("cp").textContent="نسخ اللستة 📋"},1800)}).catch(function(){prompt("انسخي اللستة",t)})};
+var h=(location.hash.match(/c=([A-Za-z0-9]+)/)||[])[1],s="";try{s=localStorage.getItem(K)||""}catch(e){}
+if(h){history.replaceState(null,"",location.pathname);load(h)}else if(s)load(s);
+window.addEventListener("hashchange",function(){var c=(location.hash.match(/c=([A-Za-z0-9]+)/)||[])[1];if(c){history.replaceState(null,"",location.pathname);load(c)}});
+</script></body></html>
