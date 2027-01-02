@@ -199,7 +199,20 @@ async function setOrder(id,st,b,amount){const t=b?b.textContent:"";if(b){b.disab
   try{await loadOrders();}catch(e){}
   const o=ORDERS.find(x=>x.id===id);
   if(o&&o.status!==st){alert("الطلب لسه متغيرش 😕 اقفلي الأدمن وافتحيه تاني وادخلي بالباسورد، وجربي تاني.");return;}
-  toast(st==="approved"?"✅ اتفعّلت الدعوة F-"+id:"❌ اترفض الطلب F-"+id);}
+  toast(st==="approved"?"✅ اتفعّلت الدعوة F-"+id:"❌ اترفض الطلب F-"+id);
+  if(st==="approved"&&o&&o.code&&!amount_only(b))readyBox(o);}
+/* Salma 2 Jan: after approving, show the customer's ready message (link + edit code + studio link) to send at once */
+function amount_only(b){return b&&/تعديل المبلغ/.test(b.textContent||"")}
+function readyBox(o){const quick=/^pay-[a-f0-9]{20}$/.test(o.slug||"");
+  const msg=`أهلاً${o.name?" "+o.name:""} 🤍 دعوتك من فرحتنا جاهزة ✨\n\n`+(quick?"":`🔗 لينك الدعوة:\n${SITE}${o.slug}\n\n`)+`🔑 كود التعديل (متبعتهوش لحد):\n${o.code}\n\n✏️ للتعديل في أي وقت:\n${SITE}studio.html#e=${o.code}`;
+  const w=document.createElement("div");w.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;display:grid;place-items:center;padding:16px";
+  const c=document.createElement("div");c.style.cssText="background:#fff;border-radius:18px;padding:18px;max-width:420px;width:100%;direction:rtl;text-align:right;box-shadow:0 10px 30px rgba(0,0,0,.3)";
+  const h=document.createElement("b");h.textContent="✅ الدعوة اتفعّلت — ابعتي للعميلة:";const pre=document.createElement("div");pre.style.cssText="white-space:pre-wrap;background:#f7f1ec;border-radius:12px;padding:12px;margin:10px 0;font-size:15px;line-height:1.6;user-select:all;overflow-wrap:anywhere";pre.textContent=msg;
+  const wa=document.createElement("a");wa.className="btn";wa.target="_blank";wa.textContent="📤 ابعتيها واتساب";wa.style.cssText="display:block;width:100%;text-align:center;background:#1e6b34;color:#fff;border-radius:14px;padding:12px;font-weight:700;text-decoration:none";wa.href="https://wa.me/"+waNum(o.phone)+"?text="+encodeURIComponent(msg);
+  const cp=document.createElement("button");cp.className="btn g";cp.textContent="📋 نسخ الرسالة";cp.onclick=async()=>{try{await navigator.clipboard.writeText(msg);cp.textContent="اتنسخت ✅"}catch(e){cp.textContent="اضغطي مطوّل على الرسالة وانسخيها"}};
+  const x=document.createElement("button");x.className="btn g";x.textContent="قفل";x.onclick=()=>w.remove();
+  const row=document.createElement("div");row.style.cssText="display:flex;gap:8px;flex-wrap:wrap";row.append(wa,cp,x);
+  c.append(h,pre);if(quick){const n=document.createElement("div");n.style.cssText="font-size:13px;color:#8a5a2b;margin-bottom:8px";n.textContent="ده دفع سريع: لينك الدعوة بيتعمل لما العميلة تكمّل دعوتها من لينك التعديل.";c.append(n)}c.append(row);w.append(c);w.onclick=e=>{if(e.target===w)w.remove()};document.body.append(w)}
 function toast(m){const d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e6b34;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25)";document.body.appendChild(d);setTimeout(()=>d.remove(),3500);}
 function waNum(p){let d=(p||"").replace(/\D/g,"");const intl=/^\s*(\+|00)/.test(p||"");if(intl)return d.replace(/^00/,"");if(/^01\d{9}$/.test(d))return "2"+d;if(/^20\d{10}$/.test(d))return d;return "2"+d.replace(/^2/,"");}
 async function load(){
