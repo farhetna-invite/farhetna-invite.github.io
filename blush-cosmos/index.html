@@ -120,8 +120,8 @@ function typeset(p,d,names,day,hour){
  lines.forEach((t,i)=>line(t,132+(i-(lines.length-1)/2)*13,size,154))
  try{p.letterSpacing='0px'}catch(e){}
  if(names[0]&&names[1]){line(names[0],175,ar?23:22,ar?148:178,0,true)
- line(ar?'و':'&',201,ar?14:15,38,0,ar,'#b07a80')
- line(names[1],228,ar?23:22,ar?148:178,0,true)}else line(names[0]||names[1]||'',202,ar?25:24,ar?148:178,0,true)
+ line(ar?'و':'&',ar?201:204,ar?14:15,38,0,ar,'#b07a80')
+ line(names[1],ar?228:236,ar?23:22,ar?148:178,0,true)}else line(names[0]||names[1]||'',202,ar?25:24,ar?148:178,0,true)
  if(!ar)try{p.letterSpacing='1.2px'}catch(e){}
  line(ar?day:day.toUpperCase(),264,ar?10:9,107);line(ar?hour:hour.toUpperCase(),282,ar?10:8,107)
  try{p.letterSpacing='0px'}catch(e){}

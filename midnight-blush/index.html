@@ -120,8 +120,8 @@ function typeset(p,d,names,day,hour){
  lines.forEach((t,i)=>line(t,132+(i-(lines.length-1)/2)*13,size,154))
  try{p.letterSpacing='0px'}catch(e){}
  if(names[0]&&names[1]){line(names[0],175,ar?23:22,ar?148:178,0,true)
- line(ar?'و':'&',201,ar?14:15,38,0,ar,'#b07a80')
- line(names[1],228,ar?23:22,ar?148:178,0,true)}else line(names[0]||names[1]||'',202,ar?25:24,ar?148:178,0,true)
+ line(ar?'و':'&',ar?201:204,ar?14:15,38,0,ar,'#b07a80')
+ line(names[1],ar?228:236,ar?23:22,ar?148:178,0,true)}else line(names[0]||names[1]||'',202,ar?25:24,ar?148:178,0,true)
  if(!ar)try{p.letterSpacing='1.2px'}catch(e){}
  line(ar?day:day.toUpperCase(),264,ar?10:9,107);line(ar?hour:hour.toUpperCase(),282,ar?10:8,107)
  try{p.letterSpacing='0px'}catch(e){}
@@ -229,6 +229,7 @@ if(data){
  /* Salma 2 Jan (Nadia): optional extra pages made for one invite: a story page after the names, a guest note with a live countdown instead of the seals page, a closing page */
  const okPg=v=>/^venues\/[a-z0-9-]+\.webp$/.test(v||'')
  const pg=(src,alt)=>{const im=new Image();im.src='../'+src+'?v=1';im.alt=alt;im.style.cssText='display:block;width:100%;height:auto';return im}
+ if(okPg(d.pageAyah)){const im=pg(d.pageAyah,'بسم الله الرحمن الرحيم');finalImg.before(im)}
  if(okPg(d.pageOnce)){const im=pg(d.pageOnce,'Once upon a time');(el('invitation-note')||finalImg).after(im)}
  if(okPg(d.pageNote)){const base=pg(d.pageNote,'A little note for our guests'),show=new Image();show.alt=base.alt;show.style.cssText=base.style.cssText;el('countbox').hidden=true;el('countbox').after(show)
   const draw=async()=>{try{await base.decode()}catch(e){return}await cgF;const c=document.createElement('canvas');c.width=base.naturalWidth;c.height=base.naturalHeight;const g=c.getContext('2d');g.drawImage(base,0,0);const k=c.width/1003
