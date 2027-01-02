@@ -229,8 +229,9 @@ if(data){
  /* Salma 2 Jan (Nadia): optional extra pages made for one invite: a story page after the names, a guest note with a live countdown instead of the seals page, a closing page */
  const okPg=v=>/^venues\/[a-z0-9-]+\.webp$/.test(v||'')
  const pg=(src,alt)=>{const im=new Image();im.src='../'+src+'?v=1';im.alt=alt;im.style.cssText='display:block;width:100%;height:auto';return im}
- if(okPg(d.pageAyah)){const im=pg(d.pageAyah,'بسم الله الرحمن الرحيم');finalImg.before(im)}
- if(okPg(d.pageOnce)){const im=pg(d.pageOnce,'Once upon a time');(el('invitation-note')||finalImg).after(im)}
+ let afterCard=el('invitation-note')||finalImg
+ if(okPg(d.pageAyah)){const im=pg(d.pageAyah,'بسم الله الرحمن الرحيم');afterCard.after(im);afterCard=im}
+ if(okPg(d.pageOnce)){const im=pg(d.pageOnce,'Once upon a time');afterCard.after(im)}
  if(okPg(d.pageNote)){const base=pg(d.pageNote,'A little note for our guests'),show=new Image();show.alt=base.alt;show.style.cssText=base.style.cssText;el('countbox').hidden=true;el('countbox').after(show)
   const draw=async()=>{try{await base.decode()}catch(e){return}await cgF;const c=document.createElement('canvas');c.width=base.naturalWidth;c.height=base.naturalHeight;const g=c.getContext('2d');g.drawImage(base,0,0);const k=c.width/1003
    let m=Math.max(0,Math.ceil((Date.parse(when)-Date.now())/60000));const v=[Math.floor(m/1440),Math.floor(m/60)%24,m%60].map(x=>String(x).padStart(2,'0'))
